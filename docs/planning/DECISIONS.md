@@ -50,6 +50,8 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accept
 | DEC-038 | Minimal common model and standards | Accepted (delegated) | ARC-004, ARC-005 and STD-MVP: Markdown + JSON metadata, stable Project-scoped IDs, optional references, no common domain workflow; keep standards compact and Core operational authority. Review after real use. |
 | DEC-039 | Local pilot Core/Manager slice and readiness gate | Accepted (delegated) | Versioned instructions, explicit local source + approved plan digest, standard-library Python helper for install/direct update/status, no public release yet. Core/Manager candidates 0.1.0; production trust, full schema, crash recovery, migrations and advanced features deferred. Owner checkpoint before PM/RE domain specs. |
 
+| DEC-040 | Hybrid standards-based PM/RE design | Confirmed | Owner selected ISO/IEC 29110-5-1-2:2025 Basic profile guidelines as reference foundation for PM and RE, supplemented by Framework-specific AI practices and permitted Project customization. Map PM to relevant PM guidance and RE to relevant Software Implementation (SI) guidance; do not create inter-module dependencies. This is ISO-informed design, not a claim of Basic profile conformity/certification; conformity requirements are in ISO/IEC 29110-4-1. Keep source references and distinguish standard-derived guidance from Framework extensions; do not redistribute licensed standard text or files. Domain workflows, specific mappings and customization rules remain to be defined. |
+
 ## Open design decisions
 
 | ID | Decision | Status |
