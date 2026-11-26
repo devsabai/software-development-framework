@@ -1,6 +1,6 @@
 # PM / RE First — Pilot readiness and scope
 
-Version 0.1.0 | Delegated working plan (DEC-036–039)
+Version 0.2.0 | Working plan (DEC-036–043); updated for confirmed Owner domain-design inputs
 
 Goal: design and use Project Management and Requirement Engineering on real Projects first; improve based on feedback; Software Architecture and other modules after early pilot. Do not define PM/RE domain workflows, artifact catalog, status model or approval gates before Owner joins that phase.
 
@@ -18,4 +18,4 @@ Local trusted source snapshot only; no remote discovery/publisher authentication
 
 ## Owner checkpoint
 
-Bring Owner back at PM/RE scope definition. Ask only consequential questions (actual work practices, wanted outputs and approval levels, existing data/tooling). No need to approve each small framework decision individually before that checkpoint; record delegated decisions and any limitation.
+Owner confirmed hybrid ISO-informed design, solo/team, method independence, repository Markdown/Mermaid, project-defined AI authority, generated HTML/XLSX/DOCX and customizable templates (DEC-040–043). Review PM/RE Foundations and initial ISO mapping; then specify actual domain workflows, artifact fields and approval matrix. Publishing design ARC-006 is a draft; implement/verify selected formats from canonical source before real-use delivery. Ask only consequential questions; document proposed decisions and limitations.

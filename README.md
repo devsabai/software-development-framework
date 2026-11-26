@@ -17,7 +17,11 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 | [Common Information Model](docs/architecture/INFORMATION_MODEL.md) | Pilot baseline |
 | [Common Standards](docs/standards/README.md) | Pilot baseline |
 | [Cross-Module References](docs/architecture/MODULE_REFERENCES.md) | Pilot baseline |
-| [Pilot Readiness](docs/planning/PILOT_READINESS.md) | Owner checkpoint: PM/RE |
+| [ISO Reference Mapping](docs/modules/ISO_MAPPING.md) | Draft 0.1.0 — PM/RE selective mapping |
+| [Project Management Foundation](docs/modules/project-management/FOUNDATION.md) | Draft 0.1.0 |
+| [Requirement Engineering Foundation](docs/modules/requirement-engineering/FOUNDATION.md) | Draft 0.1.0 |
+| [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.1.0 |
+| [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE Foundation review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
 | [Core](core/README.md) / [Manager](manager/README.md) | Independent 0.1.0 candidates |
@@ -31,5 +35,6 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 - Think Together, Build Incrementally: PM และ RE เป็น MVP หลัก; ทดลองใช้งานจริงและปรับปรุงก่อนพัฒนา Software Architecture Foundation/Module อื่น (DEC-036).
 - Framework Core และ Framework Manager มีขอบเขตขั้นต่ำที่เพียงพอสำหรับติดตั้งและปรับปรุง Component แยก Version
 - Domain Modules ทำงานแยกกัน ไม่กำหนด Dependency ระหว่างกัน; เชื่อมโยง Artifact ผ่าน ID Reference ได้โดยไม่ต้องติดตั้งหรือผูก Version ของ Module ต้นทาง (DEC-034).
+- PM/RE ใช้ ISO/IEC 29110-5-1-2:2025 เป็น reference foundation (ไม่อ้าง conformity), รองรับบุคคล/ทีมและไม่ผูก methodology. Markdown/Mermaid เป็นข้อมูลต้นฉบับ; HTML/XLSX/DOCX เป็นผลลัพธ์จากข้อมูลเดียวกัน พร้อม Project templates และ AI delegation ภายใต้ Core (DEC-040–043). Publishing ยังอยู่ระหว่างออกแบบ.
 
 ชื่อย่อ AISDF และชื่อ Repository อย่างเป็นทางการยังไม่ได้รับอนุมัติ ชื่อ Active Project ปัจจุบันไม่ถูกเปลี่ยนแปลง

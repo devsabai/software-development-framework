@@ -52,6 +52,10 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accept
 
 | DEC-040 | Hybrid standards-based PM/RE design | Confirmed | Owner selected ISO/IEC 29110-5-1-2:2025 Basic profile guidelines as reference foundation for PM and RE, supplemented by Framework-specific AI practices and permitted Project customization. Map PM to relevant PM guidance and RE to relevant Software Implementation (SI) guidance; do not create inter-module dependencies. This is ISO-informed design, not a claim of Basic profile conformity/certification; conformity requirements are in ISO/IEC 29110-4-1. Keep source references and distinguish standard-derived guidance from Framework extensions; do not redistribute licensed standard text or files. Domain workflows, specific mappings and customization rules remain to be defined. |
 
+| DEC-041 | PM/RE audience, method, repository and AI authority | Confirmed | Owner confirms solo and team support; methodology independent; Markdown in repository; Project-defined AI delegation subject to Core safety/approval boundaries. Domain workflows and exact role/approval matrix remain to be specified. |
+| DEC-042 | Canonical Markdown and multi-format deliverables | Confirmed | Owner requires Markdown with Mermaid capability for AI/developers, HTML for BA/non-developers including native HTML/CSS/JS graphs where useful, and XLSX/DOCX for delivery. On edits, affected formats must reflect consistent information. Draft implementation design ARC-006 uses canonical source and derived generation, not independently edited truth; current vs issued snapshot handling and specific output mappings remain proposed. |
+| DEC-043 | Project-customizable document templates | Confirmed | Owner requires user-adjustable header/footer, colors, tables, headings, font and other presentation settings which AI can reuse; project-specific ISO-informed extensions permitted. Exact template contract, renderer and configuration semantics remain proposed in ARC-006. |
+
 ## Open design decisions
 
 | ID | Decision | Status |
