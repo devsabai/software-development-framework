@@ -1,0 +1,42 @@
+# Framework Development Roadmap
+
+Agreed direction: Think Together, Build Incrementally. ลำดับด้านล่างเป็นแนวทาง ไม่ใช่ Waterfall; สามารถทบทวน Core และ Contract จากผลการทดลองได้
+
+| Phase | Work | Deliverable | Status |
+|---|---|---|---|
+| 00 | Foundation | Reviewed Foundation Baseline | Draft review |
+| 01 | Framework Architecture | Architecture Baseline | Draft review |
+| 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | Planned |
+| 03 | Minimum Viable Core & Manager | Bootstrap, discovery, install, update, dependency validation, lock, recovery | Planned |
+| 04 | Project Management MVP | Charter, objectives, scope, roadmap, milestones, tasks, status | Planned |
+| 05 | Requirement Engineering MVP | Elicitation, requirements, acceptance criteria, baseline, traceability | Planned |
+| 06 | Software Architecture Foundation | System context/boundary, constraints, drivers, overview, ADR | Planned |
+| 07 | Pilot Projects & Dogfooding | ทดลองกับ Framework เอง, Project ใหม่และ Project เดิม | Planned |
+| 08 | Improvement & Stable Releases | Feedback, compatibility and update testing | Planned |
+| 09 | Full Software Architecture | Detailed component, API, data, integration, deployment design | Future |
+| 10 | Expansion | Development, QA, Security, DevOps และ Module อื่น | Future |
+
+## Priorities
+
+P0: Foundation, Framework Architecture, Module Contract/Common Standards, Core, Manager, AI Integration, Knowledge/Context, PM, RE.
+P1: Software Architecture Foundation.
+P2: Full Software Architecture.
+Future: Domain อื่น ๆ.
+
+PM และ RE ออกแบบและพัฒนาควบคู่กัน; SA contract ถูกพิจารณาตั้งแต่ Phase 02 แต่ไม่บังคับติดตั้ง SA ใน PM/RE.
+
+## Proposed MVP acceptance criteria (ยังไม่ทดสอบ)
+
+- [ ] AI ที่มีเครื่องมือและสิทธิ์สามารถอ่าน Public Repository และเข้าใจ Bootstrap
+- [ ] User เลือก Component และ Version ได้
+- [ ] ติดตั้ง PM อย่างเดียว, RE อย่างเดียว หรือทั้งสองร่วมกันได้
+- [ ] สร้าง Project Context และ Artifact ตามมาตรฐานได้
+- [ ] เชื่อม Objective, Requirement และ Task โดยไม่สร้างข้อมูลซ้ำ
+- [ ] AI Session ใหม่ทำงานต่อจากข้อมูลที่จัดเก็บได้
+- [ ] เพิ่ม SA ภายหลังได้
+- [ ] Update Module แยก Version และรักษา Project data/local overrides
+- [ ] ตรวจจับ incompatible dependencies และกู้คืนเมื่อ Update ล้มเหลวภายในขอบเขตที่รองรับ
+- [ ] ติดตั้งใน Project ใหม่และ Project เดิมได้
+- [ ] ใช้ Framework บริหารการพัฒนา Framework เองได้
+
+ทุก Component มี Release Lifecycle อิสระ; ยังไม่มี Release จริง และยังไม่ได้กำหนดวันที่ส่งมอบ

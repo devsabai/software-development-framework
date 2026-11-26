@@ -1,0 +1,53 @@
+# Framework Decision Register
+
+Status: Confirmed = แนวทางที่ Owner ยอมรับ; Proposed = ยังไม่อนุมัติ; Deferred = พิจารณาภายหลัง; Rejected = ไม่เลือกใช้
+
+## Decisions ที่ตกลงร่วมกัน
+
+| ID | Decision | Status | Rationale / Scope |
+|---|---|---|---|
+| DEC-001 | Official Framework Name | Confirmed | AI-Assisted Software Development Framework (2026-11-26) |
+| DEC-002 | Initial Development Scope | Confirmed | PM และ RE เป็น MVP หลัก; SA Foundation เป็น P1 |
+| DEC-003 | Think Together, Build Incrementally | Confirmed | ออกแบบความสัมพันธ์ร่วมกัน พัฒนาทีละส่วน |
+| DEC-004 | Minimum Viable Core | Confirmed | เฉพาะความสามารถร่วมที่จำเป็น |
+| DEC-005 | Minimum Viable Manager | Confirmed | รองรับ Install, Update, Version, Validation, Recovery ขั้นพื้นฐาน |
+| DEC-006 | Project Management MVP | Confirmed | วางแผนและติดตามงาน |
+| DEC-007 | Requirement Engineering MVP | Confirmed | รวบรวม วิเคราะห์ จัดการข้อกำหนด |
+| DEC-008 | Software Architecture Foundation First | Confirmed | ออกแบบ Contract ตั้งแต่ต้น; พัฒนาเชิงลึกภายหลัง |
+| DEC-009 | Common Information Model | Confirmed | เชื่อมข้อมูลข้าม Module |
+| DEC-010 | Cross-Module Data Ownership | Confirmed | แหล่งข้อมูลหลักชัดเจน |
+| DEC-011 | Common Standards & Module Contracts | Confirmed | มาตรฐานร่วมเท่าที่จำเป็น |
+| DEC-012 | Dogfooding | Confirmed | ใช้ Framework จัดการการพัฒนาตัวเองเมื่อพร้อม |
+| DEC-013 | Progressive Module Expansion | Confirmed | เพิ่ม Module ในอนาคต |
+
+## แนวทางที่ยืนยันก่อนหน้า (ID ต่อไปนี้เสนอสำหรับการอ้างอิง)
+
+| ID | Decision | Status | Rationale / Scope |
+|---|---|---|---|
+| DEC-014 | Reusable Modular Framework | Confirmed | หลาย Project; เลือก Module หรือทั้งหมด |
+| DEC-015 | Public GitHub Distribution | Confirmed | Bootstrap Prompt ชี้ไปยัง Repository กลาง |
+| DEC-016 | AI-Managed Installation and Update | Confirmed | AI ค้นหา ตรวจสอบ เสนอแผน และดำเนินการเมื่อได้รับอนุมัติ; รองรับ Project ใหม่และเดิม |
+| DEC-017 | Human-Controlled Selection | Confirmed | User เลือก Module, Version และอนุมัติการเปลี่ยนแปลง |
+| DEC-018 | Independent Component Versioning | Confirmed | Core และ Component ที่เผยแพร่แยกกันมี Version ของตัวเองตั้งแต่ต้น; SemVer |
+| DEC-019 | Manifest & Lock File | Confirmed | แยก desired state จาก resolved installed state |
+| DEC-020 | Dependency Management | Confirmed | Required, Recommended, Optional |
+| DEC-021 | Installation Profiles | Confirmed | ชุดตัวเลือก ไม่ใช่ Framework อีกชุด |
+| DEC-022 | Project Customization & Overrides | Confirmed | เก็บรักษาข้อมูล Project เมื่อ Update |
+| DEC-023 | Migration & Rollback | Confirmed | เปลี่ยน Version อย่างปลอดภัยภายในขอบเขตที่รองรับ |
+| DEC-024 | Unified Version Strategy | Rejected | ไม่สอดคล้องกับ Independent Version ที่เลือก |
+| DEC-025 | Mandatory Minimal Core | Confirmed | ทุกการติดตั้งมี Core |
+
+## Open design decisions
+
+| ID | Decision | Status |
+|---|---|---|
+| DEC-026 | Monorepo + component-specific tags/releases | Proposed |
+| DEC-027 | Tested Release Bundles | Proposed |
+| DEC-028 | Component Registry / Compatibility Matrix implementation | Proposed |
+| DEC-029 | Short name AISDF / repository slug | Proposed |
+| DEC-030 | Framework Manager CLI | Deferred |
+| DEC-031 | Foundation governance and separate document version | Proposed |
+| DEC-032 | Exact paths, schema fields, version-range grammar, migration mechanics | Proposed |
+| DEC-033 | AI adapters, instruction precedence, trust and validation details | Proposed |
+
+รายละเอียดใหม่ใน Architecture draft ไม่ถือว่าได้รับอนุมัติโดยอัตโนมัติ การเปลี่ยน Decision ให้บันทึกเหตุผล ผลกระทบ และการอนุมัติ; ไม่เปลี่ยน ID ที่มีการอ้างอิงแล้วโดยไม่จำเป็น
