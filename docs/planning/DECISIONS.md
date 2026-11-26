@@ -30,12 +30,18 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Propos
 | DEC-017 | Human-Controlled Selection | Confirmed | User เลือก Module, Version และอนุมัติการเปลี่ยนแปลง |
 | DEC-018 | Independent Component Versioning | Confirmed | Core และ Component ที่เผยแพร่แยกกันมี Version ของตัวเองตั้งแต่ต้น; SemVer |
 | DEC-019 | Manifest & Lock File | Confirmed | แยก desired state จาก resolved installed state |
-| DEC-020 | Dependency Management | Confirmed | Required, Recommended, Optional |
+| DEC-020 | Dependency Management | Confirmed | Required, Recommended, Optional สำหรับองค์ประกอบพื้นฐานที่เกี่ยวข้องเท่านั้น; ห้ามใช้เป็น Dependency ระหว่าง Domain Modules ตาม DEC-034 |
 | DEC-021 | Installation Profiles | Confirmed | ชุดตัวเลือก ไม่ใช่ Framework อีกชุด |
 | DEC-022 | Project Customization & Overrides | Confirmed | เก็บรักษาข้อมูล Project เมื่อ Update |
 | DEC-023 | Migration & Rollback | Confirmed | เปลี่ยน Version อย่างปลอดภัยภายในขอบเขตที่รองรับ |
 | DEC-024 | Unified Version Strategy | Rejected | ไม่สอดคล้องกับ Independent Version ที่เลือก |
 | DEC-025 | Mandatory Minimal Core | Confirmed | ทุกการติดตั้งมี Core |
+
+## Additional confirmed decision
+
+| ID | Decision | Status | Rationale / Scope |
+|---|---|---|---|
+| DEC-034 | Domain Module Functional Independence & Reference-Only Association | Confirmed | Domain Module มี Version และการทำงานเป็นอิสระ; ไม่พึ่งพาหรือเรียกใช้ Domain Module อื่นโดยตรง; อาจอ้างอิง Artifact ของ Module อื่นผ่าน ID โดยไม่สร้างข้อบังคับให้ติดตั้งหรือใช้ Version ใดของ Module นั้น. Core ร่วมตาม DEC-025 ยังคงมีอยู่. จำกัดขอบเขต DEC-009, DEC-011 และ DEC-020 ให้สอดคล้องกับหลักการนี้. |
 
 ## Open design decisions
 

@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | FND-001 |
 | Framework Name | AI-Assisted Software Development Framework |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Draft — Pending Review |
 
 เอกสารฉบับนี้จัดเก็บสาระของร่าง Foundation ที่ใช้ปรึกษาร่วมกัน โดยรักษา ID เดิมและปรับชื่อ Framework เป็นชื่อทางการ ยังไม่ใช่ Approved Baseline
@@ -47,7 +47,7 @@ Framework จะช่วยให้ความรู้ มาตรฐาน
 | ID | Objective | Requirement | Success Criteria |
 |---|---|---|---|
 | OBJ-001 | Reusability | ใช้ซ้ำหลาย Project | ติดตั้งใน Project ต่าง Technology Stack ได้ |
-| OBJ-002 | Modularity | แยก Module และเลือกติดตั้งได้ | ติดตั้ง PM, RE, SA โดยไม่ต้องมี Development หากไม่มี Required Dependency |
+| OBJ-002 | Modularity | แยก Domain Module ให้เลือกติดตั้งและทำงานได้เอง ไม่มี Dependency ระหว่างกัน (DEC-034) | ติดตั้งและใช้งาน PM, RE หรือ SA แยกกันได้เมื่อ Module พร้อมเผยแพร่และ Core/องค์ประกอบพื้นฐานเข้ากันได้ |
 | OBJ-003 | Independent Versioning | Component ที่เผยแพร่แยกได้มี Version และ Lifecycle ของตนเองตั้งแต่ต้น | Update Component โดยไม่เปลี่ยน Version ของ Component ที่ไม่เกี่ยวข้อง |
 | OBJ-004 | Installability | รองรับ Project ใหม่และเดิม | ตรวจสอบและติดตั้งโดยไม่ทำลายข้อมูลเดิม |
 | OBJ-005 | Upgradability | ปรับปรุง Component โดยไม่ติดตั้งทั้งหมดใหม่ | Update Core, Module, Adapter แยกกันเมื่อเข้ากันได้ |
@@ -63,7 +63,7 @@ Framework จะช่วยให้ความรู้ มาตรฐาน
 | OBJ-015 | Data Preservation | รักษา Source Code, Configuration, Knowledge, Artifact | Install/Update/Uninstall ไม่เขียนทับหรือลบข้อมูลโดยไม่อนุมัติ |
 | OBJ-016 | Self-Describing | Human/AI เรียนรู้จากตัว Framework เอง | ค้นหา Entry Point, Catalog, Version, Dependency และวิธีจัดการได้ |
 | OBJ-017 | Recoverability | รับมือความล้มเหลวในการจัดการ Component | คืนสถานะภายในขอบเขตที่รองรับ หรือแจ้งข้อจำกัดและวิธีกู้คืน |
-| OBJ-018 | Interoperability | ทำงานร่วมกันผ่าน Contract และ Dependency | ตรวจสอบ Compatibility ก่อนติดตั้ง/เปิดใช้ |
+| OBJ-018 | Interoperability | ใช้มาตรฐาน Reference ร่วมกันโดยไม่สร้าง Dependency ระหว่าง Domain Modules; ตรวจสอบ Contract ขององค์ประกอบพื้นฐาน | Domain Module ใช้งานได้เอง; อ้างอิง ID ข้าม Module ได้โดยไม่บังคับติดตั้ง Module เจ้าของข้อมูล |
 | OBJ-019 | Maintainability | ดูแลและปรับปรุงโดยไม่ซับซ้อนเกินจำเป็น | ระบุและจำกัดผลกระทบข้าม Component |
 | OBJ-020 | Reproducibility | สร้างสถานะเดิมจากข้อมูลที่บันทึก | ติดตั้ง Version เดิมจาก Manifest/Lock เมื่อ Release ยังเข้าถึงได้ |
 
@@ -95,8 +95,8 @@ Project Context, Business Context, Technical Context, Architecture Knowledge, Kn
 | PRN-002 | Modular by Design | แบ่ง Component ตามความรับผิดชอบและเลือกติดตั้งได้ |
 | PRN-003 | Independent Versioning | Component ที่เผยแพร่แยกกันได้มี Version/Lifecycle ของตัวเอง; ไม่บังคับเปลี่ยนตัวอื่นหากไม่มีเหตุผลด้าน Dependency หรือ Compatibility |
 | PRN-004 | Separation of Concerns | แยกหน้าที่ Component และ Framework Lifecycle ออกจาก Project Lifecycle |
-| PRN-005 | Loose Coupling | ลดการพึ่งพากันและทำงานอิสระภายใต้ Contract |
-| PRN-006 | Explicit Contracts | ระบุ Interface, Dependency, Input, Output ที่ตรวจสอบได้ |
+| PRN-005 | Loose Coupling | Domain Modules ต้องทำงานอย่างอิสระและไม่มี Dependency ต่อ Domain Module อื่น; อ้างอิง Artifact ผ่าน ID ได้โดยไม่ผูก Version หรือบังคับให้ปลายทางติดตั้ง (DEC-034) |
+| PRN-006 | Explicit Contracts | ระบุ Contract, Dependency ขององค์ประกอบพื้นฐาน, Input/Output และมาตรฐาน ID Reference ที่ตรวจสอบได้; ไม่สร้าง Interface ที่บังคับการทำงานข้าม Domain Module |
 | PRN-007 | Minimal Core | Core มีเฉพาะกลไก/กฎร่วมที่จำเป็น; ความสามารถเฉพาะด้านอยู่ใน Module |
 | PRN-008 | Extensibility by Design | เพิ่ม Component, Integration และความสามารถโดยไม่เปลี่ยนทั้งหมด |
 
@@ -207,5 +207,6 @@ Foundation มี Document Version แยกจาก Component; เมื่อ
 | Version | Description | Status |
 |---|---|---|
 | 0.1.0 | Initial Foundation draft; official name applied; repository transcription with original IDs and condensed descriptions | Draft |
+| 0.2.0 | Clarified domain module functional independence and reference-only association (DEC-034) | Draft |
 
 See [Decision Register](../planning/DECISIONS.md) and [Roadmap](../planning/ROADMAP.md).

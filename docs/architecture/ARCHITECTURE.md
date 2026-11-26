@@ -4,9 +4,9 @@
 |---|---|
 | Document ID | ARC-001 |
 | Framework | AI-Assisted Software Development Framework |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Draft — Pending Review |
-| Foundation | [FND-001 v0.1.0](../foundation/FOUNDATION.md) |
+| Foundation | [FND-001 v0.2.0](../foundation/FOUNDATION.md) |
 | Decisions | [Decision Register](../planning/DECISIONS.md) |
 
 เอกสารนี้เป็น Architecture ของตัว Framework ไม่ใช่ Software Architecture ของ Application ที่นำ Framework ไปใช้ รายละเอียดที่ยังไม่อยู่ใน Confirmed Decisions ถือเป็น Proposed Design ทั้งหมด โดยไม่ประกาศว่า Framework หรือ Module พร้อมใช้งานแล้ว
@@ -94,7 +94,7 @@ Foundation มี Document Version แยก; ไม่ใช่ payload ที�
 
 ## 8. Dependency & Compatibility Architecture
 
-Required dependency blocks installation if unresolved. Recommended dependency is offered, not forced. Optional integration activates only when compatible components and required inputs are present. Incompatible optional components must not silently cause required installation; disable integration with an explicit diagnostic unless the declared contract requires a conflict.
+DEC-034: Domain Modules have no required, recommended or optional dependency on other Domain Modules. Dependency and compatibility resolution applies only to applicable shared infrastructure components (e.g. Core and independently released common contracts/schemas), not to artifact references. A required infrastructure dependency blocks installation if unresolved; recommended infrastructure components are offered, not forced. An optional artifact ID reference never triggers module installation, version resolution or compatibility checks against the owning Domain Module.
 
 Proposed resolver behavior:
 1. Read selected versions/ranges, installed components, pins and registry metadata.
@@ -133,11 +133,11 @@ Manifest records desired components, version constraints, source and configurati
 
 ## 10. Module Architecture Overview
 
-Proposed Module Contract fields: id, version, description, entry point, supported Core/Schema versions, required/recommended/optional dependencies, provided/consumed artifact types, configuration schema, owned payload paths, validation hooks and migration descriptors.
+Proposed Module Contract fields: id, version, description, entry point, supported Core/Schema versions, applicable infrastructure dependencies, owned artifact types, optional reference metadata, configuration schema, owned payload paths, validation hooks and migration descriptors. Do not declare other Domain Modules as dependencies or mandatory artifact providers.
 
 Module content may include principles, rules, standards, processes, workflows, roles, AI instructions, context requirements, templates, artifacts, quality gates and migrations. Not every folder is mandatory.
 
-PM and RE must be independently installable with Core. Each can accept references to external data if the other module is absent. SA Foundation uses the same shared contracts but remains optional. Module-specific statuses and workflow transitions are owned by their domains.
+All Domain Modules must be independently installable and operational with compatible shared infrastructure (DEC-034). PM, RE and SA own their respective artifacts, rules, workflows and lifecycle; they must not invoke other Domain Modules, require their artifacts, or automatically synchronize or change their data. Cross-module association is optional, by artifact ID only; a missing or unavailable target must not prevent the referencing Module's normal operation. Human/AI may explicitly inspect referenced information when authorized, but any changes follow the owning Module's separate workflow and approval rules. SA Foundation remains optional.
 
 ## 11. AI Integration Architecture
 
@@ -170,7 +170,7 @@ Proposed shared reference model: stable artifact ID, artifact type, source/owner
 | ADR / System Component | SA | addresses Requirement / constrained-by drivers |
 | Common ID and reference contract | Core | resolves installed or approved external artifact references |
 
-Relationships can be many-to-many. Use typed links with stable IDs, not copy-pasted descriptions. Missing optional-module references are explicitly unresolved/external as appropriate; do not create fictional records. Requirement priority (product value) and task priority (execution order) are distinct concepts.
+Relationships can be many-to-many and are informational, not runtime or installation dependencies. Use stable artifact IDs, optionally scoped by project/source/type to avoid ambiguity; the target Module's version is not part of the reference requirement. An artifact revision is distinct from a Module version and may be recorded separately when needed for traceability. Proposed reference handling: validate local reference syntax; resolve targets only when explicitly needed and accessible; report missing targets as unresolved/unverified without blocking ordinary domain work or creating fictional records. No automatic synchronization, cascade updates or deletion across modules. Requirement priority (product value) and task priority (execution order) are distinct concepts.
 
 ## 14. File & Data Ownership Architecture
 
@@ -250,7 +250,7 @@ Trust root, signature policy and supported backup mechanics are open design deci
 
 ## 19. Extensibility Architecture
 
-Adding a module uses the shared contract, stable ID, declared compatibility, entry points and artifact reference types. A new AI adapter should not require changing domain rules. Profiles are selected component sets, not separate forks. Prefer optional integrations and extension contracts over expanding Core; revise Core only when shared needs are demonstrated. Support tested upgrades and migration paths rather than promising unlimited backward compatibility.
+Adding a module uses the shared contract, stable ID, declared compatibility, entry points and artifact reference types. A new AI adapter should not require changing domain rules. Profiles are selected component sets, not separate forks. Prefer optional ID associations and extension contracts that preserve Domain Module independence over expanding Core; revise Core only when shared needs are demonstrated. Support tested upgrades and migration paths rather than promising unlimited backward compatibility.
 
 ## 20. Architecture Governance
 
@@ -267,7 +267,9 @@ Architecture decisions link to Foundation principles/objectives and Decision Reg
 | Repeated same install | No unnecessary changes |
 | Interrupted/failed update | Recovery within supported scope, truthful outcome |
 | New AI session | Reads project state and works within installed versions |
-| Add SA Foundation later | Compatible integration without duplicating existing artifacts |
+| Add SA Foundation later | Independently installable, optional ID references without duplicating existing artifacts |
+| Referenced Domain Module absent or removed | Remaining Module still functions; reference may remain unresolved without automatic installation or data changes |
+| Domain Module updated independently | No other Domain Module version or artifact change required; infrastructure compatibility still validated |
 
 ### Next specifications
 
@@ -281,3 +283,4 @@ Architecture decisions link to Foundation principles/objectives and Decision Reg
 | Version | Description | Status |
 |---|---|---|
 | 0.1.0 | Initial architecture proposal aligned with agreed development direction | Draft |
+| 0.2.0 | Domain module independence, infrastructure-only dependencies and ID reference semantics (DEC-034) | Draft |

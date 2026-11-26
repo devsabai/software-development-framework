@@ -23,7 +23,7 @@ P1: Software Architecture Foundation.
 P2: Full Software Architecture.
 Future: Domain อื่น ๆ.
 
-PM และ RE ออกแบบและพัฒนาควบคู่กัน; SA contract ถูกพิจารณาตั้งแต่ Phase 02 แต่ไม่บังคับติดตั้ง SA ใน PM/RE.
+PM และ RE ออกแบบและพัฒนาควบคู่กัน; SA contract ถูกพิจารณาตั้งแต่ Phase 02 เพื่อรองรับมาตรฐานอ้างอิงร่วม แต่ทุก Domain Module ทำงานแยกกัน ไม่มี Inter-Module Dependency (DEC-034).
 
 ## Proposed MVP acceptance criteria (ยังไม่ทดสอบ)
 
@@ -31,7 +31,8 @@ PM และ RE ออกแบบและพัฒนาควบคู่ก�
 - [ ] User เลือก Component และ Version ได้
 - [ ] ติดตั้ง PM อย่างเดียว, RE อย่างเดียว หรือทั้งสองร่วมกันได้
 - [ ] สร้าง Project Context และ Artifact ตามมาตรฐานได้
-- [ ] เชื่อม Objective, Requirement และ Task โดยไม่สร้างข้อมูลซ้ำ
+- [ ] อ้างอิง Objective, Requirement และ Task ผ่าน ID โดยไม่สร้างข้อมูลซ้ำหรือบังคับติดตั้ง Module เจ้าของข้อมูล
+- [ ] Domain Module ทำงานตามขอบเขตของตนได้แม้ไม่มี Module อื่น หรือ Reference ยังตรวจสอบปลายทางไม่ได้; ไม่เรียกใช้หรือปรับข้อมูล Module อื่นอัตโนมัติ
 - [ ] AI Session ใหม่ทำงานต่อจากข้อมูลที่จัดเก็บได้
 - [ ] เพิ่ม SA ภายหลังได้
 - [ ] Update Module แยก Version และรักษา Project data/local overrides
