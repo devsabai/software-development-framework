@@ -1,0 +1,15 @@
+# AI Bootstrap — local pilot
+
+Use this entry point from the trusted AI-Assisted Software Development Framework repository. Public GitHub distribution is planned; no public release endpoint or authenticated catalog is established by this file.
+
+Human prompt template:
+
+"Use the AI-Assisted Software Development Framework from this trusted repository or local checkout: [repository/checkout]. Read bootstrap.md and manager/README.md. Inspect my target project [path], discover available verified components and versions, and ask me which exact components to install or update. Explain limitations and provide an exact change plan. Do not write until I explicitly approve. Preserve my source, data and local settings. Verify changes and report installed versions and evidence."
+
+AI procedure:
+- Check source identity, actual access, tool permissions and Python availability if using pilot helper; no untrusted command execution. Inspect project before changes. Do not claim remote availability or treat example manifests as releases.
+- Read manager/README.md, relevant contract and Core entry point. For local pilot enumerate only actual candidate packages from a user-trusted checkout. Core required; Domain Modules independent. Ask for exact selection; do not install referenced Modules.
+- Review the package's actual content, scope, release/integrity evidence and independence; plan with deterministic helper; disclose pilot limitations. Human approves plan digest and writes; replan if changed.
+- Apply one selected package at a time and verify status. No automatic update, migration, unsupported operations or application modification. Persist outcome and use installed Core and Module rules for subsequent work.
+
+Do not treat the prompt as a blanket authorization for all future writes. When public publication is ready, update discovery/trust mechanism without requiring a different domain workflow.

@@ -6,26 +6,28 @@ Agreed direction: Think Together, Build Incrementally. ลำดับด้า�
 |---|---|---|---|
 | 00 | Foundation | Reviewed Foundation Baseline | Draft review |
 | 01 | Framework Architecture | Architecture Baseline | Draft review |
-| 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | In design — 02.1 approved; 02.2 draft review |
-| 03 | Minimum Viable Core & Manager | Bootstrap, discovery, install, update, dependency validation, lock, recovery | Planned |
-| 04 | Project Management MVP | Charter, objectives, scope, roadmap, milestones, tasks, status | Planned |
-| 05 | Requirement Engineering MVP | Elicitation, requirements, acceptance criteria, baseline, traceability | Planned |
-| 06 | Software Architecture Foundation | System context/boundary, constraints, drivers, overview, ADR | Planned |
-| 07 | Pilot Projects & Dogfooding | ทดลองกับ Framework เอง, Project ใหม่และ Project เดิม | Planned |
-| 08 | Improvement & Stable Releases | Feedback, compatibility and update testing | Planned |
+| 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | Pilot design baseline ready (delegated) |
+| 03 | Minimum Viable Core & Manager | Bootstrap, Core/Manager local candidates, install/direct update/status | Local pilot slice implemented; synthetic tests passed; broader features deferred |
+| 04 | Project Management MVP | Owner defines actual scope, artifacts and workflow | Next — Owner checkpoint |
+| 05 | Requirement Engineering MVP | Owner defines actual scope, artifacts and workflow | Next — Owner checkpoint |
+| 07 | PM/RE Pilot Projects & Dogfooding | ทดลอง PM/RE กับ Framework เองและ Project จริงหลัง Module พร้อม | Planned — before SA |
+| 08 | Improvement & Stable Releases | Feedback, compatibility, release gates and update testing | Planned — iterate after early pilot |
+| 06 | Software Architecture Foundation | System context/boundary, constraints, drivers, overview, ADR | Deferred until PM/RE real-use feedback |
 | 09 | Full Software Architecture | Detailed component, API, data, integration, deployment design | Future |
 | 10 | Expansion | Development, QA, Security, DevOps และ Module อื่น | Future |
 
-## Phase 02 design breakdown (proposed)
+Phase numbers are retained as stable roadmap IDs; actual execution order now puts the PM/RE pilot and feedback before SA (DEC-036). See [Pilot Readiness](PILOT_READINESS.md) and [Phase 02/03 Review](PHASE_02_03_REVIEW.md). Public release is a separate gate, not required for domain design.
+
+## Phase 02 design breakdown
 
 | Phase | Deliverable | Status |
 |---|---|---|
 | 02.1 | [Independent Module Architecture (ARC-002)](../architecture/MODULE_ARCHITECTURE.md) | Approved design baseline 0.1.0 (DEC-035) |
-| 02.2 | [Module Contract (ARC-003)](../architecture/MODULE_CONTRACT.md) | Draft 0.1.0 — Pending Review |
-| 02.3 | Common Information Model | Planned |
-| 02.4 | Common Standards | Planned |
-| 02.5 | Cross-Module Reference Standard | Planned |
-| 02.6 | Phase Review & Validation | Proposed |
+| 02.2 | [Module Contract (ARC-003)](../architecture/MODULE_CONTRACT.md) | Accepted pilot baseline (delegated) |
+| 02.3 | [Common Information Model](../architecture/INFORMATION_MODEL.md) | Pilot baseline |
+| 02.4 | [Common Standards](../standards/README.md) | Pilot baseline |
+| 02.5 | [Cross-Module Reference Standard](../architecture/MODULE_REFERENCES.md) | Pilot baseline |
+| 02.6 | [Phase Review & Validation](PHASE_02_03_REVIEW.md) | Design review done; runtime tests separate |
 
 ## Priorities
 
@@ -51,4 +53,4 @@ PM และ RE ออกแบบและพัฒนาควบคู่ก�
 - [ ] ติดตั้งใน Project ใหม่และ Project เดิมได้
 - [ ] ใช้ Framework บริหารการพัฒนา Framework เองได้
 
-ทุก Component มี Release Lifecycle อิสระ; ยังไม่มี Release จริง และยังไม่ได้กำหนดวันที่ส่งมอบ
+ทุก Component มี Release Lifecycle อิสระ; Core/Manager มี local pilot candidates เท่านั้น ยังไม่มี PM/RE หรือ public Release จริง. MVP criteria ด้านบนยังไม่ถือว่าผ่านจาก synthetic helper tests. ยังไม่ได้กำหนดวันที่ส่งมอบ

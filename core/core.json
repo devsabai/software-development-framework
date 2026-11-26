@@ -1,0 +1,12 @@
+{
+  "kind": "core",
+  "id": "core",
+  "version": "0.1.0",
+  "contractVersion": "0.1.0",
+  "entryPoint": "README.md",
+  "payload": [
+    "core.json",
+    "README.md",
+    "ARTIFACTS.md"
+  ]
+}

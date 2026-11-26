@@ -5,7 +5,7 @@
 | Document ID | ARC-003 |
 | Framework | AI-Assisted Software Development Framework |
 | Version | 0.1.0 |
-| Status | Draft — Pending Review |
+| Status | Accepted — pilot design baseline (delegated DEC-036/037) |
 | Phase | 02.2 — Module Contract |
 | Priority | P0 |
 | Parent | [ARC-002 v0.1.0 — Approved](MODULE_ARCHITECTURE.md) |
@@ -16,7 +16,7 @@
 
 Module Contract คือข้อตกลงเชิงข้อมูลและพฤติกรรมที่ Domain Module ใช้ประกาศตนเอง เพื่อให้ Framework Manager, Core, Human และ AI สามารถค้นหา ตรวจสอบ ติดตั้ง ปรับปรุง และใช้งาน Module โดยไม่จำเป็นต้องเข้าใจ implementation ภายใน Domain นั้น
 
-Approved constraints inherited from ARC-002: independent release/version and operation, mandatory compatible Core, no dependencies between Domain Modules, optional artifact ID references only, explicit ownership, human approval and non-destructive management. ทุกข้อกำหนดใหม่ของ ARC-003 เป็นร่างเสนอเพื่อ Review; MUST / ต้อง หมายถึงข้อกำหนดที่เสนอให้บังคับใช้เมื่ออนุมัติ ไม่ใช่การประกาศว่า Manager หรือ Module พร้อมใช้งาน
+Approved constraints inherited from ARC-002: independent release/version and operation, mandatory compatible Core, no dependencies between Domain Modules, optional artifact ID references only, explicit ownership, human approval and non-destructive management. ARC-003 is accepted as the delegated working contract baseline (DEC-037), not a production release or direct Owner review of every detail. MUST / ต้อง identifies the intended contract; the narrow local helper may explicitly reject unsupported features rather than silently ignore them. Follow-up production choices and operational verification remain open.
 
 In scope: module.json field contract, catalog/installed state boundaries, lifecycle operation inputs/outputs, minimum validation, AI entry point and ownership. Out of scope: domain-specific workflow and artifact fields, exact common artifact ID/reference schema (02.3/02.5), configuration merge and common standards (02.4), production registry/trust and transaction implementation (03). ไม่เปลี่ยน DEC-026–033 ที่ยังเปิดอยู่โดยอัตโนมัติ
 
@@ -77,7 +77,7 @@ Proposed MVP manifest fields:
 - Manager separately validates supported contractVersion; no Module-specific Manager runtime dependency is needed for the documentation-first MVP.
 - DEC-020 permits recommended/optional infrastructure relationships in principle; ARC-003 MVP defers their structured representation until justified, not a rejection of DEC-020.
 
-Proposed MVP range grammar: one exact SemVer or a bounded interval written as >=A <B (single ASCII space between comparators; stable SemVer bounds; A strictly precedes B). Exact SemVer comparison uses full version identity for pinning; precedence for interval membership follows SemVer numeric/prerelease rules; prereleases are excluded from intervals, require explicit exact selection. Build metadata does not affect interval precedence; exact pin retains it. No caret, tilde, wildcard or OR ranges in v0.1.0 proposal. Validate with a deterministic parser; JSON Schema only checks representation/shape. Unsupported grammar blocks interpretation. Final grammar remains subject to Owner approval (DEC-032).
+Proposed MVP range grammar: one exact SemVer or a bounded interval written as >=A <B (single ASCII space between comparators; stable SemVer bounds; A strictly precedes B). Exact SemVer comparison uses full version identity for pinning; precedence for interval membership follows SemVer numeric/prerelease rules; prereleases are excluded from intervals, require explicit exact selection. Build metadata does not affect interval precedence; exact pin retains it. No caret, tilde, wildcard or OR ranges in v0.1.0 proposal. Validate with a deterministic parser; JSON Schema only checks representation/shape. Unsupported grammar blocks interpretation. Grammar accepted for pilot design under DEC-037; production range support and other DEC-032 details remain open.
 
 Resolution: retain current compatible infrastructure where possible; if Core/schema change is necessary, evaluate all installed components and obtain explicit approval before changing it. Unsatisfied compatibility blocks only the affected operation; do not auto-update other Domain Modules. Reference target absence never enters resolution.
 
@@ -289,16 +289,16 @@ These are review targets and future test cases, not executed implementation veri
 
 | Review ID | Proposed decision | Source | Status |
 |---|---|---|---|
-| MC-R01 | Versioned strict module.json with stable ID and logical document roles | MA-003/004/007 | Proposed |
-| MC-R02 | Separate catalog trust/release descriptor, manifest, project manifest and lock | MA-007/011; DEC-019 | Proposed |
-| MC-R03 | Mandatory Core constraint; optional list of required shared schema constraints; no domain dependency; limited exact/bounded ranges | MA-007/008 | Proposed |
-| MC-R04 | Explicit relative payload enumeration and dedicated module root; no arbitrary destination or implicit hooks | MA-004/011/013 | Proposed |
-| MC-R05 | Explicit directFrom or one-hop migration; block unknown/ambiguous transitions and irreversible migration in MVP | MA-012 | Proposed |
-| MC-R06 | Optional config defaults/schema + permitted override keys; project data preserved | MA-009/013 | Proposed |
-| MC-R07 | Owned artifact types only; type namespace; optional references not dependencies | MA-005/008/013 | Proposed |
-| MC-R08 | Tool-neutral entry point and optional AI assets; no automatic execution | MA-014 | Proposed |
-| MC-R09 | Structural JSON Schema plus semantic/ownership/trust checks; required checks must be evidenced | MA-015 | Proposed |
-| MC-R10 | Declarative extension points without plugin runtime | MA-010/016 | Proposed |
+| MC-R01 | Versioned strict module.json with stable ID and logical document roles | MA-003/004/007 | Accepted for pilot (delegated) |
+| MC-R02 | Separate catalog trust/release descriptor, manifest, project manifest and lock | MA-007/011; DEC-019 | Accepted for pilot (delegated) |
+| MC-R03 | Mandatory Core constraint; optional list of required shared schema constraints; no domain dependency; limited exact/bounded ranges | MA-007/008 | Accepted for pilot (delegated) |
+| MC-R04 | Explicit relative payload enumeration and dedicated module root; no arbitrary destination or implicit hooks | MA-004/011/013 | Accepted for pilot (delegated) |
+| MC-R05 | Explicit directFrom or one-hop migration; block unknown/ambiguous transitions and irreversible migration in MVP | MA-012 | Accepted for pilot (delegated) |
+| MC-R06 | Optional config defaults/schema + permitted override keys; project data preserved | MA-009/013 | Accepted for pilot (delegated) |
+| MC-R07 | Owned artifact types only; type namespace; optional references not dependencies | MA-005/008/013 | Accepted for pilot (delegated) |
+| MC-R08 | Tool-neutral entry point and optional AI assets; no automatic execution | MA-014 | Accepted for pilot (delegated) |
+| MC-R09 | Structural JSON Schema plus semantic/ownership/trust checks; required checks must be evidenced | MA-015 | Accepted for pilot (delegated) |
+| MC-R10 | Declarative extension points without plugin runtime | MA-010/016 | Accepted for pilot (delegated) |
 
 All MC-001–MC-012 trace to ARC-002 design topics noted in each section. DEC-034 is non-negotiable without a new Owner decision. Phase 02.3 follows with minimum common metadata, artifact type/instance identity and ownership; 02.4 defines standards; 02.5 refines reference representation; 02.6 reviews consistency and Phase 03 implements Manager/Core. Do not treat draft fixture or schema as approved release.
 
@@ -306,4 +306,5 @@ All MC-001–MC-012 trace to ARC-002 design topics noted in each section. DEC-03
 
 | Version | Description | Status |
 |---|---|---|
-| 0.1.0 | Initial Module Contract draft MC-001–MC-012, structural schema, examples and proposed validation scenarios | Draft |
+| 0.1.0 | Initial Module Contract draft MC-001–MC-012, structural schema, examples and proposed validation scenarios | Draft (initial) |
+| 0.1.0 | Accepted working baseline under delegated DEC-036/037, no contract version change; production verification pending | Accepted (delegated) |

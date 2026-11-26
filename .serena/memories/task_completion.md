@@ -1,6 +1,5 @@
 # Task completion
-- Current design phase: verify edits against requested scope, relevant Foundation/Architecture draft and Confirmed decisions; preserve IDs, links and draft/approval status. Do not imply approval or implementation from a document edit.
-- docs/planning/ROADMAP.md contains proposed, unchecked MVP acceptance criteria; docs/architecture/ARCHITECTURE.md has an unexecuted verification plan (independent installation/update, compatibility, preservation, idempotency/recovery, session continuity, SA addition).
-- No repository-defined automated build/test/lint/format/type checks or operational acceptance gates discovered. Report unavailable/unexecuted checks honestly; never claim passing tests without execution.
-- For Serena memory changes, use `serena memories check` if available from the project root; otherwise verify references against actual memory names and disclose limitation.
-- Update this memory with exact project-defined commands and prerequisites once established; see `mem:suggested_commands`.
+- Verify scope against DECISIONS.md and relevant baseline; distinguish delegated design acceptance from Owner approval and operational test evidence. Stop before PM/RE domain definition until Owner input (DEC-036).
+- Run python -B -m unittest discover -s tests -v for helper changes; 12 synthetic tests passed 2026-11-26. No PM/RE payload or real workflow test, no full schema engine or production remote trust. Don't claim production readiness. See docs/planning/PHASE_02_03_REVIEW.md.
+- Validate links/IDs/statuses and git diff --check / staged diff check; for memory changes run serena memories check with UTF-8 console. Report failed/unavailable checks and limitations. No push or real project install without explicit approval.
+- Before actual pilot, define and implement domain specs, validate independent installs/workflows/updates on disposable copies and get approved target-project plan. Public release gates separate.

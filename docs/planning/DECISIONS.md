@@ -1,6 +1,6 @@
 # Framework Decision Register
 
-Status: Confirmed = แนวทางที่ Owner ยอมรับ; Proposed = ยังไม่อนุมัติ; Deferred = พิจารณาภายหลัง; Rejected = ไม่เลือกใช้
+Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accepted (delegated) = AI เลือก working baseline ภายใต้ขอบเขตที่ Owner มอบหมาย (DEC-036), ไม่ใช่ Owner review รายข้อ; Proposed = ยังไม่อนุมัติ; Deferred = พิจารณาภายหลัง; Rejected = ไม่เลือกใช้
 
 ## Decisions ที่ตกลงร่วมกัน
 
@@ -44,6 +44,11 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Propos
 | DEC-034 | Domain Module Functional Independence & Reference-Only Association | Confirmed | Domain Module มี Version และการทำงานเป็นอิสระ; ไม่พึ่งพาหรือเรียกใช้ Domain Module อื่นโดยตรง; อาจอ้างอิง Artifact ของ Module อื่นผ่าน ID โดยไม่สร้างข้อบังคับให้ติดตั้งหรือใช้ Version ใดของ Module นั้น. Core ร่วมตาม DEC-025 ยังคงมีอยู่. จำกัดขอบเขต DEC-009, DEC-011 และ DEC-020 ให้สอดคล้องกับหลักการนี้. |
 
 | DEC-035 | Approve Phase 02.1 Independent Module Architecture | Confirmed | 2026-11-26: Framework Owner accepted [ARC-002 v0.1.0](../architecture/MODULE_ARCHITECTURE.md), MA-001–MA-016 and MA-R01–MA-R08 design directions without requested revisions. Exact contract/schema/paths, lifecycle transitions, migration mechanics and other deferred choices remain open; no implementation acceptance implied. Proceed to Phase 02.2. |
+
+| DEC-036 | Delegated pre-domain decisions and PM/RE-first pilot | Confirmed | 2026-11-26: Owner authorizes AI to decide prerequisite framework matters and proceed until PM/RE scope definition; ask only consequential questions. Real PM/RE use and feedback precede SA/other modules. Delegation is not blanket authorization to publish or modify other projects. |
+| DEC-037 | ARC-003 working contract baseline | Accepted (delegated) | Adopt MC-001–012 and MC-R01–10 for pilot design under DEC-036; full schema/semantic verification and production release choices remain open. Narrow local helper may explicitly reject unsupported features. No claim of direct Owner review of each item. |
+| DEC-038 | Minimal common model and standards | Accepted (delegated) | ARC-004, ARC-005 and STD-MVP: Markdown + JSON metadata, stable Project-scoped IDs, optional references, no common domain workflow; keep standards compact and Core operational authority. Review after real use. |
+| DEC-039 | Local pilot Core/Manager slice and readiness gate | Accepted (delegated) | Versioned instructions, explicit local source + approved plan digest, standard-library Python helper for install/direct update/status, no public release yet. Core/Manager candidates 0.1.0; production trust, full schema, crash recovery, migrations and advanced features deferred. Owner checkpoint before PM/RE domain specs. |
 
 ## Open design decisions
 

@@ -1,5 +1,4 @@
 # Technology stack
-- Current repository is documentation-only (Markdown, with Mermaid source in Architecture). No implementation language, runtime, package manager, dependencies, build tooling or version pins established.
-- Serena workspace on Windows; .serena/project.yml specifies UTF-8, language_servers: [markdown, html], activation_command unset, line_ending unset. These are editor/tooling facts, not framework stack choices.
-- Framework is intended to be technology/AI-tool neutral. Markdown instructions, structured manifests/schemas and deterministic validation are design directions, not implemented runtime or a finalized choice of language/schema tooling.
-- Do not select or install a stack based on memory; use approved specifications and actual manifests when established.
+- Documentation: Markdown, JSON manifests/metadata and draft JSON Schema, Mermaid source in architecture docs. Core and Manager local pilot candidates 0.1.0.
+- Local helper manager/pilot.py uses Python 3 standard library; synthetic tests use unittest. This is management tooling only; no software project stack, package manager or external dependencies mandated. Python jsonschema absent at ARC-003 draft check; full Draft 2020-12 validation not run.
+- Windows Serena workspace, UTF-8, configured markdown/html language servers. No provider-specific AI runtime or production installer. See manager/README.md for limitations.
