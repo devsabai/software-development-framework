@@ -8,8 +8,8 @@ Agreed direction: Think Together, Build Incrementally. ลำดับด้า�
 | 01 | Framework Architecture | Architecture Baseline | Draft review |
 | 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | Pilot design baseline ready (delegated) |
 | 03 | Minimum Viable Core & Manager | Bootstrap, Core/Manager local candidates, install/direct update/status | Local pilot slice implemented; synthetic tests passed; broader features deferred |
-| 04 | Project Management MVP | [PM Foundation](../modules/project-management/FOUNDATION.md), scope, artifacts and workflow | Foundation draft — Pending Review |
-| 05 | Requirement Engineering MVP | [RE Foundation](../modules/requirement-engineering/FOUNDATION.md), scope, artifacts and workflow | Foundation draft — Pending Review |
+| 04 | Project Management MVP | [PM Foundation](../modules/project-management/FOUNDATION.md), [Process Specification](../modules/project-management/PROCESS_SPECIFICATION.md), artifacts and workflow | Foundation and process drafts — Pending Review |
+| 05 | Requirement Engineering MVP | [RE Foundation](../modules/requirement-engineering/FOUNDATION.md), [Process Specification](../modules/requirement-engineering/PROCESS_SPECIFICATION.md), artifacts and workflow | Foundation and process drafts — Pending Review |
 | 07 | PM/RE Pilot Projects & Dogfooding | ทดลอง PM/RE กับ Framework เองและ Project จริงหลัง Module พร้อม | Planned — before SA |
 | 08 | Improvement & Stable Releases | Feedback, compatibility, release gates and update testing | Planned — iterate after early pilot |
 | 06 | Software Architecture Foundation | System context/boundary, constraints, drivers, overview, ADR | Deferred until PM/RE real-use feedback |
@@ -32,7 +32,7 @@ Phase numbers are retained as stable roadmap IDs; actual execution order now put
 ## Phase 04/05 — domain design and publishing
 
 - Confirmed Owner inputs: DEC-040–043 (Hybrid ISO-informed, solo/team, methodology independent, Markdown/Mermaid, derived HTML/XLSX/DOCX, project-defined delegation and templates).
-- [ISO reference mapping](../modules/ISO_MAPPING.md), PM and RE Foundation drafts ready for review; detailed task/work product mapping and workflow specifications follow.
+- [ISO reference mapping](../modules/ISO_MAPPING.md), PM and RE Foundation and Process Specification drafts available for review. Each process specification has nine Framework process groups, roles, proposed lifecycle/approval defaults and ten unexecuted pilot scenarios. Next: artifact/field-level work product mapping, template and publishing contract, then minimal end-to-end implementation. Detailed ISO task/condition coverage remains open.
 - [Document Publishing Architecture ARC-006](../architecture/DOCUMENT_PUBLISHING.md) is a cross-cutting design draft, not a Domain Module. Implement a minimal end-to-end publishing slice alongside PM/RE; no other Domain dependency. Prioritize one PM plan/task view and one RE deliverable, then expand required work products. Real-use gate includes configured output consistency and project templates; no full publishing platform required.
 - Retain Core/Manager candidate versions until reviewed publishing changes are implemented/versioned. No real Module release or publication yet.
 

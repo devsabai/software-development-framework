@@ -19,7 +19,9 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 | [Cross-Module References](docs/architecture/MODULE_REFERENCES.md) | Pilot baseline |
 | [ISO Reference Mapping](docs/modules/ISO_MAPPING.md) | Draft 0.1.0 — PM/RE selective mapping |
 | [Project Management Foundation](docs/modules/project-management/FOUNDATION.md) | Draft 0.1.0 |
+| [PM Process Specification](docs/modules/project-management/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
 | [Requirement Engineering Foundation](docs/modules/requirement-engineering/FOUNDATION.md) | Draft 0.1.0 |
+| [RE Process Specification](docs/modules/requirement-engineering/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
 | [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.1.0 |
 | [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE Foundation review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
