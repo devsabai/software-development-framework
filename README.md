@@ -12,6 +12,8 @@ Design phase — ยังไม่มีตัวติดตั้งหรื
 |---|---|
 | [Framework Foundation](docs/foundation/FOUNDATION.md) | Draft 0.2.0 |
 | [Framework Architecture](docs/architecture/ARCHITECTURE.md) | Draft 0.2.0 |
+| [Independent Module Architecture](docs/architecture/MODULE_ARCHITECTURE.md) | Approved design baseline 0.1.0 |
+| [Module Contract Specification](docs/architecture/MODULE_CONTRACT.md) | Draft 0.1.0 |
 | [Development Roadmap](docs/planning/ROADMAP.md) | Agreed direction |
 | [Decision Register](docs/planning/DECISIONS.md) | Confirmed / Proposed แยกตามรายการ |
 

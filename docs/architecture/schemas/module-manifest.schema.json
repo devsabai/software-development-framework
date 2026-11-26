@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain Module Manifest — draft contract 0.1.0",
+  "description": "Structural design draft only; semantic, trust, filesystem and version resolution checks remain necessary (ARC-003).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "$ref": "#/$defs/id"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "documents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readme": {
+          "$ref": "#/$defs/path"
+        },
+        "entryPoint": {
+          "$ref": "#/$defs/path"
+        },
+        "changelog": {
+          "$ref": "#/$defs/path"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "validation": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "readme",
+        "entryPoint",
+        "changelog",
+        "rules",
+        "validation"
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "core": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "versionRange": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "versionRange"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "core"
+      ]
+    },
+    "payload": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "contains": {
+        "const": "module.json"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "definitionPath": {
+            "$ref": "#/$defs/path"
+          },
+          "schemaPath": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "type",
+          "definitionPath"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "directFrom": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "migrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "fromVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mode": {
+                "enum": [
+                  "instructions",
+                  "script"
+                ]
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              },
+              "dataImpact": {
+                "enum": [
+                  "none",
+                  "configuration",
+                  "artifacts",
+                  "configuration-and-artifacts"
+                ]
+              },
+              "recovery": {
+                "enum": [
+                  "reversible",
+                  "backup-only",
+                  "irreversible"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "fromVersion",
+              "mode",
+              "path",
+              "dataImpact",
+              "recovery"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "directFrom",
+        "migrations"
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultsPath": {
+          "$ref": "#/$defs/path"
+        },
+        "schemaPath": {
+          "$ref": "#/$defs/path"
+        },
+        "overridableKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "defaultsPath",
+        "schemaPath"
+      ]
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "agent",
+                  "skill",
+                  "prompt"
+                ]
+              },
+              "path": {
+                "$ref": "#/$defs/path"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "path"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "assets"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "schema",
+              "manual",
+              "script"
+            ]
+          },
+          "stage": {
+            "enum": [
+              "installation",
+              "artifact"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "stage",
+          "path",
+          "required"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "template",
+              "rule",
+              "workflow",
+              "validator"
+            ]
+          },
+          "definitionPath": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "definitionPath"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "contractVersion",
+    "id",
+    "name",
+    "version",
+    "description",
+    "classification",
+    "capabilities",
+    "documents",
+    "compatibility",
+    "payload",
+    "artifacts",
+    "update"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+    }
+  }
+}

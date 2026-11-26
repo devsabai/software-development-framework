@@ -1,0 +1,44 @@
+{
+  "contractVersion": "0.1.0",
+  "id": "requirement-engineering",
+  "name": "Requirement Engineering",
+  "version": "0.2.0",
+  "description": "Illustrative manifest for design review only; not a published release.",
+  "classification": "requirements",
+  "capabilities": [
+    "requirement-analysis",
+    "requirement-specification"
+  ],
+  "documents": {
+    "readme": "README.md",
+    "entryPoint": "instructions/README.md",
+    "changelog": "CHANGELOG.md",
+    "rules": [
+      "rules/domain.md"
+    ],
+    "validation": "validation/criteria.md"
+  },
+  "compatibility": {
+    "core": ">=0.1.0 <0.2.0",
+    "schemas": []
+  },
+  "payload": [
+    "module.json",
+    "README.md",
+    "instructions/README.md",
+    "CHANGELOG.md",
+    "rules/domain.md",
+    "validation/criteria.md",
+    "artifacts/requirement.md"
+  ],
+  "artifacts": [
+    {
+      "type": "requirement-engineering.requirement",
+      "definitionPath": "artifacts/requirement.md"
+    }
+  ],
+  "update": {
+    "directFrom": [],
+    "migrations": []
+  }
+}

@@ -43,6 +43,8 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Propos
 |---|---|---|---|
 | DEC-034 | Domain Module Functional Independence & Reference-Only Association | Confirmed | Domain Module มี Version และการทำงานเป็นอิสระ; ไม่พึ่งพาหรือเรียกใช้ Domain Module อื่นโดยตรง; อาจอ้างอิง Artifact ของ Module อื่นผ่าน ID โดยไม่สร้างข้อบังคับให้ติดตั้งหรือใช้ Version ใดของ Module นั้น. Core ร่วมตาม DEC-025 ยังคงมีอยู่. จำกัดขอบเขต DEC-009, DEC-011 และ DEC-020 ให้สอดคล้องกับหลักการนี้. |
 
+| DEC-035 | Approve Phase 02.1 Independent Module Architecture | Confirmed | 2026-11-26: Framework Owner accepted [ARC-002 v0.1.0](../architecture/MODULE_ARCHITECTURE.md), MA-001–MA-016 and MA-R01–MA-R08 design directions without requested revisions. Exact contract/schema/paths, lifecycle transitions, migration mechanics and other deferred choices remain open; no implementation acceptance implied. Proceed to Phase 02.2. |
+
 ## Open design decisions
 
 | ID | Decision | Status |

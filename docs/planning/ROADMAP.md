@@ -6,7 +6,7 @@ Agreed direction: Think Together, Build Incrementally. ลำดับด้า�
 |---|---|---|---|
 | 00 | Foundation | Reviewed Foundation Baseline | Draft review |
 | 01 | Framework Architecture | Architecture Baseline | Draft review |
-| 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | Planned |
+| 02 | Module Architecture & Common Standards | Module Contract, information model, ownership, ID, metadata, traceability | In design — 02.1 approved; 02.2 draft review |
 | 03 | Minimum Viable Core & Manager | Bootstrap, discovery, install, update, dependency validation, lock, recovery | Planned |
 | 04 | Project Management MVP | Charter, objectives, scope, roadmap, milestones, tasks, status | Planned |
 | 05 | Requirement Engineering MVP | Elicitation, requirements, acceptance criteria, baseline, traceability | Planned |
@@ -15,6 +15,17 @@ Agreed direction: Think Together, Build Incrementally. ลำดับด้า�
 | 08 | Improvement & Stable Releases | Feedback, compatibility and update testing | Planned |
 | 09 | Full Software Architecture | Detailed component, API, data, integration, deployment design | Future |
 | 10 | Expansion | Development, QA, Security, DevOps และ Module อื่น | Future |
+
+## Phase 02 design breakdown (proposed)
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| 02.1 | [Independent Module Architecture (ARC-002)](../architecture/MODULE_ARCHITECTURE.md) | Approved design baseline 0.1.0 (DEC-035) |
+| 02.2 | [Module Contract (ARC-003)](../architecture/MODULE_CONTRACT.md) | Draft 0.1.0 — Pending Review |
+| 02.3 | Common Information Model | Planned |
+| 02.4 | Common Standards | Planned |
+| 02.5 | Cross-Module Reference Standard | Planned |
+| 02.6 | Phase Review & Validation | Proposed |
 
 ## Priorities
 
