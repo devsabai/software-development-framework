@@ -11,6 +11,8 @@ from docx.shared import Mm, Pt, RGBColor
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from model import require
+from rich_render import html_view, doc_view, xlsx_tables, xlsx_images, verify_html, verify_doc, verify_xlsx_images, rich_tables
+from narrative import expected_images
 
 
 def display(v):
@@ -49,28 +51,31 @@ def matrix(t):
     return [t["headers"],*t["rows"]]
 
 
-def html_render(path,tables,p,title):
+def html_render(path,tables,p,title,view):
     t=p["typography"]; c=p["colors"]; b=p["branding"]; page=p["page"]; m=page["marginsMm"]; tab=p["table"]
     labels={"Publication":"ข้อมูลการเผยแพร่","Summary":"สรุป","Register":"ทะเบียน","Details":"รายละเอียด"} if p["language"]=="th" else {}
-    css=f"""body{{font-family:'{t['fontFamily']}',sans-serif;font-size:{t['bodySizePt']}pt;color:{c['text']};line-height:{t['lineSpacing']};max-width:1300px;margin:2rem auto;padding:0 1.25rem}}h1{{font-size:{t['headingSizesPt'][0]}pt}}h2{{font-size:{t['headingSizesPt'][1]}pt}}h3{{font-size:{t['headingSizesPt'][2]}pt}}h1,h2,h3{{color:{c['heading']}}}table{{width:100%;border-collapse:collapse;table-layout:auto;margin:1rem 0}}th,td{{border:{tab['borderWidthPt']}pt solid {c['border']};padding:.45rem;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}}th{{background:{c['tableHeader']};color:{c['tableHeaderText']}}}footer{{border-top:1px solid {c['border']};padding-top:1rem}}.scroll{{overflow-x:auto}}"""
+    css=f"""body{{font-family:'{t['fontFamily']}',sans-serif;font-size:{t['bodySizePt']}pt;color:{c['text']};line-height:{t['lineSpacing']};max-width:1300px;margin:2rem auto;padding:0 1.25rem}}h1{{font-size:{t['headingSizesPt'][0]}pt}}h2{{font-size:{t['headingSizesPt'][1]}pt}}h3{{font-size:{t['headingSizesPt'][2]}pt}}h1,h2,h3,h4{{color:{c['heading']}}}table{{width:100%;border-collapse:collapse;table-layout:auto;margin:1rem 0}}th,td{{border:{tab['borderWidthPt']}pt solid {c['border']};padding:.45rem;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}}th{{background:{c['tableHeader']};color:{c['tableHeaderText']}}}footer{{border-top:1px solid {c['border']};padding-top:1rem}}.scroll{{overflow-x:auto}}"""
     if tab["alternateRows"]: css+=f"tbody tr:nth-child(even){{background:{c['alternateRow']}}}"
     if p["formats"]["html"]["print"]:
         css+=f"@page{{size:{page['size']} {page['orientation']};margin:{m['top']}mm {m['right']}mm {m['bottom']}mm {m['left']}mm}} @media print{{body{{max-width:none;margin:0;padding:0}}nav{{display:none}}thead{{display:{'table-header-group' if tab['headerRepeat'] else 'table-row-group'}}}}}"
-    parts=["<!doctype html>",f'<html lang="{p["language"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'none\';"><title>{escape(p["formats"]["html"]["title"])}</title><style>{css}</style></head><body>',
+    parts=["<!doctype html>",f'<html lang="{p["language"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'none\'; img-src data:;"><title>{escape(p["formats"]["html"]["title"])}</title><style>{css}</style></head><body>',
            f"<header><p>{escape(b['organization'])} · {escape(b['header'])}</p><h1>{escape(title)}</h1></header>"]
     if p["formats"]["html"]["navigation"]:
         parts.append("<nav>"+ " | ".join(f'<a href="#s{i}">{escape(labels.get(x["name"],x["name"]))}</a>' for i,x in enumerate(tables))+"</nav>")
+    parts.append(html_view(view))
     summary=next(x for x in tables if x["name"]=="Summary")
     for label,value in summary["rows"]:
         if label=="Task-count completion %" and value is not None:
             parts.append(f'<p>{escape(label)}: {value}% <progress max="100" value="{value}">{value}%</progress></p>')
     for i,x in enumerate(tables):
+        if x["name"]=="Details": parts.append('<details><summary>Source details / ข้อมูลต้นฉบับ</summary>')
         parts.append(f'<section id="s{i}"><h2>{escape(labels.get(x["name"],x["name"]))}</h2><div class="scroll"><table><thead><tr>')
         parts.extend("<th scope=\"col\">"+escape(display(v))+"</th>" for v in x["headers"])
         parts.append("</tr></thead><tbody>")
         for row in x["rows"]:
             parts.append("<tr>"+"".join("<td>"+escape(display(v))+"</td>" for v in row)+"</tr>")
         parts.append("</tbody></table></div></section>")
+        if x["name"]=="Details": parts.append("</details>")
     parts.append(f"<footer>{escape(b['footer'])}</footer></body></html>")
     path.write_text("".join(parts),encoding="utf-8")
 
@@ -92,7 +97,8 @@ class TableReader(HTMLParser):
             self.tables[-1].append(self.row); self.row=None
 
 
-def xlsx_render(path,tables,p,title):
+def xlsx_render(path,tables,p,title,view):
+    tables=xlsx_tables(tables,view)
     wb=Workbook(); wb.remove(wb.active)
     t=p["typography"]; c=p["colors"]; tab=p["table"]; b=p["branding"]; pg=p["page"]
     for x in tables:
@@ -132,10 +138,11 @@ def xlsx_render(path,tables,p,title):
         # Excel header formatting codes must be escaped.
         ws.oddHeader.center.text=(b["organization"]+" · "+b["header"]).replace("&","&&")
         ws.oddFooter.center.text=b["footer"].replace("&","&&")
+    xlsx_images(wb,view)
     wb.save(path)
 
 
-def docx_render(path,tables,p,title):
+def docx_render(path,tables,p,title,view):
     d=Document(); t=p["typography"]; c=p["colors"]; b=p["branding"]; pg=p["page"]; tab=p["table"]
     s=d.sections[0]
     w,h=(210,297) if pg["size"]=="A4" else (215.9,279.4)
@@ -154,6 +161,7 @@ def docx_render(path,tables,p,title):
     if p["formats"]["docx"]["pageNumbering"]:
         footer.add_run(" · "); fld=OxmlElement("w:fldSimple"); fld.set(qn("w:instr"),"PAGE"); footer._p.append(fld)
     d.add_heading(title,0)
+    doc_view(d,view,w-pg['marginsMm']['left']-pg['marginsMm']['right'])
     labels={"Publication":"ข้อมูลการเผยแพร่","Summary":"สรุป","Register":"ทะเบียน","Details":"รายละเอียด"} if p["language"]=="th" else {}
     for x in doc_matrices(tables):
         d.add_heading(labels.get(x["name"],x["name"]),level=1)
@@ -181,16 +189,20 @@ def docx_render(path,tables,p,title):
     d.save(path)
 
 
-def verify(path,fmt,tables):
+def verify(path,fmt,tables,view):
+    if fmt=="xlsx": tables=xlsx_tables(tables,view)
     expected=[[list(map(display,row)) for row in matrix(t)] for t in (doc_matrices(tables) if fmt=="docx" else tables)]
+    if fmt in ("html","docx"): expected=rich_tables(view)+expected
     if fmt=="html":
+        verify_html(path,view)
         r=TableReader(); r.feed(path.read_text(encoding="utf-8")); actual=r.tables
     elif fmt=="docx":
-        d=Document(path); actual=[[[c.text for c in row.cells] for row in t.rows] for t in d.tables]
+        d=Document(path); verify_doc(d,view); actual=[[[c.text for c in row.cells] for row in t.rows] for t in d.tables]
     else:
         wb=load_workbook(path,data_only=False)
         try:
-            require(wb.sheetnames==[x["name"] for x in tables],"Workbook sheet mismatch")
+            require(wb.sheetnames==[x["name"] for x in tables]+(["Diagrams"] if expected_images(view) else []),"Workbook sheet mismatch")
+            verify_xlsx_images(wb,view)
             actual=[]
             for ws, t in zip(wb.worksheets,tables):
                 raw=matrix(t)

@@ -26,7 +26,7 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 | [RE Artifact Specification](docs/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.2.0 |
 | [Artifact & Template Contract](docs/architecture/TEMPLATE_CONTRACT.md) | Approved design baseline 0.2.0 |
 | [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.1.0 |
-| [Document Publishing MVP](publishing/README.md) | Local candidate 0.1.0 — 12 publishing tests passed; Mermaid pending |
+| [Document Publishing MVP](publishing/README.md) | Local candidate 0.2.0 — 15 publishing tests passed; basic Mermaid and rich Markdown |
 | [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE artifact and template design review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
@@ -41,6 +41,6 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 - Think Together, Build Incrementally: PM และ RE เป็น MVP หลัก; ทดลองใช้งานจริงและปรับปรุงก่อนพัฒนา Software Architecture Foundation/Module อื่น (DEC-036).
 - Framework Core และ Framework Manager มีขอบเขตขั้นต่ำที่เพียงพอสำหรับติดตั้งและปรับปรุง Component แยก Version
 - Domain Modules ทำงานแยกกัน ไม่กำหนด Dependency ระหว่างกัน; เชื่อมโยง Artifact ผ่าน ID Reference ได้โดยไม่ต้องติดตั้งหรือผูก Version ของ Module ต้นทาง (DEC-034).
-- PM/RE ใช้ ISO/IEC 29110-5-1-2:2025 เป็น reference foundation (ไม่อ้าง conformity), รองรับบุคคล/ทีมและไม่ผูก methodology. Markdown/Mermaid เป็นข้อมูลต้นฉบับ; HTML/XLSX/DOCX เป็นผลลัพธ์จากข้อมูลเดียวกัน พร้อม Project templates และ AI delegation ภายใต้ Core (DEC-040–043). Publishing local draft MVP v0.1.0 สร้าง HTML/XLSX/DOCX จาก 5 recipes และตรวจข้อมูลกลับได้; Mermaid rendering และ formal/issued publication ยังไม่รองรับ.
+- PM/RE ใช้ ISO/IEC 29110-5-1-2:2025 เป็น reference foundation (ไม่อ้าง conformity), รองรับบุคคล/ทีมและไม่ผูก methodology. Markdown/Mermaid เป็นข้อมูลต้นฉบับ; HTML/XLSX/DOCX เป็นผลลัพธ์จากข้อมูลเดียวกัน พร้อม Project templates และ AI delegation ภายใต้ Core (DEC-040–043). Publishing local draft MVP v0.2.0 สร้าง HTML/XLSX/DOCX จาก 5 recipes พร้อม rich narrative และ basic Mermaid PNG; ตรวจข้อมูลและภาพที่ฝังกลับได้; formal/issued publication และ visual QA ยังไม่รองรับครบ.
 
 ชื่อย่อ AISDF และชื่อ Repository อย่างเป็นทางการยังไม่ได้รับอนุมัติ ชื่อ Active Project ปัจจุบันไม่ถูกเปลี่ยนแปลง

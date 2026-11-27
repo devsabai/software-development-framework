@@ -11,6 +11,7 @@ import uuid
 from model import (VERSION, ID, SLUG, FORMATS, PublishError, require, safe,
                    sha, digest, read, json_file, compose, profile)
 from render import matrices, html_render, xlsx_render, docx_render, verify
+from narrative import make, restore, blocks, DIAGRAM_ENGINE
 
 RENDER={"html":html_render,"xlsx":xlsx_render,"docx":docx_render}
 
@@ -86,7 +87,8 @@ def status(records,mapping,style,out,recipe,root):
             return {"status":"stale","generationId":old["generationId"],"generationFolder":old.get("generationFolder",old["generationId"]),"reason":"Source, mapping, profile or generator changed"}
         tables=matrices(ir,{"generationId":old["generationId"],"state":old["state"]},p)
         folder_name=old.get("generationFolder",old["generationId"])
-        for f,v in old["outputs"].items(): verify(dest/folder_name/v["path"],f,tables)
+        view=restore(ir,old)
+        for f,v in old["outputs"].items(): verify(dest/folder_name/v["path"],f,tables,view)
         return {"status":old["overallStatus"],"generationId":old["generationId"],"generationFolder":folder_name,
                 "outputs":old["outputs"]}
     except (PublishError,OSError,ValueError,KeyError,TypeError) as e:
@@ -119,16 +121,18 @@ def publish(records,mapping,style,out,recipe,root):
         gen=uuid.uuid4().hex
         now=datetime.now(timezone.utc)
         folder_name=generation_folder(dest,now)
-        state="DRAFT — diagram rendering pending" if ir["diagramPending"] else "DRAFT — data checked"
+        view=make(ir,p)
+        pending=any(d["status"]!="rendered" for d in view["diagrams"])
+        state="DRAFT — diagram rendering pending" if pending else "DRAFT — data checked"
         tables=matrices(ir,{"generationId":gen,"state":state},p)
         stage=Path(tempfile.mkdtemp(prefix=".stage-",dir=dest))
         outputs={}
         for f in FORMATS:
             name=ir["recipe"]["outputs"][f]
             path=stage/name
-            RENDER[f](path,tables,p,recipe+" / "+root)
-            count=verify(path,f,tables)
-            outputs[f]={"path":name,"sha256":sha(read(path)),"semanticDigest":digest(tables),
+            RENDER[f](path,tables,p,recipe+" / "+root,view)
+            count=verify(path,f,tables,view)
+            outputs[f]={"path":name,"sha256":sha(read(path)),"semanticDigest":digest({"tables":tables,"narrative":view["blocks"],"diagrams":view["diagrams"]}),
                         "status":"data-verified","cellsChecked":count}
         final_ir,final_p=inputs(records,mapping,style,recipe,root)
         require(stamp(ir,p)==stamp(final_ir,final_p),"Inputs changed during generation")
@@ -141,11 +145,12 @@ def publish(records,mapping,style,out,recipe,root):
                   "profileHash":digest(p),"inputStamp":stamp(ir,p),
                   "generatedAt":now.isoformat().replace("+00:00","Z"),
                   "requiredFormats":list(FORMATS),"outputs":outputs,"state":state,
+                  "diagramEngine":DIAGRAM_ENGINE,"browserVersion":view["browserVersion"],"diagrams":view["diagrams"],
                   "checks":[{"id":"semantic-readback","status":"pass"},
-                            {"id":"mermaid-render","status":"pending" if ir["diagramPending"] else "not-applicable"},
+                            {"id":"mermaid-render","status":"pending" if pending else "pass" if view["diagrams"] else "not-applicable"},
                             {"id":"visual-layout-and-font","status":"not-run"},
                             {"id":"approval","status":"not-applicable-draft-only"}],
-                  "overallStatus":"incomplete-diagram" if ir["diagramPending"] else "data-verified-draft"}
+                  "overallStatus":"incomplete-diagram" if pending else "data-verified-draft"}
         write_json(stage/"generation.json",manifest)
         final=safe(dest/folder_name); require(not final.exists(),"Generation collision")
         stage.rename(final); stage=None
@@ -198,7 +203,7 @@ def main():
             require(args.recipe,"--recipe is required")
             ir,p=inputs(args.records,args.mapping,args.profile,args.recipe,args.root)
             result={"status":"source-validated-draft","sourceSelection":ir["sourceSelection"],
-                    "inputStamp":stamp(ir,p),"diagramPending":ir["diagramPending"]}
+                    "inputStamp":stamp(ir,p),"diagramPending":any(b["kind"]=="diagram" for b in blocks(ir))}
         elif args.operation=="status":
             require(args.recipe,"--recipe is required")
             result=status(args.records,args.mapping,args.profile,args.output,args.recipe,args.root)

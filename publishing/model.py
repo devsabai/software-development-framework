@@ -7,7 +7,7 @@ import math
 import re
 import stat
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 ID = re.compile(r"[A-Z]{3}-[0-9]{3,}\Z")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 FORMATS = ("html", "xlsx", "docx")

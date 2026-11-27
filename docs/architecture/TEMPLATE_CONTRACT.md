@@ -56,3 +56,7 @@ Read back all seven Markdown records and both JSON examples via Serena. Limited 
 ## 8. Local implementation evidence — 2026-11-27
 
 See [Publishing MVP](../../publishing/README.md) and [test review](../planning/PUBLISHING_MVP_REVIEW.md). Publishing 0.1.0 implements draft-only source and limited domain validation, five recipes, explicit full style profile, staged generation and current pointer, per-root batch/status and read-back of visible table data in HTML/XLSX/DOCX. All 11 publishing tests passed (23 total including Manager). Synthetic PM recipes data-verified-draft; RE recipes incomplete-diagram, source preserved but no Mermaid rendering. No full acceptance, visual/font verification, approved/issued output or runtime Module integration. Contract remains v0.2.0; this is implementation evidence, not a change to approved design.
+
+## 9. Rendering follow-up evidence — 2026-11-27
+
+Publishing v0.2.0 candidate: local pinned Mermaid flowchart subset renders static PNG using installed Chrome; same PNG embedded in HTML, XLSX, DOCX and checked via read-back SHA-256. Unsupported/unsafe syntax or unavailable renderer remains incomplete-diagram. Derived rich narrative from Markdown, source preserved in Details. 27 total tests passed (12 Manager + 15 Publishing), all five synthetic recipes generated/verified, including both RE diagrams. Thai Unicode data tested; no visual/font QA or full approval/issued support. See publishing README and review; ARC-007 design unchanged.

@@ -1,7 +1,7 @@
 {
   "id": "document-publishing",
   "kind": "shared-infrastructure",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "local-pilot-candidate",
   "entryPoint": "README.md",
   "helper": "publish.py",

@@ -1,4 +1,5 @@
 .venv-publishing/
+publishing/diagram-runtime/node_modules/
 .publishing-demo/
 __pycache__/
 *.py[cod]

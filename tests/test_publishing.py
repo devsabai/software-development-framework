@@ -9,11 +9,12 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-if not all(importlib.util.find_spec(x) for x in ("openpyxl","docx")):
+if not all(importlib.util.find_spec(x) for x in ("openpyxl","docx","markdown_it","PIL")):
     raise unittest.SkipTest("Install publishing/requirements.txt in an isolated environment")
 sys.path.insert(0,str(ROOT/"publishing"))
 import model
 import publish
+import narrative
 from openpyxl import load_workbook
 
 
@@ -57,9 +58,56 @@ class PublishingTests(unittest.TestCase):
         for recipe in ("re-specification","re-requirement-register"):
             args=self.args(recipe,"SRS-001")
             m=publish.publish(*args)
-            self.assertEqual(m["overallStatus"],"incomplete-diagram")
+            self.assertIn(m["overallStatus"],("data-verified-draft","incomplete-diagram"))
             self.assertEqual(len(m["outputs"]),3)
-            self.assertEqual(publish.status(*args)["status"],"incomplete-diagram")
+            self.assertEqual(publish.status(*args)["status"],m["overallStatus"])
+            self.assertEqual(len(m["diagrams"]),1)
+
+    def test_mermaid_actual_images_and_readback(self):
+        if not narrative.browser_path() or not shutil.which("node") or not (narrative.RUNTIME/"node_modules/mermaid/dist/mermaid.min.js").is_file():
+            self.skipTest("Local Mermaid runtime/browser unavailable")
+        self.domain("requirement-engineering")
+        a=self.args("re-specification","SRS-001")
+        m=publish.publish(*a)
+        self.assertEqual(m["overallStatus"],"data-verified-draft")
+        self.assertEqual(m["diagrams"][0]["status"],"rendered")
+        self.assertRegex(m["diagrams"][0]["imageHash"],r"^[0-9a-f]{64}$")
+        self.assertTrue(m["browserVersion"])
+        self.assertEqual(publish.status(*a)["status"],"data-verified-draft")
+        # Status verifies actual image bytes in all formats without re-rendering.
+        with patch.object(publish,"make",side_effect=AssertionError("status must not render")):
+            self.assertEqual(publish.status(*a)["status"],"data-verified-draft")
+
+    def test_mermaid_missing_runtime_and_unsafe_source(self):
+        self.domain("requirement-engineering")
+        a=self.args("re-specification","SRS-001")
+        with patch.object(narrative,"browser_path",return_value=None):
+            m=publish.publish(*a)
+        self.assertEqual(m["overallStatus"],"incomplete-diagram")
+        self.assertEqual(m["diagrams"][0]["status"],"pending")
+        self.assertEqual(publish.status(*a)["status"],"incomplete-diagram")
+        p=self.records/"REQ-001.md"
+        self.edit("REQ-001",lambda e:None)
+        p.write_text(p.read_text(encoding="utf-8").replace("flowchart TD","flowchart TD\n  click A href \"https://example.invalid\""),encoding="utf-8")
+        with patch.object(narrative.subprocess,"run",side_effect=AssertionError("unsafe syntax must never render")):
+            m=publish.publish(*a)
+        self.assertEqual(m["overallStatus"],"incomplete-diagram")
+        self.assertIn("Unsupported or unsafe",m["diagrams"][0]["reason"])
+
+    def test_rich_markdown_thai_and_tables(self):
+        a=self.args()
+        p=self.records/"PLN-001.md"
+        self.edit("PLN-001",lambda e:None)
+        p.write_text(p.read_text(encoding="utf-8")+"\n## การทดสอบ\n\n**สำคัญ** และ *ตัวอย่าง*\n\n- First\n- Second\n\n1. One\n2. Two\n\n| Key | Value |\n| --- | --- |\n| Example | ทดสอบ |\n\n[Reference](https://example.invalid)\n\n<script>alert(1)</script>\n",encoding="utf-8")
+        m=publish.publish(*a)
+        self.assertEqual(m["overallStatus"],"data-verified-draft")
+        directory=self.out/a[-2]/a[-1]/m["generationFolder"]
+        html=(directory/m["outputs"]["html"]["path"]).read_text(encoding="utf-8")
+        self.assertIn("<strong>สำคัญ</strong>",html)
+        self.assertIn("<em>ตัวอย่าง</em>",html)
+        self.assertNotIn("<script>alert(1)</script>",html)
+        self.assertNotIn('href="https://example.invalid"',html)
+        self.assertEqual(publish.status(*a)["status"],"data-verified-draft")
 
     def test_source_revision_and_old_generation_preserved(self):
         a=self.args(); old=publish.publish(*a)
