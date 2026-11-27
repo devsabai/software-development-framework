@@ -1,5 +1,6 @@
 # Suggested commands
-- From repository root: python -B -m unittest discover -s tests -v (local helper synthetic tests, 12 passed 2026-11-26).
+- From repository root: .venv-publishing\Scripts\python.exe -B -m unittest discover -s tests -v (24 passed 2026-11-27: 12 Manager + 12 Publishing). Plain system Python skips Publishing tests if dependencies absent. See publishing/README.md for isolated venv setup and pinned dependencies.
+- .venv-publishing\Scripts\python.exe -B publishing\demo.py generates five synthetic draft recipes under ignored .publishing-demo/. CLI validate/status/publish and status-all/publish-all accept explicit records/mapping/profile/output/root; single recipe also --recipe. Approve output scope before publishing; exit 2 means incomplete/stale, not success.
 - Local pilot read-only plan: python manager/pilot.py plan --project <existing-directory> --package <trusted-local-package>; status: python manager/pilot.py status --project <existing-directory>. Apply only after explicit approval: python manager/pilot.py apply --project <existing-directory> --package <same-package> --approve <planDigest>. See manager/README.md; don't install docs examples or modify real projects without approval.
 - Git: git status --short --branch; git diff --check; git diff --cached --check. No push without explicit authorization.
 - Serena references on Windows: cmd /c "set PYTHONIOENCODING=utf-8&& serena memories check".

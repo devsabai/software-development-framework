@@ -1,0 +1,9 @@
+{
+  "id": "document-publishing",
+  "kind": "shared-infrastructure",
+  "version": "0.1.0",
+  "status": "local-pilot-candidate",
+  "entryPoint": "README.md",
+  "helper": "publish.py",
+  "contract": "ARC-007 v0.2.0"
+}

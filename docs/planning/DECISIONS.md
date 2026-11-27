@@ -60,6 +60,8 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accept
 
 ## Open design decisions
 
+Publishing implementation proposal (DEC-045): independent Document Publishing local candidate 0.1.0, explicit draft-only source/recipe/profile/output CLI, pinned openpyxl/python-docx in isolated venv, generation directories plus atomic current pointer, per-root batch/status. Implemented and synthetic-tested as a pilot under DEC-044, not separately Owner-approved or production release. Full schema/approval, Mermaid rendering, visual QA, rich layout and installed-package integration remain open. Owner feedback on unreadable UUID directory names: new pilot generations use GEN-NNN_YYYY-MM-DD_HHMMSSZ with internal UUID and explicit generationFolder; legacy folders/pointers remain supported and unchanged. This is a local candidate usability improvement, not a published migration.
+
 | ID | Decision | Status |
 |---|---|---|
 | DEC-026 | Monorepo + component-specific tags/releases | Proposed |

@@ -1,0 +1,4 @@
+.venv-publishing/
+.publishing-demo/
+__pycache__/
+*.py[cod]
