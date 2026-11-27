@@ -4,7 +4,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 ## สถานะ
 
-PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับออกแบบ Domain Modules; Core/Manager local pilot candidates 0.1.0 และ synthetic tests ผ่าน 12 กรณี. ยังไม่มี PM/RE Module หรือ public release; Foundation และ parent Architecture เป็น working references ที่ยังมีรายละเอียด Draft.
+PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับออกแบบ Domain Modules; Core 0.2.0 / Manager 0.1.0 local pilot candidates และ synthetic tests ผ่าน 12 กรณี. ยังไม่มี PM/RE Module หรือ public release; Foundation และ parent Architecture เป็น working references ที่ยังมีรายละเอียด Draft.
 
 ## เอกสารหลัก
 
@@ -20,13 +20,16 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 | [ISO Reference Mapping](docs/modules/ISO_MAPPING.md) | Draft 0.1.0 — PM/RE selective mapping |
 | [Project Management Foundation](docs/modules/project-management/FOUNDATION.md) | Draft 0.1.0 |
 | [PM Process Specification](docs/modules/project-management/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
+| [PM Artifact Specification](docs/modules/project-management/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.2.0 |
 | [Requirement Engineering Foundation](docs/modules/requirement-engineering/FOUNDATION.md) | Draft 0.1.0 |
 | [RE Process Specification](docs/modules/requirement-engineering/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
+| [RE Artifact Specification](docs/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.2.0 |
+| [Artifact & Template Contract](docs/architecture/TEMPLATE_CONTRACT.md) | Approved design baseline 0.2.0 |
 | [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.1.0 |
-| [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE Foundation review |
+| [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE artifact and template design review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
-| [Core](core/README.md) / [Manager](manager/README.md) | Independent 0.1.0 candidates |
+| [Core](core/README.md) / [Manager](manager/README.md) | Independent candidates: Core 0.2.0 / Manager 0.1.0 |
 | [Development Roadmap](docs/planning/ROADMAP.md) | Agreed direction |
 | [Decision Register](docs/planning/DECISIONS.md) | Confirmed / Proposed แยกตามรายการ |
 

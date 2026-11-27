@@ -232,7 +232,7 @@ Unknown fields rejected in this contract version; evolving fields requires a rev
 | project-management | 0.1.0 | >=0.1.0 <0.2.0 | project-management.task |
 | requirement-engineering | 0.2.0 | >=0.1.0 <0.2.0 | requirement-engineering.requirement |
 
-Neither manifest declares a dependency, version range, consumed artifact or workflow of the other. Both can be selected separately. Example ranges do not establish a real Core release or guarantee actual compatibility. Fixture payload files are illustrative names and not shipped. No schema check implies installability.
+Neither manifest declares a dependency, version range, consumed artifact or workflow of the other. Both can be selected separately. These illustrative manifest ranges describe the original Core 0.1.0 design example, not the current Core 0.2.0 candidate (DEC-044). Actual PM/RE packages must declare compatibility with Core 0.2.0 or another verified compatible version. Example ranges do not establish a real Core release or guarantee actual compatibility. Fixture payload files are illustrative names and not shipped. No schema check implies installability.
 
 ### 13.2 Structural vs semantic checks
 

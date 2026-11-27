@@ -1,12 +1,12 @@
 # Common Standards — MVP
 
-STD-MVP | v0.1.0 | Pilot design baseline (delegated; DEC-038) | Phase 02.4
+STD-MVP | v0.2.0 | Pilot design baseline (DEC-038/044) | Phase 02.4
 
 This compact index covers all 16 proposed standards; avoid one file per standard until actual complexity warrants it. Installed operational authority is versioned Core [README](../../core/README.md) and [ARTIFACTS](../../core/ARTIFACTS.md), plus applicable installed Module. Design detail in [ARC-003](../architecture/MODULE_CONTRACT.md), [ARC-004](../architecture/INFORMATION_MODEL.md), [ARC-005](../architecture/MODULE_REFERENCES.md). No domain workflow mandated.
 
 | ID | Standard | MVP rule |
 |---|---|---|
-| STD-001 | Identification | Stable Project artifact IDs; module IDs kebab-case; declared prefix/type ownership |
+| STD-001 | Identification | Stable Project artifact IDs with exactly three uppercase ASCII letters (`^[A-Z]{3}-[0-9]{3,}$`); module IDs kebab-case; declared prefix/type ownership |
 | STD-002 | Naming | Lowercase kebab-case for new folders/ordinary filenames; artifact filename may begin with stable ID; preserve existing paths |
 | STD-003 | Metadata | Common JSON envelope in Markdown; no duplicate authoritative records |
 | STD-004 | Version & Revision | Independent SemVer for components, positive integer artifact revision |

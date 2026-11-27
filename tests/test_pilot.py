@@ -24,7 +24,7 @@ class PilotTests(unittest.TestCase):
         self.core = self.base / "core-package"
         shutil.copytree(ROOT / "core", self.core)
 
-    def module(self, cid, version="0.1.0", direct=(), core=">=0.1.0 <0.2.0"):
+    def module(self, cid, version="0.1.0", direct=(), core=">=0.2.0 <0.3.0"):
         path = self.base / (cid + "-" + version)
         path.mkdir()
         doc = "README.md"
@@ -64,13 +64,13 @@ class PilotTests(unittest.TestCase):
         before = pilot.state(self.project)[0]
         records = self.project / "records"
         records.mkdir()
-        (records / "example.md").write_text("Project-owned REFERENCE EX-999")
+        (records / "example.md").write_text("Project-owned REFERENCE EXM-999")
         self.install(self.module("example-b", "0.2.0", ["0.1.0"]))
         after = pilot.state(self.project)[0]
         self.assertEqual(before["core"], after["core"])
         self.assertEqual(before["example-a"], after["example-a"])
         self.assertEqual(after["example-b"]["version"], "0.2.0")
-        self.assertEqual((records / "example.md").read_text(), "Project-owned REFERENCE EX-999")
+        self.assertEqual((records / "example.md").read_text(), "Project-owned REFERENCE EXM-999")
 
     def test_noop(self):
         self.install(self.core)

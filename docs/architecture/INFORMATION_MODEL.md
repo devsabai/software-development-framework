@@ -1,6 +1,6 @@
 # Common Information Model
 
-ARC-004 | v0.1.0 | Pilot design baseline (delegated; DEC-038) | Phase 02.3
+ARC-004 | v0.2.0 | Pilot design baseline (DEC-038/044) | Phase 02.3
 Parent: [ARC-002](MODULE_ARCHITECTURE.md), [ARC-003](MODULE_CONTRACT.md)
 
 ## Scope
@@ -27,7 +27,7 @@ Type conveys logical owner; actual record is Project-owned. No duplicate owner f
 
 UTF-8 Markdown with JSON metadata in the first fenced json block after title, then domain-specific content. JSON metadata is canonical for common envelope; do not maintain a second authoritative register. A generated index is optional, derived from records. Exact domain fields and template layout are determined in PM/RE specifications. If a domain needs a different storage format, it must preserve equivalent logical fields and be explicitly approved; no second source of truth.
 
-IDs are unique across the Project, stable on title/path/status change and never recycled; use uppercase prefix + hyphen + decimal serial padded to at least three digits, e.g. TSK-001. Prefix ownership and collision checks are local to the Project; each domain must declare its prefix before creating records; avoid concurrent allocation. IDs for framework design documents are separate from installed Project artifact IDs. Do not create a global numbering service; use actual records and reserved/deleted IDs. A record can be archived rather than deleted. An unresolved reference is not authority to create a matching ID.
+IDs are unique across the Project, stable on title/path/status change and never recycled; use exactly three uppercase ASCII letters + hyphen + decimal serial padded to at least three digits (regex `^[A-Z]{3}-[0-9]{3,}$`, DEC-044), e.g. TSK-001. Prefix ownership and collision checks are local to the Project; each domain must declare its prefix before creating records; avoid concurrent allocation. IDs for framework design documents and local criterion keys are separate from installed Project artifact IDs. Existing nonconforming IDs require an explicitly approved adoption/mapping plan; never rename existing Project records automatically. Do not create a global numbering service; use actual records and reserved/deleted IDs. A record can be archived rather than deleted. An unresolved reference is not authority to create a matching ID.
 
 ## Boundaries
 

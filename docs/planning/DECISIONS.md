@@ -56,6 +56,8 @@ Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accept
 | DEC-042 | Canonical Markdown and multi-format deliverables | Confirmed | Owner requires Markdown with Mermaid capability for AI/developers, HTML for BA/non-developers including native HTML/CSS/JS graphs where useful, and XLSX/DOCX for delivery. On edits, affected formats must reflect consistent information. Draft implementation design ARC-006 uses canonical source and derived generation, not independently edited truth; current vs issued snapshot handling and specific output mappings remain proposed. |
 | DEC-043 | Project-customizable document templates | Confirmed | Owner requires user-adjustable header/footer, colors, tables, headings, font and other presentation settings which AI can reuse; project-specific ISO-informed extensions permitted. Exact template contract, renderer and configuration semantics remain proposed in ARC-006. |
 
+| DEC-044 | Three-letter artifact prefixes and artifact/template baseline | Confirmed | 2026-11-27: Owner requires exactly three uppercase ASCII letters for Project artifact ID prefixes and accepts the other proposed PM/RE artifact and template design directions. Grammar: `^[A-Z]{3}-[0-9]{3,}$`; AGR replaces AG (agreement), BRL replaces BR (business rule). Apply to new artifacts and local ID references; do not rename existing Project-owned records silently. Design/document/process IDs, module IDs and local criterion keys are separate namespaces. PM-ART-001, RE-ART-001 and ARC-007 v0.2.0 approved design baselines; ARC-004/005 and STD-MVP updated, Core candidate v0.2.0, Manager unchanged v0.1.0. No implementation acceptance or ISO conformity implied; migration/adoption and runtime verification remain open. |
+
 ## Open design decisions
 
 | ID | Decision | Status |

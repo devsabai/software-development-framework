@@ -1,4 +1,4 @@
-# Framework Core — 0.1.0 pilot candidate
+# Framework Core — 0.2.0 pilot candidate
 
 Entry point for Human and AI. This Core applies only when installed with an approved Manager operation. It is a working candidate, not a published release. Read [ARTIFACTS.md](ARTIFACTS.md) for common artifact conventions; then read the installed entry point of the selected Domain Module.
 
