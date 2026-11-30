@@ -45,6 +45,7 @@ PM/RE-first pilot — Core 0.2.1 / Manager 0.5.1, PM/RE 0.1.1 local draft packag
 ## แนวทางหลัก
 
 - Reusable, Modular, Independently Versioned, AI-Managed, Human-Controlled.
+- AI-agnostic / Tool-agnostic: การติดตั้งและใช้งานไม่ผูกกับ AI Provider, Model, Client, IDE, MCP หรือ Plugin ใด ใช้เครื่องมือที่เข้าถึง Project และรัน Manager CLI ได้จริง หรือให้ Human รันคำสั่งเองหากเครื่องมือไม่พร้อม (DEC-059).
 - Public GitHub Repository เป็นแหล่งเผยแพร่ Framework; Project เป็นเจ้าของข้อมูลของตนเอง
 - Think Together, Build Incrementally: PM และ RE เป็น MVP หลัก; ทดลองใช้งานจริงและปรับปรุงก่อนพัฒนา Software Architecture Foundation/Module อื่น (DEC-036).
 - Framework Core และ Framework Manager มีขอบเขตขั้นต่ำที่เพียงพอสำหรับติดตั้งและปรับปรุง Component แยก Version

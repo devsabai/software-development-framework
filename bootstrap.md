@@ -2,7 +2,9 @@
 
 Use this entry point from the trusted AI-Assisted Software Development Framework repository. Public GitHub distribution is planned; no public release endpoint or authenticated catalog is established by this file.
 
-For a controlled external Project pilot under DEC-058, read [the installation guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) and [AI starter prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) (Thai installation examples for Serena and English installation/session prompts). Initial scope is fresh install on an explicitly approved new non-production Project or disposable copy, no migrations, actual target approval required. Manager remains external to installed Project payload.
+For a controlled external Project pilot under DEC-058, read [the installation guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) and [AI starter prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) (AI/tool-independent Thai installation examples and English installation/session prompts). Initial scope is fresh install on an explicitly approved new non-production Project or disposable copy, no migrations, actual target approval required. Manager remains external to installed Project payload.
+
+AI/tool independence (DEC-059): no particular model, provider, application, agent, IDE, MCP server or plugin is required. Use actual authorized filesystem access and command execution on the target host. If unavailable, provide manual CLI steps or read-only assistance and verify actual results; do not claim inspection, installation or validation that did not occur. Human approval and installed rules apply regardless of host.
 
 Human prompt template:
 

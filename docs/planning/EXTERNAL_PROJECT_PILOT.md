@@ -1,6 +1,6 @@
 # UP-07.1 — Controlled External Project Pilot
 
-DEC-058 | Local pilot guide, version 0.1.0 | 2026-12-01
+DEC-058 / DEC-059 | Local pilot guide, version 0.1.1 | 2026-12-01
 
 Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
 
@@ -12,7 +12,7 @@ Scope proposal: draft PM planning/task tracking, draft RE elicitation/specificat
 
 ## 2. Trusted local baseline
 
-Use the trusted local checkout at commit b1dad73 (the runtime baseline, not a public release). The guide is authored after that commit. Do not reset a dirty checkout to obtain it; use an independently verified local snapshot if necessary. Inspect git status, git log and selected package contents. Compare the package versions and plan sourceDigest to the exact values below. If they differ, stop and review rather than install latest or silently edit descriptors. These recorded local digests are integrity checks, not signed provenance or remote trust.
+Use the trusted runtime contents from commit b1dad73 (the runtime baseline, not a public release). A later documentation-only HEAD is acceptable if the Manager and selected package contents still match that trusted baseline. The guide is authored after that commit. Do not reset a dirty checkout to obtain it; use an independently verified local snapshot if necessary. Inspect git status, git log and selected package contents. Compare the package versions and plan sourceDigest to the exact values below. If they differ, stop and review rather than install latest or silently edit descriptors. These recorded local digests are integrity checks, not signed provenance or remote trust.
 
 | Component | Version | Source relative to checkout | Expected plan sourceDigest |
 |---|---|---|---|
@@ -22,14 +22,24 @@ Use the trusted local checkout at commit b1dad73 (the runtime baseline, not a pu
 | RE | 0.1.1 | modules/requirement-engineering | b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4 |
 | Publishing | 0.11.0 | publishing | e2e688544442f043e18438b8a398ec9b8c617aad15bb44c5234549e6ed699837 |
 
-Manager runs from the trusted source checkout; it is NOT installed into the consuming Project. Keep access to that source and compatible interpreter. Do not copy the whole Framework repo into the target. Tools must have actual filesystem access to both source and target. Serena's active Project must be verified; if permission or activation prevents safe access, stop and ask the user to select/authorize the target.
+Manager runs from the trusted source checkout; it is NOT installed into the consuming Project. Keep access to that source and compatible interpreter. Do not copy the whole Framework repo into the target. ## AI and tool independence (DEC-059)
+
+Installation and ongoing use are AI-agnostic and tool-agnostic. No specific AI provider, model, desktop/web client, IDE, agent, MCP server, plugin or connector is a Framework dependency. An AI host is only an execution environment; the installed Core/Module instructions, Manager CLI and Human approval remain authoritative. Verify the actual source and target absolute paths and authorized working context, not an assumed active Project.
+
+| Available capability | Supported operating mode |
+|---|---|
+| Authorized filesystem read/write and command execution on the target host | AI-assisted plan/apply/status and approved artifact work; report observed results. |
+| Read-only file access or unavailable command execution | Read-only analysis/proposals; Human may run the exact approved CLI commands and supply actual results. No AI write while managed state is unverified. |
+| Chat only, no target access | Explain and prepare instructions/drafts; Human performs local steps. Do not claim direct inspection, installation or validation. |
+
+Use compatible Python and the documented CLI; optional Publishing needs its own validated runtime. Confirm permissions, paths and execution environment before action; a desktop application alone does not prove local filesystem/terminal access. Never transfer confidential Project files to an unapproved host or service. If the host cannot access the target or run the necessary commands, stop the affected operation and ask the Human to select/authorize a capable environment or perform the manual steps. No internal engine/API bypass. No universal host compatibility or cross-platform runtime acceptance claimed.
 
 ## 3. Installation walkthrough (Windows PowerShell)
 
-Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) and [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md) first. Example paths below are placeholders except the current local Framework checkout. Use existing directories, review absolute paths and reject overlapping source/target. Use the existing isolated Python 3.13 environment when available; no automatic pip/npm downloads. Manager alone uses the standard library.
+Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) and [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md) first. All absolute example paths below are placeholders; replace them with the actual trusted checkout, approved target and available interpreter. Windows PowerShell is an example command shell, not an AI or OS requirement; use equivalent shell commands on another supported environment after verifying local runtime and filesystem capabilities. Use existing directories, review absolute paths and reject overlapping source/target. Use the existing isolated Python 3.13 environment when available; no automatic pip/npm downloads. Manager alone uses the standard library.
 
 ```powershell
-$fw = 'C:\Serena\Project\software-development-framework'
+$fw = 'C:\path\to\trusted-framework-checkout'
 $project = 'C:\path\to\approved-pilot-copy'
 $py = Join-Path $fw '.venv-publishing\Scripts\python.exe'
 $mgr = Join-Path $fw 'manager\pilot.py'

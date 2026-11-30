@@ -2,9 +2,9 @@
 
 DEC-058 | Copy the appropriate prompt into a tool-enabled AI session with access to the trusted checkout and explicitly authorized target. Replace bracketed placeholders; never supply secrets. If tool access is missing, ask for access or provide instructions only, do not claim installation.
 
-## ตัวอย่าง Prompt ภาษาไทย — ติดตั้ง Framework ผ่าน Serena
+## ตัวอย่าง Prompt ภาษาไทย — ติดตั้ง Framework (AI-agnostic / Tool-agnostic)
 
-สำหรับ UP-07.1 ให้เปิด AI Session ที่เข้าถึง Framework Repository และ Project เป้าหมายได้จริง คัดลอก Prompt ด้านล่างแล้วแทนที่ข้อความในวงเล็บเหลี่ยมด้วยข้อมูลของ Project ที่ได้รับอนุญาต หากใช้เครื่องอื่นให้เปลี่ยน Framework Repository เป็นตำแหน่ง Local Checkout ที่เชื่อถือได้
+สำหรับ UP-07.1 ใช้ AI หรือเครื่องมือใดก็ได้ที่มีความสามารถและสิทธิ์เหมาะสม ไม่จำกัด Model, Provider, Desktop/Web Client, IDE, Agent, MCP หรือ Plugin ใดเป็นพิเศษ คัดลอก Prompt ด้านล่างแล้วแทนที่ข้อความในวงเล็บเหลี่ยมด้วยตำแหน่ง Local Checkout ที่เชื่อถือได้และ Project ที่ได้รับอนุญาต หาก AI อ่านไฟล์หรือรันคำสั่งบนเครื่องไม่ได้ ให้เสนอคำสั่งที่ Human สามารถรันเอง แล้วตรวจผลจริงก่อนดำเนินการต่อ ห้ามอ้างว่าติดตั้งสำเร็จจากข้อความ Prompt เพียงอย่างเดียว
 
 ### ตัวอย่างที่ 1 — ติดตั้ง PM + RE + Publishing
 
@@ -13,7 +13,7 @@ DEC-058 | Copy the appropriate prompt into a tool-enabled AI session with access
 เพื่อทดลองใช้งานใน Project นี้ (UP-07.1)
 
 Framework Repository:
-C:\Serena\Project\software-development-framework
+[Absolute Path ของ trusted Framework Repository]
 
 Trusted runtime baseline: b1dad73
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
@@ -25,7 +25,8 @@ Component ที่ต้องการ:
 - Document Publishing 0.11.0
 
 ใช้ Framework Manager 0.5.1 จาก Framework Repository ต้นทาง
-ผ่าน Serena และ Manager CLI ที่รองรับ ไม่ต้องติดตั้ง Manager
+ผ่านเครื่องมือเข้าถึงไฟล์และรันคำสั่งที่มีสิทธิ์บนเครื่องเป้าหมาย
+โดยใช้ Manager CLI ที่รองรับ ไม่ต้องติดตั้ง Manager
 หรือคัดลอก Framework Repository ทั้งหมดเข้า Project เป้าหมาย
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md,
@@ -62,14 +63,14 @@ Source Digest, Payload Changes, Metadata Writes, ข้อจำกัด แล
 
 ```text
 ใช้ AI-Assisted Software Development Framework จาก
-C:\Serena\Project\software-development-framework
+[Absolute Path ของ trusted Framework Repository]
 Trusted runtime baseline: b1dad73
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
 และตัวอย่างที่ 1 ใน docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md
 
-ดำเนินการผ่าน Serena ตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1
+ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
 เลือกเฉพาะ Core 0.2.1 และ Project Management 0.1.1
 ใช้ Manager 0.5.1 จาก Repository ต้นทาง
 ไม่ติดตั้ง RE หรือ Publishing เพิ่มเอง
@@ -81,14 +82,14 @@ Target Project: [Absolute Path ของ Project ใหม่หรือสำ�
 
 ```text
 ใช้ AI-Assisted Software Development Framework จาก
-C:\Serena\Project\software-development-framework
+[Absolute Path ของ trusted Framework Repository]
 Trusted runtime baseline: b1dad73
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
 และตัวอย่างที่ 1 ใน docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md
 
-ดำเนินการผ่าน Serena ตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1
+ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
 เลือกเฉพาะ Core 0.2.1, Requirement Engineering 0.1.1
 และ Document Publishing 0.11.0
 ใช้ Manager 0.5.1 จาก Repository ต้นทาง
@@ -105,13 +106,13 @@ Core เป็น Component บังคับ ส่วน PM, RE และ Pub
 
 ```text
 Use the AI-Assisted Software Development Framework local pilot from:
-C:\Serena\Project\software-development-framework
+[Absolute Path ของ trusted Framework Repository]
 Trusted runtime baseline commit: b1dad73
 Target Project: [absolute path of new Project or disposable copy]
 Requested components: [Core + PM / RE / both, optional Publishing]
 
 Read bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md and manager/README.md.
-Verify actual source commit, exact package identities/digests and target access.
+Verify the trusted runtime baseline contents (a newer documentation-only HEAD is allowed), exact package identities/digests and target access. Use any authorized host with filesystem and command execution capability; if unavailable, provide manual commands and wait for actual results, without claiming execution.
 Inspect existing Project and managed state read-only. Propose backup/restore and
 path/ownership checks. Explain whether this is a supported fresh install.
 Do not write, install dependencies, adopt records, migrate, edit application
@@ -128,6 +129,10 @@ Report actual installed pins and verification, with evidence and limitations.
 
 ```text
 Work on [absolute target Project path] using its installed Framework.
+Trusted Manager source: [absolute path of compatible trusted Framework checkout]
+Use available authorized tools; no specific AI model, provider or host required.
+If filesystem/command execution is unavailable, assist read-only or provide
+manual steps and verify returned evidence before claiming execution.
 My goal for this session: [actual request]
 Selected Domain: [PM or RE; separate work if both]
 Authorized inputs and draft work scope: [describe or ask me to agree scope]
