@@ -1,0 +1,14 @@
+# Project Management operating rules — 0.1.0
+
+Apply Core before local rules. Draft pilot only; actual project policy and approval govern actions. Never fabricate evidence or permission, silently adopt existing data, modify managed payload, disclose private data, auto-push or make unrelated changes. Use exact installed version and approved paths. Preserve stable IDs and revisions. Foreign ID associations are optional and cannot trigger dependency resolution, synchronization, invocation or writes. No approved/issued automation.
+
+- PM owns project management commitments and their evidence, not product requirement truth, design, source code or test execution.
+- Proposed role mapping CUS, PJM, TL, WT; actual authority set by Project. Combined solo roles are not independent reviewers. AI has no sign-off authority.
+- Draft/routine records may be changed only within delegated scope. Material scope, delivery, cost, accepted risk, baseline or customer commitment changes need authorized decision. Customer acceptance must come from customer/representative.
+- Keep planned and actual dates, effort, duration, cost and currency distinct. Unknowns null with gaps, no fabricated estimates; no sums across currencies. Task completion requires actual evidence and criteria; reopen with reason. Task count completion excludes cancelled, zero denominator null.
+- Use local plan membership, milestone planId, objective lists, task dependencies and resource names; no cycle or foreign workflow dependency. Actions are TSK IDs, not duplicate live statuses. Progress is an as-of snapshot.
+- Risk versus issue, verification versus validation, change decision versus application, baseline versus working revision and publication health are distinct. Preserve prior evidence and proposals.
+
+Common envelope: UTF-8 H1 matching title, first fenced JSON object, id/type/title/revision/createdAt/updatedAt, metadata domain fields, optional references. Strict JSON, no duplicate keys or nonfinite numbers; UTC RFC3339 timestamps, YYYY-MM-DD dates. Unknown null with metadata.gaps[] {field,reason}; empty arrays only for no recorded entries, not proof of completeness. Evidence {source,locator,observedAt,note}; approval {actor,role,decision,decidedAt,subjectDigest,evidence[]} binds exact subject without self-hash; actual Human evidence, no guessed digest. Baseline subject {id,revision,sha256} refers to retained bytes. Hash algorithm/scope for approval must be explicitly declared; no self-approval or invented snapshot.
+
+Upgrade: follow approved Manager plan and ARC-008 direction. Direct update may modify declared payload only; preserve records, config and generations. No transition declared for first candidate, no migration/downgrade support. Do not invoke arbitrary migration or edit other Domains. Report unsupported transitions and wait for approved procedure.

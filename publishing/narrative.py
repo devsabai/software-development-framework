@@ -12,7 +12,8 @@ import subprocess
 
 from markdown_it import MarkdownIt
 from PIL import Image
-from model import require, sha
+from model import require, sha, PublishError
+from runtime_check import diagram_runtime
 
 MD = MarkdownIt("commonmark", {"html":False,"linkify":False}).enable("table")
 RUNTIME = Path(__file__).parent / "diagram-runtime"
@@ -136,9 +137,11 @@ def make(ir,p):
     if eligible:
         browser=browser_path(); node=shutil.which("node")
         reason="Local Mermaid runtime or browser unavailable"
-        if browser and node and (RUNTIME/"node_modules/mermaid/dist/mermaid.min.js").is_file():
+        if browser and node:
             try:
-                call=subprocess.run([node,str(RUNTIME/"render.mjs")],
+                runtime=diagram_runtime(RUNTIME)
+                require((runtime/"node_modules/mermaid/dist/mermaid.min.js").is_file(),"Missing Mermaid bundle")
+                call=subprocess.run([node,str(runtime/"render.mjs")],
                     input=json.dumps({"browser":browser,"font":p["typography"]["fontFamily"],"items":eligible}),
                     capture_output=True,encoding="utf-8",timeout=90,check=True)
                 response=json.loads(call.stdout)
@@ -153,7 +156,7 @@ def make(ir,p):
                     diagrams[key].update(status="rendered",reason=None,imageHash=sha(data),width=width,height=height)
                     images[key]=data
                 reason="No image returned by renderer"
-            except (OSError,ValueError,subprocess.SubprocessError,RuntimeError) as e:
+            except (OSError,ValueError,subprocess.SubprocessError,RuntimeError,PublishError) as e:
                 reason=f"Renderer unavailable/failed: {type(e).__name__}"
         for item in eligible:
             d=diagrams[item["id"]]

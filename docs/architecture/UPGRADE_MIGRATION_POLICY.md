@@ -8,7 +8,7 @@ Related: [ARC-001](ARCHITECTURE.md), [ARC-002](MODULE_ARCHITECTURE.md), [ARC-003
 
 Define one non-destructive upgrade policy for independently versioned Core, Domain Modules, shared infrastructure (including document-publishing), independently released contracts/schemas, and applicable adapters/Manager tooling. Project selection and Human approval remain authoritative. This policy refines existing design contracts, not a new Module or a claim of production implementation. Manager itself may run from a trusted pinned checkout rather than installed payload; its update is a separate operator-controlled tool selection. No automatic latest, fleet update, Domain-to-Domain dependency, hidden cross-domain execution or rewrite of unrelated application files.
 
-MUST denotes intended implementation/acceptance requirements. Current Manager 0.1.0 supports local Core install and direct Domain Module update without Project-data migration. Publishing 0.8.0 is an independent local helper, not yet an installed component. All new upgrade mechanisms below remain unimplemented unless separately evidenced.
+MUST denotes intended implementation/acceptance requirements. At initial design, Manager 0.1.0 supported local Core install and direct Domain Module update; Publishing 0.8.0 was a standalone local helper. UP-03 adds Manager 0.2.0 payload-only install of Publishing 0.9.0; no Project-data migration or shared update. All new upgrade mechanisms below remain unimplemented unless separately evidenced.
 
 ## 2. UPG-001 — Identity, compatibility and ownership
 
@@ -45,7 +45,7 @@ Reuse MC-005 and MC-010 logical semantics: update.directFrom (supported source c
 
 Each migration descriptor/companion instructions must identify source/target contract versions, affected owned paths and transformations, prerequisites, required tools, validation, recovery mode and evidence. Exact paths resolved in plan. Instructions are declarative guidance reviewed by AI/Human; no arbitrary scripts or hooks executed from manifest. Script mode requires separately approved reviewed code and capability. Irreversible changes blocked for pilot; backup-only requires verified restoration feasibility. Data-dependent decisions unresolved at plan time block apply, not guessed by AI.
 
-Publishing is shared infrastructure, not a Domain Module: future descriptor must express equivalent identity, payload, accepted input/recipe/profile/layout/manifest contracts, update transitions and required runtime. No fake module.json, no Domain dependency. Exact shared infrastructure descriptor/lock schema and runtime packaging remain design tasks (DEC-028/032); Manager must reject unsupported kinds until implemented. The current publishing.json is not an install manifest.
+Publishing is shared infrastructure, not a Domain Module: future descriptor must express equivalent identity, payload, accepted input/recipe/profile/layout/manifest contracts, update transitions and required runtime. No fake module.json, no Domain dependency. Exact shared infrastructure descriptor/lock schema and runtime packaging remain design tasks (DEC-028/032); Manager must reject unsupported kinds until implemented. UP-03 follow-up (DEC-052): Publishing 0.9.0 supplies a narrow publishing.json install descriptor; Manager 0.2.0 accepts only this recognized shared kind, exact input/runtime contract and empty transitions. See publishing/INSTALLED.md and manager/README.md. Shared update and full recovery remain unsupported.
 
 ## 5. UPG-004 — Plan, approval and preflight
 
@@ -101,6 +101,10 @@ Distinguish failed transaction rollback (restore pre-operation state within appr
 | UPG-T17 | Missing issued/baseline support | No claim of approved/issued migration; block that scope. |
 
 Use disposable fixture Projects with real previous and target package snapshots, not just modified version strings. Include ordinary failure injection and process termination, file hash comparisons, restored tool invocation, multi-root publication with approved staging and actual browser/Office checks as required. Record per-scenario pass/fail/not-run/unverified with evidence. Existing 35 local helper/publishing tests are regression evidence only, not these acceptance results.
+
+## Implementation follow-up (DEC-054)
+
+Manager 0.4.0 extends DEC-053 with Core 0.2.1 direct update checking every installed consumer, effective Publishing style validation and recognized artifact contract checks, a unified install/update transaction, pre-marker staging journal, explicit abort/rollback/finalize and missing-marker reconciliation. Built-in migration operations are limited to two style-key aliases, two PM/RE draft artifact-field aliases, and an owned record-root move from docs/markdown to documents/markdown; old generated archive remains at original paths. New transitions require approved descriptors, trusted transforms and checks. See [extended review](../planning/EXTENDED_UPGRADE_REVIEW.md) and [Manager guide](../../manager/README.md). Combined regression and actual Core upgrade evidence does not substitute for full UPG-T01–17 acceptance. Physical power loss not proven; retain independent backups. No real Project upgrade authorized.
 
 ## 10. Delivery sequence and gate
 

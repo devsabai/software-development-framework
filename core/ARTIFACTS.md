@@ -1,4 +1,4 @@
-# Common artifact conventions — Core 0.2.0
+# Common artifact conventions — Core 0.2.1
 
 Operational baseline for pilot; see installed Module for domain rules. New records use UTF-8 Markdown: title, first fenced json block with canonical metadata, then human-readable domain body. An existing record format can be adopted by explicit mapping that preserves the logical fields; never duplicate authoritative data.
 

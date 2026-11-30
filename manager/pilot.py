@@ -1,6 +1,6 @@
-"""Local-only deterministic helper for explicitly approved pilot installs/direct updates.
+"""Local deterministic helper for approved install/update and scoped migrations.
 
-Not a production release verifier. No networking, scripts, migration, removal or Core upgrade.
+No remote trust, arbitrary scripts, uninstall, unsupported transitions or power-loss guarantee.
 """
 import argparse
 import hashlib
@@ -14,7 +14,11 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.1.0"
+VERSION = "0.4.0"
+CONTRACT_VERSION = "0.1.0"
+LEGACY_STATE = "0.1.0"
+SHARED_STATE = "0.2.0"
+PUBLISHER = "document-publishing"
 ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 STABLE = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
 SEGMENT = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*\Z")
@@ -141,18 +145,138 @@ def paths(values):
                 f"File/directory collision: {value}")
 
 
+def validate_update(u,target,shared):
+    keys(u,("directFrom","migrations"))
+    require(isinstance(u["directFrom"],list) and isinstance(u["migrations"],list),"Invalid transitions")
+    require(all(isinstance(x,str) for x in u["directFrom"]),"Invalid directFrom")
+    require(len(set(u["directFrom"]))==len(u["directFrom"]),"Duplicate directFrom")
+    for c in u["directFrom"]: compatible("0.0.0",c)
+    links=[]; sources=set(); ids=set()
+    for m in u["migrations"]:
+        require(m is not None,"Invalid migration descriptor")
+        keys(m,("id","fromVersion","mode","path","dataImpact","recovery"))
+        identifiers([m["id"]],"migration ID")
+        require(stable(m["fromVersion"])<stable(target),"Migration must advance version")
+        require(m["fromVersion"] not in sources and m["id"] not in ids and
+                not any(compatible(m["fromVersion"],c) for c in u["directFrom"]),"Ambiguous migration")
+        require(m["mode"]=="instructions" and m["dataImpact"]==("configuration" if shared else "artifacts") and
+                m["recovery"]=="backup-only","Unsupported migration mode/impact/recovery")
+        sources.add(m["fromVersion"]); ids.add(m["id"]); links.append(m["path"])
+    return links
+
+
+def trusted_helper(name):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location("aisdf_"+name,Path(__file__).with_name(name+".py"))
+    engine=importlib.util.module_from_spec(spec); spec.loader.exec_module(engine)
+    return engine
+
+
+def validate_style(source,override=None):
+    default=read_json(source/"styles/default.json")
+    engine=trusted_helper("style_contract")
+    engine.verify(globals(),default)
+    return engine.verify(globals(),default,override)
+
+
+def migration_plan(project,source,descriptor,migration_at=None):
+    # Pilot allowlist: exact Project-owned publisher override and lossless known-key renames.
+    recipe=read_json(source/descriptor["path"])
+    if recipe.get("operation")!="rename-style-keys":
+        require((source/"module.json").is_file(),"Artifact migration must be owned by a Domain Module")
+        return trusted_helper("migrations").plan(globals(),project,source,descriptor,recipe,migration_at)
+    require((source/"publishing.json").is_file() and descriptor["dataImpact"]=="configuration","Style migration owner mismatch")
+    keys(recipe,("operation","path","renames"))
+    require(recipe["operation"]=="rename-style-keys" and recipe["path"]==".framework/templates/style-override.json",
+            "Unsupported migration scope")
+    path=project/recipe["path"]; safe_chain(path)
+    before=read_json(path)
+    require(isinstance(before,dict),"Invalid style override")
+    candidate=json.loads(canonical(before))
+    allowed={("branding","company","organization"),("colors","primary","heading")}
+    require(isinstance(recipe["renames"],list) and recipe["renames"],"Empty migration")
+    for r in recipe["renames"]:
+        keys(r,("object","from","to"))
+        require((r["object"],r["from"],r["to"]) in allowed,"Unsupported style rename")
+        obj=candidate.get(r["object"])
+        require(isinstance(obj,dict) and r["from"] in obj and r["to"] not in obj,"Missing/conflicting migration key")
+        value=obj.pop(r["from"])
+        require(isinstance(value,str) and bool(value.strip()),"Invalid migration value")
+        if r["object"]=="colors": require(re.fullmatch(r"#[0-9a-fA-F]{6}",value),"Invalid color")
+        obj[r["to"]]=value
+    # Validate all keys against target default, preserving unrelated settings.
+    default=read_json(source/"styles/default.json")
+    def check(v,b):
+        require(isinstance(v,dict) and set(v)<=set(b),"Unsupported target style key")
+        for k,x in v.items():
+            if isinstance(b[k],dict): check(x,b[k])
+            else:
+                require(type(x)==type(b[k]) or (type(x) in (int,float) and type(b[k]) in (int,float)),
+                        "Style type mismatch")
+    check(candidate,default)
+    require(isinstance(candidate.get("profileId"),str) and ID.fullmatch(candidate["profileId"]) and
+            candidate["profileId"]!=default["profileId"],"Invalid override identity")
+    stable(candidate.get("profileVersion"))
+    validate_style(source,candidate)
+    return {"id":descriptor["id"],"path":recipe["path"],"beforeHash":file_hash(path),
+            "afterHash":hashlib.sha256(canonical(candidate)+b"\n").hexdigest(),"candidate":candidate}
+
+
+def migration_public(migration):
+    return {k:v for k,v in migration.items() if k not in ("candidate","candidateBytes")}
+
+
+def migration_bytes(migration):
+    return migration["candidateBytes"] if "candidateBytes" in migration else {migration["path"]:canonical(migration["candidate"])+b"\n"}
+
+
+def migration_items(migration):
+    return migration.get("fileChanges",[migration])
+
+
+def migration_paths(migration):
+    return [i["path"] for i in migration_items(migration)]
+
+
 def package(root):
     safe_chain(root)
     require(root.is_dir(), f"Package directory missing: {root}")
     core = (root / "core.json").exists()
     module = (root / "module.json").exists()
-    require(core != module, "Expected exactly one core.json or module.json")
-    filename = "core.json" if core else "module.json"
+    shared = (root / "publishing.json").exists()
+    require(sum((core, module, shared)) == 1, "Expected exactly one recognized component descriptor")
+    filename = "core.json" if core else "module.json" if module else "publishing.json"
     m = read_json(root / filename)
     if core:
-        keys(m, ("kind", "id", "version", "contractVersion", "entryPoint", "payload"))
+        keys(m, ("kind", "id", "version", "contractVersion", "entryPoint", "payload"), ("update",))
         require(m["kind"] == m["id"] == "core", "Invalid Core identity")
         links = [filename, m["entryPoint"]]
+        if "update" in m:
+            require(m["update"].get("migrations")==[],"Core data migration unsupported")
+            links.extend(validate_update(m["update"],m["version"],shared=False))
+    elif shared:
+        keys(m, ("contractVersion","kind","id","version","status","entryPoint","helper","contract",
+                 "compatibility","payload","runtime","inputs","update"))
+        require(m["kind"]=="shared-infrastructure" and m["id"]==PUBLISHER,"Unsupported shared component")
+        require(m["status"]=="local-pilot-candidate" and m["contract"]=="ARC-007 v0.5.0","Unsupported Publishing contract")
+        keys(m["compatibility"],("core",))
+        compatible("0.0.0",m["compatibility"]["core"])
+        require(m["inputs"]=={"artifactSpecifications":{"project-management":"0.4.0","requirement-engineering":"0.4.0"},
+                "mappingVersion":"0.2.0","documentLayout":"documents-root-v1","styleProfile":"two-level-v1"},
+                "Unsupported Publishing input contract")
+        runtime=m["runtime"]
+        keys(runtime,("python","requirements","optionalDiagrams","check"))
+        require(runtime["python"]==">=3.13.0 <3.14.0","Unsupported Python runtime range")
+        diagrams=runtime["optionalDiagrams"]
+        keys(diagrams,("node","lock","package","renderer"))
+        require(diagrams=={"node":">=24.0.0 <25.0.0","lock":"diagram-runtime/package-lock.json",
+                          "package":"diagram-runtime/package.json","renderer":"diagram-runtime/render.mjs"},"Unsupported diagram runtime contract")
+        require(m["entryPoint"]=="INSTALLED.md" and m["helper"]=="publish.py" and
+                runtime["requirements"]=="requirements.txt" and runtime["check"]=="runtime_check.py",
+                "Unsupported Publishing entry paths")
+        links_migration=validate_update(m["update"],m["version"],shared=True)
+        links=[filename,m["entryPoint"],m["helper"],runtime["requirements"],runtime["check"],
+               diagrams["lock"],diagrams["package"],diagrams["renderer"],"mappings/compositions.json","styles/default.json",*links_migration]
     else:
         # Narrow profile of ARC-003: unsupported optional config/AI/checks/extensions
         # and nonempty migrations/shared schema dependencies fail closed.
@@ -160,7 +284,7 @@ def package(root):
                  "classification", "capabilities", "documents", "compatibility",
                  "payload", "artifacts", "update"))
         require(isinstance(m["id"], str) and ID.fullmatch(m["id"]) and
-                m["id"] not in ("core", "manager"), "Invalid/reserved module ID")
+                m["id"] not in ("core", "manager", PUBLISHER), "Invalid/reserved module ID")
         for field in ("name", "description"):
             require(isinstance(m[field], str) and m[field].strip(), f"Invalid {field}")
         identifiers([m["classification"]], "classification")
@@ -186,15 +310,8 @@ def package(root):
             links.append(artifact["definitionPath"])
             if "schemaPath" in artifact:
                 links.append(artifact["schemaPath"])
-        u = m["update"]
-        keys(u, ("directFrom", "migrations"))
-        require(u["migrations"] == [], "Migration unsupported in local pilot")
-        require(isinstance(u["directFrom"], list), "directFrom must be list")
-        require(all(isinstance(x, str) for x in u["directFrom"]), "Invalid directFrom")
-        require(len(set(u["directFrom"])) == len(u["directFrom"]), "Duplicate directFrom")
-        for constraint in u["directFrom"]:
-            compatible("0.0.0", constraint)
-    require(m["contractVersion"] == VERSION, "Unsupported contractVersion")
+        links.extend(validate_update(m["update"],m["version"],shared=False))
+    require(m["contractVersion"] == CONTRACT_VERSION, "Unsupported contractVersion")
     stable(m["version"])
     paths(m["payload"])
     for link in links:
@@ -206,13 +323,14 @@ def package(root):
         safe_chain(f)
         require(f.is_file(), f"Missing/non-regular payload: {name}")
         hashes[name] = file_hash(f)
-    return {"kind": "core" if core else "module", "id": m["id"],
+    return {"kind": "core" if core else "shared-infrastructure" if shared else "module", "id": m["id"],
             "version": m["version"], "manifest": m, "files": hashes,
             "digest": digest(hashes), "source": str(root)}
 
 
 def payload_root(framework, component):
     return (framework / "core" if component == "core"
+            else framework / "infrastructure" / component if component == PUBLISHER
             else framework / "modules" / component)
 
 
@@ -238,6 +356,39 @@ def actual_tree(root, expected):
         require(file_hash(root / name) == checksum, f"Managed file drift: {root / name}")
 
 
+def pending_transactions(project):
+    """Recognize an interrupted transaction even if a filesystem loses its marker."""
+    root=project/".framework/transactions"; safe_chain(root)
+    if not root.exists(): return []
+    require(root.is_dir(),"Transactions root is not a directory")
+    pending=[]
+    for tx in sorted(root.iterdir()):
+        safe_chain(tx)
+        require(tx.is_dir() and re.fullmatch(r"[0-9a-f]{32}",tx.name),"Unrecognized transaction directory")
+        journal=tx/"journal.json"; safe_chain(journal)
+        if not journal.exists():
+            # Before publishing the marker, only the writer lock and private
+            # temporary file(s) can exist. No live writes are possible yet.
+            for item in tx.iterdir():
+                safe_chain(item)
+                require(item.is_file() and (item.name=="writer.lock" or re.fullmatch(r"\.txn-[0-9a-f]{32}\.tmp",item.name)),
+                        "Missing journal with staging evidence; manual recovery required")
+            continue
+        j=read_json(journal)
+        p=j["plan"]
+        require(j["journalDigest"]==digest({k:v for k,v in j.items() if k!="journalDigest"}) and
+                p["planDigest"]==digest({k:v for k,v in p.items() if k!="planDigest"}) and
+                j["operation"]==tx.name and p["project"]==str(project),"Transaction journal integrity failure")
+        phase=j["phase"]
+        if phase in ("committed","rolled-back","aborted"): continue
+        if phase=="staging":
+            require(not (tx/"old-live").exists() and not (tx/"rejected-new").exists(),"Unexpected live changes in staging")
+            continue
+        require(phase in ("prepared","displacing","installing","migrating","committing","verified","rolling-back"),"Unknown journal phase")
+        pending.append(tx)
+    return pending
+
+
 def state(project, allow_marker=False):
     safe_chain(project)
     require(project.is_dir(), "Target project must be existing directory")
@@ -246,29 +397,32 @@ def state(project, allow_marker=False):
     if not fw.exists():
         return {}, None
     require(fw.is_dir(), ".framework is not directory")
-    for name in ("core", "modules", "history", MANIFEST, LOCK, MARKER):
+    for name in ("core", "modules", "infrastructure", "history", MANIFEST, LOCK, MARKER):
         safe_chain(fw / name)
     if not allow_marker:
-        require(not (fw / MARKER).exists(), "Unfinished operation; inspect manually")
+        require(not (fw / MARKER).exists(), "Unfinished operation; use recover-plan")
+        require(not pending_transactions(project),"Unfinished journal without marker; use recover-plan")
     mf, lf = fw / MANIFEST, fw / LOCK
     if not mf.exists() and not lf.exists():
-        require(set(x.name for x in fw.iterdir()) <= ({MARKER} if allow_marker else set()),
+        safe_chain(fw/"transactions")
+        require(set(x.name for x in fw.iterdir()) <= ({"transactions",MARKER} if allow_marker else {"transactions"}),
                 "Unrecognized .framework contents; refuse adoption")
         return {}, None
     require(mf.is_file() and lf.is_file(), "Manifest/lock pair incomplete")
     desired, locked = read_json(mf), read_json(lf)
     keys(desired, ("formatVersion", "components"))
     keys(locked, ("formatVersion", "components"))
-    require(desired["formatVersion"] == locked["formatVersion"] == VERSION,
+    require(desired["formatVersion"] == locked["formatVersion"] and locked["formatVersion"] in (LEGACY_STATE,SHARED_STATE),
             "Unsupported project state")
     comps = locked["components"]
     require(isinstance(comps, dict) and "core" in comps, "Missing installed Core")
     require(isinstance(desired["components"], dict), "Invalid desired components")
+    require((locked["formatVersion"]==SHARED_STATE)==(PUBLISHER in comps),"State format/kind mismatch")
     pins = {}
     for cid, entry in comps.items():
         require(cid == "core" or (ID.fullmatch(cid) and cid != "manager"), "Invalid locked ID")
         keys(entry, ("kind", "version", "source", "digest", "files"))
-        require(entry["kind"] == ("core" if cid == "core" else "module"), "Locked kind mismatch")
+        require(entry["kind"] == ("core" if cid == "core" else "shared-infrastructure" if cid == PUBLISHER else "module"), "Locked kind mismatch")
         stable(entry["version"])
         require(isinstance(entry["files"], dict), "Invalid locked hashes")
         paths(list(entry["files"]))
@@ -278,7 +432,7 @@ def state(project, allow_marker=False):
         root = payload_root(fw, cid)
         actual_tree(root, entry["files"])
         installed = package(root)
-        require(installed["id"] == cid and installed["version"] == entry["version"]
+        require(installed["id"] == cid and installed["kind"] == entry["kind"] and installed["version"] == entry["version"]
                 and installed["files"] == entry["files"], "Installed manifest mismatch")
         if cid != "core":
             require(compatible(comps["core"]["version"], installed["manifest"]["compatibility"]["core"]),
@@ -287,12 +441,14 @@ def state(project, allow_marker=False):
     require(desired["components"] == pins, "Desired state differs from verified lock")
     if (fw / "modules").exists():
         require((fw / "modules").is_dir(), "modules is not directory")
-        require({p.name for p in (fw / "modules").iterdir()} == set(comps) - {"core"},
+        require({p.name for p in (fw / "modules").iterdir()} == set(comps) - {"core",PUBLISHER},
                 "Unknown managed module directory")
+    if (fw / "infrastructure").exists():
+        require((fw / "infrastructure").is_dir() and {p.name for p in (fw / "infrastructure").iterdir()} == ({PUBLISHER} if PUBLISHER in comps else set()),"Unknown infrastructure directory")
     return comps, digest({"manifest": file_hash(mf), "lock": file_hash(lf)})
 
 
-def make_plan(project, source, allow_marker=False):
+def make_plan(project, source, allow_marker=False, migration_at=None):
     require(not (source == project or project in source.parents and
                  (project / ".framework") in (source, *source.parents)),
             "Source cannot be the target or its managed installation")
@@ -300,7 +456,8 @@ def make_plan(project, source, allow_marker=False):
     pkg = package(source)
     cid = pkg["id"]
     old = comps.get(cid)
-    if pkg["kind"] == "module":
+    migration=None; preflight={}
+    if pkg["kind"] != "core":
         require("core" in comps, "Install Core explicitly first")
         require(compatible(comps["core"]["version"], pkg["manifest"]["compatibility"]["core"]),
                 "Installed Core incompatible")
@@ -313,12 +470,39 @@ def make_plan(project, source, allow_marker=False):
         require(old["digest"] == pkg["digest"], "Same version has different payload")
         action = "no-op"
     else:
-        require(cid != "core", "Core upgrade unsupported")
+        if cid=="core":
+            require("update" in pkg["manifest"],"Core update path missing")
+            for other in sorted(set(comps)-{"core"}):
+                consumer=package(payload_root(project/".framework",other))
+                require(compatible(pkg["version"],consumer["manifest"]["compatibility"]["core"]),"Target Core incompatible with "+other)
         require(stable(old["version"]) < stable(pkg["version"]), "Downgrade unsupported")
-        matches = [r for r in pkg["manifest"]["update"]["directFrom"]
-                   if compatible(old["version"], r)]
-        require(len(matches) == 1, "Missing/ambiguous direct update path")
-        action = "update"
+        u=pkg["manifest"]["update"]
+        matches=[r for r in u["directFrom"] if compatible(old["version"],r)]
+        migrations=[m for m in u["migrations"] if m["fromVersion"]==old["version"]]
+        require(len(matches)+len(migrations)==1,"Missing/ambiguous update path")
+        if cid==PUBLISHER:
+            prior=package(target)
+            for k in ("inputs","runtime","contract"):
+                require(prior["manifest"][k]==pkg["manifest"][k],"Unsupported Publishing compatibility change: "+k)
+            for name in ("requirements.txt","diagram-runtime/package-lock.json","diagram-runtime/package.json"):
+                require(prior["files"][name]==pkg["files"][name],"Runtime dependency change requires reviewed transition")
+        if migrations: migration=migration_plan(project,source,migrations[0],migration_at)
+        if cid==PUBLISHER:
+            override_path=project/".framework/templates/style-override.json"
+            oh=hash_or_absent(override_path)
+            override=migration["candidate"] if migration else read_json(override_path) if oh is not None else None
+            validate_style(source,override)
+            preflight={"style":"pass","overrideHash":oh,"runtimeContract":"unchanged"}
+        elif cid in ("project-management","requirement-engineering") and PUBLISHER in comps:
+            installed=package(payload_root(project/".framework",PUBLISHER))
+            expected=installed["manifest"]["inputs"]["artifactSpecifications"][cid]
+            spec_path=source/"ARTIFACT_SPECIFICATION.md"
+            require("ARTIFACT_SPECIFICATION.md" in pkg["files"],"Unknown artifact contract for installed Publisher")
+            # Only known versioned design snapshots are accepted by this narrow reader.
+            require(re.search(r"(?m)^"+("PM" if cid=="project-management" else "RE")+r"-ART-001 \| v"+re.escape(expected)+r" \|",spec_path.read_text(encoding="utf-8")),
+                    "Installed Publishing consumer cannot accept target artifact specification")
+            preflight={"publishingArtifactContract":expected,"status":"declared-compatible"}
+        action="update"
     oldfiles = old["files"] if old else {}
     changes = {p: ("create" if p not in oldfiles else "remove" if p not in pkg["files"]
                    else "replace") for p in sorted(set(oldfiles) | set(pkg["files"]))
@@ -333,6 +517,28 @@ def make_plan(project, source, allow_marker=False):
             [MANIFEST, LOCK, "history/<operation-id>.json"],
             "limitations": "Local trusted source only; review source/content/criteria; "
                            "no scripts, project-data migration or crash recovery"}
+    if preflight: plan["preflight"]=preflight
+    if action!="no-op":
+        created=set()
+        targets=[target.parent]
+        if migration:
+            targets.extend((project/i["path"]).parent for i in migration_items(migration_public(migration)) if i["beforeHash"] is None)
+        for parent in targets:
+            for path in (parent,*parent.parents):
+                if path==project or path==project/".framework": break
+                safe_chain(path)
+                if not path.exists(): created.add(path.relative_to(project).as_posix())
+        plan["createDirectories"]=sorted(created,key=lambda x:(x.count("/"),x))
+    if action!="no-op":
+        plan["recovery"]="verified backup and journal; rollback only before commit"
+        plan["metadataWrites"]=[MANIFEST,LOCK,"transactions/<operation-id>/journal.json"]
+        if migration: plan["metadataWrites"].extend(migration_paths(migration_public(migration)))
+        plan["limitations"]="Local trusted source; payload/config structural checks; runtime and domain criteria not-run; no arbitrary migration"
+        plan["migration"]=migration_public(migration) if migration else None
+        if migration_at is not None: plan["migrationAt"]=migration_at
+    if cid==PUBLISHER:
+        plan["runtime"]={"status":"not-run","requirements":pkg["manifest"]["runtime"],"note":"Payload install only; no runtime installation or execution"}
+        plan["stateFormatAfter"]=SHARED_STATE
     plan["planDigest"] = digest(plan)
     return plan, comps, pkg
 
@@ -341,127 +547,370 @@ def write_json(path, value):
     path.write_bytes(canonical(value) + b"\n")
 
 
-def apply(project, source, approved):
-    plan, comps, pkg = make_plan(project, source)
-    require(plan["planDigest"] == approved, "Plan changed or approval digest incorrect")
-    if plan["action"] == "no-op":
-        return {"result": "no-op", "plan": plan}
-    fw = project / ".framework"
-    created_fw = not fw.exists()
-    fw.mkdir(exist_ok=True)
-    marker = fw / MARKER
-    try:
-        with marker.open("x", encoding="utf-8") as f:
-            f.write(approved)
-    except Exception:
-        # Existing marker belongs to another operation; never remove it.
-        raise
-    stage = None
-    target = payload_root(fw, pkg["id"])
-    backup = None
-    installed_new = False
-    saved = {}
-    metadata_started = False
-    created_dirs = []
-    journal = None
-    keep_evidence = False
-    try:
-        # Recheck with marker acquired; no staged/managed writes yet.
-        current, comps, pkg = make_plan(project, source, allow_marker=True)
-        require(current["planDigest"] == approved, "State changed before apply")
-        for n in (MANIFEST, LOCK):
-            p = fw / n
-            saved[n] = p.read_bytes() if p.exists() else None
-        stage = Path(tempfile.mkdtemp(prefix=".pilot-stage-", dir=fw))
-        new = stage / "new"
-        new.mkdir()
-        for name in pkg["files"]:
-            src = source / name
-            safe_chain(src)
-            dst = new / name
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dst)
-        actual_tree(new, pkg["files"])
-        if not target.parent.exists():
-            target.parent.mkdir()
-            created_dirs.append(target.parent)
-        safe_chain(target)
-        if target.exists():
-            backup = stage / "old"
-            os.replace(target, backup)
-        os.replace(new, target)
-        installed_new = True
-        comps[pkg["id"]] = {k: pkg[k] for k in ("kind", "version", "source", "digest", "files")}
-        desired = {"formatVersion": VERSION, "components": {k: v["version"] for k, v in comps.items()}}
-        locked = {"formatVersion": VERSION, "components": comps}
-        write_json(stage / MANIFEST, desired)
-        write_json(stage / LOCK, locked)
-        metadata_started = True
-        os.replace(stage / MANIFEST, fw / MANIFEST)
-        os.replace(stage / LOCK, fw / LOCK)
-        state(project, allow_marker=True)
-        history = fw / "history"
-        safe_chain(history)
-        if not history.exists():
-            history.mkdir()
-            created_dirs.append(history)
-        require(history.is_dir(), "Invalid history directory")
-        journal = history / (uuid.uuid4().hex + ".json")
-        with journal.open("x", encoding="utf-8") as f:
-            json.dump({"result": "payload-and-state-verified",
-                       "plan": plan, "domainCriteria": "not-run"}, f, indent=2)
-        result = {"result": "payload-and-state-verified", "plan": plan,
-                  "journal": str(journal), "domainCriteria": "not-run"}
-    except Exception as exc:
+# UP-04/05: one recoverable transaction for install and update. Legacy markers are not journals.
+def sync_directory(path):
+    # POSIX directory flush; Windows has no equivalent portable Python API.
+    if os.name!="nt":
+        fd=os.open(path,os.O_RDONLY)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+
+
+def durable(path,data,temp_root=None):
+    safe_chain(path)
+    tmp=(temp_root or path.parent)/(".txn-"+uuid.uuid4().hex+".tmp")
+    safe_chain(tmp)
+    with tmp.open("xb") as f:
+        f.write(data); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp,path)
+    sync_directory(path.parent)
+    if temp_root is not None and temp_root!=path.parent: sync_directory(temp_root)
+    require(path.read_bytes()==data,"Transaction write readback mismatch")
+
+
+def tx_json(path,value):
+    durable(path,canonical(value)+b"\n")
+
+
+def checkpoint(tx,j,phase):
+    from datetime import datetime, timezone
+    j["phase"]=phase
+    j["updatedAt"]=datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
+    body={k:v for k,v in j.items() if k!="journalDigest"}
+    j["journalDigest"]=digest(body)
+    tx_json(tx/"journal.json",j)
+
+
+def hash_or_absent(path):
+    safe_chain(path)
+    if not path.exists(): return None
+    require(path.is_file(),"Expected regular transaction file")
+    return file_hash(path)
+
+
+def tree_state(path,before,after):
+    safe_chain(path)
+    if not path.exists(): return "absent"
+    for label,files in (("before",before),("after",after)):
         try:
-            if journal is not None and journal.exists():
-                journal.unlink()
-            if installed_new:
-                # Move only transaction-owned candidate into the private staging area.
-                os.replace(target, stage / "failed-new")
-            if backup is not None and backup.exists():
-                os.replace(backup, target)
-            if metadata_started:
-                for n, data in saved.items():
-                    p = fw / n
-                    if data is None:
-                        if p.exists():
-                            p.unlink()
-                    else:
-                        temp = stage / ("restore-" + n)
-                        temp.write_bytes(data)
-                        os.replace(temp, p)
-            for d in reversed(created_dirs):
-                if d.exists():
-                    d.rmdir()
-        except Exception as recovery:
-            keep_evidence = True
-            raise PilotError(f"Recovery required; preserve {marker} and {stage}: "
-                             f"{exc}; rollback error: {recovery}") from recovery
-        raise PilotError(f"Apply failed; attempted rollback of transaction-owned changes: {exc}") from exc
-    finally:
-        if not keep_evidence:
+            actual_tree(path,files)
+            return label
+        except PilotError:
+            pass
+    raise PilotError("Transaction payload conflict; preserve manual edits: "+str(path))
+
+
+def transaction_lock(tx):
+    # OS releases this lock when process terminates; marker still blocks ordinary operations.
+    from contextlib import contextmanager
+    @contextmanager
+    def locked():
+        path=tx/"writer.lock"; safe_chain(path)
+        with path.open("r+b") as f:
             try:
-                if stage is not None:
-                    shutil.rmtree(stage)
-                marker.unlink()
-                if created_fw and not any(fw.iterdir()):
-                    fw.rmdir()
-            except Exception as cleanup:
-                raise PilotError(f"Cleanup incomplete; inspect {fw}: {cleanup}") from cleanup
+                if os.name=="nt":
+                    import msvcrt
+                    msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+                else:
+                    import fcntl
+                    fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except OSError as exc:
+                raise PilotError("Transaction still active or lock unavailable") from exc
+            try: yield
+            finally:
+                if os.name=="nt":
+                    f.seek(0); msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
+                else: fcntl.flock(f,fcntl.LOCK_UN)
+    return locked()
+
+
+def read_transaction(project):
+    fw=project/".framework"; marker=fw/MARKER
+    if marker.exists():
+        m=read_json(marker)
+    else:
+        pending=pending_transactions(project)
+        require(len(pending)==1,"No unique interrupted transaction")
+        m=read_json(pending[0]/"marker.json")
+        require(m["operation"]==pending[0].name,"Recovered marker identity mismatch")
+    keys(m,("operation","planDigest"))
+    require(isinstance(m["operation"],str) and re.fullmatch("[0-9a-f]{32}",m["operation"]),"Invalid transaction marker")
+    tx=fw/"transactions"/m["operation"]; safe_chain(tx)
+    j=read_json(tx/"journal.json")
+    require(j["journalDigest"]==digest({k:v for k,v in j.items() if k!="journalDigest"}),"Journal digest mismatch")
+    p=j["plan"]
+    require(p["planDigest"]==m["planDigest"]==digest({k:v for k,v in p.items() if k!="planDigest"}) and
+            p["project"]==str(project) and p["action"] in ("install","update"),"Transaction plan mismatch")
+    require(j["operation"]==m["operation"],"Transaction identity mismatch")
+    if (tx/"marker.json").exists(): require(read_json(tx/"marker.json")==m,"Marker copy differs")
+    require(j["phase"] in ("staging","prepared","displacing","installing","migrating","committing","verified","committed","rolling-back","rolled-back","aborted"),"Unknown transaction phase")
+    return tx,j
+
+
+def verify_migration_scope(project,mig,phase):
+    if not mig or "scopeRoots" not in mig: return
+    before=mig["scopeBefore"]; after=mig["scopeAfter"]
+    current={}
+    for root in mig["scopeRoots"]:
+        base=project/root; safe_chain(base)
+        if not base.exists(): continue
+        require(base.is_dir(),"Migration scope not directory")
+        for parent,dirs,files in os.walk(base,followlinks=False):
+            for name in dirs+files: safe_chain(Path(parent)/name)
+            for name in files:
+                path=Path(parent)/name
+                current[path.relative_to(project).as_posix()]=hash_or_absent(path)
+    if phase=="before": require(current==before,"Migration scope changed")
+    elif phase=="after": require(current==after,"Migration scope verification failed")
+    else:
+        require(set(current)<=set(before)|set(after),"Unexpected record in migration scope")
+        for name in set(before)|set(after):
+            require(current.get(name) in (before.get(name),after.get(name)),"Migration scope conflict: "+name)
+
+
+def recovery_snapshot(project,tx,j):
+    fw=project/".framework"; p=j["plan"]
+    target=payload_root(fw,p["component"])
+    require(target.relative_to(project).as_posix()==p["destination"],"Recovery destination mismatch")
+    old=j["oldFiles"]; new=p["payloadFiles"]
+    verify_migration_scope(project,p.get("migration"),"partial")
+    if old: actual_tree(tx/"backup-payload",old)
+    if "overrideHash" in p.get("preflight",{}) and not p.get("migration"):
+        require(hash_or_absent(project/".framework/templates/style-override.json")==p["preflight"]["overrideHash"],"Override changed during transaction")
+    observed=tree_state(target,old,new)
+    moved=tree_state(tx/"old-live",old,new)
+    require(moved in ("absent","before"),"Displaced payload mismatch")
+    if old and observed!="before": require(moved=="before","Original displaced payload unavailable")
+    if not old: require(moved=="absent" and observed in ("absent","after"),"Install precondition mismatch")
+    if observed=="before": require(moved=="absent","Unexpected duplicate live original")
+    rejected=tree_state(tx/"rejected-new",old,new)
+    require(rejected in ("absent","after"),"Rejected candidate mismatch")
+    require(not (observed=="after" and rejected=="after"),"Duplicate candidate payload")
+    allowed={MANIFEST,LOCK}
+    if p.get("migration"): allowed.update(migration_paths(p["migration"]))
+    require(set(j["files"])==allowed,"Unexpected journal file scope")
+    require({e["slot"] for e in j["files"].values()}=={str(i)+".json" for i in range(len(allowed))},"Invalid journal backup slots")
+    actual={}
+    for name,entry in j["files"].items():
+        path=fw/name if name in (MANIFEST,LOCK) else project/name
+        for prefix,hashkey in (("before","before"),("after","after")):
+            saved=tx/prefix/entry["slot"]
+            require(hash_or_absent(saved)==entry[hashkey],"Backup/candidate file mismatch")
+        value=hash_or_absent(path)
+        require(value in (entry["before"],entry["after"]),"Recovery conflict; preserve manual edit: "+str(path))
+        actual[name]=value
+    return {"payload":observed,"displaced":moved,"rejected":rejected,"files":actual}
+
+
+def early_snapshot(project,tx,j):
+    p=j["plan"]
+    comps,stamp=state(project,allow_marker=True)
+    require(stamp==p["beforeStateDigest"],"Pre-stage state changed")
+    if "overrideHash" in p.get("preflight",{}):
+        require(hash_or_absent(project/".framework/templates/style-override.json")==p["preflight"]["overrideHash"],"Override changed before staging")
+    old=comps.get(p["component"],{}).get("files",{})
+    require(old==j["oldFiles"],"Pre-stage payload changed")
+    verify_migration_scope(project,p.get("migration"),"before")
+    if p.get("migration"):
+        for item in migration_items(p["migration"]):
+            require(hash_or_absent(project/item["path"])==item["beforeHash"],"Pre-stage migration input changed")
+    return {"stateDigest":stamp,"phase":"no-live-writes"}
+
+
+def recovery_plan(project):
+    tx,j=read_transaction(project)
+    snapshot=early_snapshot(project,tx,j) if j["phase"] in ("staging","aborted") else recovery_snapshot(project,tx,j)
+    action="finalize-commit" if j["phase"]=="committed" else "abort-staging" if j["phase"] in ("staging","aborted") else "rollback"
+    result={"operation":j["operation"],"project":str(project),"action":action,
+            "journalDigest":j["journalDigest"],"observed":snapshot,"markerPresent":(project/".framework"/MARKER).exists(),
+            "component":j["plan"]["component"],"fromVersion":j["plan"]["fromVersion"],
+            "toVersion":j["plan"]["toVersion"]}
+    result["recoveryDigest"]=digest(result)
     return result
+
+
+def restore_transaction(project,tx,j):
+    fw=project/".framework"; p=j["plan"]; target=payload_root(fw,p["component"])
+    if j["phase"] in ("staging","aborted"):
+        early_snapshot(project,tx,j)
+        checkpoint(tx,j,"aborted")
+        (fw/MARKER).unlink(); sync_directory(fw)
+        return {"result":"staging-aborted-verified","operation":j["operation"],"journal":str(tx/"journal.json")}
+    observed=recovery_snapshot(project,tx,j)
+    if j["phase"]=="committed":
+        require(observed["payload"]=="after" and
+                all(observed["files"][n]==e["after"] for n,e in j["files"].items()),"Committed state conflict")
+        verify_migration_scope(project,p.get("migration"),"after")
+        state(project,allow_marker=True)
+        (fw/MARKER).unlink(); sync_directory(fw)
+        return {"result":"commit-verified","operation":j["operation"],"journal":str(tx/"journal.json")}
+    checkpoint(tx,j,"rolling-back")
+    if observed["payload"]=="after":
+        os.replace(target,tx/"rejected-new")
+    if j["oldFiles"] and not target.exists():
+        os.replace(tx/"old-live",target)
+    for name,entry in j["files"].items():
+        path=fw/name if name in (MANIFEST,LOCK) else project/name
+        if hash_or_absent(path)!=entry["before"]:
+            if entry["before"] is None: path.unlink(); sync_directory(path.parent)
+            else:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                durable(path,(tx/"before"/entry["slot"]).read_bytes(),tx)
+    if j["oldFiles"]: actual_tree(target,j["oldFiles"])
+    else: require(not target.exists(),"Install rollback target remains")
+    for name in reversed(p.get("createDirectories",[])):
+        path=project/name; safe_chain(path)
+        if path.exists():
+            require(path.is_dir() and not any(path.iterdir()),"Created directory has unexpected content; preserve it")
+            path.rmdir(); sync_directory(path.parent)
+    for name,entry in j["files"].items():
+        path=fw/name if name in (MANIFEST,LOCK) else project/name
+        require(hash_or_absent(path)==entry["before"],"Rollback readback mismatch")
+    verify_migration_scope(project,p.get("migration"),"before")
+    _,stamp=state(project,allow_marker=True)
+    require(stamp==p["beforeStateDigest"],"Rollback state differs")
+    checkpoint(tx,j,"rolled-back")
+    (fw/MARKER).unlink(); sync_directory(fw)
+    return {"result":"rolled-back-verified","operation":j["operation"],"journal":str(tx/"journal.json")}
+
+
+def recover(project,approved):
+    tx,j=read_transaction(project)
+    with transaction_lock(tx):
+        current=recovery_plan(project)
+        require(current["recoveryDigest"]==approved,"Recovery plan changed or approval incorrect")
+        tx,j=read_transaction(project)
+        marker=project/".framework"/MARKER
+        if not marker.exists():
+            os.link(tx/"marker.json",marker); sync_directory(marker.parent)
+        return restore_transaction(project,tx,j)
+
+
+def apply_update(project,source,approved,migration_at=None):
+    p,comps,pkg=make_plan(project,source,migration_at=migration_at)
+    require(p["action"] in ("install","update") and p["planDigest"]==approved,"Plan changed or approval digest incorrect")
+    fw=project/".framework"; marker=fw/MARKER
+    operation=uuid.uuid4().hex
+    tx=fw/"transactions"/operation; safe_chain(tx)
+    target=payload_root(fw,pkg["id"])
+    old=comps.get(pkg["id"],{}).get("files",{})
+    # Approximate payload + backup capacity only, not a reservation.
+    size=sum((target/n).stat().st_size for n in old)+sum((source/n).stat().st_size for n in pkg["files"])
+    if p["migration"]:
+        size+=sum((project/i["path"]).stat().st_size for i in migration_items(p["migration"]) if i["beforeHash"] is not None) * 2
+    require(shutil.disk_usage(project).free>size*3+1048576,"Insufficient staging/backup space")
+    prepared=False; acquired=False
+    try:
+        tx.mkdir(parents=True)
+        durable(tx/"writer.lock",b"1")
+        with transaction_lock(tx):
+            j={"operation":operation,"plan":p,"oldFiles":old,"files":{}}
+            checkpoint(tx,j,"staging")
+            durable(tx/"marker.json",canonical({"operation":operation,"planDigest":approved})+b"\n")
+            # Publish a complete marker exclusively (hard link, same filesystem).
+            os.link(tx/"marker.json",marker); acquired=True
+            sync_directory(fw)
+            current,comps,pkg=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            require(current["planDigest"]==approved,"State changed before staging")
+            for folder,src,files in (("backup-payload",target,old),("new",source,pkg["files"])):
+                for name in files:
+                    dst=tx/folder/name; dst.parent.mkdir(parents=True,exist_ok=True)
+                    durable(dst,(src/name).read_bytes())
+                if files: actual_tree(tx/folder,files)
+            comps[pkg["id"]]={k:pkg[k] for k in ("kind","version","source","digest","files")}
+            fmt=SHARED_STATE if PUBLISHER in comps else LEGACY_STATE
+            changes={MANIFEST:canonical({"formatVersion":fmt,"components":{k:v["version"] for k,v in comps.items()}})+b"\n",
+                     LOCK:canonical({"formatVersion":fmt,"components":comps})+b"\n"}
+            if p["migration"]:
+                desc=next(m for m in pkg["manifest"]["update"]["migrations"] if m["id"]==p["migration"]["id"])
+                mig=migration_plan(project,source,desc,migration_at)
+                require(migration_public(mig)==p["migration"],"Migration changed")
+                changes.update(migration_bytes(mig))
+            files={}
+            for i,(name,data) in enumerate(changes.items()):
+                path=fw/name if name in (MANIFEST,LOCK) else project/name
+                slot=str(i)+".json"; prior=path.read_bytes() if hash_or_absent(path) is not None else None
+                for folder,value in (("before",prior),("after",data)):
+                    (tx/folder).mkdir(exist_ok=True)
+                    if value is not None: durable(tx/folder/slot,value)
+                files[name]={"slot":slot,"before":hashlib.sha256(prior).hexdigest() if prior is not None else None,"after":hashlib.sha256(data).hexdigest() if data is not None else None}
+            if p["migration"]:
+                for item in migration_items(p["migration"]):
+                    require(files[item["path"]]["before"]==item["beforeHash"] and files[item["path"]]["after"]==item["afterHash"],"Migration input/candidate drift")
+            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            require(current["planDigest"]==approved,"State changed during staging")
+            j={"operation":operation,"plan":p,"oldFiles":old,"files":files}
+            checkpoint(tx,j,"prepared"); prepared=True
+            try:
+                checkpoint(tx,j,"displacing")
+                if old: os.replace(target,tx/"old-live"); sync_directory(target.parent); sync_directory(tx)
+                checkpoint(tx,j,"installing")
+                target.parent.mkdir(parents=True,exist_ok=True)
+                os.replace(tx/"new",target); sync_directory(target.parent); sync_directory(tx)
+                checkpoint(tx,j,"migrating")
+                if p["migration"]:
+                    for item in migration_items(p["migration"]):
+                        name=item["path"]; entry=files[name]; path=project/name
+                        require(hash_or_absent(path)==entry["before"],"Migration input drift")
+                        if changes[name] is None: path.unlink(); sync_directory(path.parent)
+                        else:
+                            path.parent.mkdir(parents=True,exist_ok=True)
+                            durable(path,changes[name],tx)
+                verify_migration_scope(project,p.get("migration"),"after")
+                checkpoint(tx,j,"committing")
+                for name in (MANIFEST,LOCK):
+                    require(hash_or_absent(fw/name)==files[name]["before"],"State drift during commit")
+                    durable(fw/name,changes[name],tx)
+                state(project,allow_marker=True)
+                if "overrideHash" in p.get("preflight",{}) and not p["migration"]:
+                    require(hash_or_absent(project/".framework/templates/style-override.json")==p["preflight"]["overrideHash"],"Override changed during update")
+                observed=recovery_snapshot(project,tx,j)
+                require(observed["payload"]=="after" and all(observed["files"][n]==e["after"] for n,e in files.items()),"Target verification failed")
+                checkpoint(tx,j,"verified")
+                checkpoint(tx,j,"committed")
+                marker.unlink(); sync_directory(fw)
+                return {"result":"payload-and-state-verified","plan":p,"journal":str(tx/"journal.json"),"domainCriteria":"not-run"}
+            except Exception as exc:
+                try:
+                    # If commit was durably recorded, finalize instead of undoing it.
+                    actual=read_json(tx/"journal.json")
+                    result=restore_transaction(project,tx,actual)
+                except Exception as recovery:
+                    raise PilotError(f"Recovery required; preserve {marker} and {tx}: {exc}; {recovery}") from recovery
+                if result["result"]=="commit-verified": return {"result":"payload-and-state-verified","plan":p,"journal":result["journal"],"domainCriteria":"not-run"}
+                raise PilotError("Apply failed; verified rollback: "+str(exc)) from exc
+    except Exception:
+        # No active payload/data writes are permitted before the prepared checkpoint.
+        if not prepared and acquired and marker.exists():
+            actual=read_json(tx/"journal.json")
+            if actual["phase"]=="staging":
+                early_snapshot(project,tx,actual)
+                checkpoint(tx,actual,"aborted"); marker.unlink(); sync_directory(fw)
+        raise
+
+
+def apply(project,source,approved,migration_at=None):
+    p,_,_=make_plan(project,source,migration_at=migration_at)
+    require(p["planDigest"]==approved,"Plan changed or approval digest incorrect")
+    return {"result":"no-op","plan":p} if p["action"]=="no-op" else apply_update(project,source,approved,migration_at)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("plan", "apply", "status"))
+    parser.add_argument("operation", choices=("plan", "apply", "status", "recover-plan", "recover"))
     parser.add_argument("--project", required=True)
     parser.add_argument("--package")
     parser.add_argument("--approve")
+    parser.add_argument("--migration-at",help="Explicit UTC effective timestamp for artifact revision migration; same value for plan/apply")
     args = parser.parse_args()
     try:
         project = absolute(args.project)
-        if args.operation == "status":
+        if args.operation=="recover-plan":
+            result=recovery_plan(project)
+        elif args.operation=="recover":
+            require(args.approve,"Recovery approval digest required")
+            result=recover(project,args.approve)
+        elif args.operation == "status":
             comps, stamp = state(project)
             result = {"result": "verified-managed-state" if comps else "not-installed",
                       "components": {k: v["version"] for k, v in comps.items()},
@@ -470,10 +919,10 @@ def main():
             require(args.package, "--package is required")
             source = absolute(args.package)
             if args.operation == "plan":
-                result = make_plan(project, source)[0]
+                result = make_plan(project, source,migration_at=args.migration_at)[0]
             else:
                 require(args.approve, "--approve digest is required")
-                result = apply(project, source, args.approve)
+                result = apply(project, source, args.approve,args.migration_at)
         print(json.dumps(result, indent=2, ensure_ascii=True))
         return 0
     except (PilotError, OSError, ValueError, TypeError, KeyError) as exc:

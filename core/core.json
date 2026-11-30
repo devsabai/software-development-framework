@@ -1,12 +1,18 @@
 {
   "kind": "core",
   "id": "core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "contractVersion": "0.1.0",
   "entryPoint": "README.md",
   "payload": [
     "core.json",
     "README.md",
     "ARTIFACTS.md"
-  ]
+  ],
+  "update": {
+    "directFrom": [
+      "0.2.0"
+    ],
+    "migrations": []
+  }
 }

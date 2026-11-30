@@ -3,7 +3,7 @@
 ARC-006 | v0.3.0 | Draft — Pending Review; default paths approved (DEC-046/049)
 Cross-cutting capability for independently usable PM/RE, not another Domain Module or a dependency between them. Approved user intent: Markdown/Mermaid for AI/developers, HTML for other stakeholders (pure HTML/CSS/JavaScript graphs where needed), XLSX/DOCX for delivery, consistent data on changes and project-customizable styles. Details below are proposed design, not implemented.
 
-Upgrade and preservation requirements for this independent shared infrastructure are described in [ARC-008 Upgrade & Migration Policy](UPGRADE_MIGRATION_POLICY.md) (DEC-050). The current Publisher is not yet a Manager-installable component; migration and recovery implementation remain pending.
+Upgrade and preservation requirements for this independent shared infrastructure are described in [ARC-008 Upgrade & Migration Policy](UPGRADE_MIGRATION_POLICY.md) (DEC-050). UP-03 (DEC-052) supplies Publishing 0.9.0 as a separately selected shared infrastructure payload installable via Manager 0.2.0; runtime preparation remains explicit and migration/recovery implementation pending.
 
 ## 1. Ownership and flow
 

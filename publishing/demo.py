@@ -6,7 +6,7 @@ from model import safe, read, require
 from publish import publish, status, update_portal, location
 
 ROOT=Path(__file__).resolve().parents[1]
-SETTINGS=ROOT/"docs/architecture/examples/publishing"
+SETTINGS=ROOT/"publishing/mappings"
 DEMO=ROOT/".publishing-demo"/"documents"
 OUTPUT=DEMO
 FIXTURES={

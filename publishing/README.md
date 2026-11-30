@@ -1,6 +1,6 @@
-# Document Publishing — 0.8.0 local pilot candidate
+# Document Publishing — 0.10.0 local pilot candidate
 
-Independent shared infrastructure, not a Domain Module. Implements a deliberately narrow draft-only slice of approved ARC-007 v0.5.0 (DEC-044/046/047/049), PM-ART-001 and RE-ART-001. Core 0.2.0 / Manager 0.1.0 payloads unchanged. No automatic install via Manager yet; use a trusted authoring checkout. No public release.
+Independent shared infrastructure, not a Domain Module. Implements a deliberately narrow draft-only slice of approved ARC-007 v0.5.0 (DEC-044/046/047/049), PM-ART-001 and RE-ART-001. Core 0.2.0 unchanged; Manager 0.3.0 supports explicit local payload installation and declared direct update from 0.9.0 of this shared component. Read [INSTALLED.md](INSTALLED.md) for installed use; the remainder of this README describes authoring/demo use in a trusted checkout. Runtime preparation separate; no automatic dependency install or public release.
 
 ## Environment
 
@@ -33,7 +33,7 @@ After an authorized source change, increment revision and timestamp according to
 1. Framework authoring default: publishing/styles/default.json (runtime profile, versioned with Publishing). Index is the visual reference: light background, white cards, blue headings, consistent spacing, typography and links. Change the default only in an authorized Framework revision.
 2. Installed Project override: recommended .framework/templates/style-override.json, Project-owned, not part of installed payload; copy publishing/styles/override.example.json once if absent. Supply explicitly with --override. The demo creates an ignored example at .publishing-demo/.framework/templates/style-override.json without activating it or overwriting changes.
 
-Without --profile/--override, use the Framework default. --profile selects an explicitly authorized complete alternative base (legacy full profiles remain supported); --override applies a partial JSON patch to the selected base. Only existing keys allowed, nested objects merged, arrays replaced, invalid final values rejected. Override requires distinct profileId and profileVersion. No arbitrary CSS or scripts. The portal and all recipes use one effective Project profile; pass the same selection to validate/publish/status/index. Automatic discovery/packaging not yet implemented.
+Without --profile/--override, use the Framework default. --profile selects an explicitly authorized complete alternative base (legacy full profiles remain supported); --override applies a partial JSON patch to the selected base. Only existing keys allowed, nested objects merged, arrays replaced, invalid final values rejected. Override requires distinct profileId and profileVersion. No arbitrary CSS or scripts. The portal and all recipes use one effective Project profile; pass the same selection to validate/publish/status/index. Automatic configuration discovery not yet implemented; managed payload packaging supported in 0.9.0.
 
 ```bat
 .venv-publishing\Scripts\python.exe -B publishing\demo.py

@@ -1,0 +1,217 @@
+{
+  "status": "draft-design-example",
+  "compositions": [
+    {
+      "id": "pm-project-plan",
+      "mappingVersion": "0.2.0",
+      "moduleId": "project-management",
+      "rootType": "project-management.plan",
+      "selectors": [
+        {
+          "field": "agreementId",
+          "type": "project-management.agreement",
+          "many": false
+        },
+        {
+          "field": "objectiveIds",
+          "type": "project-management.objective",
+          "many": true
+        },
+        {
+          "field": "milestoneIds",
+          "type": "project-management.milestone",
+          "many": true
+        },
+        {
+          "field": "taskIds",
+          "type": "project-management.task",
+          "many": true
+        },
+        {
+          "field": "riskIds",
+          "type": "project-management.risk",
+          "many": true
+        }
+      ],
+      "sort": "selection-order-then-id",
+      "projections": {
+        "primary": "plan-with-schedule",
+        "details": "all-selected-envelope-metadata-and-narrative",
+        "unknown": "explicit",
+        "diagramFallback": "source-and-pending"
+      },
+      "requiredFormats": [
+        "html",
+        "xlsx",
+        "docx"
+      ],
+      "outputs": {
+        "html": "pm-project-plan.html",
+        "xlsx": "pm-project-plan.xlsx",
+        "docx": "pm-project-plan.docx"
+      }
+    },
+    {
+      "id": "pm-roadmap",
+      "mappingVersion": "0.2.0",
+      "moduleId": "project-management",
+      "rootType": "project-management.plan",
+      "selectors": [
+        {
+          "field": "milestoneIds",
+          "type": "project-management.milestone",
+          "many": true
+        },
+        {
+          "field": "taskIds",
+          "type": "project-management.task",
+          "many": true
+        }
+      ],
+      "sort": "selection-order-then-id",
+      "projections": {
+        "primary": "milestone-task-timeline",
+        "details": "all-selected-envelope-metadata-and-narrative",
+        "unknown": "explicit",
+        "diagramFallback": "source-and-pending"
+      },
+      "requiredFormats": [
+        "html",
+        "xlsx",
+        "docx"
+      ],
+      "outputs": {
+        "html": "pm-roadmap.html",
+        "xlsx": "pm-roadmap.xlsx",
+        "docx": "pm-roadmap.docx"
+      }
+    },
+    {
+      "id": "pm-task-register",
+      "mappingVersion": "0.2.0",
+      "moduleId": "project-management",
+      "rootType": "project-management.plan",
+      "selectors": [
+        {
+          "field": "milestoneIds",
+          "type": "project-management.milestone",
+          "many": true
+        },
+        {
+          "field": "taskIds",
+          "type": "project-management.task",
+          "many": true
+        }
+      ],
+      "sort": "selection-order-then-id",
+      "projections": {
+        "primary": "task-table",
+        "details": "all-selected-envelope-metadata-and-narrative",
+        "unknown": "explicit",
+        "diagramFallback": "source-and-pending"
+      },
+      "requiredFormats": [
+        "html",
+        "xlsx",
+        "docx"
+      ],
+      "outputs": {
+        "html": "pm-task-register.html",
+        "xlsx": "pm-task-register.xlsx",
+        "docx": "pm-task-register.docx"
+      }
+    },
+    {
+      "id": "re-specification",
+      "mappingVersion": "0.2.0",
+      "moduleId": "requirement-engineering",
+      "rootType": "requirement-engineering.specification",
+      "selectors": [
+        {
+          "field": "contextId",
+          "type": "requirement-engineering.product-context",
+          "many": false
+        },
+        {
+          "field": "needIds",
+          "type": "requirement-engineering.need",
+          "many": true
+        },
+        {
+          "field": "requirementIds",
+          "type": "requirement-engineering.requirement",
+          "many": true
+        },
+        {
+          "fromType": "requirement-engineering.requirement",
+          "field": "businessRuleIds",
+          "type": "requirement-engineering.business-rule",
+          "many": true
+        }
+      ],
+      "sort": "selection-order-then-id",
+      "projections": {
+        "primary": "requirements-specification",
+        "details": "all-selected-envelope-metadata-and-narrative",
+        "unknown": "explicit",
+        "diagramFallback": "source-and-pending"
+      },
+      "requiredFormats": [
+        "html",
+        "xlsx",
+        "docx"
+      ],
+      "outputs": {
+        "html": "re-specification.html",
+        "xlsx": "re-specification.xlsx",
+        "docx": "re-specification.docx"
+      }
+    },
+    {
+      "id": "re-requirement-register",
+      "mappingVersion": "0.2.0",
+      "moduleId": "requirement-engineering",
+      "rootType": "requirement-engineering.specification",
+      "selectors": [
+        {
+          "field": "contextId",
+          "type": "requirement-engineering.product-context",
+          "many": false
+        },
+        {
+          "field": "needIds",
+          "type": "requirement-engineering.need",
+          "many": true
+        },
+        {
+          "field": "requirementIds",
+          "type": "requirement-engineering.requirement",
+          "many": true
+        },
+        {
+          "fromType": "requirement-engineering.requirement",
+          "field": "businessRuleIds",
+          "type": "requirement-engineering.business-rule",
+          "many": true
+        }
+      ],
+      "sort": "selection-order-then-id",
+      "projections": {
+        "primary": "requirement-table",
+        "details": "all-selected-envelope-metadata-and-narrative",
+        "unknown": "explicit",
+        "diagramFallback": "source-and-pending"
+      },
+      "requiredFormats": [
+        "html",
+        "xlsx",
+        "docx"
+      ],
+      "outputs": {
+        "html": "re-requirement-register.html",
+        "xlsx": "re-requirement-register.xlsx",
+        "docx": "re-requirement-register.docx"
+      }
+    }
+  ]
+}
