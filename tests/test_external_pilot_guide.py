@@ -1,0 +1,84 @@
+"""UP-07.1 installation walkthrough smoke check; not real AI workflow acceptance."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+EXPECTED=json.loads((ROOT/"docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json").read_text(encoding="utf-8"))["finalPackages"]
+
+
+def inventory(project):
+    return {p.relative_to(project).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in project.rglob("*") if p.is_file() and ".framework" not in p.relative_to(project).parts}
+
+
+class ExternalPilotGuideTests(unittest.TestCase):
+    def run_cli(self,script,args,cwd,env=None):
+        result=subprocess.run([sys.executable,"-B",str(script),*args],cwd=cwd,env=env,
+                              capture_output=True,text=True,encoding="utf-8",timeout=150)
+        self.assertEqual(result.returncode,0,result.stderr+result.stdout)
+        return json.loads(result.stdout)
+
+    def test_fresh_install_walkthrough_and_installed_publication(self):
+        with tempfile.TemporaryDirectory(prefix="aisdf-external-guide-") as folder:
+            project=Path(folder)/"pilot-copy"; project.mkdir()
+            # Simulated existing project. Never access a user project.
+            (project/"app.py").write_bytes(b"# Existing application\n")
+            (project/"docs").mkdir()
+            (project/"docs"/"existing.md").write_bytes(b"# Existing documentation\n")
+            (project/".gitignore").write_bytes(b"local-settings.json\n")
+            (project/"local-settings.json").write_bytes(b'{"local":true}')
+            before=inventory(project)
+            mgr=ROOT/"manager/pilot.py"
+            def cli(op,*args): return self.run_cli(mgr,[op,"--project",str(project),*args],project)
+            self.assertEqual(cli("status")["result"],"not-installed")
+            selected={}
+            for rel,cid in [("core","core"),("modules/project-management","project-management"),
+                            ("modules/requirement-engineering","requirement-engineering"),("publishing","document-publishing")]:
+                args=["--package",str(ROOT/rel)]
+                plan=cli("plan",*args)
+                self.assertEqual(plan["managerVersion"],"0.5.1")
+                self.assertEqual(plan["action"],"install")
+                self.assertIsNone(plan["migration"])
+                self.assertEqual(plan["sourceDigest"],EXPECTED[rel]["digest"])
+                self.assertEqual(plan["toVersion"],EXPECTED[rel]["version"])
+                # This disposable test harness approves only its own fixture plans.
+                result=cli("apply",*args,"--approve",plan["planDigest"])
+                selected[cid]=EXPECTED[rel]["version"]
+                state=cli("status")
+                self.assertEqual(state["result"],"verified-managed-state")
+                self.assertEqual(state["components"],selected)
+                self.assertEqual(inventory(project),before)
+                self.assertFalse((project/"documents").exists())
+            self.assertFalse((project/".framework/manager").exists())
+            journals=list((project/".framework/transactions").rglob("journal.json"))
+            self.assertEqual(len(journals),4)
+            for journal in journals:
+                self.assertEqual(json.loads(journal.read_text(encoding="utf-8"))["restoreRehearsal"]["status"],"pass")
+            for cid in ("project-management","requirement-engineering"):
+                self.assertTrue((project/".framework/modules"/cid/"AI.md").is_file())
+            # Explicit test-only fixture selection, not real adoption or a live AI workflow.
+            records=project/"documents/markdown/project-management/records"
+            shutil.copytree(ROOT/"docs/modules/project-management/examples",records)
+            fixture_before=inventory(project)
+            pub=project/".framework/infrastructure/document-publishing"
+            env=dict(os.environ,AISDF_DIAGRAM_RUNTIME=str(ROOT/"publishing/diagram-runtime"))
+            runtime=self.run_cli(pub/"runtime_check.py",[],project,env)
+            self.assertEqual(runtime["status"],"python-dependencies-present")
+            args=["--records",str(records),"--mapping",str(pub/"mappings/compositions.json"),
+                  "--output",str(project/"documents"),"--recipe","pm-project-plan","--root","PLN-001"]
+            for op in ("validate","publish","status"):
+                self.run_cli(pub/"publish.py",[op,*args],project,env)
+            self.assertEqual(len(list((project/"documents/generated").rglob("generation.json"))),1)
+            self.assertTrue((project/"documents/index.html").is_file())
+            self.assertTrue((project/"documents/version.html").is_file())
+            after=inventory(project)
+            self.assertTrue(all(after.get(p)==h for p,h in fixture_before.items()))
+            self.assertEqual(cli("status")["components"],selected)
+            print("Guide smoke: 4 CLI installs, 4 rehearsal journals, 1 draft recipe (3 formats), prior files preserved")

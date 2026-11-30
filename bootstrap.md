@@ -2,6 +2,8 @@
 
 Use this entry point from the trusted AI-Assisted Software Development Framework repository. Public GitHub distribution is planned; no public release endpoint or authenticated catalog is established by this file.
 
+For a controlled external Project pilot under DEC-058, read [the installation guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) and [AI starter prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md). Initial scope is fresh install on an explicitly approved new non-production Project or disposable copy, no migrations, actual target approval required. Manager remains external to installed Project payload.
+
 Human prompt template:
 
 "Use the AI-Assisted Software Development Framework from this trusted repository or local checkout: [repository/checkout]. Read bootstrap.md and manager/README.md. Inspect my target project [path], discover available verified components and versions, and ask me which exact components to install or update. Explain limitations and provide an exact change plan. Do not write until I explicitly approve. Preserve my source, data and local settings. Verify changes and report installed versions and evidence."

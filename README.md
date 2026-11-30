@@ -36,6 +36,8 @@ PM/RE-first pilot — Core 0.2.1 / Manager 0.5.1, PM/RE 0.1.1 local draft packag
 | [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE artifact and template design review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
+| [External Project Pilot — Installation Guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) | UP-07.1 / DEC-058 — local fresh-install pilot guide; target approval pending |
+| [External Pilot — AI Starter Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Installation and session prompts |
 | [Core](core/README.md) / [Manager](manager/README.md) | Independent candidates: Core 0.2.1 / Manager 0.5.1 |
 | [Development Roadmap](docs/planning/ROADMAP.md) | Agreed direction |
 | [Decision Register](docs/planning/DECISIONS.md) | Confirmed / Proposed แยกตามรายการ |

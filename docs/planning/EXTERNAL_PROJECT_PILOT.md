@@ -1,0 +1,104 @@
+# UP-07.1 — Controlled External Project Pilot
+
+DEC-058 | Local pilot guide, version 0.1.0 | 2026-12-01
+
+Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
+
+## 1. Select a suitable Project
+
+Prefer a new non-production personal/development Project, or a disposable copy of an existing Project. For existing data, independently back up tracked, untracked and ignored files, local settings and any existing documents; verify restoration outside the original Project. A Git branch alone is not a backup. Inspect existing .framework, documents, docs, ID namespace, source and AI instruction files read-only. Never overwrite existing conventions, adopt records, or move old directories implicitly. Stop if ownership, paths, installed state or existing data conflict. Existing Framework installations are outside this first external pilot's fresh-install scope; direct updates require a separately approved exact transition and relevant gates. Use one writer; no concurrent Manager, publishing or artifact edits.
+
+Scope proposal: draft PM planning/task tracking, draft RE elicitation/specification, optional five draft publishing recipes. Choose PM, RE or both independently; Core mandatory. Exclude production/deployment, formal issued/approval/baseline automation, migrations, uninstall, destructive changes, remote publish, cross-domain synchronization and application changes not separately authorized. Keep existing application source untouched during installation and PM/RE pilot. Actual software implementation is a separate task, not permission granted by this guide.
+
+## 2. Trusted local baseline
+
+Use the trusted local checkout at commit b1dad73 (the runtime baseline, not a public release). The guide is authored after that commit. Do not reset a dirty checkout to obtain it; use an independently verified local snapshot if necessary. Inspect git status, git log and selected package contents. Compare the package versions and plan sourceDigest to the exact values below. If they differ, stop and review rather than install latest or silently edit descriptors. These recorded local digests are integrity checks, not signed provenance or remote trust.
+
+| Component | Version | Source relative to checkout | Expected plan sourceDigest |
+|---|---|---|---|
+| Core | 0.2.1 | core | aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44 |
+| Manager (external tool) | 0.5.1 | manager/pilot.py and trusted helper files | use committed b1dad73 Manager files; not a target component pin |
+| PM | 0.1.1 | modules/project-management | c3edf5a4dc544921c20ee33c20be3b255e59b10cf475c7984cf044a31fddb29e |
+| RE | 0.1.1 | modules/requirement-engineering | b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4 |
+| Publishing | 0.11.0 | publishing | e2e688544442f043e18438b8a398ec9b8c617aad15bb44c5234549e6ed699837 |
+
+Manager runs from the trusted source checkout; it is NOT installed into the consuming Project. Keep access to that source and compatible interpreter. Do not copy the whole Framework repo into the target. Tools must have actual filesystem access to both source and target. Serena's active Project must be verified; if permission or activation prevents safe access, stop and ask the user to select/authorize the target.
+
+## 3. Installation walkthrough (Windows PowerShell)
+
+Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) and [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md) first. Example paths below are placeholders except the current local Framework checkout. Use existing directories, review absolute paths and reject overlapping source/target. Use the existing isolated Python 3.13 environment when available; no automatic pip/npm downloads. Manager alone uses the standard library.
+
+```powershell
+$fw = 'C:\Serena\Project\software-development-framework'
+$project = 'C:\path\to\approved-pilot-copy'
+$py = Join-Path $fw '.venv-publishing\Scripts\python.exe'
+$mgr = Join-Path $fw 'manager\pilot.py'
+& $py --version
+git -C $fw status --short --branch
+git -C $fw log -1 --oneline
+& $py -B $mgr status --project $project
+```
+
+Check exit codes after each command. Expect not-installed for a fresh target; unknown or interrupted state is a stop condition. For each selected package, start with core, then optional PM/RE/Publishing in any order. Example for Core:
+
+```powershell
+$pkg = Join-Path $fw 'core'
+& $py -B $mgr plan --project $project --package $pkg
+```
+
+Review exact plan sourceDigest, component/version, target, payloadChanges, metadataWrites, beforeStateDigest, createDirectories, limitations and planDigest. Confirm fresh install action and no migration. Human reviews and explicitly approves that exact plan; never approve automatically just because a digest was printed. Replace the placeholder only with that approved digest:
+
+```powershell
+& $py -B $mgr apply --project $project --package $pkg --approve 'APPROVED_PLAN_DIGEST'
+& $py -B $mgr status --project $project
+```
+
+Repeat plan -> approval -> apply -> status independently for each selected optional package, setting $pkg to Join-Path $fw 'modules/project-management', 'modules/requirement-engineering' or 'publishing'. Each plan is based on the latest target state; never reuse an earlier digest. Stop on error. Expect exact selected versions, verified-managed-state, .framework/manifest.json, framework.lock.json and transaction evidence. Compare Project source, settings and existing documents against pre-install inventory. No source artifacts, templates override or generated documents are created automatically. Status verifies managed payload, not domain semantics or runnable environment.
+
+If an interrupted operation is reported, stop all writes, inspect and approve a fresh recovery plan per Manager guide:
+```powershell
+& $py -B $mgr recover-plan --project $project
+& $py -B $mgr recover --project $project --approve 'APPROVED_RECOVERY_DIGEST'
+```
+Never remove markers, journals or backup evidence or import internal fixture APIs to bypass gates. Use independent backup and human review for unknown/corrupt state.
+
+## 4. First real AI session
+
+Use the second prompt in [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md). Read installed Core and selected Module AI.md, rules, artifact/process specifications and validation. Confirm Manager status before writes. Review project-specific roles, delegation, existing paths/IDs, input confidentiality and proposed draft scope. Existing documents may be read as evidence only with permission; adoption is a separate approved plan. Agree whether to use documents/markdown/<module-id>/records/ as the canonical record root. No placeholder skeleton is a valid artifact until filled using actual evidence; do not seed example records into a real Project.
+
+Suggested first outcomes: PM draft PLN and one relevant TSK/MLS if scope supports them; RE draft CTX, NED and REQ/SRS if actual needs support them. Create only selected records with unique IDs, accurate gaps and revisions. PM and RE do not automatically create/update each other's records. Review each domain's draft process and checklist with Owner; no fake role assignment, acceptance or evidence. New sessions reload installed versions and actual records.
+
+## 5. Optional draft publishing
+
+Read installed .framework/infrastructure/document-publishing/INSTALLED.md. Runtime provision and publication require separate authorization. Reuse the trusted local environment only if its versions and renderer/package/lock bytes match the installed package. Otherwise follow installed guide to prepare a separate environment; no writes inside managed payload. Run -B and check status before publication.
+
+```powershell
+$pub = Join-Path $project '.framework\infrastructure\document-publishing'
+$env:AISDF_DIAGRAM_RUNTIME = Join-Path $fw 'publishing\diagram-runtime'
+& $py -B (Join-Path $pub 'runtime_check.py')
+```
+
+Python dependencies must pass; diagram availability is only preliminary until actual rendering succeeds. Node 24 and trusted local browser are needed for required Mermaid. Use actual root IDs, not example IDs. Example after approved PM record creation:
+
+```powershell
+$records = Join-Path $project 'documents\markdown\project-management\records'
+$out = Join-Path $project 'documents'
+$mapping = Join-Path $pub 'mappings\compositions.json'
+$root = 'PLN-001' # replace with actual selected root ID
+& $py -B (Join-Path $pub 'publish.py') validate --records $records --mapping $mapping --output $out --recipe pm-project-plan --root $root
+# Only after explicit publication approval and successful validation:
+& $py -B (Join-Path $pub 'publish.py') publish --records $records --mapping $mapping --output $out --recipe pm-project-plan --root $root
+& $py -B (Join-Path $pub 'publish.py') status --records $records --mapping $mapping --output $out --recipe pm-project-plan --root $root
+```
+
+PM recipes pm-project-plan, pm-roadmap, pm-task-register (PLN); RE re-specification, re-requirement-register (SRS). Set RE records root for RE. Use explicit --override with authorized Project-owned .framework/templates/style-override.json consistently across commands if chosen; no discovery or automatic creation. Unsupported record types in records root may block the current renderer; never delete real records to get a successful export. Report limitation, propose authorized isolated selection if appropriate, or defer publishing. Output root is documents/, NOT generated/. Exit 2 indicates incomplete/stale; preserve last verified current generation; no incomplete promotion. Open documents/index.html and version.html, inspect HTML navigation and actual Word/Excel output visually; data-verified-draft is not formal approval or visual QA.
+
+## 6. Walkthrough test evidence
+
+2026-12-01: tests/test_external_pilot_guide.py 1/1 passed in 10.266 seconds. Actual Manager 0.5.1 CLI plan/apply/status installed all four selected packages sequentially into a temporary simulated existing Project, matched exact package digests, verified four restore rehearsal journals and unchanged existing application, docs, .gitignore and ignored local settings bytes. No records/exports created by install. Explicit test-only PM fixture copy, installed runtime check and validate/publish/status of pm-project-plan succeeded with three formats and portal/history; source bytes preserved, final managed status verified. Python 3.13.12, existing trusted local dependencies; diagram availability check is not full security verification. Test harness approved only its disposable fixture plans. PowerShell syntax and manual Human review were not exercised by this subprocess-based smoke test. No real AI workflow, real Project, external backup restore, all-domain acceptance or new combined regression claim. No runtime/package version changes.
+
+## 7. Pilot evidence and exit gate
+
+Record target alias/path privately, source commit and exact pins/digests, Owner-approved scope/roles, backup/restore evidence, plan approvals, installed status and touched file inventory; record actual PM and RE workflow cases separately (PM-V01–10 / RE-V01–10 only claim cases actually executed). For each session record request, evidence, edited IDs/revisions, gaps, validation status, output freshness, feedback, defect severity and proposed change. Record source/override/history preservation and document visual results when applicable. Use pass/fail/not-run/unverified/not-applicable, not invented success. Do not upload sensitive Project data into Framework feedback; use redacted evidence approved by Owner.
+
+Stop on unexpected writes, state drift, unsupported migration, invalid required output, unresolved authority or loss of recovery evidence. No blanket approval from this guide. Owner reviews evidence before widening scope; UP-08 triggered immediately on affected contract transitions, otherwise reviewed after UP-07/07.1; UP-09 final regression/acceptance and UP-10 external release readiness still required. No production/public readiness claim.
