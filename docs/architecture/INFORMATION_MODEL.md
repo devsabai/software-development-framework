@@ -1,6 +1,6 @@
 # Common Information Model
 
-ARC-004 | v0.2.0 | Pilot design baseline (DEC-038/044) | Phase 02.3
+ARC-004 | v0.4.0 | Pilot design baseline (DEC-038/044/046/049) | Phase 02.3
 Parent: [ARC-002](MODULE_ARCHITECTURE.md), [ARC-003](MODULE_CONTRACT.md)
 
 ## Scope
@@ -31,7 +31,7 @@ IDs are unique across the Project, stable on title/path/status change and never 
 
 ## Boundaries
 
-Project data defaults outside managed payload (candidate docs/project/, docs/requirements/, docs/architecture/); exact paths chosen by Module spec or existing Project mapping, not mandatory for other domains. Project identity/context is owned by Project, not by PM; Core can point to it even without PM installed. See [Core artifact rules](../../core/ARTIFACTS.md) and [references](MODULE_REFERENCES.md).
+Project data defaults outside managed payload. DEC-049 supersedes DEC-046 paths: documents/markdown/{module-id}/records/ for canonical Domain records, documents/generated/{module-id}/ for derived views, documents/index.html and documents/version.html for the portal/history. Module-owned type-group names follow each Module specification; existing Project mapping requires explicit approval. These defaults are for consuming Projects, not Framework authoring documentation. Project identity/context is owned by Project, not by PM; Core can point to it even without PM installed. See [Core artifact rules](../../core/ARTIFACTS.md) and [references](MODULE_REFERENCES.md).
 
 ## Validation
 

@@ -1,12 +1,12 @@
 # Requirement Engineering — Artifact Specification
 
-RE-ART-001 | v0.2.0 | Approved — design baseline (DEC-044) | Phase 05
+RE-ART-001 | v0.4.0 | Approved — design baseline (DEC-044/046/049) | Phase 05
 Parent: [RE Foundation](FOUNDATION.md), [RE Process](PROCESS_SPECIFICATION.md), [ISO mapping](../ISO_MAPPING.md), [Template Contract](../../architecture/TEMPLATE_CONTRACT.md)
 DEC-034, DEC-040–044. Owner approved the artifact design with the three-letter prefix correction; implementation details and validation remain open. Selective ISO-informed mapping; not a standalone ISO RE process or conformity claim.
 
 ## 1. Canonical storage and identity
 
-Default Project-owned root docs/requirements/records/, grouped by type with ID.md filenames; adapt existing mapping by approval. One UTF-8 Markdown record per stable ID. JSON metadata envelope follows ARC-004/Core ARTIFACTS; domain fields under metadata. Body narrative only, never duplicate machine-readable facts. Requirements Specification (SRS) is a composition of product context + needs/requirement records; source catalog/selection record defines membership, not a manually edited duplicate requirement table. Optional foreign ID references, no dependency on PM/SA/test Modules. Inputs can come from authorized Human/external evidence.
+Default Project-owned root documents/markdown/requirement-engineering/records/, grouped by type with ID.md filenames; adapt existing mapping by approval. One UTF-8 Markdown record per stable ID. JSON metadata envelope follows ARC-004/Core ARTIFACTS; domain fields under metadata. Body narrative only, never duplicate machine-readable facts. Requirements Specification (SRS) is a composition of product context + needs/requirement records; source catalog/selection record defines membership, not a manually edited duplicate requirement table. Optional foreign ID references, no dependency on PM/SA/test Modules. Inputs can come from authorized Human/external evidence.
 
 All type strings prefixed requirement-engineering. Prefixes use exactly three uppercase ASCII letters (DEC-044); check Project-wide IDs and retired IDs before allocation. Unknown values explicit null with gap, no invented agreement or approval. Required keys present; ? means optional. Lifecycle per RE-PRC-001. Exact typed schema implementation deferred.
 

@@ -20,13 +20,14 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 | [ISO Reference Mapping](docs/modules/ISO_MAPPING.md) | Draft 0.1.0 — PM/RE selective mapping |
 | [Project Management Foundation](docs/modules/project-management/FOUNDATION.md) | Draft 0.1.0 |
 | [PM Process Specification](docs/modules/project-management/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
-| [PM Artifact Specification](docs/modules/project-management/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.2.0 |
+| [PM Artifact Specification](docs/modules/project-management/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.4.0 |
 | [Requirement Engineering Foundation](docs/modules/requirement-engineering/FOUNDATION.md) | Draft 0.1.0 |
 | [RE Process Specification](docs/modules/requirement-engineering/PROCESS_SPECIFICATION.md) | Draft 0.1.0 |
-| [RE Artifact Specification](docs/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.2.0 |
-| [Artifact & Template Contract](docs/architecture/TEMPLATE_CONTRACT.md) | Approved design baseline 0.2.0 |
-| [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.1.0 |
-| [Document Publishing MVP](publishing/README.md) | Local candidate 0.2.0 — 15 publishing tests passed; basic Mermaid and rich Markdown |
+| [RE Artifact Specification](docs/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) | Approved design baseline 0.4.0 |
+| [Artifact & Template Contract](docs/architecture/TEMPLATE_CONTRACT.md) | Approved design baseline 0.5.0 |
+| [Document Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Draft 0.3.0 — default paths approved |
+| [Document Publishing MVP](publishing/README.md) | Local candidate 0.8.0 — documents root, version history, shared style/default + Project override, document portal |
+| [Upgrade & Migration Policy (ARC-008)](docs/architecture/UPGRADE_MIGRATION_POLICY.md) | Working design 0.1.0 — direction authorized (DEC-050); implementation pending |
 | [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE artifact and template design review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
@@ -41,6 +42,6 @@ PM/RE-first pilot — Phase 02 design baseline พร้อมสำหรับ
 - Think Together, Build Incrementally: PM และ RE เป็น MVP หลัก; ทดลองใช้งานจริงและปรับปรุงก่อนพัฒนา Software Architecture Foundation/Module อื่น (DEC-036).
 - Framework Core และ Framework Manager มีขอบเขตขั้นต่ำที่เพียงพอสำหรับติดตั้งและปรับปรุง Component แยก Version
 - Domain Modules ทำงานแยกกัน ไม่กำหนด Dependency ระหว่างกัน; เชื่อมโยง Artifact ผ่าน ID Reference ได้โดยไม่ต้องติดตั้งหรือผูก Version ของ Module ต้นทาง (DEC-034).
-- PM/RE ใช้ ISO/IEC 29110-5-1-2:2025 เป็น reference foundation (ไม่อ้าง conformity), รองรับบุคคล/ทีมและไม่ผูก methodology. Markdown/Mermaid เป็นข้อมูลต้นฉบับ; HTML/XLSX/DOCX เป็นผลลัพธ์จากข้อมูลเดียวกัน พร้อม Project templates และ AI delegation ภายใต้ Core (DEC-040–043). Publishing local draft MVP v0.2.0 สร้าง HTML/XLSX/DOCX จาก 5 recipes พร้อม rich narrative และ basic Mermaid PNG; ตรวจข้อมูลและภาพที่ฝังกลับได้; formal/issued publication และ visual QA ยังไม่รองรับครบ.
+- PM/RE ใช้ ISO/IEC 29110-5-1-2:2025 เป็น reference foundation (ไม่อ้าง conformity), รองรับบุคคล/ทีมและไม่ผูก methodology. Markdown/Mermaid เป็นข้อมูลต้นฉบับ; HTML/XLSX/DOCX เป็นผลลัพธ์จากข้อมูลเดียวกัน พร้อม Project templates และ AI delegation ภายใต้ Core (DEC-040–043). Publishing local draft MVP v0.8.0 มี Version History (version.html) และ Index ย้อนหลังตาม Publishing version; ใช้ Style กลางจาก publishing/styles/default.json และ Project override .framework/templates/style-override.json (DEC-047); ใช้ `documents/markdown/<module-id>/records/` และ `documents/generated/<module-id>/` (DEC-049) มีสารบัญกลาง documents/index.html และ documents/version.html (demo .publishing-demo/documents/index.html) และลิงก์ไปกลับแบบ relative; สร้าง HTML/XLSX/DOCX จาก 5 recipes ที่มีโครงสร้างเฉพาะเอกสาร พร้อม Roadmap timeline, register search/filter/sort, rich narrative และ basic Mermaid PNG; ตรวจข้อมูลและภาพที่ฝังกลับได้; formal/issued publication และ visual QA ยังไม่รองรับครบ.
 
 ชื่อย่อ AISDF และชื่อ Repository อย่างเป็นทางการยังไม่ได้รับอนุมัติ ชื่อ Active Project ปัจจุบันไม่ถูกเปลี่ยนแปลง

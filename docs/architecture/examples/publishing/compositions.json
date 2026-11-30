@@ -3,7 +3,7 @@
   "compositions": [
     {
       "id": "pm-project-plan",
-      "mappingVersion": "0.1.0",
+      "mappingVersion": "0.2.0",
       "moduleId": "project-management",
       "rootType": "project-management.plan",
       "selectors": [
@@ -53,7 +53,7 @@
     },
     {
       "id": "pm-roadmap",
-      "mappingVersion": "0.1.0",
+      "mappingVersion": "0.2.0",
       "moduleId": "project-management",
       "rootType": "project-management.plan",
       "selectors": [
@@ -88,7 +88,7 @@
     },
     {
       "id": "pm-task-register",
-      "mappingVersion": "0.1.0",
+      "mappingVersion": "0.2.0",
       "moduleId": "project-management",
       "rootType": "project-management.plan",
       "selectors": [
@@ -123,7 +123,7 @@
     },
     {
       "id": "re-specification",
-      "mappingVersion": "0.1.0",
+      "mappingVersion": "0.2.0",
       "moduleId": "requirement-engineering",
       "rootType": "requirement-engineering.specification",
       "selectors": [
@@ -169,7 +169,7 @@
     },
     {
       "id": "re-requirement-register",
-      "mappingVersion": "0.1.0",
+      "mappingVersion": "0.2.0",
       "moduleId": "requirement-engineering",
       "rootType": "requirement-engineering.specification",
       "selectors": [

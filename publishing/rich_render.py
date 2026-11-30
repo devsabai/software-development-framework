@@ -104,11 +104,11 @@ def doc_view(doc,view,width):
 
 def verify_doc(doc,view):
     texts=[p.text for p in doc.paragraphs]
-    start=texts.index("Narrative")+1
+    start=texts.index("Narrative")+1 if view["blocks"] else 0
     expected=[visible(b,view)+("\n" if b["kind"]=="diagram" and b["id"] in dict(expected_images(view)) else "")
               for b in view["blocks"] if b["kind"]!="table"]
     end=start+len(expected)
-    require(texts[start:end]==expected and texts[end:end+1]==["Record tables"],"DOCX narrative mismatch")
+    if view["blocks"]: require(texts[start:end]==expected and texts[end:end+1]==["Record tables"],"DOCX narrative mismatch")
     hashes=[]
     for shape in doc.inline_shapes:
         blip=shape._inline.xpath(".//a:blip")
@@ -118,7 +118,7 @@ def verify_doc(doc,view):
 
 
 def xlsx_tables(tables,view):
-    return [*tables,{"name":"Narrative","headers":["Block","Kind","Content"],"rows":rows(view)}]
+    return [*tables[:-1],{"name":"Narrative","headers":["Block","Kind","Content"],"rows":rows(view)},tables[-1]] if view["blocks"] else tables
 
 
 def xlsx_images(wb,view):

@@ -54,7 +54,7 @@ def blocks(ir):
         if table["name"]!="Details": continue
         titles={artifact:json.loads(value) for artifact,field,value in table["rows"] if field=="title"}
         for artifact,field,body in table["rows"]:
-            if field!="Markdown narrative (source)" or body=="(empty)": continue
+            if field!="Markdown narrative (source)" or body=="(empty)" or artifact not in ir["narrativeIds"]: continue
             emit("artifact",text=artifact+" — "+titles.get(artifact,artifact))
             tokens=MD.parse(body); stack=[]; ordered=[]; table_rows=None; row=None; cell=None
             for t in tokens:

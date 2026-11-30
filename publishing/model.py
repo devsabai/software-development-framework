@@ -7,7 +7,9 @@ import math
 import re
 import stat
 
-VERSION = "0.2.0"
+VERSION = "0.8.0"
+DEFAULT_STYLE = Path(__file__).parent / "styles" / "default.json"
+WEB_COLORS = {"background":"#F4F6FA","surface":"#FFFFFF","muted":"#475569","link":"#17457E"}
 ID = re.compile(r"[A-Z]{3}-[0-9]{3,}\Z")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 FORMATS = ("html", "xlsx", "docx")
@@ -199,7 +201,7 @@ def compose(root, mapping, recipe_id, root_id):
     c = matches[0]
     keys(c, ("id","mappingVersion","moduleId","rootType","selectors","sort","projections","requiredFormats","outputs"))
     require(c["moduleId"] in ("project-management","requirement-engineering") and
-            c["mappingVersion"] == "0.1.0" and c["sort"] == "selection-order-then-id", "Unsupported recipe")
+            c["mappingVersion"] == "0.2.0" and c["sort"] == "selection-order-then-id", "Unsupported recipe")
     require(c["requiredFormats"] == list(FORMATS) and c["outputs"] == {f:f"{recipe_id}.{f}" for f in FORMATS},
             "Unsupported output mapping")
     require(SLUG.fullmatch(recipe_id), "Invalid recipe ID")
@@ -245,28 +247,18 @@ def compose(root, mapping, recipe_id, root_id):
     for k in tasks: visit(k,set())
     # Restrict semantics to reviewed projection vocabulary.
     primary = c["projections"]["primary"]
-    require(primary in ("plan-with-schedule","milestone-task-timeline","task-table","requirements-specification","requirement-table"), "Unsupported projection")
+    expected_primary={"pm-project-plan":"plan-with-schedule","pm-roadmap":"milestone-task-timeline","pm-task-register":"task-table","re-specification":"requirements-specification","re-requirement-register":"requirement-table"}
+    require(expected_primary.get(recipe_id)==primary, "Unsupported recipe/projection combination")
     require(c["projections"] == {"primary":primary,"details":"all-selected-envelope-metadata-and-narrative",
                                  "unknown":"explicit","diagramFallback":"source-and-pending"}, "Unsupported projection settings")
-    rows=[]
+    from projections import project, narrative_ids, TITLES
     if c["moduleId"]=="project-management":
-        headers=["ID","Title","Type","Status","Milestone / plan","Planned start","Planned finish / target","Estimate hours","Actual hours"]
-        for r in selected.values():
-            e=r["envelope"]; d=e["metadata"]; kind=e["type"].split(".")[-1]
-            if kind in ("task","milestone") and (primary != "task-table" or kind == "task"):
-                rows.append([e["id"],e["title"],kind,d["status"],d.get("milestoneId",d.get("planId")),
-                             d.get("plannedStart"),d.get("plannedFinish",d.get("targetDate")),d.get("estimateHours"),d.get("actualHours")])
         active=[selected[k]["envelope"]["metadata"] for k in tasks if selected[k]["envelope"]["metadata"]["status"]!="cancelled"]
         completed=sum(d["status"]=="done" for d in active)
         summary=[["Task count (noncancelled)",len(active)],["Completed tasks",completed],
                  ["Task-count completion %",round(100*completed/len(active),2) if active else None]]
     else:
-        headers=["ID","Title","Category","Status","Priority","Statement","Need IDs","Acceptance criteria"]
-        for r in selected.values():
-            e=r["envelope"]; d=e["metadata"]
-            if e["type"].endswith(".requirement"):
-                rows.append([e["id"],e["title"],d["category"],d["status"],d["priority"],d["statement"],canonical(d["needIds"]),canonical(d["acceptanceCriteria"])])
-        summary=[["Selected requirements",len(rows)]]
+        summary=[["Selected requirements",sum(r["envelope"]["type"].endswith(".requirement") for r in selected.values())]]
     details=[]
     for k,r in selected.items():
         for name,val in r["envelope"].items():
@@ -276,16 +268,50 @@ def compose(root, mapping, recipe_id, root_id):
             else: details.append([k,name,canonical(val)])
         details.append([k,"Markdown narrative (source)",r["body"] or "(empty)"])
     selection=[{"id":r["envelope"]["id"],"revision":r["envelope"]["revision"],"path":r["path"],"sha256":r["sha256"]} for r in selected.values()]
-    pending=any(re.search(r"(?m)^\s*\x60\x60\x60mermaid\b",r["body"]) for r in selected.values())
+    narrative=narrative_ids(primary,selected)
+    pending=any(re.search(r"(?m)^\s*\x60\x60\x60mermaid\b",selected[k]["body"]) for k in narrative)
     return {"recipe":c,"rootId":root_id,"sourceSelection":selection,"sourceDigest":digest(selection),
-            "mappingHash":sha(mapping_raw),"diagramPending":pending,
-            "tables":[{"name":"Summary","headers":["Metric","Value"],"rows":summary},
-                      {"name":"Register","headers":headers,"rows":rows},
-                      {"name":"Details","headers":["Artifact","Field","Value"],"rows":details}]}
+            "mappingHash":sha(mapping_raw),"diagramPending":pending,"narrativeIds":narrative,
+            "title":TITLES[primary],
+            "tables":project(primary,selected,root_id,summary)+[{"name":"Details","headers":["Artifact","Field","Value"],"rows":details}]}
 
 
-def profile(path):
-    p=json_file(path)
+def style_paths(style):
+    # Existing callers may pass a full profile Path; layered callers pass a pair.
+    paths=style if isinstance(style,tuple) else (style,None)
+    require(len(paths)==2,"Invalid style selection")
+    return safe(paths[0] or DEFAULT_STYLE), safe(paths[1]) if paths[1] is not None else None
+
+
+def merge_style(base, override):
+    require(isinstance(override,dict) and set(override)<=set(base),"Unknown override key")
+    for k,v in override.items():
+        if isinstance(base[k],dict):
+            require(isinstance(v,dict),"Override object required: "+k)
+            merge_style(base[k],v)
+        else:
+            require(not isinstance(v,dict),"Unexpected override object: "+k)
+            base[k]=v
+    return base
+
+
+def profile(style=None):
+    default,override=style_paths(style)
+    raw=read(default); p=parse(raw.decode("utf-8"))
+    validate_profile(p)
+    layers=[{"role":"default","profileId":p["profileId"],"profileVersion":p["profileVersion"],"sha256":sha(raw)}]
+    if override is not None:
+        raw=read(override); patch=parse(raw.decode("utf-8"))
+        require(isinstance(patch,dict) and {"profileId","profileVersion"}<=set(patch),"Override identity/version required")
+        require(patch["profileId"]!=p["profileId"],"Override profile ID must differ from default")
+        merge_style(p,patch)
+        validate_profile(p)
+        layers.append({"role":"project-override","profileId":patch["profileId"],"profileVersion":patch["profileVersion"],"sha256":sha(raw)})
+    p["profileLayers"]=layers
+    return p
+
+
+def validate_profile(p):
     keys(p,("profileId","profileVersion","language","branding","page","typography","colors","table","formats"))
     require(isinstance(p["profileId"],str) and SLUG.fullmatch(p["profileId"]) and
             re.fullmatch(r"\d+\.\d+\.\d+",p["profileVersion"]) and p["language"] in ("th","en"),"Invalid profile identity")
@@ -301,7 +327,8 @@ def profile(path):
     require(isinstance(t["headingSizesPt"],list) and len(t["headingSizesPt"])==3 and
             all(type(v) in (int,float) and math.isfinite(v) and 6<=v<=48 for v in [t["bodySizePt"],*t["headingSizesPt"]])
             and type(t["lineSpacing"]) in (int,float) and 1<=t["lineSpacing"]<=3,"Invalid typography")
-    keys(p["colors"],("heading","tableHeader","tableHeaderText","text","alternateRow","border"))
+    keys(p["colors"],("heading","tableHeader","tableHeaderText","text","alternateRow","border"),tuple(WEB_COLORS))
+    for k,v in WEB_COLORS.items(): p["colors"].setdefault(k,v)
     require(all(isinstance(v,str) and re.fullmatch(r"#[0-9A-Fa-f]{6}",v) for v in p["colors"].values()),"Invalid color")
     keys(p["table"],("borderWidthPt","headerRepeat","alternateRows","dateFormat","numberFormat"))
     table=p["table"]

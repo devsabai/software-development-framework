@@ -175,7 +175,7 @@ Target manifest update.migrations entries describe one source exact version to t
 
 Migration is never automatic just because a manifest exists. Manager validates unique applicable transition, source data/format, ownership, capability, approved scope, verified backup when needed, postconditions and recovery limitations. Script mode requires explicit separate review/approval and actual tool permissions; no executable hook runner required for MVP. Irreversible migration is blocked by default in MVP; future policy may allow explicitly approved exceptional operations after review. Backup-only recovery must be verified feasible before proceeding. If validation fails, restore only transaction-owned changes where supported; preserve evidence and mark recovery-required if restoration cannot be verified.
 
-A directFrom constraint may not overlap migration fromVersion. No automatic multi-hop, implicit downgrade or guessing missing migration path. Exact operational state machine, journal/rollback implementation and schema version transitions belong to Phase 03.
+A directFrom constraint may not overlap migration fromVersion. No automatic multi-hop, implicit downgrade or guessing missing migration path. Exact operational state machine, journal/rollback implementation and schema version transitions belong to Phase 03. See [ARC-008 Upgrade & Migration Policy](UPGRADE_MIGRATION_POLICY.md) (DEC-050) for the follow-up working design and planned acceptance gates; the current manifest schema and local Manager capabilities are unchanged.
 
 ## MC-011 — Validation Contract
 

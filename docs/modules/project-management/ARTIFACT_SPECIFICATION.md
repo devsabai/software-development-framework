@@ -1,12 +1,12 @@
 # Project Management — Artifact Specification
 
-PM-ART-001 | v0.2.0 | Approved — design baseline (DEC-044) | Phase 04
+PM-ART-001 | v0.4.0 | Approved — design baseline (DEC-044/046/049) | Phase 04
 Parent: [PM Foundation](FOUNDATION.md), [PM Process](PROCESS_SPECIFICATION.md), [ISO mapping](../ISO_MAPPING.md), [Template Contract](../../architecture/TEMPLATE_CONTRACT.md)
 DEC-034, DEC-040–044. Owner approved the artifact design with the three-letter prefix correction; implementation details and validation remain open. ISO-informed mapping; no conformity claim. All field choices below are proposed Framework representations, not a verbatim ISO schema.
 
 ## 1. Canonical storage and identity
 
-Default Project-owned root docs/project-management/records/ (not the Framework authoring docs). One UTF-8 Markdown file per stable record, grouped by type; filename ID.md, e.g. tasks/TSK-001.md. Existing Project mapping takes precedence when explicitly approved. JSON envelope as ARC-004 and Core ARTIFACTS.md; domain fields in metadata. Body headings hold narrative only, not authoritative duplicates of structured fields. No manual master task table. Plan is a canonical context/selection record; complete Project Plan is a derived composition of plan + selected records. Roadmap is a derived milestone/task view, not a second plan database. Use optional ID references for foreign artifacts, never require RE installation.
+Default Project-owned root documents/markdown/project-management/records/ (not the Framework authoring docs). One UTF-8 Markdown file per stable record, grouped by type; filename ID.md, e.g. tasks/TSK-001.md. Existing Project mapping takes precedence when explicitly approved. JSON envelope as ARC-004 and Core ARTIFACTS.md; domain fields in metadata. Body headings hold narrative only, not authoritative duplicates of structured fields. No manual master task table. Plan is a canonical context/selection record; complete Project Plan is a derived composition of plan + selected records. Roadmap is a derived milestone/task view, not a second plan database. Use optional ID references for foreign artifacts, never require RE installation.
 
 All catalog types prefixed project-management. (e.g. project-management.task). Prefixes are Project-unique, exactly three uppercase ASCII letters (DEC-044); check existing and retired IDs before creation. The PM/RE review/change/baseline prefixes intentionally differ. Required keys listed below must be present; unknown values null only when meaningful, with gap/reason recorded; no invented estimates, signatures, dates or status. Shared field conventions and output contract are in ARC-007. Fields listed as optional may be omitted. For all records, source evidence and significant state transitions must be traceable. Default lifecycle follows PM-PRC-001, not ISO exact states.
 

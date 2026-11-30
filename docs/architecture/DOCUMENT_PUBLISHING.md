@@ -1,7 +1,9 @@
 # Multi-format Document Publishing Architecture
 
-ARC-006 | v0.1.0 | Draft — Pending Review | DEC-041–043
+ARC-006 | v0.3.0 | Draft — Pending Review; default paths approved (DEC-046/049)
 Cross-cutting capability for independently usable PM/RE, not another Domain Module or a dependency between them. Approved user intent: Markdown/Mermaid for AI/developers, HTML for other stakeholders (pure HTML/CSS/JavaScript graphs where needed), XLSX/DOCX for delivery, consistent data on changes and project-customizable styles. Details below are proposed design, not implemented.
+
+Upgrade and preservation requirements for this independent shared infrastructure are described in [ARC-008 Upgrade & Migration Policy](UPGRADE_MIGRATION_POLICY.md) (DEC-050). The current Publisher is not yet a Manager-installable component; migration and recovery implementation remain pending.
 
 ## 1. Ownership and flow
 
@@ -17,7 +19,7 @@ flowchart LR
   G --> R[Output manifest and validation]
 ```
 
-Markdown records (UTF-8, ARC-004 JSON metadata) are authoritative. Mermaid source is part of Markdown; derived diagrams are not independently edited. Structured table/graph values come from canonical fields, not separate generated data stores. Renderers consume only relevant authorized records of selected Domain, and optional explicitly selected external/reference data; absence of RE must not block PM publishing or vice versa. Aggregate views can combine records of one Module; no required cross-module report. Generated files are Project-owned derived artifacts, separate from managed payload. Default candidate locations under Project root: docs/project-management/ and docs/requirements/ for canonical records, .framework/templates/ for Project overrides (not payload), exports/{module-id}/current/ and exports/{module-id}/issued/ for generated outputs; exact paths and adoption mapping remain proposed. No installation writes to existing project docs without approved mapping.
+Markdown records (UTF-8, ARC-004 JSON metadata) are authoritative. Mermaid source is part of Markdown; derived diagrams are not independently edited. Structured table/graph values come from canonical fields, not separate generated data stores. Renderers consume only relevant authorized records of selected Domain, and optional explicitly selected external/reference data; absence of RE must not block PM publishing or vice versa. Aggregate views can combine records of one Module; no required cross-module report. Generated files are Project-owned derived artifacts, separate from managed payload. Approved default locations under Project root (DEC-049 supersedes DEC-046 paths): documents/markdown/{module-id}/records/ for canonical records; documents/generated/{module-id}/{deliverable-folder}/{root-id}/{generation-folder}/ for derived working generations; documents/index.html and documents/version.html for the Project portal and history, documents/versions/v{generatorVersion}/index.html for historical indexes; .framework/templates/ for Project overrides (not payload). Each deliverable/root has a current.json pointer. Formal issued layout and retention policy remain open; working history is not issued. Existing Project path mapping takes precedence only when explicitly approved. No installation writes to existing project docs without approved mapping.
 
 ## 2. Format roles and fidelity
 
@@ -73,4 +75,4 @@ Existing local pilot (Core 0.2.0 / Manager 0.1.0 after DEC-044) does not impleme
 - Signed/issued version untouched after new revision; independent PM-only and RE-only export; no required foreign Module.
 - Validate selected outputs for readability (including Thai), structure, semantic content and delivery formatting. Actual tests deferred.
 
-Version 0.1.0 initial draft.
+Version 0.1.0 initial draft. Version 0.2.0 incorporates the Owner-approved directory default (DEC-046, 2026-11-30); remaining design and acceptance gaps stay open.
