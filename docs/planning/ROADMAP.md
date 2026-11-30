@@ -38,7 +38,7 @@ Phase numbers are retained as stable roadmap IDs; actual execution order now put
 
 ## Upgrade readiness workstream — DEC-050
 
-[ARC-008 Upgrade & Migration Policy](../architecture/UPGRADE_MIGRATION_POLICY.md) v0.1.0 is the common working design for Core, Manager tooling, Domain Modules and shared infrastructure including Publishing. Direction authorized; implementation/acceptance not yet done. Keep stable phase IDs; execute these work items before real Project adoption.
+[ARC-008 Upgrade & Migration Policy](../architecture/UPGRADE_MIGRATION_POLICY.md) v0.1.0 is the common working design for Core, Manager tooling, Domain Modules and shared infrastructure including Publishing. Direction authorized; bounded local implementation and re-acceptance recorded. Keep stable phase IDs; follow the conditional release gates below before any affected real Project transition.
 
 | Work item | Scope | Status |
 |---|---|---|
@@ -47,10 +47,14 @@ Phase numbers are retained as stable roadmap IDs; actual execution order now put
 | UP-03 | Separately versioned Publishing package, explicit selection, compatibility/runtime descriptor and lock integration | [Local payload installation and installed rendering tested](SHARED_PUBLISHING_PACKAGE_REVIEW.md) (DEC-052); runtime provision explicit |
 | UP-04 | Manager direct update and compatibility/preflight extensions, approved plan and exact payload scope | Local direct update including Core consumer compatibility and effective-style preflight tested (DEC-053/054); full semantic/runtime validation pending |
 | UP-05 | Reviewed config/artifact/layout migrations, verified backups, durable journal, scoped rollback/recovery | [Bounded local implementation](EXTENDED_UPGRADE_REVIEW.md): config/PM/RE artifact/root migration transforms, install/update and early recovery, missing marker detection tested (DEC-054); real future transition descriptors, full semantic and hardware power-loss acceptance pending |
-| UP-06 | Disposable actual-version upgrade, failure/crash/recovery and isolation tests UPG-T01–17 | Next: full UPG-T01–17 acceptance matrix; 61 regression cases and actual prior Core upgrade evidence recorded |
-| UP-07 | Owner-approved supported-scope dogfooding and real Project pilot | Gated on relevant tests |
+| UP-06 | Disposable actual-version upgrade, failure/crash/recovery and isolation tests UPG-T01–17 | [Acceptance evaluated](UPGRADE_ACCEPTANCE_REVIEW.md) (DEC-055): 10 pass / 6 unverified / 1 fail; initial result, superseded by UP-06.1 re-acceptance |
+| UP-06.1 | Remediation and re-acceptance | [DEC-056 review](UPGRADE_REMEDIATION_REVIEW.md): 14 pass / 3 unverified / 0 fail; UP06-B01 closed, actual migration transitions T06–08 remain unverified |
+| UP-07 | Framework dogfooding within explicitly approved fresh-install/direct-update scope | Next; no unverified migration, separate Owner approval for real Project pilot |
+| UP-08 | Migration Acceptance — T06/T07/T08 on actual reviewed transitions | Mandatory conditional release gates; run before any affected transition, even during UP-07; otherwise review after dogfooding |
+| UP-09 | Final Regression & Acceptance | Re-run combined suite, applicable ARC-008 and domain workflow scenarios; review remaining gaps |
+| UP-10 | Release Readiness | Owner approves supported release scope, trust/distribution, documentation, recovery/retention and external adoption gates |
 
-Do not require all future migrations for an explicitly limited fresh-install disposable test. Do not advertise supported real upgrades or run migration on a real Project until relevant transition and recovery gates pass. No Domain-to-Domain dependency or automatic update. Public release trust and formal issued workflow remain separate gates.
+DEC-057: [Conditional Migration Release Gates](../architecture/UPGRADE_MIGRATION_POLICY.md#11-conditional-migration-release-gates-dec-057) retain T06–08 as unverified until the exact transition passes. Manager 0.5.1 operator CLI blocks declared migration paths. UP-08 is revisited after UP-07 or immediately on a relevant change; no deadline or forced breaking change. Do not require all future migrations for an explicitly limited fresh-install disposable test. Do not advertise supported real upgrades or run migration on a real Project until relevant transition and recovery gates pass. No Domain-to-Domain dependency or automatic update. Public release trust and formal issued workflow remain separate gates.
 
 ## Priorities
 

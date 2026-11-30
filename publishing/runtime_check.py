@@ -23,7 +23,7 @@ def diagram_runtime(default):
             raise ValueError("Diagram package version differs: "+name)
     return root
 
-def inspect():
+def python_checks():
     checks=[]
     def add(name,ok,actual):
         checks.append({"id":name,"status":"pass" if ok else "fail","actual":actual})
@@ -34,6 +34,11 @@ def inspect():
         try: actual=version(name)
         except PackageNotFoundError: actual=None
         add(name,actual==expected,actual)
+    return checks
+
+
+def inspect():
+    checks=python_checks()
     diagrams={"status":"not-run","note":"Optional; package metadata and browser paths only, not a rendering or security check"}
     if all(c["status"]=="pass" for c in checks):
         try:

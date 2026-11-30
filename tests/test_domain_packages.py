@@ -35,9 +35,9 @@ class DomainPackageTests(unittest.TestCase):
             with self.subTest(cid=cid):
                 root=ROOT/"modules"/cid
                 pkg=pilot.package(root); m=pkg["manifest"]
-                self.assertEqual(m["version"],"0.1.0")
+                self.assertEqual(m["version"],"0.1.1")
                 self.assertEqual(m["compatibility"],{"core":">=0.2.0 <0.3.0"})
-                self.assertEqual(m["update"],{"directFrom":[],"migrations":[]})
+                self.assertEqual(m["update"],{"directFrom":["0.1.0"],"migrations":[]})
                 self.assertEqual(set(m["payload"]),{p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()})
                 source=(ROOT/"docs/modules"/cid/"ARTIFACT_SPECIFICATION.md").read_text(encoding="utf-8")
                 rows=re.findall(r"^\| ([A-Z]{3}) / ([a-z-]+) \| ([^|]+) \|",source,re.M)

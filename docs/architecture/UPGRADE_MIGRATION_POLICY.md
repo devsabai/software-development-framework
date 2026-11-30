@@ -78,7 +78,9 @@ Distinguish failed transaction rollback (restore pre-operation state within appr
 - DEC-049 documents root is current default for new adoption, not a mandatory move of existing projects. Existing approved paths remain valid only under compatible reader/renderer or declared migration. Publisher 0.8.0 blocks old flat/nested layouts; optional legacy flat history reader is not a migration. Never delete real project data to emulate clean demo. For directory migration, stage copies and verify source identity, all files, manifest/pointer and links; retain old tree as read-only archive or explicitly approved backup, no destructive move by default.
 - Draft verification remains distinct from approved/issued snapshots. Issued bytes, approval evidence and exact baseline references are immutable; issued publication/retention implementation still pending. Upgrade cannot manufacture approvals.
 
-## 9. UPG-008 — Acceptance scenarios (planned, not executed)
+## 9. UPG-008 — Acceptance scenarios
+
+Execution evidence: [UP-06 review](../planning/UPGRADE_ACCEPTANCE_REVIEW.md) (DEC-055), 10 pass / 6 unverified / 1 fail against e7015eb. UP-06.1 [remediation](../planning/UPGRADE_REMEDIATION_REVIEW.md) (DEC-056): 14 pass / 3 unverified / 0 fail, 43 checks passed. Last known good publication, runtime preflight and affected-state restore rehearsal implemented and tested; actual reviewed migration transitions T06–08 remain unverified. Original criteria below remain unchanged; UP-07 is gated.
 
 | ID | Scenario | Required outcome |
 |---|---|---|
@@ -109,5 +111,19 @@ Manager 0.4.0 extends DEC-053 with Core 0.2.1 direct update checking every insta
 ## 10. Delivery sequence and gate
 
 A. Adopt this policy direction and review detailed design. B. PM/RE AI instructions and independent package contracts. C. Package Publishing as separately selected shared infrastructure and pin exact release/runtime. D. Extend Manager incrementally: direct-update compatibility and scoped plan first; then reviewed config/layout/artifact migration, verified backup, durable journal and recovery/rollback. E. Execute relevant UPG scenarios on disposable Projects, including upgrade from actual prior snapshot. F. Owner approves pilot scope before dogfooding or real Project adoption. No unsupported migration or production-upgrade claim before gates pass. Public release/trust/registry decisions remain separate.
+
+## 11. Conditional migration release gates (DEC-057)
+
+UPG-T06, T07 and T08 remain unverified, not waived or passed. Review at UP-08 after scoped UP-07 dogfooding, or immediately whenever an affected transition is proposed (including during dogfooding). No invented incompatible release or arbitrary deadline.
+
+| Gate | Trigger | Evidence required before releasing/supporting transition |
+|---|---|---|
+| UPG-T06 | Incompatible configuration/style profile contract or required override transform | Actual trusted prior and target package digests and configuration contract versions; effective value/semantic preservation, conflict/unknown handling, restore rehearsal, rollback and validation. |
+| UPG-T07 | Incompatible canonical artifact/schema contract or required record transform | Actual prior/target schema and package digests; required fields/semantics, IDs, references, unknowns, evidence, revision, approval/baseline guards, owner isolation and recovery. |
+| UPG-T08 | Incompatible directory/storage layout or required record/archive move | Actual old/new layout and package digests; collision checks, byte/hash inventory, exact path mapping, history/navigation preservation, rollback and verified regeneration as applicable. |
+
+For each release classify contract impact before declaring directFrom or migrations; a direct update must not disguise a required migration. Multiple impacted gates all apply. Evidence must bind exact source/target identities and migration descriptor hash, validation scope, observed results, environment and authorized reviewer decision. Synthetic fixture success, generic plan approval, or other passing tests cannot substitute. If no applicable change, document not-applicable for that release (the outstanding historical scenario remains unverified). Changed payload/transition/criteria invalidate affected evidence. UP-09 rechecks applicable acceptance and combined regression; UP-10 reviews supported release scope, recovery and retention, trust, distribution and explicit Owner approval. Separate domain workflow, formal issued, visual QA and power-loss limitations remain.
+
+Manager 0.5.1 enforces a conservative initial operator CLI gate: any declared migration selected by plan/apply is blocked with T06/T07/T08 diagnostic; no CLI waiver or unlock exists. This is intentionally fail-closed until UP-08 implements and reviews trusted exact-transition evidence admission. Imported engine functions are internal disposable-test machinery, not a supported operator API; never bypass the gate by invoking them on a real Project. Existing verified direct updates, fresh installs and recovery of interrupted operations remain available within approved scope. The current CLI does not infer all undeclared semantic changes or authenticate release evidence; release classification/review remains mandatory. No claim of generic migration acceptance or real Project authorization.
 
 Deferred design details: exact shared infrastructure manifest schema, lock evolution, artifact schema-version representation, trusted catalog/authentication, concrete journal/backup location and retention, transaction mechanics, platform-specific recovery, issued workflow and supported transition matrix. No real Project writes, release, installation or executable migration authorized by this document alone.

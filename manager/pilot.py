@@ -14,7 +14,10 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.4.0"
+VERSION = "0.5.1"
+# The supported operator interface enforces release gates on every replan.
+# Imported engine functions are internal to the disposable test harness.
+_OPERATOR_RELEASE_GATES = False
 CONTRACT_VERSION = "0.1.0"
 LEGACY_STATE = "0.1.0"
 SHARED_STATE = "0.2.0"
@@ -448,6 +451,31 @@ def state(project, allow_marker=False):
     return comps, digest({"manifest": file_hash(mf), "lock": file_hash(lf)})
 
 
+def runtime_preflight(source,manifest):
+    """Check the explicitly selected Manager interpreter; never execute candidate code."""
+    from importlib.metadata import version, PackageNotFoundError
+    actual=".".join(map(str,sys.version_info[:3]))
+    require(compatible(actual,manifest["runtime"]["python"]),"Publishing Python runtime incompatible: "+actual)
+    requirements=source/manifest["runtime"]["requirements"]
+    safe_chain(requirements)
+    deps={}
+    for line in requirements.read_text(encoding="utf-8").splitlines():
+        if not line.strip(): continue
+        match=re.fullmatch(r"([A-Za-z0-9_-]+)==([0-9]+(?:\.[0-9]+)+)",line)
+        require(match is not None,"Unsupported runtime requirement")
+        name,expected=match.groups()
+        require(name.lower() not in {k.lower() for k in deps},"Duplicate runtime requirement")
+        try: found=version(name)
+        except PackageNotFoundError: found=None
+        require(found==expected,"Publishing dependency incompatible: "+name+" expected "+expected+" actual "+str(found))
+        deps[name]=found
+    require(bool(deps),"Empty runtime requirements")
+    interpreter=Path(sys.executable).resolve()
+    return {"status":"python-dependencies-present","python":actual,"interpreter":str(interpreter),
+            "interpreterHash":file_hash(interpreter),"requirementsHash":file_hash(requirements),
+            "dependencies":deps,"diagrams":"separate required publication validation"}
+
+
 def make_plan(project, source, allow_marker=False, migration_at=None):
     require(not (source == project or project in source.parents and
                  (project / ".framework") in (source, *source.parents)),
@@ -486,7 +514,16 @@ def make_plan(project, source, allow_marker=False, migration_at=None):
                 require(prior["manifest"][k]==pkg["manifest"][k],"Unsupported Publishing compatibility change: "+k)
             for name in ("requirements.txt","diagram-runtime/package-lock.json","diagram-runtime/package.json"):
                 require(prior["files"][name]==pkg["files"][name],"Runtime dependency change requires reviewed transition")
-        if migrations: migration=migration_plan(project,source,migrations[0],migration_at)
+        if migrations:
+            if _OPERATOR_RELEASE_GATES:
+                desc=migrations[0]
+                recipe=read_json(source/desc["path"])
+                gate={"rename-style-keys":"UPG-T06","rename-artifact-field":"UPG-T07",
+                      "move-record-root":"UPG-T08"}.get(recipe.get("operation"),"UPG-T06/T07/T08")
+                raise PilotError("Conditional release gate "+gate+" is unverified for "+
+                                 cid+" "+old["version"]+" -> "+pkg["version"]+
+                                 "; UP-08 reviewed transition required; no operator migration permitted")
+            migration=migration_plan(project,source,migrations[0],migration_at)
         if cid==PUBLISHER:
             override_path=project/".framework/templates/style-override.json"
             oh=hash_or_absent(override_path)
@@ -537,7 +574,7 @@ def make_plan(project, source, allow_marker=False, migration_at=None):
         plan["migration"]=migration_public(migration) if migration else None
         if migration_at is not None: plan["migrationAt"]=migration_at
     if cid==PUBLISHER:
-        plan["runtime"]={"status":"not-run","requirements":pkg["manifest"]["runtime"],"note":"Payload install only; no runtime installation or execution"}
+        plan["runtime"]=runtime_preflight(source,pkg["manifest"]) if action=="update" else {"status":"not-run","requirements":pkg["manifest"]["runtime"],"note":"Payload install only; no runtime installation or execution"}
         plan["stateFormatAfter"]=SHARED_STATE
     plan["planDigest"] = digest(plan)
     return plan, comps, pkg
@@ -786,6 +823,44 @@ def recover(project,approved):
         return restore_transaction(project,tx,j)
 
 
+def restore_rehearsal(tx,j):
+    """Restore affected before-state into an isolated tree and check readback."""
+    old=j["oldFiles"]; p=j["plan"]
+    def copy_for_rehearsal(dst,src):
+        # Private new tree; no replacement/activation, never use live-write machinery.
+        safe_chain(dst); safe_chain(src)
+        with src.open("rb") as f, dst.open("xb") as out:
+            shutil.copyfileobj(f,out); out.flush(); os.fsync(out.fileno())
+    with tempfile.TemporaryDirectory(prefix="restore-rehearsal-",dir=tx) as d:
+        root=Path(d); target=root/p["destination"]
+        if old:
+            actual_tree(tx/"backup-payload",old)
+            for name in old:
+                dst=target/name; dst.parent.mkdir(parents=True,exist_ok=True)
+                copy_for_rehearsal(dst,tx/"backup-payload"/name)
+            actual_tree(target,old)
+            restored=package(target)
+            require(restored["id"]==p["component"] and restored["version"]==p["fromVersion"] and restored["files"]==old,"Restore rehearsal payload mismatch")
+        else: require(not target.exists(),"Restore rehearsal expected absent payload")
+        observed={}
+        for name,entry in j["files"].items():
+            saved=tx/"before"/entry["slot"]
+            require(hash_or_absent(saved)==entry["before"],"Restore rehearsal backup mismatch")
+            path=root/".framework"/name if name in (MANIFEST,LOCK) else root/name
+            if entry["before"] is not None:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                copy_for_rehearsal(path,saved)
+            observed[name]=hash_or_absent(path)
+            require(observed[name]==entry["before"],"Restore rehearsal readback mismatch")
+        stamp=None if observed[MANIFEST] is None and observed[LOCK] is None else digest({"manifest":observed[MANIFEST],"lock":observed[LOCK]})
+        require(stamp==p["beforeStateDigest"],"Restore rehearsal metadata state differs")
+        if old:
+            locked=read_json(root/".framework"/LOCK)["components"][p["component"]]
+            require(locked["files"]==old and locked["digest"]==digest(old),"Restore rehearsal lock differs")
+        return {"status":"pass","scope":"affected before-state only; no execution of restored code",
+                "payloadDigest":digest(old),"fileHashes":observed,"stateDigest":stamp}
+
+
 def apply_update(project,source,approved,migration_at=None):
     p,comps,pkg=make_plan(project,source,migration_at=migration_at)
     require(p["action"] in ("install","update") and p["planDigest"]==approved,"Plan changed or approval digest incorrect")
@@ -840,6 +915,9 @@ def apply_update(project,source,approved,migration_at=None):
             current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
             require(current["planDigest"]==approved,"State changed during staging")
             j={"operation":operation,"plan":p,"oldFiles":old,"files":files}
+            j["restoreRehearsal"]=restore_rehearsal(tx,j)
+            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            require(current["planDigest"]==approved,"State changed during restore rehearsal")
             checkpoint(tx,j,"prepared"); prepared=True
             try:
                 checkpoint(tx,j,"displacing")
@@ -896,6 +974,8 @@ def apply(project,source,approved,migration_at=None):
 
 
 def main():
+    global _OPERATOR_RELEASE_GATES
+    _OPERATOR_RELEASE_GATES = True
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("plan", "apply", "status", "recover-plan", "recover"))
     parser.add_argument("--project", required=True)

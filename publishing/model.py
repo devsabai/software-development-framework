@@ -7,7 +7,7 @@ import math
 import re
 import stat
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 DEFAULT_STYLE = Path(__file__).parent / "styles" / "default.json"
 WEB_COLORS = {"background":"#F4F6FA","surface":"#FFFFFF","muted":"#475569","link":"#17457E"}
 ID = re.compile(r"[A-Z]{3}-[0-9]{3,}\Z")

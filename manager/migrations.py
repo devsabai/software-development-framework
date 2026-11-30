@@ -118,11 +118,44 @@ def plan(api,project,source,descriptor,recipe,at):
                         "Invalid effort value")
             else:
                 require(isinstance(value,list) and all(isinstance(x,str) and re.fullmatch(r"NED-[0-9]{3,}",x) for x in value) and len(value)==len(set(value)),"Invalid need IDs")
-            # Never rewrite frozen revision references or unknown field names elsewhere.
-            require(not any(g.get("field","")==old or old in str(g.get("field","")).split(".") for g in md.get("gaps",[]) if isinstance(g,dict)),
-                    "Gap refers to renamed field; manual reviewed migration required")
+            # Preserve unknown-value meaning as well as the value. Only exact
+            # field locators can be renamed; ambiguous compound locators block.
+            gaps=md.get("gaps",[])
+            require(isinstance(gaps,list),"Invalid gap inventory")
+            for g in gaps:
+                require(isinstance(g,dict) and isinstance(g.get("field"),str) and
+                        isinstance(g.get("reason"),str) and bool(g["reason"].strip()),"Invalid gap")
+                if g["field"] in (old,"metadata."+old):
+                    g["field"]=new if g["field"]==old else "metadata."+new
+                else:
+                    require(old not in re.split(r"[^A-Za-z0-9_]+",g["field"]),"Ambiguous gap locator")
+            if value is None:
+                require(any(g["field"] in (new,"metadata."+new) for g in gaps),"Unknown migrated value requires explicit gap")
             md[new]=value
             require(definitions[typ][1]<=set(md),"Target required artifact metadata missing")
+            evidence=md["evidence" if new=="estimateHours" else "sourceEvidence"]
+            require(isinstance(evidence,list),"Invalid evidence list")
+            for item in evidence:
+                require(isinstance(item,dict) and {"source","locator","observedAt","note"}<=set(item) and
+                        all(isinstance(item[k],str) for k in ("source","locator","note")),
+                        "Invalid evidence entry")
+                utc(item["observedAt"])
+            require(md["priority"] in ("low","medium","high","critical"),"Invalid migrated priority")
+            if new=="estimateHours":
+                require(md["status"]=="todo","Only todo task alias migration supported")
+                for k in ("actualHours","estimateDurationDays","estimateCost","actualCost"):
+                    v=md[k]; require(v is None or type(v) in (int,float) and math.isfinite(v) and v>=0,"Invalid task numeric value: "+k)
+            else:
+                require(md["status"]=="draft" and md["category"] in ("functional","quality","constraint") and
+                        md["disposition"] in ("active","deprecated","retired") and
+                        isinstance(md["statement"],str) and bool(md["statement"].strip()),"Invalid requirement semantics")
+                criteria=md["acceptanceCriteria"]
+                require(isinstance(criteria,list),"Invalid acceptance criteria")
+                keys=set()
+                for c in criteria:
+                    require(isinstance(c,dict) and all(isinstance(c.get(k),str) and c[k].strip() for k in ("key","condition","method","expected")) and
+                            c["key"] not in keys,"Invalid or duplicate criterion")
+                    keys.add(c["key"])
             env["revision"]+=1; env["updatedAt"]=at
             after=(s[:m.start(2)]+json.dumps(env,ensure_ascii=False,indent=2,allow_nan=False)+s[m.end(2):]).encode("utf-8")
             change(p.relative_to(project).as_posix(),raw,after)

@@ -140,6 +140,8 @@ def make(ir,p):
         if browser and node:
             try:
                 runtime=diagram_runtime(RUNTIME)
+                node_version=subprocess.run([node,"--version"],capture_output=True,text=True,check=True,timeout=10).stdout.strip()
+                require(re.fullmatch(r"v24\.\d+\.\d+",node_version),"Incompatible Node runtime")
                 require((runtime/"node_modules/mermaid/dist/mermaid.min.js").is_file(),"Missing Mermaid bundle")
                 call=subprocess.run([node,str(runtime/"render.mjs")],
                     input=json.dumps({"browser":browser,"font":p["typography"]["fontFamily"],"items":eligible}),

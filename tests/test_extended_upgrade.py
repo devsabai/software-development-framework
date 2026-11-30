@@ -37,7 +37,7 @@ class ExtendedTests(unittest.TestCase):
 
     def domain_target(self,cid,recipe):
         source=ROOT/"modules"/cid
-        desc={"id":"migrate-records","fromVersion":"0.1.0","mode":"instructions","path":"migration.json","dataImpact":"artifacts","recovery":"backup-only"}
+        desc={"id":"migrate-records","fromVersion":"0.1.1","mode":"instructions","path":"migration.json","dataImpact":"artifacts","recovery":"backup-only"}
         dst,descriptor,m=self.clone(source,"target-"+cid,"0.2.0",{"directFrom":[],"migrations":[desc]})
         m["payload"].append("migration.json"); descriptor.write_text(json.dumps(m),encoding="utf-8")
         (dst/"migration.json").write_text(json.dumps(recipe),encoding="utf-8")
@@ -189,6 +189,29 @@ pilot.apply(project,source,approval,at)
         self.assertEqual(before,after)
         self.assertEqual(raw.split(b"```",2)[-1],task.read_bytes().split(b"```",2)[-1])
 
+    def test_alias_unknown_and_evidence_preserved(self):
+        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM)
+        task=self.records(PM)/"TSK-001.md"
+        raw=task.read_text(encoding="utf-8")
+        start=raw.index("\x60\x60\x60json\n")+8; end=raw.index("\n\x60\x60\x60",start)
+        env=json.loads(raw[start:end]); md=env["metadata"]
+        md.pop("estimateHours"); md["estimatedHours"]=None
+        md["gaps"].append({"field":"estimatedHours","reason":"No estimate supplied."})
+        md["evidence"].append({"source":"fixture","locator":"review note","observedAt":"2026-11-27T00:00:00Z","note":"Illustration only."})
+        task.write_text(raw[:start]+json.dumps(env,ensure_ascii=False,indent=2)+raw[end:],encoding="utf-8")
+        target=self.domain_target(PM,{"operation":"rename-artifact-field","type":PM+".task","from":"estimatedHours","to":"estimateHours"})
+        original=task.read_bytes()
+        # Negative case: a null value without an explicit gap is not silently repaired.
+        bad=json.loads(json.dumps(env)); bad["metadata"]["gaps"].pop()
+        task.write_text(raw[:start]+json.dumps(bad)+raw[end:],encoding="utf-8")
+        with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,target,migration_at=self.at)
+        task.write_bytes(original)
+        self.install(target,self.at)
+        after=json.loads(task.read_text(encoding="utf-8").split("\x60\x60\x60json\n",1)[1].split("\n\x60\x60\x60",1)[0])
+        md["estimateHours"]=md.pop("estimatedHours"); md["gaps"][-1]["field"]="estimateHours"
+        env["revision"]+=1; env["updatedAt"]=self.at
+        self.assertEqual(after,env)
+
     def test_re_alias_migration_and_approved_guard(self):
         self.install(ROOT/"core"); self.install(ROOT/"modules"/RE)
         records=self.records(RE); req=records/"REQ-001.md"
@@ -225,7 +248,7 @@ pilot.apply(project,source,approval,at)
         override=self.fw/"templates/style-override.json"; override.parent.mkdir()
         override.write_text('{"profileId":"client","profileVersion":"1.0.0","page":{"orientation":"nonsense"}}')
         current=pilot.package(ROOT/"publishing")["version"]
-        target,_,_=self.clone(ROOT/"publishing","next-pub","0.11.0",{"directFrom":[current],"migrations":[]})
+        target,_,_=self.clone(ROOT/"publishing","next-pub","0.12.0",{"directFrom":[current],"migrations":[]})
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,target)
         override.write_text('{"profileId":"client","profileVersion":"1.0.0","page":{"orientation":"portrait"}}')
         p=pilot.make_plan(self.project,target)[0]

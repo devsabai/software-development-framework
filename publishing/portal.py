@@ -57,6 +57,7 @@ def entries(out, previous, source_checks=None, p=None):
                 require(not (dest/".publishing").exists(),"Publication in progress or recovery required")
                 m=previous(dest)
                 require(m is not None,"No current generation")
+                require(m["overallStatus"]=="data-verified-draft","Current generation is incomplete; regenerate explicitly")
                 require(m["moduleId"]==module and m["deliverableId"]==recipe and m["rootId"]==child.name,
                         "Manifest identity mismatch")
                 folder=m.get("generationFolder",m["generationId"])
@@ -73,6 +74,8 @@ def entries(out, previous, source_checks=None, p=None):
                     item["freshness"]="source check inconclusive or generation changed"
                 else:
                     item["freshness"]="source not rechecked"
+                if check and check.get("attemptStatus")=="incomplete-diagram":
+                    item["freshness"]+=" · latest attempt incomplete; previous verified generation retained"
                 if p is not None and m.get("profileHash")!=digest(p):
                     item["freshness"]+=" · style differs from portal; regenerate"
                 # A failed source check never gets a verified/current label.

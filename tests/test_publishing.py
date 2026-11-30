@@ -59,8 +59,8 @@ class PublishingTests(unittest.TestCase):
             args=self.args(recipe,"SRS-001")
             m=publish.publish(*args)
             self.assertIn(m["overallStatus"],("data-verified-draft","incomplete-diagram"))
-            self.assertEqual(len(m["outputs"]),3)
-            self.assertEqual(publish.status(*args)["status"],m["overallStatus"])
+            self.assertEqual(len(m["outputs"]),3 if m["overallStatus"]=="data-verified-draft" else 0)
+            self.assertEqual(publish.status(*args)["status"],m["overallStatus"] if m["outputs"] else "not-generated")
             self.assertEqual(len(m["diagrams"]),1)
 
     def test_style_layers_and_portal_consistency(self):
@@ -336,6 +336,14 @@ class PublishingTests(unittest.TestCase):
         # Status verifies actual image bytes in all formats without re-rendering.
         with patch.object(publish,"make",side_effect=AssertionError("status must not render")):
             self.assertEqual(publish.status(*a)["status"],"data-verified-draft")
+        pointer=publish.location(self.out,a[-2],a[-1])/"current.json"
+        before=pointer.read_bytes()
+        with patch.object(narrative,"browser_path",return_value=None):
+            batch=publish.batch(*a[:4],a[-1],"publish-all")
+        self.assertEqual(batch["status"],"incomplete-batch")
+        self.assertEqual(batch["recipes"][a[-2]]["status"],"incomplete-diagram")
+        self.assertEqual(pointer.read_bytes(),before)
+        self.assertEqual(publish.status(*a)["status"],"data-verified-draft")
 
     def test_mermaid_missing_runtime_and_unsafe_source(self):
         self.domain("requirement-engineering")
@@ -344,7 +352,10 @@ class PublishingTests(unittest.TestCase):
             m=publish.publish(*a)
         self.assertEqual(m["overallStatus"],"incomplete-diagram")
         self.assertEqual(m["diagrams"][0]["status"],"pending")
-        self.assertEqual(publish.status(*a)["status"],"incomplete-diagram")
+        self.assertEqual(publish.status(*a)["status"],"not-generated")
+        self.assertFalse((publish.location(self.out,a[-2],a[-1])/"current.json").exists())
+        self.assertEqual(m["mode"],"not-promoted")
+        self.assertEqual(m["outputs"],{})
         p=self.records/"REQ-001.md"
         self.edit("REQ-001",lambda e:None)
         p.write_text(p.read_text(encoding="utf-8").replace("flowchart TD","flowchart TD\n  click A href \"https://example.invalid\""),encoding="utf-8")

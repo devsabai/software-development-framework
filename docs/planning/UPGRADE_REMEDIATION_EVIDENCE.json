@@ -1,0 +1,314 @@
+{
+  "baseCommit": "e7015eb",
+  "date": "2026-11-30",
+  "managerVersion": "0.5.0",
+  "finalPackages": {
+    "core": {
+      "version": "0.2.1",
+      "digest": "aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44"
+    },
+    "publishing": {
+      "version": "0.11.0",
+      "digest": "e2e688544442f043e18438b8a398ec9b8c617aad15bb44c5234549e6ed699837"
+    },
+    "modules/project-management": {
+      "version": "0.1.1",
+      "digest": "c3edf5a4dc544921c20ee33c20be3b255e59b10cf475c7984cf044a31fddb29e"
+    },
+    "modules/requirement-engineering": {
+      "version": "0.1.1",
+      "digest": "b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4"
+    }
+  },
+  "acceptanceCounts": {
+    "pass": 14,
+    "unverified": 3
+  },
+  "automatedExecutions": 43,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "cases": [
+    {
+      "id": "UPG-T01",
+      "status": "pass",
+      "checks": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual previous Core; two Projects and all three consumers.",
+      "log": "UPG-T01.log",
+      "tests": [
+        "Checks.test_T01_actual_pins_and_core_update"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "1cdf62afd5b80cbb8d5efef4cf2558da8ad00c42ec99376fb1571561590c78ba"
+    },
+    {
+      "id": "UPG-T02",
+      "status": "pass",
+      "checks": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual prior Publishing, five recipes, two versions, readback/browser; not Office GUI pagination.",
+      "log": "UPG-T02.log",
+      "tests": [
+        "Checks.test_T02_actual_publisher_upgrade"
+      ],
+      "logDirectory": "aisdf-up06-remediation-final",
+      "logSha256": "acf76846a02b0799afb5583277fffd004abbc113e1b0796c12827ea1080d06a6"
+    },
+    {
+      "id": "UPG-T03",
+      "status": "pass",
+      "checks": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Git-retained 0.1.0 -> actual 0.1.1 recovery-safe instructions; isolated PM/RE/both.",
+      "log": "UPG-T03.log",
+      "tests": [
+        "Checks.test_T03_domain_update_isolation"
+      ],
+      "logDirectory": "aisdf-up06-remediation-final",
+      "logSha256": "f04027c3bf8980e2a4ae5c437357b674e90947e2d2525666eb32e6dd9ac65572"
+    },
+    {
+      "id": "UPG-T04",
+      "status": "pass",
+      "checks": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Declared contracts plus actual selected Python dependency checks, incompatible observation injection; required diagrams gated at publication (T15).",
+      "log": "UPG-T04.log",
+      "tests": [
+        "Checks.test_T04_reject_contracts",
+        "ExtendedTests.test_core_update_consumer_compatibility_and_rollback"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "5b784cdfa80ed9c8c3f2d396891d0e539091d8607530012aba3b0063355e87e5"
+    },
+    {
+      "id": "UPG-T05",
+      "status": "pass",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Negative fixtures and identical no-op.",
+      "log": "UPG-T05.log",
+      "tests": [
+        "PilotTests.test_noop",
+        "PilotTests.test_same_version_changed_payload",
+        "PilotTests.test_unsupported_and_ambiguous_update"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "9119c3bae1fe8702368d225b856b0ea22a9cda72a588c17dfe01298f24df4f5d"
+    },
+    {
+      "id": "UPG-T06",
+      "status": "unverified",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Both known aliases, preservation and effective style tested; no released legacy alias contract.",
+      "log": "UPG-T06.log",
+      "tests": [
+        "Checks.test_T06_style_alias_value_and_conflicts",
+        "RecoveryTests.test_migration_and_approved_input_drift",
+        "ExtendedTests.test_effective_style_preflight"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "fb321e6ebab92374733afdad2a693a56eb07ae356526cff0acb5c87bbed6456d"
+    },
+    {
+      "id": "UPG-T07",
+      "status": "unverified",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Unknown, evidence, revision and criteria checks improved; no actual incompatible prior schema release/full semantic validator.",
+      "log": "UPG-T07.log",
+      "tests": [
+        "ExtendedTests.test_artifact_alias_migration_and_rollback",
+        "ExtendedTests.test_re_alias_migration_and_approved_guard",
+        "ExtendedTests.test_alias_unknown_and_evidence_preserved"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "70f6c62b742711081d019afdaa70677fc3f77f5e591970259f8db38b5bffec1c"
+    },
+    {
+      "id": "UPG-T08",
+      "status": "unverified",
+      "checks": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual legacy archive plus canonical move/new generation tested; migration transition synthetic and explicit archive selection required.",
+      "log": "UPG-T08.log",
+      "tests": [
+        "Checks.test_T08_actual_archive_plus_record_move",
+        "ExtendedTests.test_move_record_root_preserves_history_and_other_domain",
+        "ExtendedTests.test_directory_collision_blocks",
+        "PublishingTests.test_module_layout_and_legacy_flat_root_preserved"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "e560374ace88c4e98efa5f727af8db261066cb9565b8230693910bb3779f3c8b"
+    },
+    {
+      "id": "UPG-T09",
+      "status": "pass",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual Git-retained 0.2.0 flat archive and current history reader, tamper exclusion; UUID compatibility fixture.",
+      "log": "UPG-T09.log",
+      "tests": [
+        "Checks.test_T09_actual_legacy_archive",
+        "PublishingTests.test_readable_generation_and_legacy_pointer",
+        "PublishingTests.test_version_history_retains_versions_and_rejects_tamper"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "2a7f8938022ce4e2dda4c97c1fdd9a39437d40e0c2438680acfe313c9e1e3a07"
+    },
+    {
+      "id": "UPG-T10",
+      "status": "pass",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Approval, source staging and render drift; prior state preserved.",
+      "log": "UPG-T10.log",
+      "tests": [
+        "Checks.test_T10_drift_during_staging",
+        "PilotTests.test_changed_plan_and_bad_approval",
+        "PublishingTests.test_input_change_during_render"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "90e2f5d92ea9246e4d5dd1ef6e93a3a4bdf8eafbad4e74497fc9d429b20a78d6"
+    },
+    {
+      "id": "UPG-T11",
+      "status": "pass",
+      "checks": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Hash/space guards and mandatory isolated affected-state restore rehearsal; no restored code execution.",
+      "log": "UPG-T11.log",
+      "tests": [
+        "Checks.test_T11_insufficient_space_and_corrupt_staged_backup",
+        "RecoveryTests.test_backup_tamper_and_ambiguous_path_block"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "9dd39b87b3bcbcdfd2caee1a0da0b4f84792dc67f9b4baaef4ee997a97bc4b24"
+    },
+    {
+      "id": "UPG-T12",
+      "status": "pass",
+      "checks": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Scoped separate publication; ordinary failure and checkpoint rollback, not a multi-root atomic publish transaction.",
+      "log": "UPG-T12.log",
+      "tests": [
+        "PilotTests.test_ordinary_failure_rollback",
+        "RecoveryTests.test_crash_checkpoints_and_mutations",
+        "PublishingTests.test_failed_render_keeps_prior_pointer"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "54e4fe2ac5df7380bc745a077ca054a5b5b4a621d5e86845dd5b89777cb88c36"
+    },
+    {
+      "id": "UPG-T13",
+      "status": "pass",
+      "checks": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual process termination, not hardware power loss.",
+      "log": "UPG-T13.log",
+      "tests": [
+        "Checks.test_T13_actual_core_checkpoints",
+        "ExtendedTests.test_fresh_core_crash_before_journal",
+        "ExtendedTests.test_fresh_core_staging_and_commit_crashes",
+        "ExtendedTests.test_missing_marker_reconciled_and_corrupt_journal_blocks",
+        "RecoveryTests.test_recovery_interrupted_then_replanned"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "8da231d0f13303dcdac0e1508d78a4afba3173339523b8468160ddf008aa0eb5"
+    },
+    {
+      "id": "UPG-T14",
+      "status": "pass",
+      "checks": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Path and manual edit conflict guards.",
+      "log": "UPG-T14.log",
+      "tests": [
+        "Checks.test_T14_reparse_path_and_collision",
+        "PilotTests.test_reject_dependency_and_traversal",
+        "RecoveryTests.test_manual_edit_blocks_recovery",
+        "ExtendedTests.test_directory_collision_blocks"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "c9e0745050b4ba7dae2028eafa0d1ebc0d9661a3f111c97d28dc09939d21d9f3"
+    },
+    {
+      "id": "UPG-T15",
+      "status": "pass",
+      "checks": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Required diagram failure must preserve prior current pointer; Office render exception tested.",
+      "log": "UPG-T15.log",
+      "tests": [
+        "Checks.test_T15_required_diagram_failure_does_not_activate",
+        "PublishingTests.test_failed_render_keeps_prior_pointer"
+      ],
+      "logDirectory": "aisdf-up06-remediation-final",
+      "logSha256": "0c8eea6676f20f6ef8bb66b36ac212ec3302673774d27f54002f8be204e011e0"
+    },
+    {
+      "id": "UPG-T16",
+      "status": "pass",
+      "checks": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Actual prior package downgrade rejected; irreversible fixture rejected.",
+      "log": "UPG-T16.log",
+      "tests": [
+        "Checks.test_T16_unsupported_downgrade_and_irreversible"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "3577267e69f312772b93ca25ef120bf38bbf4d175428c3fa098aaecc1e3995c4"
+    },
+    {
+      "id": "UPG-T17",
+      "status": "pass",
+      "checks": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "limitation": "Negative acceptance only: unsupported approved migration/publication blocked; no issued workflow claim.",
+      "log": "UPG-T17.log",
+      "tests": [
+        "PublishingTests.test_invalid_revision_and_approved_label",
+        "ExtendedTests.test_re_alias_migration_and_approved_guard"
+      ],
+      "logDirectory": "aisdf-up06-remediation-r2",
+      "logSha256": "d045219ea59d1ae39f6a06945549f6a97ad402cfa7733744921adf97aadc7211"
+    }
+  ]
+}

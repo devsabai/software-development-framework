@@ -105,6 +105,9 @@ def status(records,mapping,style,out,recipe,root):
 
 
 def _publish(records,mapping,style,out,recipe,root):
+    from runtime_check import python_checks
+    checks=python_checks()
+    require(all(c["status"]=="pass" for c in checks),"Incompatible publication runtime: "+", ".join(c["id"] for c in checks if c["status"]!="pass"))
     records,mapping,out=map(safe,(records,mapping,out))
     style=style_paths(style)
     layout_root(out)
@@ -169,6 +172,15 @@ def _publish(records,mapping,style,out,recipe,root):
                             {"id":"visual-layout-and-font","status":"not-run"},
                             {"id":"approval","status":"not-applicable-draft-only"}],
                   "overallStatus":"incomplete-diagram" if pending else "data-verified-draft"}
+        if pending:
+            # Required diagram validation did not pass. Return diagnostics only;
+            # never retain an incomplete generation in the active/history tree.
+            manifest["mode"]="not-promoted"
+            manifest["outputs"]={}
+            manifest["attemptedGenerationFolder"]=manifest.pop("generationFolder")
+            manifest["reason"]="Required diagram rendering incomplete; previous current preserved"
+            manifest["previousGenerationId"]=old["generationId"] if old else None
+            return manifest
         write_json(stage/"generation.json",manifest)
         final=safe(dest/folder_name); require(not final.exists(),"Generation collision")
         # Windows may briefly lock newly closed office files. Bounded retry only,
@@ -206,8 +218,9 @@ def update_portal(out,checks=None,style=None,legacy_history=None):
 
 def publish(records,mapping,style,out,recipe,root,legacy_history=None):
     m=_publish(records,mapping,style,out,recipe,root)
-    m["portal"]=update_portal(out,{(recipe,root):{
-        "generationId":m["generationId"],"status":m["overallStatus"]}},style,legacy_history)
+    check=status(records,mapping,style,out,recipe,root) if m["mode"]=="not-promoted" else {"generationId":m["generationId"],"status":m["overallStatus"]}
+    if m["mode"]=="not-promoted": check["attemptStatus"]=m["overallStatus"]
+    m["portal"]=update_portal(out,{(recipe,root):check},style,legacy_history)
     return m
 
 
@@ -228,13 +241,19 @@ def batch(records,mapping,style,out,root,operation,legacy_history=None):
             results[recipe]={"status":"blocked","reason":str(e)}
     if operation=="publish-all":
         for recipe, result in results.items():
-            if result["status"]!="blocked":
+            if result["status"] not in ("blocked","incomplete-diagram"):
                 final=status(records,mapping,style,out,recipe,root)
                 result.update(status=final["status"],generationFolder=final.get("generationFolder"),reason=final.get("reason"))
     result={"status":"data-verified-draft" if all(x["status"]=="data-verified-draft" for x in results.values()) else "incomplete-batch",
             "rootId":root,"recipes":results}
     if operation=="publish-all":
-        result["portal"]=update_portal(out,{(recipe,root):value for recipe,value in results.items()},style,legacy_history)
+        checks={}
+        for recipe,value in results.items():
+            if value["status"]=="incomplete-diagram":
+                check=status(records,mapping,style,out,recipe,root)
+                check["attemptStatus"]=value["status"]; checks[(recipe,root)]=check
+            else: checks[(recipe,root)]=value
+        result["portal"]=update_portal(out,checks,style,legacy_history)
     return result
 
 

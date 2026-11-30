@@ -40,7 +40,7 @@ class PublishingPackageTests(unittest.TestCase):
         p=pilot.package(PUB)
         self.assertEqual(p["kind"],"shared-infrastructure")
         self.assertEqual(p["manifest"]["compatibility"],{"core":">=0.2.0 <0.3.0"})
-        self.assertEqual(p["manifest"]["update"],{"directFrom":["0.9.0"],"migrations":[]})
+        self.assertEqual(p["manifest"]["update"],{"directFrom":["0.9.0","0.10.0"],"migrations":[]})
         self.assertFalse(any("node_modules" in name or "__pycache__" in name or name=="demo.py" for name in p["files"]))
         self.assertEqual(json.loads((PUB/"mappings/compositions.json").read_text(encoding="utf-8")),
                          json.loads((ROOT/"docs/architecture/examples/publishing/compositions.json").read_text(encoding="utf-8")))
@@ -89,7 +89,7 @@ class PublishingPackageTests(unittest.TestCase):
         (fake/"publishing.json").write_text(json.dumps(m),encoding="utf-8")
         with self.assertRaises(pilot.PilotError): pilot.package(fake)
         self.install(PUB)
-        m["update"]["directFrom"]=[]; m["version"]="0.11.0"
+        m["update"]["directFrom"]=[]; m["version"]="0.12.0"
         (fake/"publishing.json").write_text(json.dumps(m),encoding="utf-8")
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,fake)
         (self.target/"styles/default.json").write_text("tamper",encoding="utf-8")
@@ -106,6 +106,7 @@ class PublishingPackageTests(unittest.TestCase):
                              cwd=self.project,env=env,capture_output=True,text=True,encoding="utf-8")
         self.assertEqual(check.returncode,0,check.stderr+check.stdout)
         self.assertEqual(json.loads(check.stdout)["status"],"python-dependencies-present")
+        successful=0
         for cid,root,recipes in [
             ("project-management","PLN-001",3),("requirement-engineering","SRS-001",2)]:
             args=[sys.executable,"-B",str(self.target/"publish.py"),"publish-all",
@@ -117,13 +118,14 @@ class PublishingPackageTests(unittest.TestCase):
             self.assertEqual(len(data["recipes"]),recipes)
             for item in data["recipes"].values():
                 self.assertIn(item["status"],("data-verified-draft","incomplete-diagram"))
+                successful+=item["status"]=="data-verified-draft"
             if cid=="project-management": self.assertEqual(result.returncode,0)
             if cid=="requirement-engineering" and json.loads(check.stdout)["diagrams"]["status"]=="unverified":
                 self.assertEqual(result.returncode,0,result.stdout)
             args[3]="status-all"
             status=subprocess.run(args,cwd=self.project,env=env,capture_output=True,text=True,encoding="utf-8",timeout=120)
             self.assertEqual(status.returncode,result.returncode,status.stderr)
-        self.assertEqual(len(list((self.documents/"generated").rglob("generation.json"))),5)
+        self.assertEqual(len(list((self.documents/"generated").rglob("generation.json"))),successful)
         self.assertTrue((self.documents/"index.html").is_file())
         self.assertTrue((self.documents/"version.html").is_file())
         self.assertEqual(initial,pilot.state(self.project)[1])
