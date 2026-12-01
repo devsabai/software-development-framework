@@ -31,7 +31,7 @@ Git policy: keep existing source rules; PM/RE canonical records proposed tracked
 | UP-07.02 | Ownership, source of truth and Git policy | Boundary accepted; exact tracking and adoption cutover pending |
 | UP-07.03 | Independent backup, restore, installation planning | Backup/restore and exact Core plan verified; later plans depend on current state |
 | UP-07.04 | Fresh component installations | Completed: all four components installed and verified |
-| UP-07.4 | Tracked Installation & Git Portability | DEC-065: [design](TRACKED_INSTALLATION_DESIGN.md) and [source/fixture acceptance](TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md) .01–.05 complete; .06/.07 pending before UP-07.05 |
+| UP-07.4 | Tracked Installation & Git Portability | DEC-065: [design](TRACKED_INSTALLATION_DESIGN.md) and [source/fixture acceptance](TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md) .01–.06 complete in source/fixture/local release scope; [.07 actual portable transition verified](TRACKED_INSTALLATION_TRANSITION_REVIEW.md); [exact Git policy applied/verified](TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md); staging/index/commit gate pending before UP-07.05 |
 | UP-07.05 | Project context, incremental adoption and Agent integration | [Revised adoption plan](INTERNAL_DOGFOODING_ADOPTION_PLAN.md); pending portability and separate Owner approval |
 | UP-07.06 | Actual PM draft workflow | Pending |
 | UP-07.07 | Actual RE draft workflow | Pending |
@@ -102,3 +102,15 @@ Owner approved tracking the complete portable shared installed state rather than
 ## UP-07.4 candidate acceptance
 
 Owner approved source-only candidate 0.7.0 and disposable tests; [acceptance review](TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md) records portable state 0.3.0, GIT-T01–16 scoped passes and 107/107 combined tests, no real mutation. Actual legacy state and all 96 managed files unchanged. Local release (.06) and real metadata transition (.07) await separate approval; adoption remains paused.
+
+## UP-07.4.06 verified local release
+
+[Release review and exact transition proposal](TRACKED_INSTALLATION_RELEASE_REVIEW.md): scoped source commit 5534d5f8cf729b6128f7c7d3e287c057563fb966, local Manager 0.7.0 tag and verified eight-entry snapshot; seven prior identities unchanged; 15/15 extracted Manager portability tests. Actual legacy state and all 96 managed files unchanged. .07 exact plan pending approval and independent current backup/restore. No real apply, installed commit, push or adoption.
+
+## UP-07.4.07 actual portable transition
+
+Owner-approved metadata-only transition 23524afece3d346e81647a3ee8c916b9edb4d3277c435104c86a3a5b27e41ce2 applied after current independent backup/restore; portable state 0.3.0 and expected digest 1f9d35b579c25f4b6d209a11e840caef66436185759114435a2b4ded9e703aeb verified. All 68 payload files and prior journals preserved. [Actual transition and Git policy proposal](TRACKED_INSTALLATION_TRANSITION_REVIEW.md); no actual Git policy change, staging, commit, push or adoption.
+
+## Exact Git policy applied
+
+Owner-approved policy 16a75d152331bc2023a29da85304cdfd47531bf2d76c93476b87d8d32d8042f7 applied only to .gitignore; exact expected hash, 70 shared paths, 33 local recovery files and 350 attribute checks passed. Portable state unchanged. [Policy review](TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md); exact staging proposal awaits approval. No staging, commit, push or adoption.

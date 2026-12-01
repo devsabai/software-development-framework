@@ -9,3 +9,14 @@ __pycache__/
 
 # Local disposable agent working data; never include in shared commits.
 /.workspace/
+
+# Local Framework recovery state; preserve locally, never share in Git.
+/.framework/transactions/
+/.framework/.operation-in-progress
+
+# Local derived document outputs and portal transaction state.
+/documents/generated/
+/documents/versions/
+/documents/index.html
+/documents/version.html
+/documents/.portal-in-progress

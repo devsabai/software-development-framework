@@ -1,0 +1,3 @@
+# Content skeletons
+
+One skeleton per catalog type. Files ending .template.md are not canonical records and must not be copied unchanged into records/ or passed to Publisher. Replace placeholder identity/title/time, fill known metadata and record explicit unknown reasons. Check installed ARTIFACT_SPECIFICATION.md for nested shapes, allowed states and semantics; null placeholders are not necessarily valid draft values. No fake evidence, approval, ID or date. Allocate stable Project-unique ID with Core; save as ID.md under the appropriate group in documents/markdown/project-management/records/. These group names are pilot defaults; adopt existing mapping only with approval. No automatic generation at install. Use only selected owned records, not all templates.

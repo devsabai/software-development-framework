@@ -1,0 +1,134 @@
+{
+  "scope": "UP-07.4.06 verified local release, disposable tests, read-only actual transition plan",
+  "sourceCommit": "5534d5f8cf729b6128f7c7d3e287c057563fb966",
+  "priorFetchedCommit": "1a8230cf8c25e76dffe9f1a9600b397abe21af6d",
+  "tag": "manager/v0.7.0",
+  "tagObject": "2da7a22c29e85356982aab0311ddadd8bc987975",
+  "candidate": {
+    "archiveSha256": "baa5ecf3c0872df3bca8057db4939d5b9c0da5e7a70f8d50c40bc724035f7846",
+    "commit": "5534d5f8cf729b6128f7c7d3e287c057563fb966",
+    "id": "manager",
+    "kind": "manager",
+    "manifestSha256": "e484975b3f27a100cc9f5ef28f9b17be0eab7a8f753822a112380cdec40c225b",
+    "payloadDigest": "5ca869c5ac602330cce46cd41ea5e6f0ae77608893f503271279db118a2a2713",
+    "tag": "manager/v0.7.0",
+    "version": "0.7.0"
+  },
+  "registrySha256": "07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0",
+  "releaseStore": "releases/storage/local-pilot-up074",
+  "releaseMetadata": {
+    "releases/LOCAL_PILOT_UP074_INPUT.json": "292fdf204748a70280b21c9686a9bb13ac782f09dc33f25e7a0f45766b57ee1b",
+    "releases/LOCAL_PILOT_UP074_REGISTRY.json": "07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0",
+    "releases/LOCAL_PILOT_UP074_REGISTRY.sha256": "309b853c7ffc0ac7c9157e9beef4954ff686d9f2af93531d759f2485a1eaba2e",
+    "releases/manifests/manager/0.7.0/release.json": "e484975b3f27a100cc9f5ef28f9b17be0eab7a8f753822a112380cdec40c225b"
+  },
+  "previousVersionsPreserved": 7,
+  "priorPackageAndManifestFilesPreserved": 14,
+  "verifiedVersions": 8,
+  "committedFiles": {
+    "README.md": "4b78157e8dbd20a8d9d6324b4e9dfc32862d5e0b1d3530270f88329bf4949dd4",
+    "docs/planning/DECISIONS.md": "0a33cf39771343007995ba9ae8b5c678595ccf2c8ebebb2d822cb611f28c1d59",
+    "docs/planning/INTERNAL_DOGFOODING_ADOPTION_PLAN.md": "9a08c7c13947637d2d7e324b76690617ef260734563bd7934bc59950fcbd8280",
+    "docs/planning/INTERNAL_DOGFOODING_REVIEW.md": "27752ec70d52dff2422e02de640cab874e43a874f9f53f2d54b48d7b7968aa2b",
+    "docs/planning/PILOT_READINESS.md": "d4ba5634705fee6e431118f28132eda57b324882ddedb2cf76bc7bba35e50636",
+    "docs/planning/ROADMAP.md": "93c19b5ade9103559c9985522f64e79664a99ee602e1e880528cb976c4f8a36a",
+    "docs/planning/TRACKED_INSTALLATION_ACCEPTANCE_EVIDENCE.json": "fcb5fc281b85b89dccd53a02ffc10685d658985ae056a21cf37fa6afbc7ab9cb",
+    "docs/planning/TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md": "07f9c341830217f8908cfc4a92a814ed024fa213c5336e786f06e09e61dfaed9",
+    "docs/planning/TRACKED_INSTALLATION_DESIGN.md": "27c9ff3f10202d93da3088257cdcbd9287b4ab41f86d41926a77eb99eefc637f",
+    "manager/README.md": "c52c7b97b8af7b7f107518825840893a870d2599fbe930896b12b7eb2e12a5c6",
+    "manager/manager.json": "cd98cbe9a239baa455408d23deb6652674cb694094f7a833450f94384dbc585d",
+    "manager/pilot.py": "4d377b53c106b3950115805065dbc7ee0b3dc13456c781046613be4ae8f5b467",
+    "tests/run_tests.py": "520b25d3098e857ef179089e7dd15414dd1466b33d2d4154fda50927edbaa49f",
+    "tests/test_git_portability.py": "9e96dad053b6c247a7676047fd8770afe9327d7b4f64c1ae3ccda0d96a9ad916",
+    "tests/test_project_agent.py": "2e0f6fae128b8dc317a9ee44cc9cc900f092a5244a653c4d4d28dfbd11628fe9"
+  },
+  "extractedTests": {
+    "logs": [
+      {
+        "first": 1,
+        "last": 4,
+        "tests": 4,
+        "sha256": "3211ef29bc5e7dce49790290a87fde44a9950a72bfc93e750b2e7deaf8868792",
+        "result": "pass"
+      },
+      {
+        "first": 5,
+        "last": 7,
+        "tests": 3,
+        "sha256": "0ee0f8c9bc81f529024c3b479fd1261c672c1364ac70feed35413c0183eef6bb",
+        "result": "pass"
+      },
+      {
+        "first": 8,
+        "last": 10,
+        "tests": 3,
+        "sha256": "90355f31a26e8274673a936ee3e4b166d532ddcdb9dbc09b0db8415c6a3b6a87",
+        "result": "pass"
+      },
+      {
+        "first": 11,
+        "last": 15,
+        "tests": 5,
+        "sha256": "ace6101f2877e79ca8f423e5af3d59abf2824439ceb13a9a3ca9daa47dd464de",
+        "result": "pass"
+      }
+    ],
+    "tests": 15,
+    "passed": 15,
+    "failures": 0,
+    "skipped": 0
+  },
+  "priorCombinedRegression": {
+    "tests": 107,
+    "passed": 107,
+    "scope": "development-source combined regression, separate prior execution"
+  },
+  "actualInstalledStateDigest": "cd49da8eecd224546f1ca7f8b1da4e8d6474e1a12e2182b62a0f62226713b43a",
+  "actualManagedFilesPreserved": 96,
+  "transitionProposal": {
+    "planDigest": "23524afece3d346e81647a3ee8c916b9edb4d3277c435104c86a3a5b27e41ce2",
+    "fromVersion": "0.2.0",
+    "toVersion": "0.3.0",
+    "beforeStateDigest": "cd49da8eecd224546f1ca7f8b1da4e8d6474e1a12e2182b62a0f62226713b43a",
+    "afterStateDigest": "1f9d35b579c25f4b6d209a11e840caef66436185759114435a2b4ded9e703aeb",
+    "metadataHashesBefore": {
+      "manifest.json": "b8c156991fc701ebf4fbcc93ce918a6745316121b08c778154376a7743239813",
+      "framework.lock.json": "0bc4ddff752ad7f06f4683318c8e088b5088bb83948870a0ec3c93539a147d14"
+    },
+    "metadataHashesAfter": {
+      "manifest.json": "711fe163afa6696d6b819ceb8692f04470a0cd5f7dbd6a139f8a1d758cab9c9d",
+      "framework.lock.json": "5434f94ec76ca1c0205b5a22f582eed011c2fc25ce8ca3639fc871e1a7c887fa"
+    },
+    "directorySwap": false,
+    "migration": null,
+    "gitPreflight": {
+      "git": "inspected",
+      "branch": "refs/heads/main",
+      "head": "5534d5f8cf729b6128f7c7d3e287c057563fb966",
+      "upstreamRef": "refs/remotes/origin/main",
+      "observedUpstream": "1a8230cf8c25e76dffe9f1a9600b397abe21af6d",
+      "aheadBehind": [
+        1,
+        0
+      ],
+      "policyFiles": {
+        ".gitignore": "bc55f55d00cfd9a0857500f2bf9da2ca026a4d0cdab270687c4aa6d94457d206",
+        ".gitattributes": "9525fc9119e724fc43c2b706a5516d8268619a38cc4032fa5fff233817d89b94"
+      },
+      "remoteFreshness": "operator-required"
+    },
+    "metadataWrites": [
+      "manifest.json",
+      "framework.lock.json",
+      "transactions/<operation-id>/journal.json"
+    ],
+    "status": "pending exact Owner approval and independent full backup/restore"
+  },
+  "limitations": [
+    "One Windows host; no cross-machine, production or domain real-use acceptance",
+    "Optional installed Mermaid runtime unavailable; RE required diagram safely blocked in fixture",
+    "First test harness setup pinned seven registry entries and stopped before any test; wrapper replaced setup only for eight verified entries, retained all test methods/assertions",
+    "Local unsigned tag; no remote/public release or signature",
+    "Only 15 authorized source/test/planning paths committed; new metadata and closure documentation remain unstaged pending separate commit approval; exact plan binds current HEAD and policies"
+  ]
+}

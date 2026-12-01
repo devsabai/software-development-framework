@@ -1,0 +1,15 @@
+{
+  "profileId": "project-example",
+  "profileVersion": "0.1.0",
+  "branding": {
+    "organization": "Example Organization",
+    "header": "Project Documents"
+  },
+  "colors": {
+    "heading": "#28513B",
+    "tableHeader": "#28513B",
+    "link": "#235F42",
+    "background": "#EDF5EF",
+    "alternateRow": "#E2F0E5"
+  }
+}

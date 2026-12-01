@@ -4,9 +4,21 @@ DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnost
 
 The Source Repository remains the development workspace. The release snapshot lives in the reserved, Git-ignored releases/storage/ directory inside the source checkout by default (or a disjoint external store); each Project installs selected packages into its own .framework/ using the released Manager. No GitHub publication, remote registry, signed provenance, production release or migration approval is implied.
 
-## Current local pilot snapshot — UP-06.5 (DEC-063)
+## Current portable local candidate — UP-07.4 (DEC-065)
 
-Use `releases/storage/local-pilot-up06.5/` for newly approved UP-07/07.1 plans. Core 0.2.2 (`core/v0.2.2`, source `5323c41f63a9754d9d65867e86327dcd0f8318d8`) adds three managed instruction documents; workspace is optional, local, ignored by default and never part of package payload. Manager 0.6.0 and all six prior package identities remain unchanged. See [review](../docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
+Manager 0.7.0, local tag `manager/v0.7.0`, exact source commit `5534d5f8cf729b6128f7c7d3e287c057563fb966`; verified new snapshot `releases/storage/local-pilot-up074/` contains eight versions including all seven prior exact identities. Supports explicit portable state 0.3.0, trusted release admission, exact metadata transition and read-only Git check; legacy workflows retained. 15/15 extracted Manager portability tests passed. See [release review](../docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md), [input](LOCAL_PILOT_UP074_INPUT.json), [registry](LOCAL_PILOT_UP074_REGISTRY.json), [anchor](LOCAL_PILOT_UP074_REGISTRY.sha256), [Manager manifest](manifests/manager/0.7.0/release.json). Use only for explicitly approved portable operations; no real transition or shared commit implied. Original UP-06.5 legacy walkthrough remains pinned. No signed/public release.
+
+```text
+python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_UP074_INPUT.json --store releases/storage/local-pilot-up074
+python -B releases/local_release.py verify --store releases/storage/local-pilot-up074 --registry-sha256 07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0
+python -B releases/local_release.py extract --store releases/storage/local-pilot-up074 --registry-sha256 07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0 --component manager --version 0.7.0 --destination <new-external-staging-dir>/manager
+```
+
+Build only if absent; existing snapshot must be verified, never overwritten. Retain old snapshots and verified prior Manager for recovery. Metadata catalogue copies remain unstaged pending separate authorized commit; storage remains ignored.
+
+## Legacy local pilot snapshot — UP-06.5 (DEC-063)
+
+Use `releases/storage/local-pilot-up06.5/` for the reviewed legacy UP-07/07.1 walkthrough or explicitly approved legacy plans. Core 0.2.2 (`core/v0.2.2`, source `5323c41f63a9754d9d65867e86327dcd0f8318d8`) adds three managed instruction documents; workspace is optional, local, ignored by default and never part of package payload. Manager 0.6.0 and all six prior package identities remain unchanged. See [review](../docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
 
 Reviewed [input](LOCAL_PILOT_UP06_5_INPUT.json), [registry](LOCAL_PILOT_UP06_5_REGISTRY.json), [anchor](LOCAL_PILOT_UP06_5_REGISTRY.sha256), [Core manifest](manifests/core/0.2.2/release.json). Build only if absent; verify the trusted anchor and extract to new external staging after approval.
 

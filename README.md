@@ -8,7 +8,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 For AI-assisted development of this repository, read [AGENTS.md](AGENTS.md) first. It defines repository collaboration, Q&A, planning, implementation and handoff; it does not replace Bootstrap or installed Framework rules.
 
-Consuming-Project agent entry point and component management: [UP-06.4 design](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) and [implementation review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Verified local Manager 0.6.0 supports journaled fresh-Core AGENTS.md creation; use the UP-06.5 snapshot, retaining 0.5.1 as historical. Verified Core 0.2.2 adds [disposable workspace and resumable work](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
+Consuming-Project agent entry point and component management: [UP-06.4 design](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) and [implementation review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Verified local Manager 0.6.0 supports journaled fresh-Core AGENTS.md creation; use the UP-06.5 snapshot, retaining 0.5.1 as historical. Verified Core 0.2.2 adds [disposable workspace and resumable work](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md). สำหรับ Tracked Installation ใช้ [UP-07.4 local snapshot / Manager 0.7.0](docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) ตาม exact approval; legacy external walkthrough ด้านล่างยัง pin UP-06.5 / Manager 0.6.0.
 
 ## Framework Overview
 
@@ -29,7 +29,7 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 | UP-06.3 Repository & Release Storage Standardization | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.4 Project Agent & Component Management | Manager 0.6.0 verified local candidate; UP-06.4 completed in local release scope |
 | UP-06.5 Agent Work Management | Core 0.2.2 verified local candidate; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
-| UP-07 Internal Dogfooding | DEC-064 in progress; ติดตั้งและ Verify ครบ 4 Components (UP-07.04); UP-07.4.01–.05 candidate 0.7.0 / 107 tests ผ่าน; .06/.07 และ UP-07.05 รออนุมัติ |
+| UP-07 Internal Dogfooding | DEC-064 in progress; ติดตั้งและ Verify ครบ 4 Components (UP-07.04); UP-07.4.01–.07 portable transition verified; Exact Git Policy applied; Staging Scope และ UP-07.05 รออนุมัติ |
 | UP-07.1 External Project Pilot | คู่มือและ Release Packages พร้อม; รออนุมัติ Target และ Scope |
 | Public / Production Release | ยังไม่พร้อม; ต้องผ่าน Release Gates และ Owner Approval |
 
@@ -118,7 +118,7 @@ python -B releases/local_release.py verify --store releases/storage/local-pilot-
 | Component | Local Version | การเลือกใช้ | ความสามารถหลัก |
 |---|---|---|---|
 | [Framework Core](core/README.md) | 0.2.2 verified local candidate; 0.2.1 retained | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
-| [Framework Manager](manager/README.md) | 0.6.0 (verified local candidate); 0.5.1 retained | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
+| [Framework Manager](manager/README.md) | 0.7.0 (verified local portable candidate); 0.6.0 legacy pilot and 0.5.1 retained | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.1 | Optional Domain | Planning, Milestones, Tasks, Risk, Progress, Change — 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.1 | Optional Domain | Context, Needs, Specification, Requirements, Business Rules, Review/Change/Baseline design — 8 Artifact Types |
 | [Document Publishing](publishing/README.md) | 0.11.0 | Optional Shared Infrastructure | Draft HTML/XLSX/DOCX, Style Profile, Portal, Version History |
@@ -188,7 +188,7 @@ Git เก็บ Source, Release Tool, Input, Registry, Anchor และ Manifes
 
 แสดงกรณีเลือกทั้ง PM, RE และ Publishing; Directory และ Artifact บางส่วนเกิดขึ้นเมื่อมีการใช้งานที่ได้รับอนุมัติ ไม่ได้ถูกสร้างทั้งหมดเมื่อ Install สำเร็จ
 
-สำหรับ UP-07 ที่จะนำ Framework มาใช้บริหารการพัฒนาตัวเอง: Source และ Product Specifications เดิมยังคงอยู่; `.framework/` คือ Version ที่ติดตั้งใช้งาน ส่วน `documents/` จะเก็บข้อมูลบริหาร Project และผลลัพธ์ที่ Generate แล้ว ตาม [UP-07 Strategy & Review](docs/planning/INTERNAL_DOGFOODING_REVIEW.md) (DEC-064) Core 0.2.2, PM/RE 0.1.1 และ Publishing 0.11.0 ติดตั้งจริงและ Verify ครบหลัง Backup/Restore ผ่าน (UP-07.04); [UP-07.4 Tracked Installation](docs/planning/TRACKED_INSTALLATION_DESIGN.md) เป็น prerequisite ก่อน [UP-07.05 Adoption Plan](docs/planning/INTERNAL_DOGFOODING_ADOPTION_PLAN.md); Candidate Manager 0.7.0 พัฒนาและทดสอบใน Disposable Projects แล้ว ([Acceptance Review](docs/planning/TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md)); Local Release และ Real Transition ยังรออนุมัติ. การ Adopt เอกสารจาก `docs/planning/`, การเปลี่ยน Source of Truth, Agent Integration และ Git Tracking ของ Installed Payload/Project Records ยังต้องอนุมัติแยก; ยังไม่มีการ Adopt หรือสร้าง `documents/`
+สำหรับ UP-07 ที่จะนำ Framework มาใช้บริหารการพัฒนาตัวเอง: Source และ Product Specifications เดิมยังคงอยู่; `.framework/` คือ Version ที่ติดตั้งใช้งาน ส่วน `documents/` จะเก็บข้อมูลบริหาร Project และผลลัพธ์ที่ Generate แล้ว ตาม [UP-07 Strategy & Review](docs/planning/INTERNAL_DOGFOODING_REVIEW.md) (DEC-064) Core 0.2.2, PM/RE 0.1.1 และ Publishing 0.11.0 ติดตั้งจริงและ Verify ครบหลัง Backup/Restore ผ่าน (UP-07.04); [UP-07.4 Tracked Installation](docs/planning/TRACKED_INSTALLATION_DESIGN.md) เป็น prerequisite ก่อน [UP-07.05 Adoption Plan](docs/planning/INTERNAL_DOGFOODING_ADOPTION_PLAN.md); Candidate Manager 0.7.0 พัฒนาและทดสอบใน Disposable Projects แล้ว ([Acceptance Review](docs/planning/TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md)); [Local Release 0.7.0](docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) Verify แล้ว (UP-07.4.06); [Actual Portable Transition](docs/planning/TRACKED_INSTALLATION_TRANSITION_REVIEW.md) สำเร็จแล้ว (State 0.3.0); [Git Policy](docs/planning/TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md) Apply และ Verify แล้ว; Stage/Commit ยังรออนุมัติแยก. การ Adopt เอกสารจาก `docs/planning/`, การเปลี่ยน Source of Truth, Agent Integration และ Git Tracking ของ Installed Payload/Project Records ยังต้องอนุมัติแยก; ยังไม่มีการ Adopt หรือสร้าง `documents/`
 
 ## Supported Features & Limitations
 
@@ -196,7 +196,7 @@ Git เก็บ Source, Release Tool, Input, Registry, Anchor และ Manifes
 |---|---|
 | Install / Direct Update | Exact pins, one component per approved operation, declared compatible transitions, payload integrity |
 | Backup / Recovery | Affected-state restore rehearsal, transaction journal, scoped rollback และ explicit recovery ในกรณีที่ทดสอบแล้ว |
-| Local Releases | Deterministic ZIP, exact-version Registry, SHA-256 ตรวจ File/Payload/Archive/Manifest, verified extraction; 7 Local Tags (5 ที่ b1dad73, Manager 0.6.0 ที่ 7f50fa8, Core 0.2.2 ที่ 5323c41) |
+| Local Releases | Deterministic ZIP, exact-version Registry, SHA-256 ตรวจ File/Payload/Archive/Manifest, verified extraction; 8 Local Tags (รวม Manager 0.7.0 ที่ 5534d5f); [UP-07.4 release review](docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) |
 | PM / RE | Independent draft artifact templates, AI entry points, proposed workflows, reference-only associations |
 | Draft Publishing | 5 recipes, HTML/XLSX/DOCX จาก Markdown, HTML Roadmap timeline, register search/filter/sort, rich narrative, basic Mermaid PNG เมื่อ Runtime รองรับ |
 | Presentation / History | Framework default style + explicit Project override (`.framework/templates/style-override.json`), relative portal links, per-version history, freshness checks; required diagram failure ไม่ promote current generation ใหม่ |
@@ -238,7 +238,7 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | UP-06.3 | Repository & Release Storage Standardization — ดำเนินการแล้ว |
 | UP-06.4 | Project Agent & Component Management — completed local candidate release |
 | UP-06.5 | Agent Work Management & Session Continuity — completed local candidate release; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
-| UP-07 | **In progress:** [Full Internal Dogfooding](docs/planning/INTERNAL_DOGFOODING_REVIEW.md); backup/restore and all four installs verified (UP-07.04 complete); UP-07.4 source/fixture acceptance passed (107 tests); local release and real transition gates, revised adoption plan approval, real PM/RE workflows และ feedback pending |
+| UP-07 | **In progress:** [Full Internal Dogfooding](docs/planning/INTERNAL_DOGFOODING_REVIEW.md); backup/restore and all four installs verified (UP-07.04 complete); UP-07.4 source/fixture acceptance passed (107 tests), Manager 0.7.0 local release verified (15/15 extracted tests); actual portable transition and exact Git policy verified; staging/commit gates and revised adoption plan approval, real PM/RE workflows และ feedback pending |
 | UP-07.1 | External Controlled Pilot — ทำคู่ขนานกับ UP-07 ได้เมื่ออนุมัติ Target/Scope |
 | UP-08 | Actual Migration Acceptance — ทำก่อน Transition ที่เกี่ยวข้องทันที; หากยังไม่มีให้ทบทวนหลัง Pilot |
 | UP-09 | Final Regression & Domain Acceptance |
