@@ -1,0 +1,71 @@
+# Component Release & Distribution Foundation — UP-06.2 / UP-06.3
+
+DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnostic
+
+The Source Repository remains the development workspace. The release snapshot lives in the reserved, Git-ignored releases/storage/ directory inside the source checkout by default (or a disjoint external store); each Project installs selected packages into its own .framework/ using the released Manager. No GitHub publication, remote registry, signed provenance, production release or migration approval is implied.
+
+## Tag and release identity
+
+Component tag: `<component-id>/v<exact-stable-SemVer>` (annotated Git tag, no force move/reuse).
+The first five local candidate tags point to the same exact runtime source commit b1dad7313bc7287d3d0d9b46bc793429e2d1f116:
+
+| Component | Version | Local candidate tag |
+|---|---|---|
+| Core | 0.2.1 | core/v0.2.1 |
+| Manager | 0.5.1 | manager/v0.5.1 |
+| Project Management | 0.1.1 | project-management/v0.1.1 |
+| Requirement Engineering | 0.1.1 | requirement-engineering/v0.1.1 |
+| Document Publishing | 0.11.0 | document-publishing/v0.11.0 |
+
+The full commit is authoritative for building; tags identify the same source commit but are not signed trust proofs. Source of a package is the component subdirectory at that commit, not the whole monorepo. Manager remains an independently versioned external tool. Core mandatory; PM, RE and Publishing independently selected. Package descriptors retain compatibility and directFrom declarations; Manager evaluates actual installed compatibility. A registry does not introduce Domain dependencies or an automatic resolution algorithm. No unified Framework version or tested bundle claim.
+
+## Storage and structure
+
+Use a new direct child of releases/storage/ (default), or a disjoint external snapshot directory. The builder permits in-repository storage only at that reserved, Git-ignored and untracked location, with an existing parent and no symlink/reparse ancestors. It rejects arbitrary source subdirectories, tracked storage, nesting and overwrite. For example:
+
+```text
+releases/storage/local-pilot-up06.2/
+  registry.json
+  core/0.2.1/
+    release.json
+    package.zip
+  manager/0.5.1/
+    release.json
+    package.zip
+  project-management/0.1.1/...
+  requirement-engineering/0.1.1/...
+  document-publishing/0.11.0/...
+```
+
+Each ZIP holds only the declared component payload paths at its root. Manager uses a reviewed explicit five-file allowlist (README.md, manager.json, pilot.py, migrations.py, style_contract.py). No application data, .framework, working source, venv, node_modules, tests, private records or backups in ZIPs. Manifest records schema, candidate status, kind/ID/version, commit/tag/source, byte profile, every file's SHA-256, Manager-compatible aggregate payload digest and ZIP SHA-256. Registry lists exact IDs/versions, commit/tag, payload/archive/manifest digests. Registry SHA-256 must come from a separately trusted reviewed record, not from the untrusted store itself. No cryptographic publisher signature or authenticity/revocation service. Trust the local build tool, Git object store and independently reviewed input/anchor; protect them and storage with OS permissions. Never run code from unverified packages.
+
+### Exact bytes across checkouts
+
+Prior UP-06.1 evidence was byte-exact: Core and Publishing CRLF; PM/RE contained a mix of LF specifications/template bodies and CRLF other files. A different checkout can produce different digests even with identical Git commit/version. UP-06.2 reconstructs the exact historical accepted bytes from committed LF UTF-8 blobs using explicit per-entry lfPaths and CRLF otherwise (utf8-explicit-eol-v1). LF lists were identified by matching the recorded aggregate SHA-256, not guessing a new package identity. All four installable payload digests match prior acceptance evidence. Manager digest is newly bound to the five committed files with CRLF profile; it is not an earlier recorded acceptance digest. No change to content or Component Version. The build refuses non-UTF-8, CR/NUL in raw committed blobs, unsafe paths, undeclared files or digest mismatch. This narrow byte profile is not a general binary packaging solution. Deterministic ZIP_STORED with fixed metadata; repeated builds compared byte for byte. Git checkout EOL settings no longer control these packages.
+
+DEC-061: Source text is UTF-8 without BOM and LF, except .bat/.cmd use CRLF if present. Root .gitattributes and .editorconfig establish the policy; run `python -B releases/check_source_text.py` to check recognized tracked/non-ignored source text. `--normalize` is an explicit one-writer source-only operation (CRLF/LF conversion, no content edits); excludes .framework/, documents/, ignored environments, binary files and release storage. Existing release bytes never normalize. New component versions must use LF for every supported text payload file; list every payload path in lfPaths. The builder allows mixed/CRLF only for entries exactly matching the frozen LOCAL_PILOT_INPUT.json identities. An LF-normalized working tree of the same old version is NOT that accepted package. Do not install from it or re-release it under the old version. Use the verified historical package until an approved new version exists. Future binary payload or batch-script packaging needs a separately reviewed profile; current builder is text-only.
+
+## Build, verify, extract
+
+Use trusted local Git and compatible Python (tested Python 3.13.18 on Windows). No provider-specific client or plugin, no pip/npm required for build/verify/extract. Commands shown using placeholders; adapt shell/path quoting.
+
+```text
+python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_INPUT.json --store releases/storage/local-pilot-up06.2
+python -B releases/local_release.py verify --store <local-release-snapshot> --registry-sha256 <trusted-registry-sha256>
+python -B releases/local_release.py extract --store <local-release-snapshot> --registry-sha256 <trusted-registry-sha256> --component manager --version 0.5.1 --destination <new-external-staging-dir>/manager
+python -B releases/local_release.py extract --store <local-release-snapshot> --registry-sha256 <trusted-registry-sha256> --component core --version 0.2.1 --destination <new-external-staging-dir>/core
+```
+
+Create the ignored releases/storage/ parent if absent; run build only for a new snapshot. Current actual snapshot already exists; verify rather than rebuild over it. The trusted initial registry digest is in [LOCAL_PILOT_REGISTRY.sha256](LOCAL_PILOT_REGISTRY.sha256); [LOCAL_PILOT_REGISTRY.json](LOCAL_PILOT_REGISTRY.json) is the reviewed catalogue copy (UTF-8/LF, exact registry bytes after UP-06.3); tracked per-component manifest copies are in manifests/<id>/<version>/release.json. [LOCAL_PILOT_INPUT.json](LOCAL_PILOT_INPUT.json) pins full commit, version, expected byte identity and explicit LF paths. Build output must match the recorded registry digest for this snapshot. Reject mismatch, never simply adopt a newly reported hash. Verify all entries, then extract exact selected ID/version into a new directory with an existing parent, outside store, consuming Project and working checkout. Keep source and extracted payload immutable by convention/permissions; reverify archive/extraction if reuse or drift suspected, prefer fresh extraction. The release tool verifies bounded ZIP member set, names, regular-file metadata and per-file hashes before writing verified bytes; never uses extractall. No overwrite, unsafe path, unknown exact version or mismatched digest. Single authorized writer; stage private directory then rename to new destination. This is not a transaction engine or a guarantee against hostile concurrent writers, symlink races or storage failure. Do not force cleanup on failure.
+
+Use extracted Manager and package directories for the normal [approved install workflow](../docs/planning/EXTERNAL_PROJECT_PILOT.md). After extract, inspect path/content and actual plan sourceDigest; approve each plan separately, never automate Human approval. Runtime provision/publication separate. The Manager still blocks all declared migrations (UPG-T06–08); no changes to Manager or Publisher runtime. Required Mermaid runtime renderer/package/lock must match installed bytes; dependency versions checked separately; no bundling or automatic installation of dependencies.
+
+## Future versions and retention
+
+A new version is classified and tested before release; no same ID/version with changed bytes, tag reuse, unreviewed migration or automatic latest. Prepare reviewed input with the exact new commit, new version and approved byte digest; retain prior approved entries unchanged in a new registry snapshot. Existing store is never edited by the builder. Compare against all prior trusted registries before approving new input: if the same ID/version appears with different identity, block. Builder enforces the frozen first five identities and rejects duplicate identities in one snapshot; comparison of other versions across independent snapshots remains a required Human review. Retain original snapshot, reviewed registry anchors, inputs, tag/commit reachability and backups. A snapshot can contain multiple versions but currently only five first candidates were built. Older temporary acceptance snapshots and Git history are not retrospectively declared releases. Restoring failed installation transaction is not general downgrade support. No automatic pruning, trusted remote distribution, signatures, revocation, global registry reconciliation, multi-platform acceptance or dependency supply-chain verification; decide retention and public release policy under UP-10. Component-specific GitHub releases/ZIP assets remain the planned public direction, not implemented by this local foundation.
+
+## Git tracking and ownership
+
+Track source, release tools, reviewed input, registry/anchor and manifest copies; do not track ZIPs or operational snapshots under releases/storage/. Keep the immutable runtime registry and manifest beside each archive; tracked metadata is the reviewed catalogue, not a second independently editable registry. Use independently verified backups/reproducible commits for retention. .framework/ and documents/ ownership and Git tracking are decided in UP-07; root attributes protect their bytes rather than renormalizing existing managed/record files. No automatic install or adoption.
+
+See [UP-06.2 evidence](../docs/planning/LOCAL_RELEASE_REVIEW.md), [UP-06.3 evidence](../docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) and [Roadmap](../docs/planning/ROADMAP.md).

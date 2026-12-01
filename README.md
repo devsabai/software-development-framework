@@ -4,7 +4,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 ## สถานะ
 
-PM/RE-first pilot — Core 0.2.1 / Manager 0.5.1, PM/RE 0.1.1 local draft packages และ Publishing 0.11.0 shared infrastructure local candidate. ทดสอบติดตั้งใน disposable Projects แล้ว; ยังไม่มี public release หรือ real Project adoption; Foundation และ parent Architecture เป็น working references ที่ยังมีรายละเอียด Draft.
+PM/RE-first pilot — Core 0.2.1 / Manager 0.5.1, PM/RE 0.1.1 local draft packages และ Publishing 0.11.0 shared infrastructure local candidate. UP-06.2 สร้าง Local Release Candidate ZIP ครบ 5 Component พร้อม Registry และทดสอบติดตั้งจาก Package จริงใน disposable Project แล้ว; UP-07/07.1 รออนุมัติขอบเขตและ Project เป้าหมาย; ยังไม่มี public release หรือ real Project adoption; Foundation และ parent Architecture เป็น working references ที่ยังมีรายละเอียด Draft.
 
 ## เอกสารหลัก
 
@@ -36,6 +36,9 @@ PM/RE-first pilot — Core 0.2.1 / Manager 0.5.1, PM/RE 0.1.1 local draft packag
 | [Pilot Readiness](docs/planning/PILOT_READINESS.md) | PM/RE artifact and template design review |
 | [Phase 02/03 Review](docs/planning/PHASE_02_03_REVIEW.md) | Local synthetic tests passed |
 | [Bootstrap](bootstrap.md) | Local pilot |
+| [Component Release & Distribution Foundation](releases/README.md) | UP-06.2/06.3 / DEC-060/061 — five verified local candidate ZIPs under releases/storage; UTF-8/LF source; no public release |
+| [Repository & Release Storage Standardization](docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) | UP-06.3 — source text policy, in-repository storage and retained release identities |
+| [Local Release Review](docs/planning/LOCAL_RELEASE_REVIEW.md) | 4/4 release tests and 1/1 released-package installation walkthrough |
 | [External Project Pilot — Installation Guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) | UP-07.1 / DEC-058 — local fresh-install pilot guide; target approval pending |
 | [External Pilot — AI Starter Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | ตัวอย่าง Prompt ติดตั้งภาษาไทย (ครบชุด / PM-only / RE + Publishing) และ session prompts ภาษาอังกฤษ |
 | [Core](core/README.md) / [Manager](manager/README.md) | Independent candidates: Core 0.2.1 / Manager 0.5.1 |

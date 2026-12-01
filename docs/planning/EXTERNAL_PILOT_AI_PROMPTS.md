@@ -1,6 +1,6 @@
 # External Pilot — AI starter prompts
 
-DEC-058 | Copy the appropriate prompt into a tool-enabled AI session with access to the trusted checkout and explicitly authorized target. Replace bracketed placeholders; never supply secrets. If tool access is missing, ask for access or provide instructions only, do not claim installation.
+DEC-058 / DEC-059 / DEC-060 / DEC-061 | Copy the appropriate prompt into a tool-enabled AI session with access to the trusted checkout and explicitly authorized target. Replace bracketed placeholders; never supply secrets. If tool access is missing, ask for access or provide instructions only, do not claim installation.
 
 ## ตัวอย่าง Prompt ภาษาไทย — ติดตั้ง Framework (AI-agnostic / Tool-agnostic)
 
@@ -16,6 +16,7 @@ Framework Repository:
 [Absolute Path ของ trusted Framework Repository]
 
 Trusted runtime baseline: b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.2 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 Component ที่ต้องการ:
@@ -24,20 +25,24 @@ Component ที่ต้องการ:
 - Requirement Engineering 0.1.1
 - Document Publishing 0.11.0
 
-ใช้ Framework Manager 0.5.1 จาก Framework Repository ต้นทาง
+ใช้ Framework Manager 0.5.1 ที่ Extract จาก Local Release Store
 ผ่านเครื่องมือเข้าถึงไฟล์และรันคำสั่งที่มีสิทธิ์บนเครื่องเป้าหมาย
 โดยใช้ Manager CLI ที่รองรับ ไม่ต้องติดตั้ง Manager
 หรือคัดลอก Framework Repository ทั้งหมดเข้า Project เป้าหมาย
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md,
-docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md และ manager/README.md ก่อน
+docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md, releases/README.md
+และ manager/README.md ก่อน
 
 ตรวจสอบสิทธิ์เข้าถึง Source/Target, Project Structure,
 สถานะ Git, Framework ที่ติดตั้งอยู่, Compatibility และ Package Digest
 ตามคู่มือ โดยเริ่มจากการตรวจสอบแบบ Read-only เท่านั้น
-ตรวจว่า Manager และ Package ที่เลือกตรงกับ trusted runtime baseline
-แม้ HEAD จะเป็น Commit เอกสารที่ใหม่กว่า ห้าม reset หรือ checkout
-ทับงานที่ยังไม่ได้ Commit และห้ามเลือก latest โดยอัตโนมัติ
+ตรวจสอบ Registry SHA-256 จาก trusted releases/LOCAL_PILOT_REGISTRY.sha256
+ก่อน Extract Manager และ Component ที่เลือกไปยัง Staging Directory ใหม่
+นอก Source Repository, Target Project และ Release Store หลังอนุมัติ
+หากไม่มี Store ให้เสนอแผน Build จาก releases/LOCAL_PILOT_INPUT.json
+และตรวจ Digest ตรงกับ Registry Anchor เดิม ห้ามใช้ Working Source
+แทน Package, reset งานเดิม หรือเลือก latest โดยอัตโนมัติ
 
 เสนอขอบเขต Fresh Install และแผนสำรอง/ทดลองกู้คืนข้อมูลเดิม
 หากพบ Framework เดิม, ข้อมูลขัดแย้ง, Migration ที่จำเป็น
@@ -65,6 +70,7 @@ Source Digest, Payload Changes, Metadata Writes, ข้อจำกัด แล
 ใช้ AI-Assisted Software Development Framework จาก
 [Absolute Path ของ trusted Framework Repository]
 Trusted runtime baseline: b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.2 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
@@ -72,7 +78,7 @@ Target Project: [Absolute Path ของ Project ใหม่หรือสำ�
 
 ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
 เลือกเฉพาะ Core 0.2.1 และ Project Management 0.1.1
-ใช้ Manager 0.5.1 จาก Repository ต้นทาง
+ใช้ Manager 0.5.1 ที่ Extract จาก verified Local Release Store
 ไม่ติดตั้ง RE หรือ Publishing เพิ่มเอง
 เริ่มตรวจสอบ Read-only แล้วเสนอแผนติดตั้งทีละ Component
 รอการอนุมัติ planDigest แต่ละแผนก่อน Apply และตรวจ status ทุกครั้ง
@@ -84,6 +90,7 @@ Target Project: [Absolute Path ของ Project ใหม่หรือสำ�
 ใช้ AI-Assisted Software Development Framework จาก
 [Absolute Path ของ trusted Framework Repository]
 Trusted runtime baseline: b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.2 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
@@ -92,7 +99,7 @@ Target Project: [Absolute Path ของ Project ใหม่หรือสำ�
 ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
 เลือกเฉพาะ Core 0.2.1, Requirement Engineering 0.1.1
 และ Document Publishing 0.11.0
-ใช้ Manager 0.5.1 จาก Repository ต้นทาง
+ใช้ Manager 0.5.1 ที่ Extract จาก verified Local Release Store
 ไม่ติดตั้ง PM เพิ่มเอง
 เริ่มตรวจสอบ Read-only แล้วเสนอแผนติดตั้งทีละ Component
 รอการอนุมัติ planDigest แต่ละแผนก่อน Apply และตรวจ status ทุกครั้ง
@@ -106,13 +113,14 @@ Core เป็น Component บังคับ ส่วน PM, RE และ Pub
 
 ```text
 Use the AI-Assisted Software Development Framework local pilot from:
-[Absolute Path ของ trusted Framework Repository]
+[absolute path of trusted Framework checkout]
 Trusted runtime baseline commit: b1dad73
+Local release store: [default: releases/storage/local-pilot-up06.2 under trusted checkout, or approved absolute path]
 Target Project: [absolute path of new Project or disposable copy]
 Requested components: [Core + PM / RE / both, optional Publishing]
 
-Read bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md and manager/README.md.
-Verify the trusted runtime baseline contents (a newer documentation-only HEAD is allowed), exact package identities/digests and target access. Use any authorized host with filesystem and command execution capability; if unavailable, provide manual commands and wait for actual results, without claiming execution.
+Read bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md, releases/README.md and manager/README.md.
+Verify the trusted registry SHA-256 and exact package identities/digests. Propose approved staging outside source, target and store, then extract exact selected versions and Manager from the verified snapshot; do not use working-tree payloads. If the store is absent, propose a separate build from reviewed input and compare its registry against the trusted anchor. Verify target access. Use any authorized host with filesystem and command execution capability; if unavailable, provide manual commands and wait for actual results, without claiming execution.
 Inspect existing Project and managed state read-only. Propose backup/restore and
 path/ownership checks. Explain whether this is a supported fresh install.
 Do not write, install dependencies, adopt records, migrate, edit application
@@ -129,7 +137,8 @@ Report actual installed pins and verification, with evidence and limitations.
 
 ```text
 Work on [absolute target Project path] using its installed Framework.
-Trusted Manager source: [absolute path of compatible trusted Framework checkout]
+Trusted Manager source: [absolute path of verified extracted compatible Manager package]
+Trusted release store and registry anchor: [approved locations]
 Use available authorized tools; no specific AI model, provider or host required.
 If filesystem/command execution is unavailable, assist read-only or provide
 manual steps and verify returned evidence before claiming execution.

@@ -1,0 +1,84 @@
+{
+  "schema": "local-release-input-v1",
+  "profile": "utf8-explicit-eol-v1",
+  "components": [
+    {
+      "id": "core",
+      "version": "0.2.1",
+      "source": "core",
+      "descriptor": "core.json",
+      "payloadDigest": "aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44",
+      "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+      "tag": "core/v0.2.1",
+      "lfPaths": []
+    },
+    {
+      "id": "manager",
+      "version": "0.5.1",
+      "source": "manager",
+      "descriptor": "manager.json",
+      "payloadDigest": "7ef99cc5dd62ff55eb383565f93283ede01e842e36467273eabab63073a16a51",
+      "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+      "tag": "manager/v0.5.1",
+      "lfPaths": []
+    },
+    {
+      "id": "project-management",
+      "version": "0.1.1",
+      "source": "modules/project-management",
+      "descriptor": "module.json",
+      "payloadDigest": "c3edf5a4dc544921c20ee33c20be3b255e59b10cf475c7984cf044a31fddb29e",
+      "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+      "tag": "project-management/v0.1.1",
+      "lfPaths": [
+        "ARTIFACT_SPECIFICATION.md",
+        "PROCESS_SPECIFICATION.md",
+        "templates/acceptance.template.md",
+        "templates/agreement.template.md",
+        "templates/baseline.template.md",
+        "templates/change.template.md",
+        "templates/decision.template.md",
+        "templates/issue.template.md",
+        "templates/meeting.template.md",
+        "templates/milestone.template.md",
+        "templates/objective.template.md",
+        "templates/plan.template.md",
+        "templates/progress.template.md",
+        "templates/review.template.md",
+        "templates/risk.template.md",
+        "templates/task.template.md"
+      ]
+    },
+    {
+      "id": "requirement-engineering",
+      "version": "0.1.1",
+      "source": "modules/requirement-engineering",
+      "descriptor": "module.json",
+      "payloadDigest": "b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4",
+      "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+      "tag": "requirement-engineering/v0.1.1",
+      "lfPaths": [
+        "ARTIFACT_SPECIFICATION.md",
+        "PROCESS_SPECIFICATION.md",
+        "templates/baseline.template.md",
+        "templates/business-rule.template.md",
+        "templates/change.template.md",
+        "templates/need.template.md",
+        "templates/product-context.template.md",
+        "templates/requirement.template.md",
+        "templates/review.template.md",
+        "templates/specification.template.md"
+      ]
+    },
+    {
+      "id": "document-publishing",
+      "version": "0.11.0",
+      "source": "publishing",
+      "descriptor": "publishing.json",
+      "payloadDigest": "e2e688544442f043e18438b8a398ec9b8c617aad15bb44c5234549e6ed699837",
+      "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+      "tag": "document-publishing/v0.11.0",
+      "lfPaths": []
+    }
+  ]
+}

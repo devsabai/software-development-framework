@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-SUITES=["test_pilot.py","test_domain_packages.py","test_publishing_package.py","test_upgrade_recovery.py","test_extended_upgrade.py","test_conditional_release_gates.py","test_external_pilot_guide.py","test_publishing.py"]
+SUITES=["test_pilot.py","test_domain_packages.py","test_publishing_package.py","test_upgrade_recovery.py","test_extended_upgrade.py","test_conditional_release_gates.py","test_local_release.py","test_external_pilot_guide.py","test_publishing.py"]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

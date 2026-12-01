@@ -1,4 +1,4 @@
-"""UP-07.1 installation walkthrough smoke check; not real AI workflow acceptance."""
+"""UP-06.2/07.1 released-package walkthrough; not real AI workflow acceptance."""
 import hashlib
 import json
 import os
@@ -35,13 +35,31 @@ class ExternalPilotGuideTests(unittest.TestCase):
             (project/".gitignore").write_bytes(b"local-settings.json\n")
             (project/"local-settings.json").write_bytes(b'{"local":true}')
             before=inventory(project)
-            mgr=ROOT/"manager/pilot.py"
+            # Consume immutable local release bytes, not the current working checkout.
+            release_tool=ROOT/"releases/local_release.py"
+            anchor=(ROOT/"releases/LOCAL_PILOT_REGISTRY.sha256").read_text(encoding="utf-8").strip()
+            external=os.environ.get("AISDF_TEST_LOCAL_RELEASE_STORE")
+            store=Path(external).absolute() if external else Path(folder)/"release-store"
+            if not external:
+                built=self.run_cli(release_tool,["build","--repo",str(ROOT),"--spec",
+                    str(ROOT/"releases/LOCAL_PILOT_INPUT.json"),"--store",str(store)],ROOT)
+                self.assertEqual(built["registrySha256"],anchor)
+            common=["--store",str(store),"--registry-sha256",anchor]
+            self.assertEqual(self.run_cli(release_tool,["verify",*common],ROOT)["result"],"verified-local-candidates")
+            staging=Path(folder)/"extracted"; staging.mkdir()
+            def release(cid,version):
+                destination=staging/cid
+                self.run_cli(release_tool,["extract",*common,"--component",cid,"--version",version,
+                                           "--destination",str(destination)],ROOT)
+                return destination
+            mgr=release("manager","0.5.1")/"pilot.py"
             def cli(op,*args): return self.run_cli(mgr,[op,"--project",str(project),*args],project)
             self.assertEqual(cli("status")["result"],"not-installed")
             selected={}
             for rel,cid in [("core","core"),("modules/project-management","project-management"),
                             ("modules/requirement-engineering","requirement-engineering"),("publishing","document-publishing")]:
-                args=["--package",str(ROOT/rel)]
+                source=release(cid,EXPECTED[rel]["version"])
+                args=["--package",str(source)]
                 plan=cli("plan",*args)
                 self.assertEqual(plan["managerVersion"],"0.5.1")
                 self.assertEqual(plan["action"],"install")
@@ -68,7 +86,9 @@ class ExternalPilotGuideTests(unittest.TestCase):
             shutil.copytree(ROOT/"docs/modules/project-management/examples",records)
             fixture_before=inventory(project)
             pub=project/".framework/infrastructure/document-publishing"
-            env=dict(os.environ,AISDF_DIAGRAM_RUNTIME=str(ROOT/"publishing/diagram-runtime"))
+            # Working source is LF, historical package bytes are not. Use the extracted
+            # runtime files; this fixture does not require Node/browser provisioning.
+            env=dict(os.environ,AISDF_DIAGRAM_RUNTIME=str(staging/"document-publishing/diagram-runtime"))
             runtime=self.run_cli(pub/"runtime_check.py",[],project,env)
             self.assertEqual(runtime["status"],"python-dependencies-present")
             args=["--records",str(records),"--mapping",str(pub/"mappings/compositions.json"),
@@ -81,4 +101,4 @@ class ExternalPilotGuideTests(unittest.TestCase):
             after=inventory(project)
             self.assertTrue(all(after.get(p)==h for p,h in fixture_before.items()))
             self.assertEqual(cli("status")["components"],selected)
-            print("Guide smoke: 4 CLI installs, 4 rehearsal journals, 1 draft recipe (3 formats), prior files preserved")
+            print("Released Manager + 4 extracted component installs, 4 rehearsal journals, 1 draft recipe (3 formats), prior files preserved")

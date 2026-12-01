@@ -3,3 +3,6 @@ publishing/diagram-runtime/node_modules/
 .publishing-demo/
 __pycache__/
 *.py[cod]
+
+# Local release archives/snapshots; tracked catalogue and manifests remain outside.
+/releases/storage/

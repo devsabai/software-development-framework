@@ -1,0 +1,23 @@
+# Source text is UTF-8/LF across platforms; never normalize binary or immutable payloads.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.epub binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.ico binary
+# Preserve exact managed, historical and release bytes even if tracked later.
+.framework/** -text !eol
+documents/** -text !eol
+releases/storage/** -text !eol

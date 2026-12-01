@@ -1,6 +1,6 @@
 # UP-07.1 — Controlled External Project Pilot
 
-DEC-058 / DEC-059 | Local pilot guide, version 0.1.1 | 2026-12-01
+DEC-058 / DEC-059 / DEC-060 / DEC-061 | Local pilot guide, version 0.1.3 | 2026-12-01
 
 Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
 
@@ -12,17 +12,19 @@ Scope proposal: draft PM planning/task tracking, draft RE elicitation/specificat
 
 ## 2. Trusted local baseline
 
-Use the trusted runtime contents from commit b1dad73 (the runtime baseline, not a public release). A later documentation-only HEAD is acceptable if the Manager and selected package contents still match that trusted baseline. The guide is authored after that commit. Do not reset a dirty checkout to obtain it; use an independently verified local snapshot if necessary. Inspect git status, git log and selected package contents. Compare the package versions and plan sourceDigest to the exact values below. If they differ, stop and review rather than install latest or silently edit descriptors. These recorded local digests are integrity checks, not signed provenance or remote trust.
+Use the exact verified local release snapshot described in [UP-06.2 Release Guide](../../releases/README.md), built from committed runtime source b1dad73 (not a public release). The trusted checkout supplies the release verifier and reviewed registry anchor, not working-tree payload bytes. A newer documentation/tool HEAD is acceptable. Build a new snapshot if needed from the reviewed input; verify its registry against the separately trusted anchor, then extract selected exact versions into new external staging directories. Never reset a dirty checkout, substitute latest or change descriptor bytes. Compare each plan sourceDigest to the exact values below. Registry/payload digests are integrity checks, not signed provenance or remote trust.
 
 | Component | Version | Source relative to checkout | Expected plan sourceDigest |
 |---|---|---|---|
 | Core | 0.2.1 | core | aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44 |
-| Manager (external tool) | 0.5.1 | manager/pilot.py and trusted helper files | use committed b1dad73 Manager files; not a target component pin |
+| Manager (external tool) | 0.5.1 | manager package extracted from verified release | 7ef99cc5dd62ff55eb383565f93283ede01e842e36467273eabab63073a16a51 (not a target component pin) |
 | PM | 0.1.1 | modules/project-management | c3edf5a4dc544921c20ee33c20be3b255e59b10cf475c7984cf044a31fddb29e |
 | RE | 0.1.1 | modules/requirement-engineering | b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4 |
 | Publishing | 0.11.0 | publishing | e2e688544442f043e18438b8a398ec9b8c617aad15bb44c5234549e6ed699837 |
 
-Manager runs from the trusted source checkout; it is NOT installed into the consuming Project. Keep access to that source and compatible interpreter. Do not copy the whole Framework repo into the target. ## AI and tool independence (DEC-059)
+Manager runs from the verified extracted release directory; it is NOT installed into the consuming Project. Keep access to the trusted release store, staging and compatible interpreter. Do not copy the whole Framework repo into the target.
+
+### AI and tool independence (DEC-059)
 
 Installation and ongoing use are AI-agnostic and tool-agnostic. No specific AI provider, model, desktop/web client, IDE, agent, MCP server, plugin or connector is a Framework dependency. An AI host is only an execution environment; the installed Core/Module instructions, Manager CLI and Human approval remain authoritative. Verify the actual source and target absolute paths and authorized working context, not an assumed active Project.
 
@@ -36,23 +38,32 @@ Use compatible Python and the documented CLI; optional Publishing needs its own 
 
 ## 3. Installation walkthrough (Windows PowerShell)
 
-Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) and [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md) first. All absolute example paths below are placeholders; replace them with the actual trusted checkout, approved target and available interpreter. Windows PowerShell is an example command shell, not an AI or OS requirement; use equivalent shell commands on another supported environment after verifying local runtime and filesystem capabilities. Use existing directories, review absolute paths and reject overlapping source/target. Use the existing isolated Python 3.13 environment when available; no automatic pip/npm downloads. Manager alone uses the standard library.
+Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) and [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md) first. All absolute example paths below are placeholders; replace them with the actual trusted checkout, approved target and available interpreter. Windows PowerShell is an example command shell, not an AI or OS requirement; use equivalent shell commands on another supported environment after verifying local runtime and filesystem capabilities. Use existing source/target and approved empty external staging parent. Source and target must be disjoint for this external pilot; staging must be disjoint from both and from store. Store may be a direct child of source/releases/storage/ (ignored, untracked, existing parent) or a disjoint external directory; never inside the external consuming target. A build destination must not exist. For internal dogfooding only, source and target coincide by separate approved strategy; still extract outside both. Verify all commands and exit codes before continuing. Use the existing isolated Python 3.13 environment when available; no automatic pip/npm downloads. Manager alone uses the standard library.
 
 ```powershell
 $fw = 'C:\path\to\trusted-framework-checkout'
 $project = 'C:\path\to\approved-pilot-copy'
 $py = Join-Path $fw '.venv-publishing\Scripts\python.exe'
-$mgr = Join-Path $fw 'manager\pilot.py'
+$store = Join-Path $fw 'releases\storage\local-pilot-up06.2'
+$stage = 'C:\path\to\approved-existing-empty-staging-directory'
+$releaseTool = Join-Path $fw 'releases\local_release.py'
+$anchor = (Get-Content (Join-Path $fw 'releases\LOCAL_PILOT_REGISTRY.sha256') -Raw).Trim()
 & $py --version
 git -C $fw status --short --branch
-git -C $fw log -1 --oneline
+# If store does not exist, separately approve creation of the ignored storage parent and build from trusted input:
+# & $py -B $releaseTool build --repo $fw --spec (Join-Path $fw 'releases\LOCAL_PILOT_INPUT.json') --store $store
+& $py -B $releaseTool verify --store $store --registry-sha256 $anchor
+# Only after successful verification and explicit staging approval:
+& $py -B $releaseTool extract --store $store --registry-sha256 $anchor --component manager --version 0.5.1 --destination (Join-Path $stage 'manager')
+$mgr = Join-Path $stage 'manager\pilot.py'
 & $py -B $mgr status --project $project
 ```
 
 Check exit codes after each command. Expect not-installed for a fresh target; unknown or interrupted state is a stop condition. For each selected package, start with core, then optional PM/RE/Publishing in any order. Example for Core:
 
 ```powershell
-$pkg = Join-Path $fw 'core'
+& $py -B $releaseTool extract --store $store --registry-sha256 $anchor --component core --version 0.2.1 --destination (Join-Path $stage 'core')
+$pkg = Join-Path $stage 'core'
 & $py -B $mgr plan --project $project --package $pkg
 ```
 
@@ -63,7 +74,7 @@ Review exact plan sourceDigest, component/version, target, payloadChanges, metad
 & $py -B $mgr status --project $project
 ```
 
-Repeat plan -> approval -> apply -> status independently for each selected optional package, setting $pkg to Join-Path $fw 'modules/project-management', 'modules/requirement-engineering' or 'publishing'. Each plan is based on the latest target state; never reuse an earlier digest. Stop on error. Expect exact selected versions, verified-managed-state, .framework/manifest.json, framework.lock.json and transaction evidence. Compare Project source, settings and existing documents against pre-install inventory. No source artifacts, templates override or generated documents are created automatically. Status verifies managed payload, not domain semantics or runnable environment.
+Repeat verified extraction -> plan -> approval -> apply -> status independently for each selected optional component. Use --component project-management --version 0.1.1, requirement-engineering --version 0.1.1 or document-publishing --version 0.11.0, and set $pkg to its new extracted directory in $stage. Do not use working-tree package paths. Each plan is based on the latest target state; never reuse an earlier digest. Stop on error. Expect exact selected versions, verified-managed-state, .framework/manifest.json, framework.lock.json and transaction evidence. Compare Project source, settings and existing documents against pre-install inventory. No source artifacts, templates override or generated documents are created automatically. Status verifies managed payload, not domain semantics or runnable environment.
 
 If an interrupted operation is reported, stop all writes, inspect and approve a fresh recovery plan per Manager guide:
 ```powershell
@@ -84,11 +95,11 @@ Read installed .framework/infrastructure/document-publishing/INSTALLED.md. Runti
 
 ```powershell
 $pub = Join-Path $project '.framework\infrastructure\document-publishing'
-$env:AISDF_DIAGRAM_RUNTIME = Join-Path $fw 'publishing\diagram-runtime'
+$env:AISDF_DIAGRAM_RUNTIME = Join-Path $stage 'document-publishing\diagram-runtime'
 & $py -B (Join-Path $pub 'runtime_check.py')
 ```
 
-Python dependencies must pass; diagram availability is only preliminary until actual rendering succeeds. Node 24 and trusted local browser are needed for required Mermaid. Use actual root IDs, not example IDs. Example after approved PM record creation:
+Python dependencies must pass; diagram availability is only preliminary until actual rendering succeeds. Source is now LF, the historical renderer/package/lock bytes may differ; use the exact extracted Publisher runtime files and separately authorize dependency provisioning outside managed payload. Do not use the normalized working-tree renderer as a substitute. Node 24 and trusted local browser are needed for required Mermaid. Use actual root IDs, not example IDs. Example after approved PM record creation:
 
 ```powershell
 $records = Join-Path $project 'documents\markdown\project-management\records'
@@ -106,6 +117,8 @@ PM recipes pm-project-plan, pm-roadmap, pm-task-register (PLN); RE re-specificat
 ## 6. Walkthrough test evidence
 
 2026-12-01: tests/test_external_pilot_guide.py 1/1 passed in 10.266 seconds. Actual Manager 0.5.1 CLI plan/apply/status installed all four selected packages sequentially into a temporary simulated existing Project, matched exact package digests, verified four restore rehearsal journals and unchanged existing application, docs, .gitignore and ignored local settings bytes. No records/exports created by install. Explicit test-only PM fixture copy, installed runtime check and validate/publish/status of pm-project-plan succeeded with three formats and portal/history; source bytes preserved, final managed status verified. Python 3.13.12, existing trusted local dependencies; diagram availability check is not full security verification. Test harness approved only its disposable fixture plans. PowerShell syntax and manual Human review were not exercised by this subprocess-based smoke test. No real AI workflow, real Project, external backup restore, all-domain acceptance or new combined regression claim. No runtime/package version changes.
+
+UP-06.2 supersedes working-checkout installation as the recommended pilot source. The revised walkthrough test used the actual verified local ZIP snapshot and released Manager; see [release review](LOCAL_RELEASE_REVIEW.md) for the separate 1/1 released-package test and 4/4 release-tool tests. Manual PowerShell execution and real Human/AI workflow remain unverified.
 
 ## 7. Pilot evidence and exit gate
 

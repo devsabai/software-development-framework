@@ -1,0 +1,22 @@
+{
+  "archive": "package.zip",
+  "archiveSha256": "4e578f6e2482b240cb8d52e122f570dabb5d17d08978762e1d120405d6de3ff1",
+  "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+  "files": {
+    "README.md": "972e539417717c6d39fef4186379142e799a48dc829ccbfd0ebebe26d54f12f9",
+    "manager.json": "3a4e580c3bd7796aa88e3745b4fe3b87e6af0fa8e60bcea681e4797275c16821",
+    "migrations.py": "adc944cba4f7224d4bd6e38ab7d178875d283bc2cc60e7afe9ace08f3f289818",
+    "pilot.py": "f0acb566f6f6d1248e4d0713fa53db78671f590416501dac7d8eb8bccb6ba948",
+    "style_contract.py": "9298cdd047da3a52cac72cba461c6526a1fb2667d7d94e1b5b0f7e23d37b58d6"
+  },
+  "id": "manager",
+  "kind": "manager",
+  "lfPaths": [],
+  "payloadDigest": "7ef99cc5dd62ff55eb383565f93283ede01e842e36467273eabab63073a16a51",
+  "profile": "utf8-explicit-eol-v1",
+  "schema": "local-release-manifest-v1",
+  "source": "manager",
+  "status": "local-pilot-candidate",
+  "tag": "manager/v0.5.1",
+  "version": "0.5.1"
+}
