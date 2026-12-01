@@ -14,7 +14,7 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 # The supported operator interface enforces release gates on every replan.
 # Imported engine functions are internal to the disposable test harness.
 _OPERATOR_RELEASE_GATES = False
@@ -396,6 +396,350 @@ def pending_transactions(project):
     return pending
 
 
+# Portable state 0.3.0 — explicit trusted local release admission.
+PORTABLE_STATE = "0.3.0"
+RELEASE_KINDS = {"core":"core","project-management":"module","requirement-engineering":"module",
+                 "document-publishing":"shared-infrastructure","manager":"manager"}
+RELEASE_SOURCES = {"core":"core","project-management":"modules/project-management",
+                   "requirement-engineering":"modules/requirement-engineering",
+                   "document-publishing":"publishing","manager":"manager"}
+HEX = re.compile(r"[0-9a-f]{64}\Z")
+
+def checked_hash(value):
+    require(isinstance(value,str) and HEX.fullmatch(value),"Invalid SHA-256")
+    return value
+
+def release_identity(cid,version,r):
+    keys(r,("sourceCommit","componentTag","packageSha256","releaseManifestSha256","registrySha256"))
+    require(cid in RELEASE_KINDS and cid!="manager","Unknown portable component")
+    require(isinstance(r["sourceCommit"],str) and re.fullmatch(r"[0-9a-f]{40}",r["sourceCommit"]),
+            "Unsupported source commit (Git SHA-1 full ID required)")
+    require(r["componentTag"]==cid+"/v"+version,"Release tag mismatch")
+    for k in ("packageSha256","releaseManifestSha256","registrySha256"): checked_hash(r[k])
+
+def bounded_bytes(path,limit):
+    safe_chain(path)
+    require(path.is_file() and path.stat().st_size<=limit,"Missing/oversize trusted release file")
+    data=path.read_bytes()
+    require(len(data)<=limit,"Trusted file exceeds limit")
+    return data
+
+def parse_strict(data):
+    return json.loads(data.decode("utf-8"),object_pairs_hook=reject_pairs,
+                      parse_constant=lambda v:require(False,"Invalid JSON: "+v))
+
+def trust_rows(store,anchor):
+    raw=bounded_bytes(store/"registry.json",1024*1024)
+    require(hashlib.sha256(raw).hexdigest()==checked_hash(anchor),"Trusted registry hash mismatch")
+    r=parse_strict(raw)
+    keys(r,("schema","status","profile","components"))
+    require(r["schema"]=="local-release-registry-v1" and r["status"]=="local-pilot-candidate"
+            and r["profile"]=="utf8-explicit-eol-v1","Unsupported registry")
+    rows=r["components"];require(isinstance(rows,list) and 0<len(rows)<=256,"Invalid registry size")
+    result={}
+    for row in rows:
+        keys(row,("id","version","kind","commit","tag","payloadDigest","archiveSha256","manifestSha256"))
+        cid,ver=row["id"],row["version"];stable(ver)
+        require(cid in RELEASE_KINDS and row["kind"]==RELEASE_KINDS[cid] and row["tag"]==cid+"/v"+ver
+                and isinstance(row["commit"],str) and re.fullmatch(r"[0-9a-f]{40}",row["commit"]),"Invalid release identity")
+        for k in ("payloadDigest","archiveSha256","manifestSha256"):checked_hash(row[k])
+        require((cid,ver) not in result,"Duplicate release identity")
+        result[cid,ver]=row
+    return result
+
+def trusted_entry(cid,entry,trust,anchor=None):
+    import io,zipfile
+    require(trust,"Explicit trusted registry required")
+    bound=(entry.get("release") or {}).get("registrySha256")
+    if anchor is None and bound is None:
+        # Existing legacy components may be spread across supplied snapshots.
+        # Reject conflicting identities; the first equivalent row is explicit preference.
+        rows=[]
+        for s,a in trust:
+            row=trust_rows(s,a).get((cid,entry["version"]))
+            if row is not None:rows.append((a,row))
+        require(rows and all(row==rows[0][1] for _,row in rows),"Missing or ambiguous release across trusted registries")
+        anchor=rows[0][0]
+    anchor=anchor or bound
+    selected=[s for s,a in trust if a==anchor]
+    require(len(selected)==1,"Missing or ambiguous trusted registry anchor")
+    store=selected[0]; rows=trust_rows(store,anchor)
+    ver=entry["version"];row=rows.get((cid,ver))
+    require(row is not None,"Release not in trusted registry")
+    require(entry["kind"]==row["kind"] and entry["digest"]==row["payloadDigest"],"Release payload identity mismatch")
+    root=store/cid/ver
+    raw=bounded_bytes(root/"release.json",1024*1024)
+    require(hashlib.sha256(raw).hexdigest()==row["manifestSha256"],"Trusted manifest hash mismatch")
+    m=parse_strict(raw)
+    keys(m,("schema","status","id","version","kind","commit","tag","source","profile","payloadDigest","files","archive","archiveSha256","lfPaths"))
+    require(all(m[k]==row[k] for k in ("id","version","kind","commit","tag","payloadDigest","archiveSha256")),"Release manifest identity mismatch")
+    require(m["schema"]=="local-release-manifest-v1" and m["status"]=="local-pilot-candidate"
+            and m["profile"]=="utf8-explicit-eol-v1" and m["source"]==RELEASE_SOURCES[cid]
+            and m["archive"]=="package.zip","Unsupported release manifest")
+    require(m["files"]==entry["files"] and digest(m["files"])==entry["digest"],"Release file map mismatch")
+    paths(list(m["files"]));require(len(m["files"])<=256,"Too many release files")
+    for h in m["files"].values():checked_hash(h)
+    lf=m["lfPaths"]
+    require(isinstance(lf,list) and all(isinstance(n,str) for n in lf) and len(lf)==len(set(lf))
+            and set(lf)<=set(m["files"]),"Invalid release byte profile")
+    data=bounded_bytes(root/"package.zip",34*1024*1024)
+    require(hashlib.sha256(data).hexdigest()==row["archiveSha256"],"Trusted archive hash mismatch")
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            infos=z.infolist()
+            require(len(infos)==len(m["files"]) and {i.filename for i in infos}==set(m["files"])
+                    and sum(i.file_size for i in infos)<=32*1024*1024,"Archive member set/size mismatch")
+            for i in infos:
+                require(i.compress_type==zipfile.ZIP_STORED and i.flag_bits==0 and stat.S_ISREG(i.external_attr>>16)
+                        and not i.is_dir(),"Unsafe archive member")
+                value=z.read(i)
+                require(hashlib.sha256(value).hexdigest()==m["files"][i.filename],"Archive member hash mismatch")
+                value.decode("utf-8",errors="strict")
+                normalized=value.replace(b"\r\n",b"\n")
+                require(b"\r" not in normalized and b"\0" not in value and not value.startswith(b"\xef\xbb\xbf")
+                        and value==(normalized if i.filename in lf else normalized.replace(b"\n",b"\r\n")),
+                        "Release byte profile mismatch")
+            descriptor="core.json" if cid=="core" else "publishing.json" if cid==PUBLISHER else "module.json"
+            require(descriptor in m["files"],"Missing release descriptor")
+            d=parse_strict(z.read(descriptor))
+            require(d["id"]==cid and d["version"]==ver and isinstance(d["payload"],list)
+                    and len(d["payload"])==len(m["files"]) and set(d["payload"])==set(m["files"]),
+                    "Release descriptor mismatch")
+            if cid in ("core",PUBLISHER):require(d["kind"]==entry["kind"],"Release descriptor kind mismatch")
+    except zipfile.BadZipFile as exc:raise PilotError("Invalid trusted archive") from exc
+    ident={"sourceCommit":row["commit"],"componentTag":row["tag"],"packageSha256":row["archiveSha256"],
+           "releaseManifestSha256":row["manifestSha256"],"registrySha256":anchor}
+    release_identity(cid,ver,ident)
+    if "release" in entry:require(entry["release"]==ident,"Portable lock provenance mismatch")
+    return {**{k:entry[k] for k in ("kind","version","digest","files")},"release":ident}
+
+def portable_format(project):
+    p=project/".framework"/LOCK
+    return parse_strict(bounded_bytes(p,4*1024*1024))["formatVersion"] if p.exists() else None
+
+def portable_metadata(comps):
+    return {MANIFEST:canonical({"formatVersion":PORTABLE_STATE,"components":{k:v["version"] for k,v in comps.items()}})+b"\n",
+            LOCK:canonical({"formatVersion":PORTABLE_STATE,"components":comps})+b"\n"}
+
+def metadata_hashes(changes):
+    return {k:hashlib.sha256(v).hexdigest() for k,v in changes.items()}
+
+def trusted_components(comps,trust):
+    return {cid:trusted_entry(cid,e,trust) for cid,e in comps.items()}
+
+def trust_binding(trust):
+    return [{"store":str(s),"registrySha256":a} for s,a in trust]
+
+def manager_identity():
+    root=Path(__file__).resolve().parent
+    return digest({n:file_hash(root/n) for n in ("pilot.py","manager.json","README.md","migrations.py","style_contract.py")})
+
+def portable_root_check(project):
+    fw=project/".framework"
+    allowed={"core","modules","infrastructure",MANIFEST,LOCK,"transactions",MARKER,"history","templates"}
+    require(all(x.name in allowed for x in fw.iterdir()),"Unknown portable framework root entry")
+    for x in fw.iterdir():safe_chain(x)
+    templates=fw/"templates"
+    if templates.exists():
+        require(templates.is_dir() and {x.name for x in templates.iterdir()}<={"style-override.json"},
+                "Unreviewed local settings")
+        for x in templates.iterdir():safe_chain(x);require(x.is_file(),"Invalid override")
+
+
+# Git checks are read-only. Actual remote fetch/approval remains operator responsibility.
+def git_bytes(project,*args,allow_fail=False,input_data=None,allowed_codes=(0,)):
+    import subprocess
+    env={k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")}
+    # Do not let ambient Git environment redirect inspection to another repository/index.
+    env.update(GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
+    try:proc=subprocess.run(["git","--no-optional-locks","-C",str(project),*args],
+                            capture_output=True,timeout=30,env=env,input=input_data)
+    except subprocess.TimeoutExpired as exc:raise PilotError("Git inspection timed out") from exc
+    if allow_fail and proc.returncode:return None
+    require(proc.returncode in allowed_codes,"Git inspection failed: "+proc.stderr.decode("utf-8","replace").strip())
+    return proc.stdout
+
+def git_root(project,required=False):
+    root=git_bytes(project,"rev-parse","--show-toplevel",allow_fail=True)
+    if root is None:
+        require(not required and not any((p/".git").exists() for p in (project,*project.parents)),
+                "Git repository inspection failed")
+        return False
+    require(absolute(root.decode("utf-8").strip())==project,"Project must be exact Git root")
+    return True
+
+def shared_paths(comps):
+    result={".framework/"+MANIFEST:None,".framework/"+LOCK:None}
+    for cid,e in comps.items():
+        prefix="core" if cid=="core" else "infrastructure/"+cid if cid==PUBLISHER else "modules/"+cid
+        for n,h in e["files"].items():result[".framework/"+prefix+"/"+n]=h
+    return result
+
+def git_records(project,rev=None):
+    raw=git_bytes(project,"ls-files","--stage","-z") if rev is None else git_bytes(project,"ls-tree","-r","-z",rev)
+    result={}; folded=set()
+    for rec in raw.split(b"\0"):
+        if not rec:continue
+        header,name=rec.split(b"\t",1);name=name.decode("utf-8")
+        require(name.casefold() not in folded,"Case collision or unmerged Git index")
+        folded.add(name.casefold())
+        parts=header.decode("ascii").split()
+        if rev is None:
+            mode,oid,stage=parts;require(stage=="0","Unmerged Git index")
+        else:
+            mode,typ,oid=parts
+        result[name]=(mode,oid)
+    return result
+
+def forbidden_local_git_path(name):
+    n=name.casefold()
+    return any(n==p or n.startswith(p+"/") for p in (".workspace",".venv-publishing",".publishing-demo",
+               "releases/storage","publishing/diagram-runtime/node_modules",
+               "documents/generated","documents/versions","documents/index.html","documents/version.html",
+               "documents/.portal-in-progress"))
+
+def git_blob_map(project,records,names,limit):
+    # Batch bounded blob inspection avoids one Git process per managed file.
+    ids=[records[n][1] for n in names]
+    require(all(re.fullmatch(r"[0-9a-f]{40}",oid) for oid in ids),"Unsupported Git object identity")
+    request=("\n".join(ids)+"\n").encode("ascii")
+    info=git_bytes(project,"cat-file","--batch-check",input_data=request).decode("ascii").splitlines()
+    require(len(info)==len(ids),"Git blob count mismatch")
+    sizes=[]
+    for oid,row in zip(ids,info):
+        parts=row.split()
+        require(len(parts)==3 and parts[:2]==[oid,"blob"] and parts[2].isdigit(),"Expected Git blob")
+        sizes.append(int(parts[2]))
+    require(sum(sizes)<=limit,"Git blob inventory too large")
+    data=git_bytes(project,"cat-file","--batch",input_data=request);pos=0;result={}
+    for name,oid,size in zip(names,ids,sizes):
+        end=data.index(b"\n",pos)
+        require(data[pos:end]==f"{oid} blob {size}".encode("ascii"),"Git blob header mismatch")
+        start=end+1;end=start+size
+        require(end<len(data) and data[end:end+1]==b"\n","Truncated Git blob")
+        result[name]=data[start:end];pos=end+1
+    require(pos==len(data),"Unexpected Git blob output")
+    return result
+
+def git_shared_check(project,records,trust=None,live=None,allow_absent=False):
+    fw={n:v for n,v in records.items() if n.split("/")[0].casefold()==".framework"}
+    require(not any(forbidden_local_git_path(n) for n in records),"Local workspace/runtime/output in Git tree/index")
+    if not fw:
+        require(allow_absent,"Shared framework missing from Git tree/index")
+        return
+    require(all(n.startswith(".framework/") and mode in ("100644","100755") for n,(mode,_) in fw.items()),
+            "Unsafe Git managed entry")
+    names=[".framework/"+LOCK,".framework/"+MANIFEST]
+    require(all(n in fw for n in names),"Incomplete shared framework")
+    meta=git_blob_map(project,fw,names,8*1024*1024)
+    lock=meta[names[0]];manifest=meta[names[1]]
+    l=parse_strict(lock);m=parse_strict(manifest)
+    keys(l,("formatVersion","components"));keys(m,("formatVersion","components"))
+    require(l["formatVersion"]==m["formatVersion"]==PORTABLE_STATE,"Git tree requires portable state")
+    c=l["components"];require(isinstance(c,dict) and "core" in c,"Invalid portable Git state")
+    for cid,e in c.items():
+        keys(e,("kind","version","digest","files","release"));stable(e["version"]);release_identity(cid,e["version"],e["release"])
+        require(e["kind"]==RELEASE_KINDS[cid] and isinstance(e["files"],dict),"Git entry kind/files mismatch")
+        paths(list(e["files"]));require(digest(e["files"])==e["digest"],"Git lock digest mismatch")
+        for h in e["files"].values():checked_hash(h)
+    require(m["components"]=={k:v["version"] for k,v in c.items()},"Git manifest/lock mismatch")
+    require(portable_metadata(c)=={MANIFEST:manifest,LOCK:lock},"Noncanonical shared metadata")
+    expected=shared_paths(c)
+    require(set(fw)==set(expected),"Partial or unexpected managed Git state")
+    if trust:trusted_components(c,trust)
+    blobs=git_blob_map(project,fw,sorted(expected),136*1024*1024)
+    for n,h in expected.items():
+        b=blobs[n]
+        if h is not None:require(hashlib.sha256(b).hexdigest()==h,"Git managed blob hash mismatch: "+n)
+        if live is not None:require((live/n).read_bytes()==b,"Index differs from verified working bytes: "+n)
+    # Independently inspect version/kind and Core compatibility of each shared tree.
+    for cid,e in c.items():
+        prefix="core" if cid=="core" else "infrastructure/"+cid if cid==PUBLISHER else "modules/"+cid
+        desc="core.json" if cid=="core" else "publishing.json" if cid==PUBLISHER else "module.json"
+        n=".framework/"+prefix+"/"+desc;require(n in blobs,"Missing Git component descriptor")
+        d=parse_strict(blobs[n])
+        require(d["id"]==cid and d["version"]==e["version"] and isinstance(d["payload"],list)
+                and len(d["payload"])==len(e["files"]) and set(d["payload"])==set(e["files"]),"Git descriptor mismatch")
+        if cid in ("core",PUBLISHER):require(d["kind"]==e["kind"],"Git component kind mismatch")
+        if cid!="core":require(compatible(c["core"]["version"],d["compatibility"]["core"]),"Git Core incompatibility")
+
+def git_mutation_preflight(project,comps,allow_marker=False):
+    if not git_root(project):return {"git":"not-repository"}
+    # Never fetch here. Reject unresolved/staged changes and tracked managed drift.
+    for ref in ("MERGE_HEAD","CHERRY_PICK_HEAD","REVERT_HEAD","rebase-merge","rebase-apply"):
+        p=git_bytes(project,"rev-parse","--git-path",ref).decode("utf-8").strip()
+        if not Path(p).is_absolute():p=project/p
+        require(not Path(p).exists(),"Git operation in progress")
+    rec=git_records(project)
+    require(not any(forbidden_local_git_path(n) for n in rec),"Local workspace/runtime/output tracked")
+    branch=git_bytes(project,"symbolic-ref","--quiet","HEAD",allow_fail=True)
+    require(branch is not None,"Detached Git HEAD; select reviewed branch")
+    head=git_bytes(project,"rev-parse","--verify","HEAD",allow_fail=True)
+    old=git_records(project,head.decode().strip()) if head else {}
+    require(rec==old,"Staged Git changes; review before Manager operation")
+    fw={n:v for n,v in rec.items() if n.split("/")[0].casefold()==".framework"}
+    if fw:
+        git_shared_check(project,rec,live=project)
+        check_git_attrs(project,sorted(fw))
+    upstream=git_bytes(project,"rev-parse","--verify","@{upstream}",allow_fail=True)
+    upstream_ref=git_bytes(project,"rev-parse","--symbolic-full-name","@{upstream}",allow_fail=True)
+    counts=None
+    if head and upstream:
+        counts=git_bytes(project,"rev-list","--left-right","--count","HEAD...@{upstream}").split()
+        require(len(counts)==2 and int(counts[1])==0,"Cached upstream behind/diverged; authorize fetch/reconciliation")
+    return {"git":"inspected","branch":branch.decode().strip(),"head":head.decode().strip() if head else None,
+            "upstreamRef":upstream_ref.decode().strip() if upstream_ref else None,
+            "observedUpstream":upstream.decode().strip() if upstream else None,
+            "aheadBehind":[int(x) for x in counts] if counts else None,
+            "policyFiles":{n:hash_or_absent(project/n) for n in (".gitignore",".gitattributes")},
+            "remoteFreshness":"operator-required"}
+
+def check_git_attrs(project,names,cached=False):
+    args=["check-attr"]+(["--cached"] if cached else [])+["-z","text","eol","filter","working-tree-encoding","ident","--",*names]
+    raw=git_bytes(project,*args).split(b"\0")
+    require(raw[-1]==b"" and len(raw[:-1])==len(names)*15,"Unexpected Git attributes")
+    for i in range(0,len(raw)-1,3):
+        name,attr,value=(x.decode("utf-8") for x in raw[i:i+3])
+        require(value in ({"unset"} if attr=="text" else {"unspecified","unset"}),"Unsafe Git attribute: "+name+" "+attr)
+
+def git_check(project,trust,base=None,tip=None):
+    comps,stamp=state(project)
+    require(portable_format(project)==PORTABLE_STATE,"Portable installed state required")
+    trusted_components(comps,trust);git_root(project,True)
+    rec=git_records(project)
+    git_shared_check(project,rec,trust,live=project)
+    names=sorted(shared_paths(comps))
+    # Attributes must preserve managed bytes, with no clean/smudge/encoding/ident transform.
+    check_git_attrs(project,names);check_git_attrs(project,names,True)
+    for policy in (".gitignore",".gitattributes"):
+        require(policy in rec and rec[policy][0] in ("100644","100755") and
+                git_bytes(project,"cat-file","blob",rec[policy][1])==(project/policy).read_bytes(),
+                "Git policy file must be staged/tracked and match working bytes")
+    ignore_rules=(project/".gitignore").read_text(encoding="utf-8").splitlines()
+    for rule in ("/.framework/transactions/","/.framework/.operation-in-progress","/.workspace/"):
+        require(rule in ignore_rules,"Missing explicit shared ignore policy: "+rule)
+    local=[".framework/transactions/example/journal.json",".framework/"+MARKER,".workspace/work/example.md"]
+    request=b"\0".join(n.encode("utf-8") for n in names+local)+b"\0"
+    ignored=git_bytes(project,"check-ignore","--no-index","-z","--stdin",input_data=request,allowed_codes=(0,1))
+    observed={n.decode("utf-8") for n in ignored.split(b"\0") if n}
+    require(observed==set(local),"Local/shared ignore boundary mismatch")
+    require((base is None)==(tip is None),"Supply both history base and tip")
+    checked=[]
+    if base is not None:
+        require(re.fullmatch(r"[0-9a-f]{40}",base) and re.fullmatch(r"[0-9a-f]{40}",tip),"Exact full Git IDs required")
+        require(git_bytes(project,"merge-base","--is-ancestor",base,tip,allow_fail=True) is not None,"History base not ancestor")
+        for commit in git_bytes(project,"rev-list",base+".."+tip).decode().splitlines():
+            tree=git_records(project,commit)
+            has_fw=any(n.split("/")[0].casefold()==".framework" for n in tree)
+            if not has_fw:
+                parents=git_bytes(project,"rev-list","--parents","-n","1",commit).decode().split()[1:]
+                require(not any(any(n.split("/")[0].casefold()==".framework" for n in git_records(project,p)) for p in parents),
+                        "Shared installation removed; separate review required")
+            git_shared_check(project,tree,trust,allow_absent=True);checked.append(commit)
+    return {"result":"shared-index-verified","stateDigest":stamp,"sharedFiles":len(names),
+            "commitsChecked":checked,"limitations":"No secret scanner, remote freshness or Git command interception"}
+
+
 def state(project, allow_marker=False):
     safe_chain(project)
     require(project.is_dir(), "Target project must be existing directory")
@@ -416,19 +760,22 @@ def state(project, allow_marker=False):
                 "Unrecognized .framework contents; refuse adoption")
         return {}, None
     require(mf.is_file() and lf.is_file(), "Manifest/lock pair incomplete")
-    desired, locked = read_json(mf), read_json(lf)
+    desired, locked = parse_strict(bounded_bytes(mf,4*1024*1024)), parse_strict(bounded_bytes(lf,4*1024*1024))
     keys(desired, ("formatVersion", "components"))
     keys(locked, ("formatVersion", "components"))
-    require(desired["formatVersion"] == locked["formatVersion"] and locked["formatVersion"] in (LEGACY_STATE,SHARED_STATE),
+    require(desired["formatVersion"] == locked["formatVersion"] and locked["formatVersion"] in (LEGACY_STATE,SHARED_STATE,PORTABLE_STATE),
             "Unsupported project state")
     comps = locked["components"]
     require(isinstance(comps, dict) and "core" in comps, "Missing installed Core")
     require(isinstance(desired["components"], dict), "Invalid desired components")
-    require((locked["formatVersion"]==SHARED_STATE)==(PUBLISHER in comps),"State format/kind mismatch")
+    portable=locked["formatVersion"]==PORTABLE_STATE
+    require(portable or (locked["formatVersion"]==SHARED_STATE)==(PUBLISHER in comps),"State format/kind mismatch")
+    if portable:portable_root_check(project)
     pins = {}
     for cid, entry in comps.items():
         require(cid == "core" or (ID.fullmatch(cid) and cid != "manager"), "Invalid locked ID")
-        keys(entry, ("kind", "version", "source", "digest", "files"))
+        keys(entry, ("kind", "version", "release" if portable else "source", "digest", "files"))
+        if portable:release_identity(cid,entry["version"],entry["release"])
         require(entry["kind"] == ("core" if cid == "core" else "shared-infrastructure" if cid == PUBLISHER else "module"), "Locked kind mismatch")
         stable(entry["version"])
         require(isinstance(entry["files"], dict), "Invalid locked hashes")
@@ -452,6 +799,7 @@ def state(project, allow_marker=False):
                 "Unknown managed module directory")
     if (fw / "infrastructure").exists():
         require((fw / "infrastructure").is_dir() and {p.name for p in (fw / "infrastructure").iterdir()} == ({PUBLISHER} if PUBLISHER in comps else set()),"Unknown infrastructure directory")
+    if portable:require(portable_metadata(comps)=={MANIFEST:mf.read_bytes(),LOCK:lf.read_bytes()},"Noncanonical portable metadata")
     return comps, digest({"manifest": file_hash(mf), "lock": file_hash(lf)})
 
 
@@ -546,13 +894,25 @@ def create_agent_exclusive(project,tx,data):
     require(hash_or_absent(verify)==AGENT_HASH,"Agent instruction readback mismatch")
 
 
-def make_plan(project, source, allow_marker=False, migration_at=None):
+def make_plan(project, source, allow_marker=False, migration_at=None, trust=None):
     require(not (source == project or project in source.parents and
                  (project / ".framework") in (source, *source.parents)),
             "Source cannot be the target or its managed installation")
     comps, before = state(project, allow_marker)
+    fmt=portable_format(project)
+    portable=bool(trust)
+    require(fmt!=PORTABLE_STATE or portable,"Trusted registry required for portable writes")
+    require(not portable or fmt in (None,PORTABLE_STATE),"Legacy state requires explicit metadata transition")
+    if portable:
+        require(project not in source.parents and source not in project.parents and source!=project,
+                "Portable package staging must be disjoint from Project")
+        trusted_components(comps,trust)
     pkg = package(source)
     cid = pkg["id"]
+    if portable:
+        actual_tree(source,pkg["files"])
+        admitted=trusted_entry(cid,pkg,trust,trust[0][1])
+        git_preflight=git_mutation_preflight(project,comps,allow_marker)
     old = comps.get(cid)
     migration=None; preflight={}
     if pkg["kind"] != "core":
@@ -649,6 +1009,17 @@ def make_plan(project, source, allow_marker=False, migration_at=None):
     if cid==PUBLISHER:
         plan["runtime"]=runtime_preflight(source,pkg["manifest"]) if action=="update" else {"status":"not-run","requirements":pkg["manifest"]["runtime"],"note":"Payload install only; no runtime installation or execution"}
         plan["stateFormatAfter"]=SHARED_STATE
+    if portable:
+        require(not migration,"Portable declared migrations remain blocked")
+        after=dict(comps)
+        if action=="no-op":
+            require(old==admitted,"Same-version release identity differs; no implicit rebind")
+        else:after[cid]=admitted
+        changes=portable_metadata(after)
+        hashes=metadata_hashes(changes)
+        plan.update(stateFormatAfter=PORTABLE_STATE,portableEntry=admitted,trust=trust_binding(trust),
+                    managerPayloadDigest=manager_identity(),gitPreflight=git_preflight,
+                    metadataHashesAfter=hashes,afterStateDigest=digest({"manifest":hashes[MANIFEST],"lock":hashes[LOCK]}))
     plan["planDigest"] = digest(plan)
     return plan, comps, pkg
 
@@ -750,7 +1121,7 @@ def read_transaction(project):
     require(j["journalDigest"]==digest({k:v for k,v in j.items() if k!="journalDigest"}),"Journal digest mismatch")
     p=j["plan"]
     require(p["planDigest"]==m["planDigest"]==digest({k:v for k,v in p.items() if k!="planDigest"}) and
-            p["project"]==str(project) and p["action"] in ("install","update"),"Transaction plan mismatch")
+            p["project"]==str(project) and p["action"] in ("install","update","portable-transition"),"Transaction plan mismatch")
     require(j["operation"]==m["operation"],"Transaction identity mismatch")
     if (tx/"marker.json").exists(): require(read_json(tx/"marker.json")==m,"Marker copy differs")
     require(j["phase"] in ("staging","prepared","displacing","installing","migrating","committing","verified","committed","rolling-back","rolled-back","aborted"),"Unknown transaction phase")
@@ -780,6 +1151,7 @@ def verify_migration_scope(project,mig,phase):
 
 def recovery_snapshot(project,tx,j):
     fw=project/".framework"; p=j["plan"]
+    if p["action"]=="portable-transition":return transition_snapshot(project,tx,j)
     target=payload_root(fw,p["component"])
     require(target.relative_to(project).as_posix()==p["destination"],"Recovery destination mismatch")
     old=j["oldFiles"]; new=p["payloadFiles"]
@@ -826,6 +1198,9 @@ def early_snapshot(project,tx,j):
     require(stamp==p["beforeStateDigest"],"Pre-stage state changed")
     if "overrideHash" in p.get("preflight",{}):
         require(hash_or_absent(project/".framework/templates/style-override.json")==p["preflight"]["overrideHash"],"Override changed before staging")
+    if p["action"]=="portable-transition":
+        check_transition_payload(project,p)
+        return {"stateDigest":stamp,"phase":"no-live-writes"}
     old=comps.get(p["component"],{}).get("files",{})
     require(old==j["oldFiles"],"Pre-stage payload changed")
     verify_migration_scope(project,p.get("migration"),"before")
@@ -849,7 +1224,9 @@ def recovery_plan(project):
 
 
 def restore_transaction(project,tx,j):
-    fw=project/".framework"; p=j["plan"]; target=payload_root(fw,p["component"])
+    fw=project/".framework"; p=j["plan"]
+    if p["action"]=="portable-transition":return transition_restore(project,tx,j)
+    target=payload_root(fw,p["component"])
     if j["phase"] in ("staging","aborted"):
         early_snapshot(project,tx,j)
         checkpoint(tx,j,"aborted")
@@ -945,8 +1322,134 @@ def restore_rehearsal(tx,j):
                 "payloadDigest":digest(old),"fileHashes":observed,"stateDigest":stamp}
 
 
-def apply_update(project,source,approved,migration_at=None):
-    p,comps,pkg=make_plan(project,source,migration_at=migration_at)
+def metadata_transition_plan(project,trust,allow_marker=False):
+    comps,before=state(project,allow_marker)
+    fmt=portable_format(project)
+    require(fmt in (LEGACY_STATE,SHARED_STATE),"Legacy installed state required; no implicit conversion")
+    require(trust,"Trusted registry required for metadata transition")
+    # The entire existing payload set is checked against independently anchored releases.
+    portable_root_check(project)
+    portable=trusted_components(comps,trust)
+    after=portable_metadata(portable)
+    before_hashes={n:file_hash(project/".framework"/n) for n in (MANIFEST,LOCK)}
+    p={"managerVersion":VERSION,"managerPayloadDigest":manager_identity(),"project":str(project),
+       "action":"portable-transition","component":"manager-state","fromVersion":fmt,"toVersion":PORTABLE_STATE,
+       "beforeStateDigest":before,"metadataHashesBefore":before_hashes,"metadataHashesAfter":metadata_hashes(after),
+       "afterStateDigest":digest({"manifest":metadata_hashes(after)[MANIFEST],"lock":metadata_hashes(after)[LOCK]}),
+       "portableComponents":portable,"trust":trust_binding(trust),"gitPreflight":git_mutation_preflight(project,comps,allow_marker),
+       "metadataWrites":[MANIFEST,LOCK,"transactions/<operation-id>/journal.json"],
+       "directorySwap":False,"migration":None,"classification":"incompatible-manager-metadata-only",
+       "limitations":"Candidate metadata transition only; no configuration, artifact or storage layout migration"}
+    p["planDigest"]=digest(p)
+    return p,after
+
+def check_transition_payload(project,p):
+    comps=p["portableComponents"];fw=project/".framework"
+    require("core" in comps,"Transition Core missing")
+    for cid,e in comps.items():
+        release_identity(cid,e["version"],e["release"])
+        require(digest(e["files"])==e["digest"],"Transition digest mismatch")
+        root=payload_root(fw,cid);actual_tree(root,e["files"]);pkg=package(root)
+        require(all(pkg[k]==e[k] for k in ("kind","version","files","digest")) and pkg["id"]==cid,
+                "Transition payload identity changed")
+        if cid!="core":require(compatible(comps["core"]["version"],pkg["manifest"]["compatibility"]["core"]),
+                               "Transition Core incompatible")
+    for name,expected in (("modules",set(comps)-{"core",PUBLISHER}),("infrastructure",{PUBLISHER} if PUBLISHER in comps else set())):
+        path=fw/name;safe_chain(path)
+        require(({x.name for x in path.iterdir()} if path.exists() else set())==expected,"Transition managed directory drift")
+
+def transition_snapshot(project,tx,j):
+    p=j["plan"];fw=project/".framework"
+    check_transition_payload(project,p)
+    require(j["oldFiles"]=={} and set(j["files"])=={MANIFEST,LOCK},"Unexpected transition journal scope")
+    require({e["slot"] for e in j["files"].values()}=={"0.json","1.json"},"Invalid metadata backup slots")
+    actual={}
+    for name,e in j["files"].items():
+        require(e["before"]==p["metadataHashesBefore"][name] and e["after"]==p["metadataHashesAfter"][name],
+                "Transition journal hash differs from plan")
+        for prefix in ("before","after"):
+            require(hash_or_absent(tx/prefix/e["slot"])==e[prefix],"Transition backup/candidate mismatch")
+        val=hash_or_absent(fw/name)
+        require(val in (e["before"],e["after"]),"Metadata recovery conflict; preserve manual edit")
+        actual[name]=val
+    return {"payload":"unchanged","files":actual}
+
+def transition_restore(project,tx,j):
+    fw=project/".framework";p=j["plan"];phase=j["phase"]
+    if phase in ("staging","aborted"):
+        check_transition_payload(project,p)
+        require(state(project,allow_marker=True)[1]==p["beforeStateDigest"],"Pre-stage metadata drift")
+        checkpoint(tx,j,"aborted");result="staging-aborted-verified"
+    else:
+        observed=transition_snapshot(project,tx,j)
+        if phase=="committed":
+            require(all(observed["files"][n]==e["after"] for n,e in j["files"].items()),"Committed metadata conflict")
+            require(state(project,allow_marker=True)[1]==p["afterStateDigest"],"Committed portable state mismatch")
+            result="commit-verified"
+        else:
+            checkpoint(tx,j,"rolling-back")
+            for n,e in j["files"].items():
+                if hash_or_absent(fw/n)!=e["before"]:
+                    require(hash_or_absent(fw/n)==e["after"],"Metadata rollback conflict")
+                    durable(fw/n,(tx/"before"/e["slot"]).read_bytes(),tx)
+            require(state(project,allow_marker=True)[1]==p["beforeStateDigest"],"Legacy state restore mismatch")
+            checkpoint(tx,j,"rolled-back");result="rolled-back-verified"
+    (fw/MARKER).unlink();sync_directory(fw)
+    return {"result":result,"operation":j["operation"],"journal":str(tx/"journal.json")}
+
+def apply_metadata_transition(project,trust,approved):
+    p,changes=metadata_transition_plan(project,trust)
+    require(p["planDigest"]==approved,"Metadata transition plan changed or approval incorrect")
+    fw=project/".framework";marker=fw/MARKER;operation=uuid.uuid4().hex;tx=fw/"transactions"/operation
+    require(shutil.disk_usage(project).free>3*sum((fw/n).stat().st_size+len(changes[n]) for n in changes)+1048576,"Insufficient metadata backup space")
+    safe_chain(tx);tx.mkdir(parents=True);durable(tx/"writer.lock",b"1")
+    acquired=False
+    with transaction_lock(tx):
+        j={"operation":operation,"plan":p,"oldFiles":{},"files":{}}
+        checkpoint(tx,j,"staging")
+        durable(tx/"marker.json",canonical({"operation":operation,"planDigest":approved})+b"\n")
+        os.link(tx/"marker.json",marker);acquired=True;sync_directory(fw)
+        try:
+            require(metadata_transition_plan(project,trust,True)[0]==p,"Metadata plan changed after lock")
+            files={}
+            for i,n in enumerate((MANIFEST,LOCK)):
+                slot=str(i)+".json";prior=(fw/n).read_bytes()
+                for prefix,data in (("before",prior),("after",changes[n])):
+                    (tx/prefix).mkdir(exist_ok=True);durable(tx/prefix/slot,data)
+                files[n]={"slot":slot,"before":hashlib.sha256(prior).hexdigest(),"after":hashlib.sha256(changes[n]).hexdigest()}
+            j["files"]=files
+            # Rehearse affected metadata restoration in a separate private tree.
+            with tempfile.TemporaryDirectory(prefix="metadata-restore-",dir=tx) as tmp:
+                observed={}
+                for n,e in files.items():
+                    dst=Path(tmp)/n;durable(dst,(tx/"before"/e["slot"]).read_bytes());observed[n]=file_hash(dst)
+                    require(observed[n]==p["metadataHashesBefore"][n],"Metadata restore rehearsal mismatch")
+                require(digest({"manifest":observed[MANIFEST],"lock":observed[LOCK]})==p["beforeStateDigest"],"Metadata restore digest mismatch")
+            j["restoreRehearsal"]={"status":"pass","scope":"affected metadata; all payloads verified unchanged","stateDigest":p["beforeStateDigest"],"fileHashes":observed}
+            require(metadata_transition_plan(project,trust,True)[0]==p,"Metadata plan changed during rehearsal")
+            transition_snapshot(project,tx,j)
+            checkpoint(tx,j,"prepared")
+            checkpoint(tx,j,"committing")
+            for n in (MANIFEST,LOCK):
+                require(hash_or_absent(fw/n)==files[n]["before"],"Metadata changed during commit")
+                durable(fw/n,changes[n],tx)
+            comps,stamp=state(project,allow_marker=True)
+            require(stamp==p["afterStateDigest"] and comps==p["portableComponents"],"Portable state verification failed")
+            trusted_components(comps,trust)
+            require(all(transition_snapshot(project,tx,j)["files"][n]==e["after"] for n,e in files.items()),"Metadata activation mismatch")
+            checkpoint(tx,j,"verified");checkpoint(tx,j,"committed")
+            marker.unlink();sync_directory(fw)
+            return {"result":"portable-state-verified","plan":p,"journal":str(tx/"journal.json"),"domainCriteria":"not-run"}
+        except Exception as exc:
+            if acquired and marker.exists():
+                try:result=transition_restore(project,tx,read_json(tx/"journal.json"))
+                except Exception as recovery:raise PilotError("Metadata recovery required; preserve transaction: "+str(recovery)) from exc
+                if result["result"]=="commit-verified":return {"result":"portable-state-verified","plan":p,"journal":result["journal"],"domainCriteria":"not-run"}
+            raise PilotError("Metadata apply failed; verified abort/rollback: "+str(exc)) from exc
+
+
+def apply_update(project,source,approved,migration_at=None,trust=None):
+    p,comps,pkg=make_plan(project,source,migration_at=migration_at,trust=trust)
     require(p["action"] in ("install","update") and p["planDigest"]==approved,"Plan changed or approval digest incorrect")
     fw=project/".framework"; marker=fw/MARKER
     operation=uuid.uuid4().hex
@@ -970,17 +1473,22 @@ def apply_update(project,source,approved,migration_at=None):
             # Publish a complete marker exclusively (hard link, same filesystem).
             os.link(tx/"marker.json",marker); acquired=True
             sync_directory(fw)
-            current,comps,pkg=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            current,comps,pkg=make_plan(project,source,allow_marker=True,migration_at=migration_at,trust=trust)
             require(current["planDigest"]==approved,"State changed before staging")
             for folder,src,files in (("backup-payload",target,old),("new",source,pkg["files"])):
                 for name in files:
                     dst=tx/folder/name; dst.parent.mkdir(parents=True,exist_ok=True)
                     durable(dst,(src/name).read_bytes())
                 if files: actual_tree(tx/folder,files)
-            comps[pkg["id"]]={k:pkg[k] for k in ("kind","version","source","digest","files")}
-            fmt=SHARED_STATE if PUBLISHER in comps else LEGACY_STATE
-            changes={MANIFEST:canonical({"formatVersion":fmt,"components":{k:v["version"] for k,v in comps.items()}})+b"\n",
-                     LOCK:canonical({"formatVersion":fmt,"components":comps})+b"\n"}
+            if trust:
+                comps[pkg["id"]]=p["portableEntry"]
+                changes=portable_metadata(comps)
+                require(metadata_hashes(changes)==p["metadataHashesAfter"],"Portable metadata plan mismatch")
+            else:
+                comps[pkg["id"]]={k:pkg[k] for k in ("kind","version","source","digest","files")}
+                fmt=SHARED_STATE if PUBLISHER in comps else LEGACY_STATE
+                changes={MANIFEST:canonical({"formatVersion":fmt,"components":{k:v["version"] for k,v in comps.items()}})+b"\n",
+                         LOCK:canonical({"formatVersion":fmt,"components":comps})+b"\n"}
             if p["migration"]:
                 desc=next(m for m in pkg["manifest"]["update"]["migrations"] if m["id"]==p["migration"]["id"])
                 mig=migration_plan(project,source,desc,migration_at)
@@ -1001,11 +1509,11 @@ def apply_update(project,source,approved,migration_at=None):
             if agent_create_spec(p):
                 require(files[AGENT_NAME]["before"] is None and
                         files[AGENT_NAME]["after"]==AGENT_HASH,"Agent staging drift")
-            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at,trust=trust)
             require(current["planDigest"]==approved,"State changed during staging")
             j={"operation":operation,"plan":p,"oldFiles":old,"files":files}
             j["restoreRehearsal"]=restore_rehearsal(tx,j)
-            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
+            current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at,trust=trust)
             require(current["planDigest"]==approved,"State changed during restore rehearsal")
             checkpoint(tx,j,"prepared"); prepared=True
             try:
@@ -1032,7 +1540,10 @@ def apply_update(project,source,approved,migration_at=None):
                 for name in (MANIFEST,LOCK):
                     require(hash_or_absent(fw/name)==files[name]["before"],"State drift during commit")
                     durable(fw/name,changes[name],tx)
-                state(project,allow_marker=True)
+                verified,stamp=state(project,allow_marker=True)
+                if trust:
+                    require(stamp==p["afterStateDigest"],"Portable state digest mismatch")
+                    trusted_components(verified,trust)
                 if "overrideHash" in p.get("preflight",{}) and not p["migration"]:
                     require(hash_or_absent(project/".framework/templates/style-override.json")==p["preflight"]["overrideHash"],"Override changed during update")
                 observed=recovery_snapshot(project,tx,j)
@@ -1060,25 +1571,39 @@ def apply_update(project,source,approved,migration_at=None):
         raise
 
 
-def apply(project,source,approved,migration_at=None):
-    p,_,_=make_plan(project,source,migration_at=migration_at)
+def apply(project,source,approved,migration_at=None,trust=None):
+    p,_,_=make_plan(project,source,migration_at=migration_at,trust=trust)
     require(p["planDigest"]==approved,"Plan changed or approval digest incorrect")
-    return {"result":"no-op","plan":p} if p["action"]=="no-op" else apply_update(project,source,approved,migration_at)
+    return {"result":"no-op","plan":p} if p["action"]=="no-op" else apply_update(project,source,approved,migration_at,trust)
 
 
 def main():
     global _OPERATOR_RELEASE_GATES
     _OPERATOR_RELEASE_GATES = True
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("plan", "apply", "status", "recover-plan", "recover"))
+    parser.add_argument("operation", choices=("plan", "apply", "status", "recover-plan", "recover", "portable-plan", "portable-apply", "git-check"))
     parser.add_argument("--project", required=True)
     parser.add_argument("--package")
     parser.add_argument("--approve")
     parser.add_argument("--migration-at",help="Explicit UTC effective timestamp for artifact revision migration; same value for plan/apply")
+    parser.add_argument("--registry-store",action="append",default=[],help="Verified local store; first selects new release identity")
+    parser.add_argument("--registry-sha256",action="append",default=[],help="Independently trusted SHA-256; pair in order with stores")
+    parser.add_argument("--history-base",help="Exact base commit for optional shared history inspection")
+    parser.add_argument("--history-tip",help="Exact tip commit for optional shared history inspection")
     args = parser.parse_args()
     try:
         project = absolute(args.project)
-        if args.operation=="recover-plan":
+        require(len(args.registry_store)==len(args.registry_sha256),"Pair each registry store with trusted SHA-256")
+        trust=[(absolute(s),checked_hash(h)) for s,h in zip(args.registry_store,args.registry_sha256)]
+        require(len({a for _,a in trust})==len(trust),"Duplicate registry anchor")
+        if args.operation=="portable-plan":
+            result=metadata_transition_plan(project,trust)[0]
+        elif args.operation=="portable-apply":
+            require(args.approve,"Exact metadata transition approval required")
+            result=apply_metadata_transition(project,trust,args.approve)
+        elif args.operation=="git-check":
+            result=git_check(project,trust,args.history_base,args.history_tip)
+        elif args.operation=="recover-plan":
             result=recovery_plan(project)
         elif args.operation=="recover":
             require(args.approve,"Recovery approval digest required")
@@ -1089,14 +1614,19 @@ def main():
                       "components": {k: v["version"] for k, v in comps.items()},
                       "stateDigest": stamp, "domainCriteria": "not-run",
                       "agentEntryPoint":agent_status(project)}
+            if comps and portable_format(project)==PORTABLE_STATE:
+                if trust:trusted_components(comps,trust)
+                result.update(stateFormat=PORTABLE_STATE,integrity="verified",
+                              provenance="verified-local-release" if trust else "unverified",
+                              limitations="No signature or domain acceptance")
         else:
             require(args.package, "--package is required")
             source = absolute(args.package)
             if args.operation == "plan":
-                result = make_plan(project, source,migration_at=args.migration_at)[0]
+                result = make_plan(project, source,migration_at=args.migration_at,trust=trust)[0]
             else:
                 require(args.approve, "--approve digest is required")
-                result = apply(project, source, args.approve,args.migration_at)
+                result = apply(project, source, args.approve,args.migration_at,trust=trust)
         print(json.dumps(result, indent=2, ensure_ascii=True))
         return 0
     except (PilotError, OSError, ValueError, TypeError, KeyError) as exc:

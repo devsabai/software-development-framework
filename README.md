@@ -29,7 +29,7 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 | UP-06.3 Repository & Release Storage Standardization | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.4 Project Agent & Component Management | Manager 0.6.0 verified local candidate; UP-06.4 completed in local release scope |
 | UP-06.5 Agent Work Management | Core 0.2.2 verified local candidate; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
-| UP-07 Internal Dogfooding | ขั้นตอนถัดไปเมื่ออนุมัติ Target/Scope; ยังไม่ติดตั้งใน Framework Project จริง |
+| UP-07 Internal Dogfooding | DEC-064 in progress; ติดตั้งและ Verify ครบ 4 Components (UP-07.04); UP-07.4.01–.05 candidate 0.7.0 / 107 tests ผ่าน; .06/.07 และ UP-07.05 รออนุมัติ |
 | UP-07.1 External Project Pilot | คู่มือและ Release Packages พร้อม; รออนุมัติ Target และ Scope |
 | Public / Production Release | ยังไม่พร้อม; ต้องผ่าน Release Gates และ Owner Approval |
 
@@ -188,7 +188,7 @@ Git เก็บ Source, Release Tool, Input, Registry, Anchor และ Manifes
 
 แสดงกรณีเลือกทั้ง PM, RE และ Publishing; Directory และ Artifact บางส่วนเกิดขึ้นเมื่อมีการใช้งานที่ได้รับอนุมัติ ไม่ได้ถูกสร้างทั้งหมดเมื่อ Install สำเร็จ
 
-สำหรับ UP-07 ที่จะนำ Framework มาใช้บริหารการพัฒนาตัวเอง: Source และ Product Specifications เดิมยังคงอยู่; `.framework/` คือ Version ที่ติดตั้งใช้งาน ส่วน `documents/` จะเก็บข้อมูลบริหาร Project และผลลัพธ์ที่ Generate แล้ว การ Adopt เอกสารบริหารงานเดิมจาก `docs/planning/`, การเปลี่ยน Source of Truth และ Git Tracking ของ Installed Payload/Project Records ต้องกำหนดและอนุมัติใน Dogfooding Strategy ก่อน ไม่ได้ดำเนินการแล้ว
+สำหรับ UP-07 ที่จะนำ Framework มาใช้บริหารการพัฒนาตัวเอง: Source และ Product Specifications เดิมยังคงอยู่; `.framework/` คือ Version ที่ติดตั้งใช้งาน ส่วน `documents/` จะเก็บข้อมูลบริหาร Project และผลลัพธ์ที่ Generate แล้ว ตาม [UP-07 Strategy & Review](docs/planning/INTERNAL_DOGFOODING_REVIEW.md) (DEC-064) Core 0.2.2, PM/RE 0.1.1 และ Publishing 0.11.0 ติดตั้งจริงและ Verify ครบหลัง Backup/Restore ผ่าน (UP-07.04); [UP-07.4 Tracked Installation](docs/planning/TRACKED_INSTALLATION_DESIGN.md) เป็น prerequisite ก่อน [UP-07.05 Adoption Plan](docs/planning/INTERNAL_DOGFOODING_ADOPTION_PLAN.md); Candidate Manager 0.7.0 พัฒนาและทดสอบใน Disposable Projects แล้ว ([Acceptance Review](docs/planning/TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md)); Local Release และ Real Transition ยังรออนุมัติ. การ Adopt เอกสารจาก `docs/planning/`, การเปลี่ยน Source of Truth, Agent Integration และ Git Tracking ของ Installed Payload/Project Records ยังต้องอนุมัติแยก; ยังไม่มีการ Adopt หรือสร้าง `documents/`
 
 ## Supported Features & Limitations
 
@@ -238,7 +238,7 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | UP-06.3 | Repository & Release Storage Standardization — ดำเนินการแล้ว |
 | UP-06.4 | Project Agent & Component Management — completed local candidate release |
 | UP-06.5 | Agent Work Management & Session Continuity — completed local candidate release; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
-| UP-07 | **Next (target/scope/backup/plan approval required):** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
+| UP-07 | **In progress:** [Full Internal Dogfooding](docs/planning/INTERNAL_DOGFOODING_REVIEW.md); backup/restore and all four installs verified (UP-07.04 complete); UP-07.4 source/fixture acceptance passed (107 tests); local release and real transition gates, revised adoption plan approval, real PM/RE workflows และ feedback pending |
 | UP-07.1 | External Controlled Pilot — ทำคู่ขนานกับ UP-07 ได้เมื่ออนุมัติ Target/Scope |
 | UP-08 | Actual Migration Acceptance — ทำก่อน Transition ที่เกี่ยวข้องทันที; หากยังไม่มีให้ทบทวนหลัง Pilot |
 | UP-09 | Final Regression & Domain Acceptance |

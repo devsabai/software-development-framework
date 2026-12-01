@@ -103,7 +103,7 @@ pilot.apply(project,source,approval)
         self.assertEqual(self.cli("status")["agentEntryPoint"]["status"],"absent")
         self.assertEqual(len(self.registry),5)
         p=self.plan()
-        self.assertEqual(p["managerVersion"],"0.6.0")
+        self.assertEqual(p["managerVersion"],json.loads((self.mgr.parent/"manager.json").read_bytes())["version"])
         a=p["agentEntryPoint"]
         self.assertEqual(a["action"],"create")
         self.assertIn("AGENTS.md",p["metadataWrites"])
