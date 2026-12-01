@@ -1,10 +1,10 @@
 # UP-07.1 — Controlled External Project Pilot
 
-DEC-058 / DEC-059 / DEC-060 / DEC-061 / DEC-062 | Local pilot guide, version 0.1.4 | 2026-12-01
+DEC-058 / DEC-059 / DEC-060 / DEC-061 / DEC-062 / DEC-063 | Local pilot guide, version 0.1.5 | 2026-12-01
 
 Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
 
-This guide uses the verified UP-06.4 snapshot and Manager 0.6.0. UP-06.5 Core 0.2.2 development is not released yet; the current 0.2.1 package does not contain the new workspace workflow. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md) and await the new verified snapshot before the next pilot. Fresh Core plans include Project-owned root AGENTS.md creation when absent; existing case-insensitive agent/agents names are preserved and integration requires separate approval. See [Agent review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
+This guide uses the verified UP-06.5 snapshot, Manager 0.6.0 and Core 0.2.2. The Core supplies agent work and disposable workspace instructions; Manager never creates workspace. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md). Fresh Core plans include Project-owned root AGENTS.md creation when absent; existing case-insensitive agent/agents names are preserved and integration requires separate approval. See [Agent review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
 
 ## 1. Select a suitable Project
 
@@ -14,11 +14,11 @@ Scope proposal: draft PM planning/task tracking, draft RE elicitation/specificat
 
 ## 2. Trusted local baseline
 
-Use the exact verified local release snapshot described in [Release Guide](../../releases/README.md), with Manager from 7f50fa889a8461257ae69e62a04b78bd1f836fdf and the four retained Component packages from b1dad73 (not a public release). The trusted checkout supplies the release verifier and reviewed registry anchor, not working-tree payload bytes. A newer documentation/tool HEAD is acceptable. Build a new snapshot if needed from the reviewed input; verify its registry against the separately trusted anchor, then extract selected exact versions into new external staging directories. Never reset a dirty checkout, substitute latest or change descriptor bytes. Compare each plan sourceDigest to the exact values below. Registry/payload digests are integrity checks, not signed provenance or remote trust.
+Use the exact verified local release snapshot described in [Release Guide](../../releases/README.md), with Manager from 7f50fa889a8461257ae69e62a04b78bd1f836fdf and Core from 5323c41f63a9754d9d65867e86327dcd0f8318d8 and the three retained optional Component packages from b1dad73 (not a public release). The trusted checkout supplies the release verifier and reviewed registry anchor, not working-tree payload bytes. A newer documentation/tool HEAD is acceptable. Build a new snapshot if needed from the reviewed input; verify its registry against the separately trusted anchor, then extract selected exact versions into new external staging directories. Never reset a dirty checkout, substitute latest or change descriptor bytes. Compare each plan sourceDigest to the exact values below. Registry/payload digests are integrity checks, not signed provenance or remote trust.
 
 | Component | Version | Source relative to checkout | Expected plan sourceDigest |
 |---|---|---|---|
-| Core | 0.2.1 | core | aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44 |
+| Core | 0.2.2 | core | 9820fcba6fc80785efe2f2b24b559efe1190275c21d83a253580e408f59c4061 |
 | Manager (external tool) | 0.6.0 | manager package extracted from verified release | 3f1cceacffb691afbf62890c1c57c7fd3c72ac36c2a72c5a731257b407151254 (not a target component pin) |
 | PM | 0.1.1 | modules/project-management | c3edf5a4dc544921c20ee33c20be3b255e59b10cf475c7984cf044a31fddb29e |
 | RE | 0.1.1 | modules/requirement-engineering | b0ed99e08f1ca464d2b43e48630c6c4e9ec90aee8abea129b09172f7abf0a8d4 |
@@ -46,14 +46,14 @@ Read [bootstrap](../../bootstrap.md), [Manager guide](../../manager/README.md) a
 $fw = 'C:\path\to\trusted-framework-checkout'
 $project = 'C:\path\to\approved-pilot-copy'
 $py = Join-Path $fw '.venv-publishing\Scripts\python.exe'
-$store = Join-Path $fw 'releases\storage\local-pilot-up06.4'
+$store = Join-Path $fw 'releases\storage\local-pilot-up06.5'
 $stage = 'C:\path\to\approved-existing-empty-staging-directory'
 $releaseTool = Join-Path $fw 'releases\local_release.py'
-$anchor = (Get-Content (Join-Path $fw 'releases\LOCAL_PILOT_UP06_4_REGISTRY.sha256') -Raw).Trim()
+$anchor = (Get-Content (Join-Path $fw 'releases\LOCAL_PILOT_UP06_5_REGISTRY.sha256') -Raw).Trim()
 & $py --version
 git -C $fw status --short --branch
 # If store does not exist, separately approve creation of the ignored storage parent and build from trusted input:
-# & $py -B $releaseTool build --repo $fw --spec (Join-Path $fw 'releases\LOCAL_PILOT_UP06_4_INPUT.json') --store $store
+# & $py -B $releaseTool build --repo $fw --spec (Join-Path $fw 'releases\LOCAL_PILOT_UP06_5_INPUT.json') --store $store
 & $py -B $releaseTool verify --store $store --registry-sha256 $anchor
 # Only after successful verification and explicit staging approval:
 & $py -B $releaseTool extract --store $store --registry-sha256 $anchor --component manager --version 0.6.0 --destination (Join-Path $stage 'manager')
@@ -64,7 +64,7 @@ $mgr = Join-Path $stage 'manager\pilot.py'
 Check exit codes after each command. Expect not-installed for a fresh target; unknown or interrupted state is a stop condition. For each selected package, start with core, then optional PM/RE/Publishing in any order. Example for Core:
 
 ```powershell
-& $py -B $releaseTool extract --store $store --registry-sha256 $anchor --component core --version 0.2.1 --destination (Join-Path $stage 'core')
+& $py -B $releaseTool extract --store $store --registry-sha256 $anchor --component core --version 0.2.2 --destination (Join-Path $stage 'core')
 $pkg = Join-Path $stage 'core'
 & $py -B $mgr plan --project $project --package $pkg
 ```
@@ -87,7 +87,7 @@ Never remove markers, journals or backup evidence or import internal fixture API
 
 ## 4. First real AI session
 
-Read the root AGENTS.md if present (explicitly ask the host to read it if not auto-loaded); if existing instructions need integration, use the separately approved Project-owned merge procedure. Use Prompt B (start or resume an installed pilot) in [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md). Read installed Core and selected Module AI.md, rules, artifact/process specifications and validation. Confirm Manager status before writes. Review project-specific roles, delegation, existing paths/IDs, input confidentiality and proposed draft scope. Existing documents may be read as evidence only with permission; adoption is a separate approved plan. Agree whether to use documents/markdown/<module-id>/records/ as the canonical record root. No placeholder skeleton is a valid artifact until filled using actual evidence; do not seed example records into a real Project.
+Read the root AGENTS.md if present (explicitly ask the host to read it if not auto-loaded); if existing instructions need integration, use the separately approved Project-owned merge procedure. Use Prompt B (start or resume an installed pilot) in [AI starter prompts](EXTERNAL_PILOT_AI_PROMPTS.md). Read installed Core and selected Module AI.md, rules, artifact/process specifications and validation. Confirm Manager status before writes. Read installed Core AGENT_WORKFLOW.md, AGENT_WORK_RECORD.md and AGENT_WORKSPACE.md; classify intent, check authorized Git freshness, request approval before sync and reconcile actual state before resume. Create an ignored root .workspace/ only for authorized work when needed; persist step checkpoints, keep canonical outputs/evidence independent and never commit workspace to shared branches. No automatic disposal. Review project-specific roles, delegation, existing paths/IDs, input confidentiality and proposed draft scope. Existing documents may be read as evidence only with permission; adoption is a separate approved plan. Agree whether to use documents/markdown/<module-id>/records/ as the canonical record root. No placeholder skeleton is a valid artifact until filled using actual evidence; do not seed example records into a real Project.
 
 Suggested first outcomes: PM draft PLN and one relevant TSK/MLS if scope supports them; RE draft CTX, NED and REQ/SRS if actual needs support them. Create only selected records with unique IDs, accurate gaps and revisions. PM and RE do not automatically create/update each other's records. Review each domain's draft process and checklist with Owner; no fake role assignment, acceptance or evidence. New sessions reload installed versions and actual records.
 
@@ -117,6 +117,8 @@ $root = 'PLN-001' # replace with actual selected root ID
 PM recipes pm-project-plan, pm-roadmap, pm-task-register (PLN); RE re-specification, re-requirement-register (SRS). Set RE records root for RE. Use explicit --override with authorized Project-owned .framework/templates/style-override.json consistently across commands if chosen; no discovery or automatic creation. Unsupported record types in records root may block the current renderer; never delete real records to get a successful export. Report limitation, propose authorized isolated selection if appropriate, or defer publishing. Output root is documents/, NOT generated/. Exit 2 indicates incomplete/stale; preserve last verified current generation; no incomplete promotion. Open documents/index.html and version.html, inspect HTML navigation and actual Word/Excel output visually; data-verified-draft is not formal approval or visual QA.
 
 ## 6. Walkthrough test evidence
+
+2026-12-01 UP-06.5: current guide test passed 1/1 (4.773s) using the actual verified seven-version snapshot, and 1/1 (12.137s) using a temporary independently rebuilt snapshot with identical registry digest. Exact extracted Core 0.2.2, Manager 0.6.0, three optional components, four restore rehearsals, installed workflow instructions, AGENTS.md and PM draft publishing verified; no workspace created by installation. Existing Project files preserved. See [workspace review](AGENT_WORK_MANAGEMENT_REVIEW.md) for the separate 11/11 released-Core suite. No live AI or manual PowerShell acceptance.
 
 2026-12-01 UP-06.4: updated `tests/test_external_pilot_guide.py` passed 1/1 (5.345s) against the actual UP-06.4 snapshot with extracted Manager 0.6.0 and four verified retained Component packages. Fresh Core plan and journaled creation produced exact root AGENTS.md template bytes; optional installs preserved it, prior application/docs/settings bytes and four restore rehearsals. The installed Publisher validated/published/checked one PM draft recipe in three formats, with portal/history; managed status verified. Disposable test only; no real host/Human workflow or manual PowerShell walkthrough. Historical 0.5.1 evidence follows.
 

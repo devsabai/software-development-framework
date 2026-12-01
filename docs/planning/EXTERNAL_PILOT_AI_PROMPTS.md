@@ -2,7 +2,7 @@
 
 DEC-058 / DEC-059 / DEC-060 / DEC-061 / DEC-062 | Copy the appropriate prompt into a tool-enabled AI session with access to the trusted checkout and explicitly authorized target. Replace bracketed placeholders; never supply secrets. If tool access is missing, ask for access or provide instructions only, do not claim installation.
 
-UP-06.5: current examples remain pinned to released Core 0.2.1; Core 0.2.2 workspace workflow is a development candidate pending immutable release. Do not substitute working-tree source. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md).
+UP-06.5: use verified Core 0.2.2 and Manager 0.6.0. Workspace is optional, local and disposable. Do not substitute working-tree source. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md).
 
 ## ตัวอย่าง Prompt ภาษาไทย — ติดตั้ง Framework (AI-agnostic / Tool-agnostic)
 
@@ -17,12 +17,12 @@ UP-06.5: current examples remain pinned to released Core 0.2.1; Core 0.2.2 works
 Framework Repository:
 [Absolute Path ของ trusted Framework Repository]
 
-Trusted runtime baseline: Manager 7f50fa8; Core/PM/RE/Publishing b1dad73
-Local Release Store: [Default: releases/storage/local-pilot-up06.4 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
+Trusted runtime baseline: Core 5323c41; Manager 7f50fa8; PM/RE/Publishing b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.5 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 Component ที่ต้องการ:
-- Framework Core 0.2.1
+- Framework Core 0.2.2
 - Project Management 0.1.1
 - Requirement Engineering 0.1.1
 - Document Publishing 0.11.0
@@ -39,10 +39,10 @@ docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md, releases/README.md
 ตรวจสอบสิทธิ์เข้าถึง Source/Target, Project Structure,
 สถานะ Git, Framework ที่ติดตั้งอยู่, Compatibility และ Package Digest
 ตามคู่มือ โดยเริ่มจากการตรวจสอบแบบ Read-only เท่านั้น
-ตรวจสอบ Registry SHA-256 จาก trusted releases/LOCAL_PILOT_UP06_4_REGISTRY.sha256
+ตรวจสอบ Registry SHA-256 จาก trusted releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256
 ก่อน Extract Manager และ Component ที่เลือกไปยัง Staging Directory ใหม่
 นอก Source Repository, Target Project และ Release Store หลังอนุมัติ
-หากไม่มี Store ให้เสนอแผน Build จาก releases/LOCAL_PILOT_UP06_4_INPUT.json
+หากไม่มี Store ให้เสนอแผน Build จาก releases/LOCAL_PILOT_UP06_5_INPUT.json
 และตรวจ Digest ตรงกับ Registry Anchor เดิม ห้ามใช้ Working Source
 แทน Package, reset งานเดิม หรือเลือก latest โดยอัตโนมัติ
 
@@ -72,15 +72,15 @@ Source Digest, Payload Changes, Metadata Writes, agentEntryPoint, ข้อจ�
 ```text
 ใช้ AI-Assisted Software Development Framework จาก
 [Absolute Path ของ trusted Framework Repository]
-Trusted runtime baseline: Manager 7f50fa8; Core/PM/RE/Publishing b1dad73
-Local Release Store: [Default: releases/storage/local-pilot-up06.4 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
+Trusted runtime baseline: Core 5323c41; Manager 7f50fa8; PM/RE/Publishing b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.5 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
 และตัวอย่างที่ 1 ใน docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md
 
 ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
-เลือกเฉพาะ Core 0.2.1 และ Project Management 0.1.1
+เลือกเฉพาะ Core 0.2.2 และ Project Management 0.1.1
 ใช้ Manager 0.6.0 ที่ Extract จาก verified Local Release Store
 ไม่ติดตั้ง RE หรือ Publishing เพิ่มเอง
 เริ่มตรวจสอบ Read-only แล้วเสนอแผนติดตั้งทีละ Component
@@ -92,15 +92,15 @@ Target Project: [Absolute Path ของ Project ใหม่หรือสำ�
 ```text
 ใช้ AI-Assisted Software Development Framework จาก
 [Absolute Path ของ trusted Framework Repository]
-Trusted runtime baseline: Manager 7f50fa8; Core/PM/RE/Publishing b1dad73
-Local Release Store: [Default: releases/storage/local-pilot-up06.4 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
+Trusted runtime baseline: Core 5323c41; Manager 7f50fa8; PM/RE/Publishing b1dad73
+Local Release Store: [Default: releases/storage/local-pilot-up06.5 ภายใต้ trusted Framework Repository หรือ absolute path ที่อนุมัติ]
 Target Project: [Absolute Path ของ Project ใหม่หรือสำเนา Project เดิม]
 
 อ่าน bootstrap.md, docs/planning/EXTERNAL_PROJECT_PILOT.md
 และตัวอย่างที่ 1 ใน docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md
 
 ดำเนินการตามขั้นตอนและข้อจำกัดของตัวอย่างที่ 1 โดยใช้เครื่องมือที่มีสิทธิ์จริง
-เลือกเฉพาะ Core 0.2.1, Requirement Engineering 0.1.1
+เลือกเฉพาะ Core 0.2.2, Requirement Engineering 0.1.1
 และ Document Publishing 0.11.0
 ใช้ Manager 0.6.0 ที่ Extract จาก verified Local Release Store
 ไม่ติดตั้ง PM เพิ่มเอง
@@ -117,8 +117,8 @@ Core เป็น Component บังคับ ส่วน PM, RE และ Pub
 ```text
 Use the AI-Assisted Software Development Framework local pilot from:
 [absolute path of trusted Framework checkout]
-Trusted runtime baseline commits: Manager 7f50fa8; Core/PM/RE/Publishing b1dad73
-Local release store: [default: releases/storage/local-pilot-up06.4 under trusted checkout, or approved absolute path]
+Trusted runtime baseline commits: Core 5323c41; Manager 7f50fa8; PM/RE/Publishing b1dad73
+Local release store: [default: releases/storage/local-pilot-up06.5 under trusted checkout, or approved absolute path]
 Target Project: [absolute path of new Project or disposable copy]
 Requested components: [Core + PM / RE / both, optional Publishing]
 
@@ -149,7 +149,7 @@ My goal for this session: [actual request]
 Selected Domain: [PM or RE; separate work if both]
 Authorized inputs and draft work scope: [describe or ask me to agree scope]
 
-Read root AGENTS.md if present; explicitly load it if your host does not auto-discover it. Preserve existing instructions and request separate approval for integration. Verify target identity and managed state through the trusted compatible
+Read installed Core AGENT_WORKFLOW.md, AGENT_WORK_RECORD.md and AGENT_WORKSPACE.md after the Core entry point. Classify intent, verify authorized Git freshness and reconcile before resume. Persist per-step progress in optional ignored local .workspace/ only for authorized execution; no shared workspace history or reverse Project dependency. Read root AGENTS.md if present; explicitly load it if your host does not auto-discover it. Preserve existing instructions and request separate approval for integration. Verify target identity and managed state through the trusted compatible
 Manager CLI before any writes. Read the installed Core README.md and
 ARTIFACTS.md, then the selected installed Module AI.md, README.md, RULES.md,
 ARTIFACT_SPECIFICATION.md, PROCESS_SPECIFICATION.md, VALIDATION.md and relevant

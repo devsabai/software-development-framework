@@ -1,4 +1,4 @@
-"""UP-06.4/07.1 released-package walkthrough; not real AI workflow acceptance."""
+"""UP-06.5/07.1 released-package walkthrough; not real AI workflow acceptance."""
 import hashlib
 import json
 import os
@@ -12,6 +12,8 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED=json.loads((ROOT/"docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json").read_text(encoding="utf-8"))["finalPackages"]
 
+
+EXPECTED["core"]={"version":"0.2.2","digest":"9820fcba6fc80785efe2f2b24b559efe1190275c21d83a253580e408f59c4061"}
 
 def inventory(project):
     return {p.relative_to(project).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
@@ -37,12 +39,12 @@ class ExternalPilotGuideTests(unittest.TestCase):
             before=inventory(project)
             # Consume immutable local release bytes, not the current working checkout.
             release_tool=ROOT/"releases/local_release.py"
-            anchor=(ROOT/"releases/LOCAL_PILOT_UP06_4_REGISTRY.sha256").read_text(encoding="utf-8").strip()
-            external=os.environ.get("AISDF_TEST_UP064_RELEASE_STORE")
+            anchor=(ROOT/"releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256").read_text(encoding="utf-8").strip()
+            external=os.environ.get("AISDF_TEST_UP065_RELEASE_STORE")
             store=Path(external).absolute() if external else Path(folder)/"release-store"
             if not external:
                 built=self.run_cli(release_tool,["build","--repo",str(ROOT),"--spec",
-                    str(ROOT/"releases/LOCAL_PILOT_UP06_4_INPUT.json"),"--store",str(store)],ROOT)
+                    str(ROOT/"releases/LOCAL_PILOT_UP06_5_INPUT.json"),"--store",str(store)],ROOT)
                 self.assertEqual(built["registrySha256"],anchor)
             common=["--store",str(store),"--registry-sha256",anchor]
             self.assertEqual(self.run_cli(release_tool,["verify",*common],ROOT)["result"],"verified-local-candidates")
@@ -83,7 +85,10 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 self.assertEqual(state["agentEntryPoint"]["status"],"present")
                 self.assertEqual(inventory(project),before)
                 self.assertFalse((project/"documents").exists())
+                self.assertFalse((project/".workspace").exists())
             self.assertFalse((project/".framework/manager").exists())
+            for name in ("AGENT_WORKFLOW.md","AGENT_WORK_RECORD.md","AGENT_WORKSPACE.md"):
+                self.assertTrue((project/".framework/core"/name).is_file())
             journals=list((project/".framework/transactions").rglob("journal.json"))
             self.assertEqual(len(journals),4)
             for journal in journals:

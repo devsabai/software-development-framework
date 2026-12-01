@@ -140,14 +140,15 @@ class WorkspacePackageTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base=Path(tmp.name); self.project=self.base/"project"; self.project.mkdir()
         self.stage=self.base/"stage"; self.stage.mkdir()
-        self.store=Path(os.environ.get("AISDF_TEST_UP064_RELEASE_STORE",str(ROOT/"releases/storage/local-pilot-up06.4"))).absolute()
-        self.anchor=(ROOT/"releases/LOCAL_PILOT_UP06_4_REGISTRY.sha256").read_text(encoding="utf-8").strip()
+        self.store=Path(os.environ.get("AISDF_TEST_UP065_RELEASE_STORE",str(ROOT/"releases/storage/local-pilot-up06.5"))).absolute()
+        self.anchor=(ROOT/"releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256").read_text(encoding="utf-8").strip()
         if not self.store.exists():
             self.store=self.base/"release-store"
-            result=self.release("build","--repo",ROOT,"--spec",ROOT/"releases/LOCAL_PILOT_UP06_4_INPUT.json","--store",self.store)
+            result=self.release("build","--repo",ROOT,"--spec",ROOT/"releases/LOCAL_PILOT_UP06_5_INPUT.json","--store",self.store)
             self.assertEqual(result["registrySha256"],self.anchor)
         self.release("verify","--store",self.store,"--registry-sha256",self.anchor)
         self.mgr=self.extract("manager","0.6.0")/"pilot.py"
+        self.target=self.extract("core","0.2.2")
 
     def release(self,*args):
         return json.loads(run([PY,"-B",RELEASE,*args],ROOT).stdout)
@@ -166,7 +167,7 @@ class WorkspacePackageTests(unittest.TestCase):
         return p
 
     def test_fresh_core_only_does_not_create_workspace(self):
-        self.apply(CORE)
+        self.apply(self.target)
         self.assertFalse((self.project/".workspace").exists())
         self.assertEqual(self.cli("status")["components"],{"core":"0.2.2"})
         self.assertEqual(self.cli("status")["result"],"verified-managed-state")
@@ -179,7 +180,7 @@ class WorkspacePackageTests(unittest.TestCase):
         ws=self.project/".workspace"; (ws/"work").mkdir(parents=True)
         (ws/"work/AWR-001.md").write_bytes(b"local in-progress checkpoint\n")
         before=inventory(ws); original=self.cli("status")
-        p=self.cli("plan","--package",CORE)
+        p=self.cli("plan","--package",self.target)
         script=r"""
 import os,sys
 from pathlib import Path
@@ -193,14 +194,14 @@ def checkpoint(tx,j,phase):
 pilot.checkpoint=checkpoint
 pilot.apply(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
 """
-        crash=run([PY,"-B","-c",script,self.mgr.parent,self.project,CORE,p["planDigest"]],self.project,ok=False)
+        crash=run([PY,"-B","-c",script,self.mgr.parent,self.project,self.target,p["planDigest"]],self.project,ok=False)
         self.assertEqual(crash.returncode,77,crash.stderr)
         self.assertNotEqual(run([PY,"-B",self.mgr,"status","--project",self.project],self.project,ok=False).returncode,0)
         recovery=self.cli("recover-plan")
         self.assertEqual(self.cli("recover","--approve",recovery["recoveryDigest"])["result"],"rolled-back-verified")
         self.assertEqual(self.cli("status"),original)
         self.assertEqual(inventory(ws),before)
-        self.apply(CORE)
+        self.apply(self.target)
         self.assertEqual(inventory(ws),before)
 
     def test_direct_update_preserves_workspace_agent_artifacts_and_deletion(self):
@@ -215,7 +216,7 @@ pilot.apply(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
         shutil.copytree(ROOT/"docs/modules/project-management/examples",records)
         agent=(self.project/"AGENTS.md"); agent.write_bytes(agent.read_bytes()+b"\n# Local customization\n")
         preserved=inventory(ws); source=inventory(records); agent_hash=sha(agent)
-        plan=self.apply(CORE)
+        plan=self.apply(self.target)
         self.assertEqual(plan["action"],"update")
         self.assertIsNone(plan["migration"])
         self.assertNotIn("agentEntryPoint",plan)

@@ -1,8 +1,8 @@
 # UP-06.5 — Agent Work Management & Session Continuity Review
 
-DEC-063 | Owner-approved implementation | Core 0.2.2 development candidate | 2026-12-01
+DEC-063 | Owner-approved implementation | Core 0.2.2 verified local candidate | 2026-12-01
 
-Owner approved UP-06.5.01–15 with subsequent requirements: root .workspace/ is local-first, disposable, never a required Project dependency, ignored by default; personal branch exception only, no shared workspace history. Inspect Git freshness before execution/resume, warn and obtain approval for synchronization, reconcile actual Project state against previous plan. Keep .framework/ for Framework-only data. No real Project installation, push, source commit or public release under this development approval.
+Owner approved UP-06.5.01–15 with subsequent requirements: root .workspace/ is local-first, disposable, never a required Project dependency, ignored by default; personal branch exception only, no shared workspace history. Inspect Git freshness before execution/resume, warn and obtain approval for synchronization, reconcile actual Project state against previous plan. Keep .framework/ for Framework-only data. Initial development approval excluded source commit and release; subsequent explicit approval authorized origin fetch, source commit and local candidate. No real Project installation, pull without approval, push or public release.
 
 ## Implementation and work items
 
@@ -17,7 +17,7 @@ Owner approved UP-06.5.01–15 with subsequent requirements: root .workspace/ is
 | UP-06.5.07 Disposable Agent Workspace Architecture | AWS-001 root workspace, lazy creation, optional areas, separation from managed state. |
 | UP-06.5.08 Core Integration & Agent Instructions | Core 0.2.2 README routes to three new managed Markdown rules; development root AGENTS.md updated. No Manager/template byte changes. |
 | UP-06.5.09 Interruption, Continuation & Conflict Tests | 11/11 new fixture cases; 22/22 focused regression cases. Live AI behavior not verified. |
-| UP-06.5.10 Local Release Candidate & Documentation | Development package identity prepared; guide/roadmap/decision status updated; separate source commit, tag, immutable ZIP/registry and released-Core acceptance pending. |
+| UP-06.5.10 Local Release Candidate & Documentation | Completed local candidate: source commit, tag, seven-version snapshot, released-Core tests and updated guide. |
 | UP-06.5.11 Git Repository Synchronization Policy | AWF-001 actual authorized fetch, ahead/behind/diverged/dirty/unknown, exact reviewed fast-forward, no implicit push or overwrite. |
 | UP-06.5.12 Work State Reconciliation & Change Impact Analysis | Baseline full IDs, local input hashes/revisions, changed-path impact, invalidated approvals and revalidation. |
 | UP-06.5.13 Multi-User & Multi-Agent Collaboration Policy | Local assignment, private records, no cross-user ID uniqueness or distributed locking; shared coordination via canonical task/issue policy. |
@@ -38,7 +38,7 @@ Windows, actual trusted Manager 0.6.0 from verified UP-06.4 snapshot, verified o
 - Total: 33/33 targeted cases, no skips. Initial new-suite run had 3 failures (CRLF files from editor, two Git clones configured autocrlf after checkout); normalized new source files and set fixture clone autocrlf before checkout. Re-ran, added recovery test, final 11/11. No production/user project touched.
 - Intent classification, natural-language routing, live session handoff, data promotion and multi-agent behavior are instruction contracts/scenario coverage; no live LLM evaluated, no full combined regression, no general cross-platform or arbitrary application build claim. Git commands tested against local fixture remotes, not actual hosted upstream.
 
-## Release preparation (UP-06.5.10)
+## Historical release preparation (UP-06.5.10)
 
 Development payload aggregate SHA-256:
 `9820fcba6fc80785efe2f2b24b559efe1190275c21d83a253580e408f59c4061`
@@ -47,4 +47,17 @@ This is not committed-source or immutable release evidence. Current verified loc
 
 After separate explicit source commit authorization, verify exact LF Git blobs against payload digest, annotated local tag core/v0.2.2 on that commit. Retain all six entries from [UP-06.4 input](../../releases/LOCAL_PILOT_UP06_4_INPUT.json) unchanged. Add seventh entry id core, version 0.2.2, source core, descriptor core.json, full source commit, tag core/v0.2.2, expected digest above, lfPaths core.json, README.md, ARTIFACTS.md, AGENT_WORKFLOW.md, AGENT_WORK_RECORD.md, AGENT_WORKSPACE.md. New reviewed input LOCAL_PILOT_UP06_5_INPUT.json and new store releases/storage/local-pilot-up06.5; never overwrite previous snapshots. Build exact committed blobs, compare original six identities and ZIP/manifest bytes, independently review new registry anchor, verify all seven versions, record registry/input/anchor and manifest. Extract new Core and rerun workspace package fixtures against extracted release bytes (adapt fixture target selection without changing released Core); independently rebuild and compare registry. Update installation guide, prompts, bootstrap and README after verification, then record closure. Do not create package under historical identity, push or install into a real Project.
 
-UP-07/07.1 pending immutable release review and separate actual target/scope/backup/plan approval. UP-08–10 unchanged.
+## Local release closure — 2026-12-01
+
+Owner explicitly authorized origin fetch, commit and local release, with no push or real Project installation. Actual fetch succeeded: main and origin/main both a13a35182d36ef8587c0fc40cabe9ecf23d554b6 (ahead 0, behind 0); no pull required. All 21 previously checkpointed paths and file hashes matched, no staged or unrelated changes. Source commit `5323c41f63a9754d9d65867e86327dcd0f8318d8`, annotated unsigned tag `core/v0.2.2`, six exact LF Core blobs match the reviewed aggregate digest above. No subsequent change to Core payload.
+
+New store `releases/storage/local-pilot-up06.5/` (ignored, untracked), seven versions. All six prior registry entries and twelve ZIP/manifest files byte-identical to trusted UP-06.4. Original registry anchors unchanged. Recorded [input](../../releases/LOCAL_PILOT_UP06_5_INPUT.json), [registry](../../releases/LOCAL_PILOT_UP06_5_REGISTRY.json), [anchor](../../releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256), [Core manifest](../../releases/manifests/core/0.2.2/release.json). Local integrity anchor, not signed provenance.
+
+- Registry SHA-256: `a62a16445467cb543e55586a13265b6ea3a6c8243fbf72f05f4425b09bf2e19c`.
+- Core ZIP SHA-256: `fa6aba6cbab9463fb942260b47443c777bb97e49345ef53eaa2f18ec2fe817b7`.
+- Core manifest SHA-256: `3750cecd032406c715595946c45790c33b06801893ec80d329c87cf8b1628d1b`.
+- Workspace suite against verified extracted Core 0.2.2 and Manager 0.6.0: 11/11 passed (17.852s), including fresh Core-only, direct update with all consumers, disposal/publication, process exit and rollback, and local Git scenarios. Package fixture target now extracted, not source. Contract/Git cases remain fixture verification.
+- Current guide walkthrough: 1/1 passed (4.773s) actual UP-06.5 store; 1/1 passed (12.137s) independent temporary rebuild from reviewed input with identical registry SHA-256. Fresh four components, exact AGENTS.md, installed workflow rules, no auto-created workspace, four rehearsal journals, one PM draft recipe three formats, preserved prior files.
+- Total current release test executions 13/13, no skips. Historical development 33/33 remains separate. No live LLM validation, full combined regression, manual PowerShell verification or actual Project installation. No Git hook/CI enforcement, distributed locking, or public release.
+
+UP-06.5.01–15 complete within local instruction/fixture release scope. UP-07/07.1 require separate target/scope/backup and exact-plan approval. UP-08–10 unchanged.

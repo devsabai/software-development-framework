@@ -8,7 +8,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 For AI-assisted development of this repository, read [AGENTS.md](AGENTS.md) first. It defines repository collaboration, Q&A, planning, implementation and handoff; it does not replace Bootstrap or installed Framework rules.
 
-Consuming-Project agent entry point and component management: [UP-06.4 design](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) and [implementation review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Verified local Manager 0.6.0 supports journaled fresh-Core AGENTS.md creation; use the UP-06.4 snapshot, retaining 0.5.1 as historical.
+Consuming-Project agent entry point and component management: [UP-06.4 design](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) and [implementation review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Verified local Manager 0.6.0 supports journaled fresh-Core AGENTS.md creation; use the UP-06.5 snapshot, retaining 0.5.1 as historical. Verified Core 0.2.2 adds [disposable workspace and resumable work](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
 
 ## Framework Overview
 
@@ -28,8 +28,8 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 | UP-06.2 Component Release Foundation | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.3 Repository & Release Storage Standardization | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.4 Project Agent & Component Management | Manager 0.6.0 verified local candidate; UP-06.4 completed in local release scope |
-| UP-06.5 Agent Work Management | Core 0.2.2 development; local release pending; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
-| UP-07 Internal Dogfooding | หลัง UP-06.5 release review; ยังไม่ติดตั้งใน Framework Project จริง |
+| UP-06.5 Agent Work Management | Core 0.2.2 verified local candidate; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
+| UP-07 Internal Dogfooding | ขั้นตอนถัดไปเมื่ออนุมัติ Target/Scope; ยังไม่ติดตั้งใน Framework Project จริง |
 | UP-07.1 External Project Pilot | คู่มือและ Release Packages พร้อม; รออนุมัติ Target และ Scope |
 | Public / Production Release | ยังไม่พร้อม; ต้องผ่าน Release Gates และ Owner Approval |
 
@@ -49,10 +49,10 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 
 ### 1. เตรียม Environment
 
-- Trusted local Framework checkout ที่มี Runtime Source Commits `7f50fa8` (Manager) และ `b1dad73` (Core/PM/RE/Publishing) และ Release Guide/Registry ที่ตรวจสอบแล้ว; Git และ Python ที่ใช้งานได้ (ทดสอบ Local Release บน Windows, Python 3.13.18)
+- Trusted local Framework checkout ที่มี Runtime Source Commits `5323c41` (Core), `7f50fa8` (Manager) และ `b1dad73` (PM/RE/Publishing) และ Release Guide/Registry ที่ตรวจสอบแล้ว; Git และ Python ที่ใช้งานได้ (ทดสอบ Local Release บน Windows, Python 3.13.18)
 - Project เป้าหมายใหม่ที่ไม่ใช่ Production หรือสำเนา Project เดิมที่ใช้ทดลองได้; ระบุ Absolute Path, ขอบเขตที่อนุญาต และตรวจ Backup/Restore ก่อนเขียนไฟล์
-- Local Release Store เริ่มต้นคือ `releases/storage/local-pilot-up06.4/` ภายใน Framework Repository หรือ Store ภายนอกที่อนุมัติแล้ว; ZIP ถูก Ignore โดย Git จึงอาจยังไม่มีเมื่อ Clone Repository ใหม่
-- หาก Store ยังไม่มี ให้เสนอแผนสร้างจาก [Release Guide](releases/README.md) และ [Pinned Build Input](releases/LOCAL_PILOT_UP06_4_INPUT.json) แล้วตรวจ Registry SHA-256 กับ [Trusted Anchor](releases/LOCAL_PILOT_UP06_4_REGISTRY.sha256) เดิม ห้ามใช้ Working Source ที่ Normalize เป็น LF แทน Package Version เดิม
+- Local Release Store เริ่มต้นคือ `releases/storage/local-pilot-up06.5/` ภายใน Framework Repository หรือ Store ภายนอกที่อนุมัติแล้ว; ZIP ถูก Ignore โดย Git จึงอาจยังไม่มีเมื่อ Clone Repository ใหม่
+- หาก Store ยังไม่มี ให้เสนอแผนสร้างจาก [Release Guide](releases/README.md) และ [Pinned Build Input](releases/LOCAL_PILOT_UP06_5_INPUT.json) แล้วตรวจ Registry SHA-256 กับ [Trusted Anchor](releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256) เดิม ห้ามใช้ Working Source ที่ Normalize เป็น LF แทน Package Version เดิม
 - Publishing เป็น Optional; ต้องตรวจ Python 3.13 และ Dependency Versions ตาม Runtime Descriptor; Node 24, Mermaid Runtime และ Browser ที่เข้ากันได้สำหรับ Diagram ที่ต้อง Render แยกการอนุมัติ Provision/Publish ออกจากการติดตั้ง
 
 ### 2. เลือก Component
@@ -67,9 +67,9 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 ใช้ AI-Assisted Software Development Framework สำหรับ Controlled Pilot
 
 Trusted Framework checkout: [absolute path]
-Trusted local release store: [absolute path หรือ default releases/storage/local-pilot-up06.4]
+Trusted local release store: [absolute path หรือ default releases/storage/local-pilot-up06.5]
 Target Project: [absolute path ของ Project ใหม่ที่ไม่ใช่ Production หรือสำเนา Project เดิม]
-Component ที่เลือก: [Core 0.2.1 + PM 0.1.1 / RE 0.1.1 / ทั้งสอง; Publishing 0.11.0 ถ้าต้องการ]
+Component ที่เลือก: [Core 0.2.2 + PM 0.1.1 / RE 0.1.1 / ทั้งสอง; Publishing 0.11.0 ถ้าต้องการ]
 
 อ่าน bootstrap.md, releases/README.md,
 docs/planning/EXTERNAL_PROJECT_PILOT.md และ
@@ -102,7 +102,7 @@ Trusted Release → Verify → Approved External Extraction
 ตัวอย่างคำสั่ง Read-only จาก Root Framework Repository เมื่อ Store มีอยู่แล้ว:
 
 ```text
-python -B releases/local_release.py verify --store releases/storage/local-pilot-up06.4 --registry-sha256 9dae4b5b33c1e9a5324813f50ce18745ccdd3be3623b106422c2c4272be3ab94
+python -B releases/local_release.py verify --store releases/storage/local-pilot-up06.5 --registry-sha256 a62a16445467cb543e55586a13265b6ea3a6c8243fbf72f05f4425b09bf2e19c
 ```
 
 ใช้ Digest จาก Trusted Anchor ที่ตรวจสอบได้ ไม่ใช่ Hash ที่ Store ที่ไม่น่าเชื่อถือรายงานเอง เมื่อ Verify ผ่านจึงเสนอการ Extract ไปยัง Staging Directory ใหม่ภายนอก Source, Store และ Target; ใช้ Manager CLI ตามคู่มือ ตรวจ Exit Code และหยุดเมื่อพบ Drift, Conflict, Recovery ค้าง หรือ Migration ที่จำเป็น ห้ามใช้ Digest จากแผนอื่นแทนการอนุมัติ
@@ -117,7 +117,7 @@ python -B releases/local_release.py verify --store releases/storage/local-pilot-
 
 | Component | Local Version | การเลือกใช้ | ความสามารถหลัก |
 |---|---|---|---|
-| [Framework Core](core/README.md) | 0.2.1 released; 0.2.2 development | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
+| [Framework Core](core/README.md) | 0.2.2 verified local candidate; 0.2.1 retained | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
 | [Framework Manager](manager/README.md) | 0.6.0 (verified local candidate); 0.5.1 retained | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.1 | Optional Domain | Planning, Milestones, Tasks, Risk, Progress, Change — 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.1 | Optional Domain | Context, Needs, Specification, Requirements, Business Rules, Review/Change/Baseline design — 8 Artifact Types |
@@ -145,10 +145,14 @@ python -B releases/local_release.py verify --store releases/storage/local-pilot-
 │   ├── LOCAL_PILOT_UP06_4_INPUT.json
 │   ├── LOCAL_PILOT_UP06_4_REGISTRY.json
 │   ├── LOCAL_PILOT_UP06_4_REGISTRY.sha256
+│   ├── LOCAL_PILOT_UP06_5_INPUT.json
+│   ├── LOCAL_PILOT_UP06_5_REGISTRY.json
+│   ├── LOCAL_PILOT_UP06_5_REGISTRY.sha256
 │   ├── manifests/             # Tracked release metadata
 │   └── storage/               # Local snapshots & ZIPs (Git ignored)
 │       ├── local-pilot-up06.2/  # retained
-│       └── local-pilot-up06.4/  # current local candidate
+│       ├── local-pilot-up06.4/  # retained
+│       └── local-pilot-up06.5/  # current local candidate
 ├── .gitattributes
 ├── .editorconfig
 └── .gitignore
@@ -192,7 +196,7 @@ Git เก็บ Source, Release Tool, Input, Registry, Anchor และ Manifes
 |---|---|
 | Install / Direct Update | Exact pins, one component per approved operation, declared compatible transitions, payload integrity |
 | Backup / Recovery | Affected-state restore rehearsal, transaction journal, scoped rollback และ explicit recovery ในกรณีที่ทดสอบแล้ว |
-| Local Releases | Deterministic ZIP, exact-version Registry, SHA-256 ตรวจ File/Payload/Archive/Manifest, verified extraction; 6 Local Tags (5 ที่ b1dad73 และ Manager 0.6.0 ที่ 7f50fa8) |
+| Local Releases | Deterministic ZIP, exact-version Registry, SHA-256 ตรวจ File/Payload/Archive/Manifest, verified extraction; 7 Local Tags (5 ที่ b1dad73, Manager 0.6.0 ที่ 7f50fa8, Core 0.2.2 ที่ 5323c41) |
 | PM / RE | Independent draft artifact templates, AI entry points, proposed workflows, reference-only associations |
 | Draft Publishing | 5 recipes, HTML/XLSX/DOCX จาก Markdown, HTML Roadmap timeline, register search/filter/sort, rich narrative, basic Mermaid PNG เมื่อ Runtime รองรับ |
 | Presentation / History | Framework default style + explicit Project override (`.framework/templates/style-override.json`), relative portal links, per-version history, freshness checks; required diagram failure ไม่ promote current generation ใหม่ |
@@ -216,8 +220,8 @@ Publishing รองรับ PM Project Plan, Roadmap, Task Register และ 
 | [UP-06.1 Remediation](docs/planning/UPGRADE_REMEDIATION_REVIEW.md) | 14 Pass / 3 Unverified / 0 Fail; 43/43 automated executions | 17 ARC-008 scenarios; Manager 0.5.0 และ Package Identities ที่ระบุในรายงาน |
 | [UP-06.2 Local Release Review](docs/planning/LOCAL_RELEASE_REVIEW.md) | 4/4 release-tool tests; 1/1 actual snapshot install | สร้าง Release ZIP และใช้ Released Manager ใน disposable Project |
 | [UP-06.3 Standardization Review](docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) | 7/7 release-tool tests; 1/1 relocated-store install + 1/1 rerun; 2/2 conditional-gate tests | LF source policy, retained historical identities, actual released-package install and one PM draft recipe |
-| [UP-06.4 Agent Review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) | 9/9 released-Manager Agent tests; 1/1 current pilot walkthrough; 30/30 development targeted tests | Verified extracted Manager 0.6.0 + exact Component packages; no live AI acceptance |
-| [UP-06.5 Workspace Review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | Development fixture verification; immutable release pending | Core 0.2.2 source; Manager 0.6.0 and prior released packages; no live AI claim |
+| [UP-06.4 Agent Review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) | 9/9 released-Manager Agent tests; 1/1 historical UP-06.4 walkthrough; 30/30 development targeted tests | Verified extracted Manager 0.6.0 + exact Component packages; no live AI acceptance |
+| [UP-06.5 Workspace Review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | 33/33 development targeted; 11/11 released-Core suite; 2/2 walkthrough executions | Verified Core 0.2.2, Manager 0.6.0; no live AI claim |
 | Historical combined regression | 61/61 passed | รอบก่อน final semantic test และ Manager 0.5.1/Release Tool additions; ไม่ใช่ผล combined regression ล่าสุด |
 
 UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม่หลัง Pilot; ไม่ถือว่า T06–08 ผ่านเพียงเพราะ Synthetic Tests ผ่าน ดู [machine-readable remediation evidence](docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json) สำหรับ Package Digests และ Scenario Results
@@ -233,8 +237,8 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | UP-06.2 | Local Release Foundation — ดำเนินการแล้วในขอบเขต Local |
 | UP-06.3 | Repository & Release Storage Standardization — ดำเนินการแล้ว |
 | UP-06.4 | Project Agent & Component Management — completed local candidate release |
-| UP-06.5 | Agent Work Management & Session Continuity — approved development; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md); local release pending |
-| UP-07 | **Next after UP-06.5 release review (target/scope approval required):** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
+| UP-06.5 | Agent Work Management & Session Continuity — completed local candidate release; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
+| UP-07 | **Next (target/scope/backup/plan approval required):** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
 | UP-07.1 | External Controlled Pilot — ทำคู่ขนานกับ UP-07 ได้เมื่ออนุมัติ Target/Scope |
 | UP-08 | Actual Migration Acceptance — ทำก่อน Transition ที่เกี่ยวข้องทันที; หากยังไม่มีให้ทบทวนหลัง Pilot |
 | UP-09 | Final Regression & Domain Acceptance |
@@ -253,7 +257,7 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | [External Project Pilot](docs/planning/EXTERNAL_PROJECT_PILOT.md) | Fresh-install scope, approval, commands, first session, draft publishing |
 | [AI Starter Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Thai installation examples / English installation and session prompts |
 | [Release Guide](releases/README.md) | Build, Verify, Extract, exact identities and retention limitations |
-| [Local Registry](releases/LOCAL_PILOT_UP06_4_REGISTRY.json) | Exact candidate versions, source commit and digests |
+| [Local Registry](releases/LOCAL_PILOT_UP06_5_REGISTRY.json) | Exact candidate versions, source commit and digests |
 | [Core](core/README.md) / [Manager](manager/README.md) | Common operating rules / supported operations and recovery |
 | [Publishing](publishing/README.md) / [Installed Publishing](publishing/INSTALLED.md) | Authoring/demo and installed runtime instructions |
 

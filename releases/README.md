@@ -4,13 +4,26 @@ DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnost
 
 The Source Repository remains the development workspace. The release snapshot lives in the reserved, Git-ignored releases/storage/ directory inside the source checkout by default (or a disjoint external store); each Project installs selected packages into its own .framework/ using the released Manager. No GitHub publication, remote registry, signed provenance, production release or migration approval is implied.
 
-UP-06.5 (DEC-063): Core 0.2.2 development instructions add an optional disposable workspace. Current verified snapshot below remains unchanged until separate approved source commit, tag, immutable build and released-package verification. See [review](../docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
+## Current local pilot snapshot — UP-06.5 (DEC-063)
 
-## Current local pilot snapshot — UP-06.4 (DEC-062)
+Use `releases/storage/local-pilot-up06.5/` for newly approved UP-07/07.1 plans. Core 0.2.2 (`core/v0.2.2`, source `5323c41f63a9754d9d65867e86327dcd0f8318d8`) adds three managed instruction documents; workspace is optional, local, ignored by default and never part of package payload. Manager 0.6.0 and all six prior package identities remain unchanged. See [review](../docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
 
-Use `releases/storage/local-pilot-up06.4/` for new approved UP-07/07.1 plans. Manager 0.6.0 (`manager/v0.6.0`, commit `7f50fa889a8461257ae69e62a04b78bd1f836fdf`) is an independently versioned all-LF five-file package; fresh Core installation can now create Project-owned AGENTS.md within the approved transaction. The previous five versions, including Manager 0.5.1, remain byte-identical in both snapshots. No replacement of the original snapshot, no remote/public release. The following UP-06.2/06.3 section is historical; do not select 0.5.1 for the current Agent-entry-point walkthrough.
+Reviewed [input](LOCAL_PILOT_UP06_5_INPUT.json), [registry](LOCAL_PILOT_UP06_5_REGISTRY.json), [anchor](LOCAL_PILOT_UP06_5_REGISTRY.sha256), [Core manifest](manifests/core/0.2.2/release.json). Build only if absent; verify the trusted anchor and extract to new external staging after approval.
 
-Current reviewed [build input](LOCAL_PILOT_UP06_4_INPUT.json), [registry](LOCAL_PILOT_UP06_4_REGISTRY.json), [registry anchor](LOCAL_PILOT_UP06_4_REGISTRY.sha256) and [Manager manifest](manifests/manager/0.6.0/release.json). Use the trusted anchor, not a digest supplied by the store itself. Build only if absent; extract to a new external staging directory after approval.
+```text
+python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_UP06_5_INPUT.json --store releases/storage/local-pilot-up06.5
+python -B releases/local_release.py verify --store releases/storage/local-pilot-up06.5 --registry-sha256 a62a16445467cb543e55586a13265b6ea3a6c8243fbf72f05f4425b09bf2e19c
+python -B releases/local_release.py extract --store releases/storage/local-pilot-up06.5 --registry-sha256 a62a16445467cb543e55586a13265b6ea3a6c8243fbf72f05f4425b09bf2e19c --component core --version 0.2.2 --destination <new-external-staging-dir>/core
+python -B releases/local_release.py extract --store releases/storage/local-pilot-up06.5 --registry-sha256 a62a16445467cb543e55586a13265b6ea3a6c8243fbf72f05f4425b09bf2e19c --component manager --version 0.6.0 --destination <new-external-staging-dir>/manager
+```
+
+Historical snapshots below remain immutable. No public release or signed provenance.
+
+## Historical local pilot snapshot — UP-06.4 (DEC-062)
+
+Retain `releases/storage/local-pilot-up06.4/` for historical reproduction, not the current Core 0.2.2 pilot. Manager 0.6.0 (`manager/v0.6.0`, commit `7f50fa889a8461257ae69e62a04b78bd1f836fdf`) is an independently versioned all-LF five-file package; fresh Core installation can now create Project-owned AGENTS.md within the approved transaction. The previous five versions, including Manager 0.5.1, remain byte-identical in both snapshots. No replacement of the original snapshot, no remote/public release. The following UP-06.2/06.3 section is historical; do not select 0.5.1 for the current Agent-entry-point walkthrough.
+
+Historical reviewed [build input](LOCAL_PILOT_UP06_4_INPUT.json), [registry](LOCAL_PILOT_UP06_4_REGISTRY.json), [registry anchor](LOCAL_PILOT_UP06_4_REGISTRY.sha256) and [Manager manifest](manifests/manager/0.6.0/release.json). Use the trusted anchor, not a digest supplied by the store itself. Build only if absent; extract to a new external staging directory after approval.
 
 ```text
 python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_UP06_4_INPUT.json --store releases/storage/local-pilot-up06.4

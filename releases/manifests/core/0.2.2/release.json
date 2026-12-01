@@ -1,0 +1,30 @@
+{
+  "archive": "package.zip",
+  "archiveSha256": "fa6aba6cbab9463fb942260b47443c777bb97e49345ef53eaa2f18ec2fe817b7",
+  "commit": "5323c41f63a9754d9d65867e86327dcd0f8318d8",
+  "files": {
+    "AGENT_WORKFLOW.md": "54f1a1eec1e850498cd2ba29075a81da6e8a85c05123eec19f94628fc47df981",
+    "AGENT_WORKSPACE.md": "dc76afd169e1fe404c97f6f8f8fd9da0250a4ab42cf291bcd0b9b84b39bae71e",
+    "AGENT_WORK_RECORD.md": "49cc822a2080fea4ba01e7aaf946b65f70ec86cbece9a4ba8959c59a9247252a",
+    "ARTIFACTS.md": "1affb1ca10e13d1a982184b929f5650153fd085dd3feeff971c9bcf92ac1a6a7",
+    "README.md": "817f5b1f3816eb9dea7311c7e0ca2010c9f18d448c4b32cb143c81ef1a94f9b2",
+    "core.json": "bd9b6dfacdda0d507d5db9083631195fc98d85872fa826472f32afc787aab273"
+  },
+  "id": "core",
+  "kind": "core",
+  "lfPaths": [
+    "AGENT_WORKFLOW.md",
+    "AGENT_WORKSPACE.md",
+    "AGENT_WORK_RECORD.md",
+    "ARTIFACTS.md",
+    "README.md",
+    "core.json"
+  ],
+  "payloadDigest": "9820fcba6fc80785efe2f2b24b559efe1190275c21d83a253580e408f59c4061",
+  "profile": "utf8-explicit-eol-v1",
+  "schema": "local-release-manifest-v1",
+  "source": "core",
+  "status": "local-pilot-candidate",
+  "tag": "core/v0.2.2",
+  "version": "0.2.2"
+}
