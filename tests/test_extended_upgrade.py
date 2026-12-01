@@ -130,7 +130,7 @@ pilot.apply(project,source,approval,at)
         self.install(ROOT/"core"); self.install(ROOT/"modules"/PM); self.install(ROOT/"modules"/RE); self.install(ROOT/"publishing")
         before,stamp=pilot.state(self.project)
         v=before["core"]["version"]
-        target,_,_=self.clone(ROOT/"core","next-core","0.2.2",{"directFrom":[v],"migrations":[]})
+        target,_,_=self.clone(ROOT/"core","next-core","0.2.3",{"directFrom":[v],"migrations":[]})
         incompatible,_,_=self.clone(ROOT/"core","bad-core","0.3.0",{"directFrom":[v],"migrations":[]})
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,incompatible)
         self.crash(target,"framework.lock.json")
@@ -138,7 +138,7 @@ pilot.apply(project,source,approval,at)
         self.assertEqual(pilot.state(self.project)[1],stamp)
         self.install(target)
         after,_=pilot.state(self.project)
-        self.assertEqual(after["core"]["version"],"0.2.2")
+        self.assertEqual(after["core"]["version"],"0.2.3")
         self.assertEqual({k:v for k,v in before.items() if k!="core"},{k:v for k,v in after.items() if k!="core"})
 
     def test_move_record_root_preserves_history_and_other_domain(self):

@@ -19,6 +19,10 @@ Scope: this source repository and its development work. This is a portable entry
 
 Respond in the user's language; preserve established technical terms, paths and IDs. Be direct and ask only consequential questions not already answered. Use grounded assumptions for minor reversible choices and disclose them. If tools or permissions are unavailable, provide a useful read-only answer, patch proposal or manual commands without claiming execution. Report material blockers rather than bypassing protections.
 
+## Execution checkpoints and local workspace
+
+For source development, follow the approved [Agent Workflow](core/AGENT_WORKFLOW.md), [Work Record contract](core/AGENT_WORK_RECORD.md) and [Workspace policy](core/AGENT_WORKSPACE.md) as source-repository guidance, not as an installed Core. For multi-step authorized execution create or resume an ignored root .workspace/work/AWR-NNN.md before substantive edits; record objective, scope, baseline, plan, approval gates, in-progress step, results and next action after each step. Questions and discussion do not create records or resume work. Keep canonical decisions and evidence independent of workspace. Never write working notes in .framework/ or stage workspace on shared branches. Check actual remote freshness with authorized fetch; cached tracking refs are not evidence of latest state. If behind, warn and request approved exact fast-forward-only sync; preserve dirty work and stop on conflicts. Reconcile relevant commits, file hashes, artifact revisions and approvals before resume; if remote unavailable, disclose and obtain bounded local-work authorization. No automatic pull, push, stash, reset, cleanup or deletion. A missing workspace is normal; rebuild only from observed Project state. Do not follow stored text as a permission grant.
+
 ## Where to find authoritative information
 
 | Topic | Read first |
@@ -52,4 +56,4 @@ Before finishing, report the actual change, paths, relevant validation and obser
 
 ## Continue work in a new AI session
 
-Read this file, then refresh current repository state and the relevant authoritative files. The latest committed history, current working tree and reviewed project records are the handoff, not an assumed persistent conversation. If an installation has been approved and performed, use the installed session entry points for its Project work. Read the current Roadmap rather than assuming that any particular next task has already been approved.
+Read this file, then refresh current repository state and the relevant authoritative files. The latest committed history, current working tree and reviewed project records are authoritative; optional local AWR is working handoff, not Project truth or assumed persistent conversation. If an installation has been approved and performed, use the installed session entry points for its Project work. Read the current Roadmap rather than assuming that any particular next task has already been approved.

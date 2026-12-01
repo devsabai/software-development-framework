@@ -6,3 +6,6 @@ __pycache__/
 
 # Local release archives/snapshots; tracked catalogue and manifests remain outside.
 /releases/storage/
+
+# Local disposable agent working data; never include in shared commits.
+/.workspace/

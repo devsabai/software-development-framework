@@ -4,7 +4,7 @@ DEC-058 / DEC-059 / DEC-060 / DEC-061 / DEC-062 | Local pilot guide, version 0.1
 
 Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
 
-This guide uses the verified UP-06.4 snapshot and Manager 0.6.0. Fresh Core plans include Project-owned root AGENTS.md creation when absent; existing case-insensitive agent/agents names are preserved and integration requires separate approval. See [Agent review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
+This guide uses the verified UP-06.4 snapshot and Manager 0.6.0. UP-06.5 Core 0.2.2 development is not released yet; the current 0.2.1 package does not contain the new workspace workflow. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md) and await the new verified snapshot before the next pilot. Fresh Core plans include Project-owned root AGENTS.md creation when absent; existing case-insensitive agent/agents names are preserved and integration requires separate approval. See [Agent review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
 
 ## 1. Select a suitable Project
 

@@ -4,6 +4,8 @@ DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnost
 
 The Source Repository remains the development workspace. The release snapshot lives in the reserved, Git-ignored releases/storage/ directory inside the source checkout by default (or a disjoint external store); each Project installs selected packages into its own .framework/ using the released Manager. No GitHub publication, remote registry, signed provenance, production release or migration approval is implied.
 
+UP-06.5 (DEC-063): Core 0.2.2 development instructions add an optional disposable workspace. Current verified snapshot below remains unchanged until separate approved source commit, tag, immutable build and released-package verification. See [review](../docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
+
 ## Current local pilot snapshot — UP-06.4 (DEC-062)
 
 Use `releases/storage/local-pilot-up06.4/` for new approved UP-07/07.1 plans. Manager 0.6.0 (`manager/v0.6.0`, commit `7f50fa889a8461257ae69e62a04b78bd1f836fdf`) is an independently versioned all-LF five-file package; fresh Core installation can now create Project-owned AGENTS.md within the approved transaction. The previous five versions, including Manager 0.5.1, remain byte-identical in both snapshots. No replacement of the original snapshot, no remote/public release. The following UP-06.2/06.3 section is historical; do not select 0.5.1 for the current Agent-entry-point walkthrough.

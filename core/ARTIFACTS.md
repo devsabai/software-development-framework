@@ -1,4 +1,4 @@
-# Common artifact conventions — Core 0.2.1
+# Common artifact conventions — Core 0.2.2
 
 Operational baseline for pilot; see installed Module for domain rules. New records use UTF-8 Markdown: title, first fenced json block with canonical metadata, then human-readable domain body. An existing record format can be adopted by explicit mapping that preserves the logical fields; never duplicate authoritative data.
 
@@ -20,4 +20,4 @@ Required fields: id, type, title, revision, createdAt, updatedAt. references and
 
 References: optional unique local artifact IDs, no target version, path or required lookup. Missing target does not block local work. If explicitly authorized to resolve: exact ID, report resolved, unresolved, ambiguous or unverified, never fabricate or auto-install. Reference owner is source record; target owner controls target. No synchronization, cascade deletes, cross-domain writes or mandatory reverse link. External citations belong to domain content in this pilot.
 
-Use lowercase kebab-case new ordinary file/folder names; preserve legacy paths. Managed templates are Framework-owned; filled documents, records, local settings and code are Project-owned. Check local metadata, unique IDs, valid owner/type, revisions/timestamps, references syntax and domain criteria; report unresolved checks. These are rules for AI/Human, not an implemented artifact validator.
+AWR working records are not canonical Project artifacts; their local IDs, filenames and disposable lifecycle follow [Agent Work Record](AGENT_WORK_RECORD.md). They must not enter canonical artifact inputs or references. Use lowercase kebab-case new ordinary file/folder names; preserve legacy paths. Managed templates are Framework-owned; filled documents, records, local settings and code are Project-owned. Check local metadata, unique IDs, valid owner/type, revisions/timestamps, references syntax and domain criteria; report unresolved checks. These are rules for AI/Human, not an implemented artifact validator.

@@ -10,7 +10,7 @@ TEXT = {".md", ".json", ".sha256", ".py", ".js", ".mjs", ".ts", ".html", ".css",
         ".yaml", ".yml", ".txt", ".sh", ".ps1", ".toml", ".ini", ".xml", ".csv", ".svg",
         ".sql", ".bat", ".cmd"}
 SPECIAL = {".gitignore", ".gitattributes", ".editorconfig"}
-EXCLUDED = (".framework/", "documents/", "releases/storage/")
+EXCLUDED = (".framework/", ".workspace/", "documents/", "releases/storage/")
 
 
 def main():

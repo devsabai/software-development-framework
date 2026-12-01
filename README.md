@@ -28,7 +28,8 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 | UP-06.2 Component Release Foundation | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.3 Repository & Release Storage Standardization | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.4 Project Agent & Component Management | Manager 0.6.0 verified local candidate; UP-06.4 completed in local release scope |
-| UP-07 Internal Dogfooding | ขั้นตอนถัดไป; ยังไม่ติดตั้งใน Framework Project จริง |
+| UP-06.5 Agent Work Management | Core 0.2.2 development; local release pending; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) |
+| UP-07 Internal Dogfooding | หลัง UP-06.5 release review; ยังไม่ติดตั้งใน Framework Project จริง |
 | UP-07.1 External Project Pilot | คู่มือและ Release Packages พร้อม; รออนุมัติ Target และ Scope |
 | Public / Production Release | ยังไม่พร้อม; ต้องผ่าน Release Gates และ Owner Approval |
 
@@ -116,7 +117,7 @@ python -B releases/local_release.py verify --store releases/storage/local-pilot-
 
 | Component | Local Version | การเลือกใช้ | ความสามารถหลัก |
 |---|---|---|---|
-| [Framework Core](core/README.md) | 0.2.1 | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
+| [Framework Core](core/README.md) | 0.2.1 released; 0.2.2 development | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
 | [Framework Manager](manager/README.md) | 0.6.0 (verified local candidate); 0.5.1 retained | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.1 | Optional Domain | Planning, Milestones, Tasks, Risk, Progress, Change — 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.1 | Optional Domain | Context, Needs, Specification, Requirements, Business Rules, Review/Change/Baseline design — 8 Artifact Types |
@@ -216,6 +217,7 @@ Publishing รองรับ PM Project Plan, Roadmap, Task Register และ 
 | [UP-06.2 Local Release Review](docs/planning/LOCAL_RELEASE_REVIEW.md) | 4/4 release-tool tests; 1/1 actual snapshot install | สร้าง Release ZIP และใช้ Released Manager ใน disposable Project |
 | [UP-06.3 Standardization Review](docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) | 7/7 release-tool tests; 1/1 relocated-store install + 1/1 rerun; 2/2 conditional-gate tests | LF source policy, retained historical identities, actual released-package install and one PM draft recipe |
 | [UP-06.4 Agent Review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) | 9/9 released-Manager Agent tests; 1/1 current pilot walkthrough; 30/30 development targeted tests | Verified extracted Manager 0.6.0 + exact Component packages; no live AI acceptance |
+| [UP-06.5 Workspace Review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | Development fixture verification; immutable release pending | Core 0.2.2 source; Manager 0.6.0 and prior released packages; no live AI claim |
 | Historical combined regression | 61/61 passed | รอบก่อน final semantic test และ Manager 0.5.1/Release Tool additions; ไม่ใช่ผล combined regression ล่าสุด |
 
 UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม่หลัง Pilot; ไม่ถือว่า T06–08 ผ่านเพียงเพราะ Synthetic Tests ผ่าน ดู [machine-readable remediation evidence](docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json) สำหรับ Package Digests และ Scenario Results
@@ -231,7 +233,8 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | UP-06.2 | Local Release Foundation — ดำเนินการแล้วในขอบเขต Local |
 | UP-06.3 | Repository & Release Storage Standardization — ดำเนินการแล้ว |
 | UP-06.4 | Project Agent & Component Management — completed local candidate release |
-| UP-07 | **Next (target/scope approval required):** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
+| UP-06.5 | Agent Work Management & Session Continuity — approved development; [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md); local release pending |
+| UP-07 | **Next after UP-06.5 release review (target/scope approval required):** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
 | UP-07.1 | External Controlled Pilot — ทำคู่ขนานกับ UP-07 ได้เมื่ออนุมัติ Target/Scope |
 | UP-08 | Actual Migration Acceptance — ทำก่อน Transition ที่เกี่ยวข้องทันที; หากยังไม่มีให้ทบทวนหลัง Pilot |
 | UP-09 | Final Regression & Domain Acceptance |

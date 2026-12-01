@@ -2,6 +2,8 @@
 
 DEC-058 / DEC-059 / DEC-060 / DEC-061 / DEC-062 | Copy the appropriate prompt into a tool-enabled AI session with access to the trusted checkout and explicitly authorized target. Replace bracketed placeholders; never supply secrets. If tool access is missing, ask for access or provide instructions only, do not claim installation.
 
+UP-06.5: current examples remain pinned to released Core 0.2.1; Core 0.2.2 workspace workflow is a development candidate pending immutable release. Do not substitute working-tree source. See [review](AGENT_WORK_MANAGEMENT_REVIEW.md).
+
 ## ตัวอย่าง Prompt ภาษาไทย — ติดตั้ง Framework (AI-agnostic / Tool-agnostic)
 
 สำหรับ UP-07.1 ใช้ AI หรือเครื่องมือใดก็ได้ที่มีความสามารถและสิทธิ์เหมาะสม ไม่จำกัด Model, Provider, Desktop/Web Client, IDE, Agent, MCP หรือ Plugin ใดเป็นพิเศษ คัดลอก Prompt ด้านล่างแล้วแทนที่ข้อความในวงเล็บเหลี่ยมด้วยตำแหน่ง Local Checkout ที่เชื่อถือได้และ Project ที่ได้รับอนุญาต หาก AI อ่านไฟล์หรือรันคำสั่งบนเครื่องไม่ได้ ให้เสนอคำสั่งที่ Human สามารถรันเอง แล้วตรวจผลจริงก่อนดำเนินการต่อ ห้ามอ้างว่าติดตั้งสำเร็จจากข้อความ Prompt เพียงอย่างเดียว

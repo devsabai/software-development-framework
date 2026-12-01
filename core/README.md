@@ -1,6 +1,6 @@
-# Framework Core — 0.2.1 pilot candidate
+# Framework Core — 0.2.2 development candidate
 
-Entry point for Human and AI. This Core applies only when installed with an approved Manager operation. It is a working candidate, not a published release. Read [ARTIFACTS.md](ARTIFACTS.md) for common artifact conventions; then read the installed entry point of the selected Domain Module.
+Entry point for Human and AI. This Core applies only when installed with an approved Manager operation. It is a working candidate, not a published release. Read [ARTIFACTS.md](ARTIFACTS.md) for common artifact conventions and [Agent Workflow](AGENT_WORKFLOW.md), [Agent Work Record](AGENT_WORK_RECORD.md), [Workspace Policy](AGENT_WORKSPACE.md) for every work session; then read the installed entry point of the selected Domain Module.
 
 ## Operating rules
 
@@ -11,11 +11,11 @@ Entry point for Human and AI. This Core applies only when installed with an appr
 5. Framework-managed files are immutable for an installed version; report drift, never overwrite silently. Project data, local settings, source and filled templates stay Project-owned. Never disclose secrets or private data to public repositories or unapproved services.
 6. Respect host constraints first, non-overridable Core rules next, compatible Module rules and authorized local settings within scope. If a real conflict cannot be resolved, report it and stop affected work. Local settings cannot override independence, ownership or approval.
 7. Validate relevant outputs against actual evidence; distinguish pass, fail, not run, unverified and not applicable. Do not claim a test, approval or successful change without evidence.
-8. Persist material decisions, current state and handoff in Project-controlled records with IDs/revisions as applicable; avoid storing private conversation or secrets unnecessarily. No required external service or chat memory.
+8. Classify intent before action. Persist multi-step execution plan and checkpoints in optional local disposable .workspace/; reconcile Git freshness and actual state before resume. Retain material Project decisions/evidence independently in canonical Project locations. No Project record may depend on workspace data. No required external service or chat memory.
 
 ## Update and recovery
 
-Direct update from Core 0.2.0 is declared; Manager 0.4.0 checks every installed consumer's Core compatibility before approval. Do not proceed if an operation marker exists; inspect the approved recovery plan and preserve evidence. No automatic Domain update, migration, downgrade or runtime execution. This patch does not change artifact semantics.
+Direct update from Core 0.2.1 is declared for this development candidate; compatible Manager 0.6.0 checks every installed consumer's Core compatibility before approval. Do not proceed if an operation marker exists; inspect the approved recovery plan and preserve evidence. No automatic Domain update, migration, downgrade or runtime execution. This additive instruction-only patch does not change canonical artifact semantics, existing paths, configuration or migration requirements. Workspace is optional, created lazily by authorized Agent work, never by Manager.
 
 ## Project setup
 

@@ -6,6 +6,8 @@ For a controlled external Project pilot under DEC-058, read [the installation gu
 
 AI/tool independence (DEC-059): no particular model, provider, application, agent, IDE, MCP server or plugin is required. Use actual authorized filesystem access and command execution on the target host. If unavailable, provide manual CLI steps or read-only assistance and verify actual results; do not claim inspection, installation or validation that did not occur. Human approval and installed rules apply regardless of host.
 
+UP-06.5 (DEC-063): Core 0.2.2 development adds intent, execution checkpoints, disposable local .workspace/ and Git reconciliation. Current verified Core remains 0.2.1; do not install development source. See [review](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md).
+
 UP-06.4 (DEC-062): verified local Manager 0.6.0 creates Project-owned AGENTS.md on approved fresh Core installation, with collision preservation and recovery. Use the reviewed UP-06.4 snapshot and exact registry anchor; 0.5.1 remains historical and lacks this feature. See [Agent review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
 
 Human prompt template:
