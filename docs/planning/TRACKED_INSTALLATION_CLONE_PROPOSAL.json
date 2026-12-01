@@ -1,0 +1,33 @@
+{
+  "schema": "up074-actual-clone-verification-v1",
+  "status": "proposed-not-executed",
+  "sourceCommit": "1ca6a9603bd94488407aef1627a5338eab6bf3df",
+  "sourceTree": "eeb1403e8e15ce3d1ba3e782893b7f402d3e08ec",
+  "observedUpstream": "1a8230cf8c25e76dffe9f1a9600b397abe21af6d",
+  "destinationPolicy": "new disjoint sibling named software-development-framework-up074-clone-verification; exact local location approved separately; must be absent",
+  "stateDigest": "1f9d35b579c25f4b6d209a11e840caef66436185759114435a2b4ded9e703aeb",
+  "registrySha256": "07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0",
+  "managerPayloadDigest": "5ca869c5ac602330cce46cd41ea5e6f0ae77608893f503271279db118a2a2713",
+  "trackedFiles": 260,
+  "sharedFrameworkFiles": 70,
+  "checks": [
+    "Fetch authorized origin and stop on behind/divergence or changed approved baseline",
+    "Verify source commit/tree and external Manager/registry; preserve source working files and index",
+    "Clone local committed repository only with --no-local --no-hardlinks into approved absent sibling; no remote push, no dependency provisioning",
+    "Verify exact commit, tree, 260 tracked paths and every tracked file byte against Git blobs; preserve managed byte profile",
+    "Verify all 70 managed file hashes, no local transactions/marker/workspace/storage/runtime/generated documents, no documents root",
+    "Run released Manager status offline integrity and trusted provenance, git-check with observed upstream..baseline history",
+    "Reverify original source inventory and index; retain clone/evidence; do not reinstall or adopt",
+    "Report scoped same-host clone acceptance and historical local path warning; no cross-machine claim"
+  ],
+  "exclusions": [
+    "source working tree edits",
+    "adoption execution",
+    "component install/update",
+    "new dependency install",
+    "history rewrite",
+    "stage/commit/push",
+    "public release"
+  ],
+  "proposalDigest": "cef637e40bfe0a21a7798f50d9c646623f322829891de2c06fda4b0c1a10a6c8"
+}

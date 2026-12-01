@@ -57,3 +57,10 @@ Before finishing, report the actual change, paths, relevant validation and obser
 ## Continue work in a new AI session
 
 Read this file, then refresh current repository state and the relevant authoritative files. The latest committed history, current working tree and reviewed project records are authoritative; optional local AWR is working handoff, not Project truth or assumed persistent conversation. If an installation has been approved and performed, use the installed session entry points for its Project work. Read the current Roadmap rather than assuming that any particular next task has already been approved.
+
+
+## Consuming-Project workflow (UP-07.05)
+
+For source development keep all preceding rules and source guidance. For Project management, requirement or publishing work, classify the requested intent and read [Project context](docs/project/CONTEXT.md) and [Framework profile](docs/project/FRAMEWORK_PROFILE.md). Verify actual managed state using the trusted compatible external Manager before writes. If missing, unverified, drifted or recovery pending, restrict consuming-Project work to read-only analysis and request an authorized plan. Never substitute source packages for installed versions.
+
+Read [installed Core](.framework/core/README.md), [artifact conventions](.framework/core/ARTIFACTS.md), [workflow](.framework/core/AGENT_WORKFLOW.md), [work record](.framework/core/AGENT_WORK_RECORD.md), [workspace](.framework/core/AGENT_WORKSPACE.md), then selected [PM](.framework/modules/project-management/AI.md), [RE](.framework/modules/requirement-engineering/AI.md) or [Publishing](.framework/infrastructure/document-publishing/INSTALLED.md) guidance as applicable. Use the installed contracts for consuming work; separate the two roles in mixed requests. Respect Project authority, evidence, revisions and approval gates; no automatic cross-domain writes, install, synchronization or publication. Keep canonical records independent of local workspace; use the existing Git policy and preserve the managed payload and local journals.

@@ -31,13 +31,8 @@ Git policy: keep existing source rules; PM/RE canonical records proposed tracked
 | UP-07.02 | Ownership, source of truth and Git policy | Boundary accepted; exact tracking and adoption cutover pending |
 | UP-07.03 | Independent backup, restore, installation planning | Backup/restore and exact Core plan verified; later plans depend on current state |
 | UP-07.04 | Fresh component installations | Completed: all four components installed and verified |
-| UP-07.4 | Tracked Installation & Git Portability | DEC-065: [design](TRACKED_INSTALLATION_DESIGN.md) and [source/fixture acceptance](TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md) .01–.06 complete in source/fixture/local release scope; [.07 actual portable transition verified](TRACKED_INSTALLATION_TRANSITION_REVIEW.md); [exact Git policy applied/verified](TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md); staging/index/commit gate pending before UP-07.05 |
-| UP-07.05 | Project context, incremental adoption and Agent integration | [Revised adoption plan](INTERNAL_DOGFOODING_ADOPTION_PLAN.md); pending portability and separate Owner approval |
-| UP-07.06 | Actual PM draft workflow | Pending |
-| UP-07.07 | Actual RE draft workflow | Pending |
-| UP-07.08 | Agent workflow, Git freshness, checkpoints and session continuity | Resume/checkpoint path exercised during install; broader live workflow pending |
-| UP-07.09 | Actual supported PM/RE draft publishing | Pending |
-| UP-07.10 | Feedback and real-use acceptance review | Pending |
+| UP-07.4 | Tracked Installation & Git Portability | DEC-065: [design](TRACKED_INSTALLATION_DESIGN.md) and [source/fixture acceptance](TRACKED_INSTALLATION_ACCEPTANCE_REVIEW.md) .01–.06 complete in source/fixture/local release scope; [.07 actual portable transition verified](TRACKED_INSTALLATION_TRANSITION_REVIEW.md); [exact Git policy applied/verified](TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md); [local baseline commit and history verified](TRACKED_INSTALLATION_COMMIT_REVIEW.md); [actual clone verification passed](TRACKED_INSTALLATION_CLONE_REVIEW.md); UP-07.4 complete in same-host scope; UP-07.05 approval pending |
+| UP-07.05–.10 | Selected adopted work | Detailed task status now canonical in [PLN-001](../../documents/markdown/project-management/records/plans/PLN-001.md); [actual adoption review](INTERNAL_DOGFOODING_ADOPTION_REVIEW.md) records mapping and acceptance. Prior planning rows retained in pre-adoption backup; no duplicate live task register. |
 
 UP-07.1 (external pilot) remains a separate workstream. UP-08 conditional migration gates, UP-09 full regression, UP-10 release readiness and separate Owner approvals unchanged.
 
@@ -114,3 +109,15 @@ Owner-approved metadata-only transition 23524afece3d346e81647a3ee8c916b9edb4d327
 ## Exact Git policy applied
 
 Owner-approved policy 16a75d152331bc2023a29da85304cdfd47531bf2d76c93476b87d8d32d8042f7 applied only to .gitignore; exact expected hash, 70 shared paths, 33 local recovery files and 350 attribute checks passed. Portable state unchanged. [Policy review](TRACKED_INSTALLATION_GIT_POLICY_REVIEW.md); exact staging proposal awaits approval. No staging, commit, push or adoption.
+
+## Local shared baseline verified
+
+Owner approved exact commit scope and command-local CRLF check. Local commit 1ca6a9603bd94488407aef1627a5338eab6bf3df records 90 approved paths, including 70 shared Framework files; all 260 tree entries match approved index, released Manager history check passed for two commits. [Commit review](TRACKED_INSTALLATION_COMMIT_REVIEW.md); actual clone and UP-07.05 adoption pending separate approvals. No push, new staging or migration.
+
+## Actual tracked clone acceptance
+
+Owner-approved actual clone of 1ca6a9603bd94488407aef1627a5338eab6bf3df passed 260/260 tracked file bytes, 70/70 shared hashes, local data isolation, offline integrity, trusted provenance and two-commit history verification. [Clone review](TRACKED_INSTALLATION_CLONE_REVIEW.md); UP-07.4 complete in same-host scope. UP-07.05 exact adoption scope awaits separate approval; no canonical records created.
+
+## Actual incremental adoption
+
+Owner separately approved the exact 30-file scope; current independent backup and restore verified. [UP-07.05 adoption review](INTERNAL_DOGFOODING_ADOPTION_REVIEW.md) records actual 9 PM and 11 RE drafts, authority cutover and required checks, plus optional Publisher priority blocker. Use canonical PM task state for the adopted work; UP-07.06 proposed only.
