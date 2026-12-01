@@ -1,12 +1,12 @@
-# Project Agent Entry Point & Component Management — proposed UP-06.4
+# Project Agent Entry Point & Component Management — UP-06.4
 
-Status: proposed design and template only; runtime implementation, version transition and release acceptance pending. Owner requested an installed Project agent entry point and natural-language component management. This proposal does not grant permission to install, update or adopt any real Project.
+Status: DEC-062 owner-authorized design, Manager 0.6.0 development implementation and disposable CLI tests; immutable release candidate and actual pilot pending. Owner requested an installed Project agent entry point and natural-language component management. This proposal does not grant permission to install, update or adopt any real Project.
 
 ## Objective
 
 An approved fresh Core installation should create a portable root AGENTS.md when no conflicting instruction file exists. The file enables both Project Q&A/work and Framework component management without requiring a particular AI host. Use AGENTS.md (plural, uppercase) consistently with the source repository's entry-point convention, rather than creating agent.md and AGENTS.md duplicates. A host that does not discover it automatically can be asked to read it explicitly.
 
-The source repository's AGENTS.md governs Framework development; the consuming Project template is separate: [proposed AGENTS.template.md](../architecture/examples/agent/AGENTS.template.md). Do not copy the development instructions or the entire Framework source to the consumer. The template is not itself an approved or installable package.
+The source repository's AGENTS.md governs Framework development; the consuming Project template is separate: [AGENTS.template.md](../architecture/examples/agent/AGENTS.template.md). Do not copy the development instructions or the entire Framework source to the consumer. The template is an authoring example, not an installable package; its exact bytes are embedded in the independently versioned Manager.
 
 ## Ownership, generation and lifecycle
 
@@ -28,7 +28,11 @@ Current Manager 0.5.1 plan/apply only covers package, manifest/lock and narrowly
 
 Propose an independently versioned Manager change, with a reviewed template placement and package allowlist; classify any Core/contract changes separately. Actual version numbers, supported transitions and release evidence must be reviewed before creating new immutable releases. T06–08 remain blocked; assess whether a future transition changes a gated contract before implementation. No automatic removal, downgrade, arbitrary migration, latest selection or cross-domain dependency. The first local release snapshot remains unchanged.
 
-## Proposed work items
+## Separate adoption / integration procedure
+
+For an already installed Project, or a fresh install with existing Agent instructions, first verify managed state through the trusted Manager and review existing root instructions and host-specific entry points. Prepare a standalone Project-owned text creation or merge proposal with exact target path, original hash or absence, candidate content/hash, backup and restore steps. Ask the Human for approval of that specific proposal. Recheck the original bytes/path and authorization immediately before the ordinary Project-owned file edit; preserve the original via independent backup, create exclusively if absent, and verify final bytes. If changed or conflicting, stop and replan. Do not change manifest, lock, installed package or any Domain data. This is a manually reviewed Project edit, not a new Manager adoption operation or a migration. For internal dogfooding preserve the root source AGENTS.md and review a routing addition separately.
+
+## Work items
 
 | ID | Scope |
 |---|---|
@@ -40,4 +44,4 @@ Propose an independently versioned Manager change, with a reviewed template plac
 | UP-06.4.06 | Verify agent workflow status/list/plan/apply/recover using exact released packages in disposable fixtures; human approval not simulated in real Projects; document host limitations. |
 | UP-06.4.07 | Review new independent release identity, build and verify candidate ZIPs, update guides/prompts/roadmap and obtain Owner approval before real dogfooding. |
 
-These are proposed IDs, not completed roadmap items. Recommend resolving this before UP-07/UP-07.1 actual adoption so those pilots can validate the intended entry point. Until implemented and tested, use the existing approved installation guide and manually review any Project-owned agent instructions. No runtime, existing releases, migration gates or actual Project installations changed by this proposal.
+UP-06.4.01–05 implemented in development source; UP-06.4.06 verified at CLI/fixture level with historical verified component ZIPs and development Manager (not a live AI workflow or new released Manager). UP-06.4.07 release preparation is pending an explicitly authorized source commit and immutable build/verification. See [implementation review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Until the new release is verified, use the existing approved installation guide for 0.5.1 behavior; automatic Agent creation is not available in that release. No existing releases, migration gates or actual Project installations changed.

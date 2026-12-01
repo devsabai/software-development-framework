@@ -4,6 +4,8 @@ DEC-058 / DEC-059 / DEC-060 / DEC-061 | Local pilot guide, version 0.1.3 | 2026-
 
 Owner authorized preparation of an external pilot alongside Framework dogfooding. This is not authorization to write to any particular Project, nor public/production release acceptance. UP-07 and UP-07.1 may run in parallel; each actual target and write scope needs its own approval. UP-08 conditional migration gates and UP-09/10 remain unchanged.
 
+This guide remains pinned to the verified Manager 0.5.1 release snapshot. UP-06.4 development Manager 0.6.0 adds root AGENTS.md creation on fresh Core install, but its immutable release and released-package acceptance are pending. Do not expect root AGENTS.md from this 0.5.1 walkthrough or use unverified source; see [Agent review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).
+
 ## 1. Select a suitable Project
 
 Prefer a new non-production personal/development Project, or a disposable copy of an existing Project. For existing data, independently back up tracked, untracked and ignored files, local settings and any existing documents; verify restoration outside the original Project. A Git branch alone is not a backup. Inspect existing .framework, documents, docs, ID namespace, source and AI instruction files read-only. Never overwrite existing conventions, adopt records, or move old directories implicitly. Stop if ownership, paths, installed state or existing data conflict. Existing Framework installations are outside this first external pilot's fresh-install scope; direct updates require a separately approved exact transition and relevant gates. Use one writer; no concurrent Manager, publishing or artifact edits.

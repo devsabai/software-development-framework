@@ -14,7 +14,7 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.5.1"
+VERSION = "0.6.0"
 # The supported operator interface enforces release gates on every replan.
 # Imported engine functions are internal to the disposable test harness.
 _OPERATOR_RELEASE_GATES = False
@@ -31,6 +31,10 @@ RESERVED = {"CON", "PRN", "AUX", "NUL"} | {
 MANIFEST = "manifest.json"
 LOCK = "framework.lock.json"
 MARKER = ".operation-in-progress"
+AGENT_NAME = "AGENTS.md"
+# Frozen, trusted Manager template; source example must match.
+AGENT_BYTES = b"# Project Agent Instructions\n\nThis is the tool-neutral entry point for a Project consuming the AI-Assisted Software Development Framework. Use the Project's actual installed Core and selected Component rules; this file is a navigation and collaboration guide, not a grant of authority or a replacement for those rules.\n\n## Start or resume work\n\n- Verify the intended Project root, actual permissions and working directory before any write. Read .framework/manifest.json and .framework/framework.lock.json. Check the installed state through an independently trusted compatible Manager before modifying Project records or managed state.\n- Read .framework/core/README.md and .framework/core/ARTIFACTS.md, then the applicable installed Module AI.md, RULES.md, artifact/process specifications and validation instructions. Read only installed selected Modules. If a path is absent, report it rather than inventing an installation or copying upstream rules.\n- Inspect existing Project instructions, source, context and canonical records. Preserve local rules that are compatible with Core and human-approved scope. Stop on unresolved conflicts, managed drift, pending recovery or inaccessible required evidence.\n- Answer questions in the user's language; inspect actual evidence. For discussion or review, do not edit files unless requested. For authorized work, plan, edit, validate and report. Ask before consequential changes, installations, updates, recovery, publication, destructive work or remote actions. Do not fabricate decisions, approvals or results.\n\n## Manage Framework Components\n\nThe Human may ask in natural language to list installed or available Components, inspect versions, check compatibility, plan an installation/update, apply an approved plan, or inspect/recover an interrupted operation. Use actual Manager and release-tool commands, not simulated results.\n\nManager is an external independently versioned tool, not an installed Domain Module. Locate the Human-approved trusted release checkout, independently reviewed registry anchor, verified release snapshot, extracted Manager and compatible interpreter using the current authorized environment. No mandatory AI provider, plugin, IDE or fixed absolute path. If these are unavailable, request their location or provide manual CLI steps; never fetch or execute untrusted latest code automatically.\n\n| User intent | Operation |\n|---|---|\n| List installed Components, versions or integrity | Read manifest/lock; run Manager status against this Project. |\n| List available Components or exact candidate versions | Read the trusted registry, verify it using the independently trusted anchor and release verifier. Clearly distinguish local candidates from public releases. |\n| Check compatibility / install a selected Component | Verify and extract the exact candidate into external staging; run Manager plan. Core first; optional Components individually selected. |\n| Update a selected Component | Inspect actual installed version, declared transition, applicable release gates and compatibility; verify exact source and target identity; propose Manager plan. |\n| Apply | Show target, exact version, scope, digests, limits, backup/restore evidence and planDigest; require explicit Human approval of that exact plan. Replan on drift. Run status after apply. |\n| Interrupted operation | Stop other writes. Run recover-plan; show observed scope and recovery digest; run recover only after separate explicit approval. Preserve journals and backup evidence. |\n| Remove / downgrade / unsupported migration | Report unsupported; no direct deletion of .framework files or bypass of migration gates. |\n\nManager command shapes (replace placeholders with verified paths and approved digests; use the actual compatible interpreter):\n\n```text\npython -B <trusted-manager>/pilot.py status --project <absolute-project>\npython -B <trusted-manager>/pilot.py plan --project <absolute-project> --package <verified-extracted-package>\npython -B <trusted-manager>/pilot.py apply --project <absolute-project> --package <verified-extracted-package> --approve <approved-planDigest>\npython -B <trusted-manager>/pilot.py recover-plan --project <absolute-project>\npython -B <trusted-manager>/pilot.py recover --project <absolute-project> --approve <approved-recoveryDigest>\n```\n\nThese examples are not permission to apply or recover. Verify commands and supported capabilities against the actual trusted Manager version and release guide. Check exit codes and results; report actual installed state. Never approve your own plan. Never edit manifest, lock, or managed files directly. Core is required; Domain Modules are independent; a cross-domain ID reference does not imply installation or synchronization. No automatic latest, implicit component dependencies, migration or removal. T06/T07/T08 gates remain closed where applicable.\n\n## Project work\n\nUse actual Project-owned context and records; do not automatically seed examples, move existing data or replace local instructions. Keep canonical records distinct from generated documents. If optional Publishing is installed, follow its installed instructions, separately authorize runtime provision and publication, validate source and inspect actual outputs. Report stale or incomplete output; do not claim formal acceptance of a draft.\n\nUse Project-controlled context and handoff records, not assumed chat memory. Report changed files, verified status, tests and limitations, and the next action. Commit, push and release actions require their own authorization.\n"
+AGENT_HASH = hashlib.sha256(AGENT_BYTES).hexdigest()
 
 
 class PilotError(Exception):
@@ -476,6 +480,72 @@ def runtime_preflight(source,manifest):
             "dependencies":deps,"diagrams":"separate required publication validation"}
 
 
+def agent_entries(project):
+    # Enumerate actual names, including aliases on case-sensitive hosts.
+    return sorted(p.name for p in project.iterdir()
+                  if p.name.casefold() in ("agents.md", "agent.md"))
+
+
+def agent_install_plan(project):
+    entries = agent_entries(project)
+    if entries:
+        observed = {name: hash_or_absent(project/name) for name in entries}
+        return {"action":"preserve-existing","existing":observed,
+                "note":"Project-owned instructions preserved; review integration separately"}
+    return {"action":"create","path":AGENT_NAME,"beforeHash":None,
+            "afterHash":AGENT_HASH,"template":"project-agent-v1",
+            "ownership":"project"}
+
+
+def agent_status(project):
+    # Informational only: never hash, follow or enforce Project-owned instructions.
+    names=agent_entries(project)
+    regular=False
+    if names==[AGENT_NAME]:
+        try:
+            safe_chain(project/AGENT_NAME)
+            regular=(project/AGENT_NAME).is_file()
+        except (PilotError,OSError):
+            pass
+    return {"status":"present" if regular else
+            "absent" if not names else "existing-instructions-review",
+            "paths":names,"ownership":"project","contentVerification":"not-managed"}
+
+
+def agent_create_spec(plan):
+    spec=plan.get("agentEntryPoint")
+    if spec is None or spec.get("action")!="create": return None
+    require(plan["component"]=="core" and plan["action"]=="install" and
+            plan["fromVersion"] is None and spec=={"action":"create","path":AGENT_NAME,
+                "beforeHash":None,"afterHash":AGENT_HASH,"template":"project-agent-v1",
+                "ownership":"project"}, "Invalid Agent creation scope/template")
+    return spec
+
+
+def verify_agent_scope(project,plan,phase):
+    spec=agent_create_spec(plan)
+    if not spec: return
+    entries=agent_entries(project)
+    require(entries in ([],[AGENT_NAME]),"Agent instruction alias conflict; preserve existing files")
+    observed=hash_or_absent(project/AGENT_NAME)
+    allowed={"before":(None,),"after":(spec["afterHash"],),
+             "partial":(None,spec["afterHash"])}[phase]
+    require(observed in allowed,"Agent instruction drift; preserve Project-owned file")
+
+
+def create_agent_exclusive(project,tx,data):
+    # A separate staged inode prevents later edits mutating the journal candidate.
+    verify=project/AGENT_NAME
+    require(not agent_entries(project),"Agent instruction appeared before creation")
+    temp=tx/"agent-create.tmp"
+    durable(temp,data)
+    safe_chain(verify)
+    os.link(temp,verify)  # exclusive: never replace an existing destination
+    sync_directory(project)
+    temp.unlink(); sync_directory(tx)
+    require(hash_or_absent(verify)==AGENT_HASH,"Agent instruction readback mismatch")
+
+
 def make_plan(project, source, allow_marker=False, migration_at=None):
     require(not (source == project or project in source.parents and
                  (project / ".framework") in (source, *source.parents)),
@@ -570,6 +640,9 @@ def make_plan(project, source, allow_marker=False, migration_at=None):
         plan["recovery"]="verified backup and journal; rollback only before commit"
         plan["metadataWrites"]=[MANIFEST,LOCK,"transactions/<operation-id>/journal.json"]
         if migration: plan["metadataWrites"].extend(migration_paths(migration_public(migration)))
+        if cid=="core" and action=="install":
+            plan["agentEntryPoint"]=agent_install_plan(project)
+            if agent_create_spec(plan): plan["metadataWrites"].append(AGENT_NAME)
         plan["limitations"]="Local trusted source; payload/config structural checks; runtime and domain criteria not-run; no arbitrary migration"
         plan["migration"]=migration_public(migration) if migration else None
         if migration_at is not None: plan["migrationAt"]=migration_at
@@ -724,9 +797,17 @@ def recovery_snapshot(project,tx,j):
     require(rejected in ("absent","after"),"Rejected candidate mismatch")
     require(not (observed=="after" and rejected=="after"),"Duplicate candidate payload")
     allowed={MANIFEST,LOCK}
+    agent=agent_create_spec(p)
+    if agent:
+        verify_agent_scope(project,p,"partial")
+        allowed.add(AGENT_NAME)
     if p.get("migration"): allowed.update(migration_paths(p["migration"]))
     require(set(j["files"])==allowed,"Unexpected journal file scope")
     require({e["slot"] for e in j["files"].values()}=={str(i)+".json" for i in range(len(allowed))},"Invalid journal backup slots")
+    if agent:
+        entry=j["files"][AGENT_NAME]
+        require(entry["before"] is None and entry["after"]==agent["afterHash"],
+                "Agent journal scope/hash mismatch")
     actual={}
     for name,entry in j["files"].items():
         path=fw/name if name in (MANIFEST,LOCK) else project/name
@@ -748,6 +829,7 @@ def early_snapshot(project,tx,j):
     old=comps.get(p["component"],{}).get("files",{})
     require(old==j["oldFiles"],"Pre-stage payload changed")
     verify_migration_scope(project,p.get("migration"),"before")
+    verify_agent_scope(project,p,"before")
     if p.get("migration"):
         for item in migration_items(p["migration"]):
             require(hash_or_absent(project/item["path"])==item["beforeHash"],"Pre-stage migration input changed")
@@ -789,6 +871,8 @@ def restore_transaction(project,tx,j):
     for name,entry in j["files"].items():
         path=fw/name if name in (MANIFEST,LOCK) else project/name
         if hash_or_absent(path)!=entry["before"]:
+            require(hash_or_absent(path)==entry["after"],"Rollback conflict; preserve manual edit")
+            if name==AGENT_NAME: verify_agent_scope(project,p,"partial")
             if entry["before"] is None: path.unlink(); sync_directory(path.parent)
             else:
                 path.parent.mkdir(parents=True,exist_ok=True)
@@ -871,6 +955,7 @@ def apply_update(project,source,approved,migration_at=None):
     old=comps.get(pkg["id"],{}).get("files",{})
     # Approximate payload + backup capacity only, not a reservation.
     size=sum((target/n).stat().st_size for n in old)+sum((source/n).stat().st_size for n in pkg["files"])
+    if agent_create_spec(p): size+=len(AGENT_BYTES)
     if p["migration"]:
         size+=sum((project/i["path"]).stat().st_size for i in migration_items(p["migration"]) if i["beforeHash"] is not None) * 2
     require(shutil.disk_usage(project).free>size*3+1048576,"Insufficient staging/backup space")
@@ -901,6 +986,7 @@ def apply_update(project,source,approved,migration_at=None):
                 mig=migration_plan(project,source,desc,migration_at)
                 require(migration_public(mig)==p["migration"],"Migration changed")
                 changes.update(migration_bytes(mig))
+            if agent_create_spec(p): changes[AGENT_NAME]=AGENT_BYTES
             files={}
             for i,(name,data) in enumerate(changes.items()):
                 path=fw/name if name in (MANIFEST,LOCK) else project/name
@@ -912,6 +998,9 @@ def apply_update(project,source,approved,migration_at=None):
             if p["migration"]:
                 for item in migration_items(p["migration"]):
                     require(files[item["path"]]["before"]==item["beforeHash"] and files[item["path"]]["after"]==item["afterHash"],"Migration input/candidate drift")
+            if agent_create_spec(p):
+                require(files[AGENT_NAME]["before"] is None and
+                        files[AGENT_NAME]["after"]==AGENT_HASH,"Agent staging drift")
             current,_,_=make_plan(project,source,allow_marker=True,migration_at=migration_at)
             require(current["planDigest"]==approved,"State changed during staging")
             j={"operation":operation,"plan":p,"oldFiles":old,"files":files}
@@ -935,6 +1024,10 @@ def apply_update(project,source,approved,migration_at=None):
                             path.parent.mkdir(parents=True,exist_ok=True)
                             durable(path,changes[name],tx)
                 verify_migration_scope(project,p.get("migration"),"after")
+                if agent_create_spec(p):
+                    verify_agent_scope(project,p,"before")
+                    create_agent_exclusive(project,tx,changes[AGENT_NAME])
+                    verify_agent_scope(project,p,"after")
                 checkpoint(tx,j,"committing")
                 for name in (MANIFEST,LOCK):
                     require(hash_or_absent(fw/name)==files[name]["before"],"State drift during commit")
@@ -994,7 +1087,8 @@ def main():
             comps, stamp = state(project)
             result = {"result": "verified-managed-state" if comps else "not-installed",
                       "components": {k: v["version"] for k, v in comps.items()},
-                      "stateDigest": stamp, "domainCriteria": "not-run"}
+                      "stateDigest": stamp, "domainCriteria": "not-run",
+                      "agentEntryPoint":agent_status(project)}
         else:
             require(args.package, "--package is required")
             source = absolute(args.package)

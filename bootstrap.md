@@ -6,6 +6,8 @@ For a controlled external Project pilot under DEC-058, read [the installation gu
 
 AI/tool independence (DEC-059): no particular model, provider, application, agent, IDE, MCP server or plugin is required. Use actual authorized filesystem access and command execution on the target host. If unavailable, provide manual CLI steps or read-only assistance and verify actual results; do not claim inspection, installation or validation that did not occur. Human approval and installed rules apply regardless of host.
 
+UP-06.4 (DEC-062): development Manager 0.6.0 adds automatic Project-owned AGENTS.md creation on approved fresh Core installation, with collision preservation and recovery. The current verified 0.5.1 release does not have this feature. Do not substitute uncommitted development Manager; see [Agent review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) before selecting a newer release.
+
 Human prompt template:
 
 "Use the AI-Assisted Software Development Framework from this trusted repository or local checkout: [repository/checkout]. Read bootstrap.md and manager/README.md. Inspect my target project [path], discover available verified components and versions, and ask me which exact components to install or update. Explain limitations and provide an exact change plan. Do not write until I explicitly approve. Preserve my source, data and local settings. Verify changes and report installed versions and evidence."

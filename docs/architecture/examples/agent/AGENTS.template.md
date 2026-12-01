@@ -1,6 +1,6 @@
 # Project Agent Instructions
 
-This is the proposed tool-neutral entry point for a Project consuming the AI-Assisted Software Development Framework. Use the Project's actual installed Core and selected Component rules; this file is a navigation and collaboration guide, not a grant of authority or a replacement for those rules.
+This is the tool-neutral entry point for a Project consuming the AI-Assisted Software Development Framework. Use the Project's actual installed Core and selected Component rules; this file is a navigation and collaboration guide, not a grant of authority or a replacement for those rules.
 
 ## Start or resume work
 

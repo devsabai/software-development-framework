@@ -8,7 +8,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 For AI-assisted development of this repository, read [AGENTS.md](AGENTS.md) first. It defines repository collaboration, Q&A, planning, implementation and handoff; it does not replace Bootstrap or installed Framework rules.
 
-Proposed consuming-Project agent entry point and component management: [UP-06.4 design proposal](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) (not yet implemented).
+Consuming-Project agent entry point and component management: [UP-06.4 design](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) and [implementation review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Manager 0.6.0 development source supports journaled fresh-Core AGENTS.md creation; verified local release is still 0.5.1 until the new release is built and accepted.
 
 ## Framework Overview
 
@@ -27,6 +27,7 @@ Framework ช่วยให้ AI เข้าใจบริบท กฎ ข�
 | UP-06.1 Upgrade Remediation | 14 Pass / 3 Unverified / 0 Fail จาก 17 Acceptance Scenarios |
 | UP-06.2 Component Release Foundation | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
 | UP-06.3 Repository & Release Storage Standardization | ดำเนินการและทดสอบในขอบเขต Local แล้ว |
+| UP-06.4 Project Agent & Component Management | Manager 0.6.0 development implementation; targeted tests passed; new release pending |
 | UP-07 Internal Dogfooding | ขั้นตอนถัดไป; ยังไม่ติดตั้งใน Framework Project จริง |
 | UP-07.1 External Project Pilot | คู่มือและ Release Packages พร้อม; รออนุมัติ Target และ Scope |
 | Public / Production Release | ยังไม่พร้อม; ต้องผ่าน Release Gates และ Owner Approval |
@@ -116,7 +117,7 @@ python -B releases/local_release.py verify --store releases/storage/local-pilot-
 | Component | Local Version | การเลือกใช้ | ความสามารถหลัก |
 |---|---|---|---|
 | [Framework Core](core/README.md) | 0.2.1 | Required | Common Rules, Artifact Identity, Ownership, Human Approval |
-| [Framework Manager](manager/README.md) | 0.5.1 | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
+| [Framework Manager](manager/README.md) | 0.5.1 (released candidate); 0.6.0 development | External tool | Install, Direct Update, Status, Approved Plan, Scoped Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.1 | Optional Domain | Planning, Milestones, Tasks, Risk, Progress, Change — 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.1 | Optional Domain | Context, Needs, Specification, Requirements, Business Rules, Review/Change/Baseline design — 8 Artifact Types |
 | [Document Publishing](publishing/README.md) | 0.11.0 | Optional Shared Infrastructure | Draft HTML/XLSX/DOCX, Style Profile, Portal, Version History |
@@ -159,6 +160,7 @@ Git เก็บ Source, Release Tool, Input, Registry, Anchor และ Manifes
 ```text
 <project>/
 ├── <existing application files and settings>
+├── AGENTS.md                  # Proposed for verified 0.6.0+ fresh Core install; existing file preserved
 ├── .framework/
 │   ├── core/
 │   ├── modules/
@@ -211,6 +213,7 @@ Publishing รองรับ PM Project Plan, Roadmap, Task Register และ 
 | [UP-06.1 Remediation](docs/planning/UPGRADE_REMEDIATION_REVIEW.md) | 14 Pass / 3 Unverified / 0 Fail; 43/43 automated executions | 17 ARC-008 scenarios; Manager 0.5.0 และ Package Identities ที่ระบุในรายงาน |
 | [UP-06.2 Local Release Review](docs/planning/LOCAL_RELEASE_REVIEW.md) | 4/4 release-tool tests; 1/1 actual snapshot install | สร้าง Release ZIP และใช้ Released Manager ใน disposable Project |
 | [UP-06.3 Standardization Review](docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) | 7/7 release-tool tests; 1/1 relocated-store install + 1/1 rerun; 2/2 conditional-gate tests | LF source policy, retained historical identities, actual released-package install and one PM draft recipe |
+| [UP-06.4 Agent Review](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) | 8/8 Agent tests; 12/12 Manager; 2/2 migration gates; 7/7 recovery | Development Manager 0.6.0 + verified historical Component packages; no live AI or new release claim |
 | Historical combined regression | 61/61 passed | รอบก่อน final semantic test และ Manager 0.5.1/Release Tool additions; ไม่ใช่ผล combined regression ล่าสุด |
 
 UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม่หลัง Pilot; ไม่ถือว่า T06–08 ผ่านเพียงเพราะ Synthetic Tests ผ่าน ดู [machine-readable remediation evidence](docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json) สำหรับ Package Digests และ Scenario Results
@@ -225,7 +228,8 @@ UP-09 จะรัน Full Regression และ Applicable Acceptance ใหม�
 | UP-01–06.1 | Upgrade policy, package implementation, bounded recovery และ re-acceptance; migration gates remain |
 | UP-06.2 | Local Release Foundation — ดำเนินการแล้วในขอบเขต Local |
 | UP-06.3 | Repository & Release Storage Standardization — ดำเนินการแล้ว |
-| UP-07 | **Next:** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
+| UP-06.4 | Project Agent & Component Management — development implementation; immutable candidate release pending |
+| UP-07 | **Next after UP-06.4 release review:** Internal Dogfooding Strategy, safe install, real PM/RE workflows และ feedback |
 | UP-07.1 | External Controlled Pilot — ทำคู่ขนานกับ UP-07 ได้เมื่ออนุมัติ Target/Scope |
 | UP-08 | Actual Migration Acceptance — ทำก่อน Transition ที่เกี่ยวข้องทันที; หากยังไม่มีให้ทบทวนหลัง Pilot |
 | UP-09 | Final Regression & Domain Acceptance |
