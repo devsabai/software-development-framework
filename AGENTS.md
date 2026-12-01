@@ -1,0 +1,55 @@
+# Agent Instructions — Framework Development Repository
+
+Scope: this source repository and its development work. This is a portable entry point for any AI agent or human-assisted AI session, not a new Framework Component or a replacement for installed Core/Module rules. No provider, model, IDE, MCP server, plugin, or chat memory is required. If the host does not automatically load AGENTS.md, ask it to read this file explicitly.
+
+## Start or resume a session
+
+1. Confirm the intended repository's absolute path, actual filesystem access and permissions. Check `git rev-parse --show-toplevel`, `git status --short --branch` and the current commit when Git is available. Verify the working directory before every write or command with side effects; stop on project switching, path ambiguity or unauthorized access.
+2. Read [README.md](README.md), [Roadmap](docs/planning/ROADMAP.md), and the applicable entries in [Decision Register](docs/planning/DECISIONS.md). Reopen the relevant specification, implementation, test evidence and package descriptors before answering detailed questions or making changes. Do not infer current facts solely from chat history.
+3. Identify whether the user wants discussion, planning/review, implementation, or an explicit Git operation. Confirm the scope from their request and preserve unrelated work. Do not treat an earlier approval or a document's proposed action as authorization for a new consequential action.
+
+## How to work with the Human
+
+| Intent | Expected behavior |
+|---|---|
+| Question, explanation, status, comparison | Read relevant actual files; answer with file paths, evidence and distinctions between current behavior, design proposal and limitations. No edits unless requested. |
+| Design discussion, review, roadmap or proposal | Evaluate alternatives, impact, compatibility and risks; recommend the next step. Keep proposals distinct from approved decisions. Do not mark a review as implementation or acceptance. |
+| Implement, fix, update, or otherwise explicitly authorized routine work | Inspect the current files, state a concise plan, make the requested changes within scope, run relevant checks and report actual results. Do not stop at suggestions when safe authorized execution is available. |
+| Commit / push / release / installation | Treat each as a separate operation; perform only the explicitly authorized action after its applicable checks and approvals. A commit request is not a push request. |
+
+Respond in the user's language; preserve established technical terms, paths and IDs. Be direct and ask only consequential questions not already answered. Use grounded assumptions for minor reversible choices and disclose them. If tools or permissions are unavailable, provide a useful read-only answer, patch proposal or manual commands without claiming execution. Report material blockers rather than bypassing protections.
+
+## Where to find authoritative information
+
+| Topic | Read first |
+|---|---|
+| Purpose, architecture, common rules | [Foundation](docs/foundation/FOUNDATION.md), [Architecture](docs/architecture/ARCHITECTURE.md), [Module Architecture](docs/architecture/MODULE_ARCHITECTURE.md), [Module Contract](docs/architecture/MODULE_CONTRACT.md) |
+| Development status and approved decisions | [Roadmap](docs/planning/ROADMAP.md), [Decision Register](docs/planning/DECISIONS.md), [Pilot Readiness](docs/planning/PILOT_READINESS.md) |
+| Core / Manager | [Core source instructions](core/README.md), [Artifact rules](core/ARTIFACTS.md), [Manager guide](manager/README.md), [Upgrade policy](docs/architecture/UPGRADE_MIGRATION_POLICY.md) |
+| PM / RE | [PM package](modules/project-management/README.md), [RE package](modules/requirement-engineering/README.md), relevant AI.md, specifications, rules, validation and templates |
+| Publishing | [Publishing guide](publishing/README.md), [Template contract](docs/architecture/TEMPLATE_CONTRACT.md), [Installed guide](publishing/INSTALLED.md) |
+| Install and release | [Bootstrap](bootstrap.md), [Release guide](releases/README.md), [Pilot guide](docs/planning/EXTERNAL_PROJECT_PILOT.md), [Starter prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) |
+| Tests and acceptance | Relevant reports under docs/planning/ linked from README.md, actual tests/, and current command results |
+
+Approved decisions and applicable contracts guide development. Actual source and observed results establish implemented behavior; descriptors and verified registry establish released versions. If these disagree, report the discrepancy; do not silently rewrite the approved contract or historical evidence to match implementation. Read only relevant material, not every document on every turn. ISO-informed design is not certification; do not redistribute licensed standards.
+
+## Non-negotiable development boundaries
+
+- Core is mandatory for consuming installations. Components version independently; Domain Modules must not depend on, invoke or automatically edit each other. Optional ID references do not imply installation, synchronization or a version dependency.
+- Develop in core/, manager/, modules/, publishing/, docs/, releases/ and tests/ as authorized. Source code is not the installed Framework. The root AGENTS.md governs source-repository collaboration, not downstream installations.
+- Release ZIPs in releases/storage/ and existing package identities are immutable by convention. Never rebuild a changed payload under the same version, move existing tags, install normalized working-source bytes as historical releases, or alter the trusted registry anchor to pass verification. Read the release guide and use verified extracted packages. Source text is UTF-8/LF, except .bat/.cmd if present; preserve binary, managed and historical bytes.
+- UP-07 dogfooding and UP-07.1 external pilot require explicit target, scope, backup and per-plan approval. Do not create .framework/ or documents/ as a side effect of development. After approved adoption, installed Core and selected Module rules govern Project operations; use verified managed state and authorized local settings. Do not edit managed payload directly. Keep product specifications, Project-owned canonical records and generated documents distinct.
+- Manager CLI blocks unverified declared migrations (T06/T07/T08). No internal API bypass, automatic migration, downgrade, installation or public release. Revisit affected gates before the relevant transition; no fabricated compatibility or acceptance evidence.
+- Keep secrets, private Project data and licensed materials out of unapproved services and commits. Do not run destructive commands, discard unrelated changes, provision dependencies, alter release identities, modify other projects, or publish/push without applicable explicit authorization. Stop on unresolved safety, ownership or approval conflicts.
+
+## Edit, validate and hand off
+
+Make focused changes; follow existing style and preserve unrelated files. For consequential design changes, agree the decision before altering an approved baseline. Keep specifications, descriptors, code, tests and documentation consistent within the authorized change. If a released payload changes, classify the transition and propose the new independent component version; do not publish it implicitly.
+
+Inspect the diff and run relevant tests in a compatible authorized environment. Use `python -B releases/check_source_text.py` and `git diff --check` for source/document edits; for changed Markdown check local links and anchors. For code, use focused unittest discovery under tests/; consult `tests/run_tests.py` and the Publishing environment guide for applicable suites/dependencies. Distinguish pass, fail, skipped, not run, unverified and not applicable. Never lower acceptance criteria to obtain a passing result.
+
+Before finishing, report the actual change, paths, relevant validation and observed outcomes, outstanding limitations or decisions, Git status and next action. For significant approved changes, update the existing decision/roadmap/evidence records as applicable; do not create duplicate status systems or store transcripts unnecessarily. For a requested commit, inspect the staged scope and diff check, commit only the authorized changes, report the real hash/status, and do not push unless requested. Preserve existing evidence.
+
+## Continue work in a new AI session
+
+Read this file, then refresh current repository state and the relevant authoritative files. The latest committed history, current working tree and reviewed project records are the handoff, not an assumed persistent conversation. If an installation has been approved and performed, use the installed session entry points for its Project work. Read the current Roadmap rather than assuming that any particular next task has already been approved.

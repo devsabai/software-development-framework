@@ -6,6 +6,10 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 [เริ่มติดตั้ง](#quick-start) · [AI Starter Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) · [Components](#available-components) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
+For AI-assisted development of this repository, read [AGENTS.md](AGENTS.md) first. It defines repository collaboration, Q&A, planning, implementation and handoff; it does not replace Bootstrap or installed Framework rules.
+
+Proposed consuming-Project agent entry point and component management: [UP-06.4 design proposal](docs/planning/PROJECT_AGENT_ENTRY_POINT_PROPOSAL.md) (not yet implemented).
+
 ## Framework Overview
 
 เหมาะสำหรับ Developer, Business Analyst, Project Manager และทีมพัฒนาซอฟต์แวร์ รวมถึงผู้ที่ทำงานคนเดียวร่วมกับ AI โดยไม่บังคับ Development Methodology หรือ AI Provider ใดเป็นพิเศษ
