@@ -1,4 +1,4 @@
-"""UP-06.2/07.1 released-package walkthrough; not real AI workflow acceptance."""
+"""UP-06.4/07.1 released-package walkthrough; not real AI workflow acceptance."""
 import hashlib
 import json
 import os
@@ -37,12 +37,12 @@ class ExternalPilotGuideTests(unittest.TestCase):
             before=inventory(project)
             # Consume immutable local release bytes, not the current working checkout.
             release_tool=ROOT/"releases/local_release.py"
-            anchor=(ROOT/"releases/LOCAL_PILOT_REGISTRY.sha256").read_text(encoding="utf-8").strip()
-            external=os.environ.get("AISDF_TEST_LOCAL_RELEASE_STORE")
+            anchor=(ROOT/"releases/LOCAL_PILOT_UP06_4_REGISTRY.sha256").read_text(encoding="utf-8").strip()
+            external=os.environ.get("AISDF_TEST_UP064_RELEASE_STORE")
             store=Path(external).absolute() if external else Path(folder)/"release-store"
             if not external:
                 built=self.run_cli(release_tool,["build","--repo",str(ROOT),"--spec",
-                    str(ROOT/"releases/LOCAL_PILOT_INPUT.json"),"--store",str(store)],ROOT)
+                    str(ROOT/"releases/LOCAL_PILOT_UP06_4_INPUT.json"),"--store",str(store)],ROOT)
                 self.assertEqual(built["registrySha256"],anchor)
             common=["--store",str(store),"--registry-sha256",anchor]
             self.assertEqual(self.run_cli(release_tool,["verify",*common],ROOT)["result"],"verified-local-candidates")
@@ -52,7 +52,7 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 self.run_cli(release_tool,["extract",*common,"--component",cid,"--version",version,
                                            "--destination",str(destination)],ROOT)
                 return destination
-            mgr=release("manager","0.5.1")/"pilot.py"
+            mgr=release("manager","0.6.0")/"pilot.py"
             def cli(op,*args): return self.run_cli(mgr,[op,"--project",str(project),*args],project)
             self.assertEqual(cli("status")["result"],"not-installed")
             selected={}
@@ -61,7 +61,7 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 source=release(cid,EXPECTED[rel]["version"])
                 args=["--package",str(source)]
                 plan=cli("plan",*args)
-                self.assertEqual(plan["managerVersion"],"0.5.1")
+                self.assertEqual(plan["managerVersion"],"0.6.0")
                 self.assertEqual(plan["action"],"install")
                 self.assertIsNone(plan["migration"])
                 self.assertEqual(plan["sourceDigest"],EXPECTED[rel]["digest"])
@@ -72,6 +72,15 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 state=cli("status")
                 self.assertEqual(state["result"],"verified-managed-state")
                 self.assertEqual(state["components"],selected)
+                if cid=="core":
+                    template=(ROOT/"docs/architecture/examples/agent/AGENTS.template.md").read_bytes()
+                    self.assertEqual((project/"AGENTS.md").read_bytes(),template)
+                    self.assertEqual(plan["agentEntryPoint"]["action"],"create")
+                    self.assertEqual(plan["agentEntryPoint"]["afterHash"],hashlib.sha256(template).hexdigest())
+                    before["AGENTS.md"]=hashlib.sha256(template).hexdigest()
+                else:
+                    self.assertNotIn("agentEntryPoint",plan)
+                self.assertEqual(state["agentEntryPoint"]["status"],"present")
                 self.assertEqual(inventory(project),before)
                 self.assertFalse((project/"documents").exists())
             self.assertFalse((project/".framework/manager").exists())
@@ -101,4 +110,4 @@ class ExternalPilotGuideTests(unittest.TestCase):
             after=inventory(project)
             self.assertTrue(all(after.get(p)==h for p,h in fixture_before.items()))
             self.assertEqual(cli("status")["components"],selected)
-            print("Released Manager + 4 extracted component installs, 4 rehearsal journals, 1 draft recipe (3 formats), prior files preserved")
+            print("Released Manager + 4 extracted component installs, 4 rehearsal journals, Project-owned AGENTS.md, 1 draft recipe (3 formats), prior files preserved")

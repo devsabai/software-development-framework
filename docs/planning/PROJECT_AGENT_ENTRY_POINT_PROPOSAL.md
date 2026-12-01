@@ -1,6 +1,6 @@
 # Project Agent Entry Point & Component Management — UP-06.4
 
-Status: DEC-062 owner-authorized design, Manager 0.6.0 development implementation and disposable CLI tests; immutable release candidate and actual pilot pending. Owner requested an installed Project agent entry point and natural-language component management. This proposal does not grant permission to install, update or adopt any real Project.
+Status: DEC-062 owner-authorized design and verified Manager 0.6.0 local release candidate; actual pilot pending. Owner requested an installed Project agent entry point and natural-language component management. This proposal does not grant permission to install, update or adopt any real Project.
 
 ## Objective
 
@@ -44,4 +44,4 @@ For an already installed Project, or a fresh install with existing Agent instruc
 | UP-06.4.06 | Verify agent workflow status/list/plan/apply/recover using exact released packages in disposable fixtures; human approval not simulated in real Projects; document host limitations. |
 | UP-06.4.07 | Review new independent release identity, build and verify candidate ZIPs, update guides/prompts/roadmap and obtain Owner approval before real dogfooding. |
 
-UP-06.4.01–05 implemented in development source; UP-06.4.06 verified at CLI/fixture level with historical verified component ZIPs and development Manager (not a live AI workflow or new released Manager). UP-06.4.07 release preparation is pending an explicitly authorized source commit and immutable build/verification. See [implementation review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md). Until the new release is verified, use the existing approved installation guide for 0.5.1 behavior; automatic Agent creation is not available in that release. No existing releases, migration gates or actual Project installations changed.
+UP-06.4.01–07 complete within local release scope. Manager 0.6.0 extracted from the verified new snapshot passed CLI/fixture acceptance; use the updated installation guide. No live AI workflow, public release, existing release mutation, migration gate change or actual Project installation. See [implementation and release review](PROJECT_AGENT_ENTRY_POINT_REVIEW.md).

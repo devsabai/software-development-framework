@@ -4,6 +4,20 @@ DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnost
 
 The Source Repository remains the development workspace. The release snapshot lives in the reserved, Git-ignored releases/storage/ directory inside the source checkout by default (or a disjoint external store); each Project installs selected packages into its own .framework/ using the released Manager. No GitHub publication, remote registry, signed provenance, production release or migration approval is implied.
 
+## Current local pilot snapshot — UP-06.4 (DEC-062)
+
+Use `releases/storage/local-pilot-up06.4/` for new approved UP-07/07.1 plans. Manager 0.6.0 (`manager/v0.6.0`, commit `7f50fa889a8461257ae69e62a04b78bd1f836fdf`) is an independently versioned all-LF five-file package; fresh Core installation can now create Project-owned AGENTS.md within the approved transaction. The previous five versions, including Manager 0.5.1, remain byte-identical in both snapshots. No replacement of the original snapshot, no remote/public release. The following UP-06.2/06.3 section is historical; do not select 0.5.1 for the current Agent-entry-point walkthrough.
+
+Current reviewed [build input](LOCAL_PILOT_UP06_4_INPUT.json), [registry](LOCAL_PILOT_UP06_4_REGISTRY.json), [registry anchor](LOCAL_PILOT_UP06_4_REGISTRY.sha256) and [Manager manifest](manifests/manager/0.6.0/release.json). Use the trusted anchor, not a digest supplied by the store itself. Build only if absent; extract to a new external staging directory after approval.
+
+```text
+python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_UP06_4_INPUT.json --store releases/storage/local-pilot-up06.4
+python -B releases/local_release.py verify --store releases/storage/local-pilot-up06.4 --registry-sha256 9dae4b5b33c1e9a5324813f50ce18745ccdd3be3623b106422c2c4272be3ab94
+python -B releases/local_release.py extract --store releases/storage/local-pilot-up06.4 --registry-sha256 9dae4b5b33c1e9a5324813f50ce18745ccdd3be3623b106422c2c4272be3ab94 --component manager --version 0.6.0 --destination <new-external-staging-dir>/manager
+```
+
+See [UP-06.4 release review](../docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) for observed tests and limits. No public signing, remote trust, actual Project adoption or migration approval.
+
 ## Tag and release identity
 
 Component tag: `<component-id>/v<exact-stable-SemVer>` (annotated Git tag, no force move/reuse).
