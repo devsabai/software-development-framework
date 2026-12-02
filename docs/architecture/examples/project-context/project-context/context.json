@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "0.1.0",
+  "contract": {
+    "id": "core.project-context",
+    "version": "0.1.0",
+    "bundleSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "origin": {
+      "coreVersion": "0.3.0",
+      "sourceCommit": "0000000000000000000000000000000000000000",
+      "registrySha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "packageSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "entryPoint": "README.md",
+  "contexts": [
+    {
+      "id": "project-identity",
+      "category": "identity",
+      "title": "Project identity",
+      "mode": "native",
+      "path": "project.md",
+      "loading": "always",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Synthetic example; no actual verification or approval."
+      }
+    },
+    {
+      "id": "architecture-overview",
+      "category": "architecture",
+      "title": "Architecture overview",
+      "mode": "derived",
+      "path": "architecture/overview.md",
+      "sources": [
+        {
+          "source": {
+            "kind": "repository-file",
+            "path": "README.md"
+          },
+          "observedSha256": null,
+          "observedAt": null
+        }
+      ],
+      "loading": "on-demand",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Synthetic example; no actual verification or approval."
+      }
+    },
+    {
+      "id": "repository-readme",
+      "category": "repository",
+      "title": "Repository README",
+      "mode": "referenced",
+      "source": {
+        "kind": "repository-file",
+        "path": "README.md"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Synthetic example; no actual verification or approval."
+      }
+    },
+    {
+      "id": "optional-requirement",
+      "category": "product",
+      "title": "Optional requirement reference",
+      "mode": "referenced",
+      "source": {
+        "kind": "artifact-id",
+        "artifactId": "REQ-999"
+      },
+      "loading": "explicit",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Synthetic example; no actual verification or approval."
+      }
+    }
+  ]
+}

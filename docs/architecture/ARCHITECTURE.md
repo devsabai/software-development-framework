@@ -11,6 +11,8 @@
 
 เอกสารนี้เป็น Architecture ของตัว Framework ไม่ใช่ Software Architecture ของ Application ที่นำ Framework ไปใช้ รายละเอียดที่ยังไม่อยู่ใน Confirmed Decisions ถือเป็น Proposed Design ทั้งหมด โดยไม่ประกาศว่า Framework หรือ Module พร้อมใช้งานแล้ว
 
+**Confirmed direction addendum — DEC-066:** [Project Context Architecture](PROJECT_CONTEXT_ARCHITECTURE.md) refines the common Context capability into a Context-first design: standalone Project Context Only, or Framework with required compatible Context; no new Framework-only installation mode. Core owns the shared contract; Context is Project-owned at project-context/. The new setup gate and operating behavior are future design, not capabilities of current releases. The historical draft baseline version is retained; detailed compatibility, gate and transition review remain open.
+
 ## 1. Architecture Overview
 
 Framework มี Lifecycle แยกจาก Software Project ประกอบด้วยแหล่งเผยแพร่กลางบน Public GitHub, กลไกจัดการโดย AI, Core ร่วม, Module ที่เลือกได้, AI Integration และ Project-owned Context/Configuration/Artifacts

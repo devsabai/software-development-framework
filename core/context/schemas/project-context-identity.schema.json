@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aisdf:project-context:identity:0.1.0",
+  "title": "Project Context identity metadata — PC-CTR-001 design draft",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "\\S"
+    },
+    "purpose": {
+      "$ref": "#/$defs/knownOrGap"
+    },
+    "scope": {
+      "$ref": "#/$defs/knownOrGap"
+    }
+  },
+  "required": [
+    "projectId",
+    "name",
+    "purpose",
+    "scope"
+  ],
+  "$defs": {
+    "knownOrGap": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "\\S"
+            },
+            "gap": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "value",
+            "gap"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "null"
+            },
+            "gap": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "value",
+            "gap"
+          ]
+        }
+      ]
+    }
+  }
+}

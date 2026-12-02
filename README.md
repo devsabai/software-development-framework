@@ -4,6 +4,8 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 **สถานะ: Controlled Pilot — Local Release Candidates (ยังไม่ใช่ Production Release)**
 
+**Next design workstream (DEC-066):** [Project Context Foundation](docs/foundation/PROJECT_CONTEXT_FOUNDATION.md), [Architecture](docs/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) and [Impact Review](docs/planning/PROJECT_CONTEXT_IMPACT_REVIEW.md) establish the Owner-approved direction for exactly two future setup modes: Project Context Only or Framework with mandatory Project Context. PC-01–06 precedes UP-07.06. [PC-03 detailed Contract & Standards draft](docs/architecture/PROJECT_CONTEXT_CONTRACT.md) and design schemas are available for review before PC-04 implementation. Current local releases and installation behavior remain unchanged; this capability is not implemented yet.
+
 [เริ่มติดตั้ง](#quick-start) · [AI Starter Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) · [Components](#available-components) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
 For AI-assisted development of this repository, read [AGENTS.md](AGENTS.md) first. It defines repository collaboration, Q&A, planning, implementation and handoff; it does not replace Bootstrap or installed Framework rules.

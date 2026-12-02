@@ -9,6 +9,8 @@
 
 เอกสารฉบับนี้จัดเก็บสาระของร่าง Foundation ที่ใช้ปรึกษาร่วมกัน โดยรักษา ID เดิมและปรับชื่อ Framework เป็นชื่อทางการ ยังไม่ใช่ Approved Baseline
 
+**Confirmed direction addendum — DEC-066:** [Project Context Foundation](PROJECT_CONTEXT_FOUNDATION.md) specifies two future setup modes: Project Context Only, or Framework with mandatory Project Context. Core owns the shared contract; Project owns root project-context/ and its knowledge. Framework uses Context as its primary knowledge entry point, without duplication of canonical sources or Domain dependencies. This addendum records the confirmed direction without changing the historical draft baseline version or claiming implementation.
+
 ## 0. Introduction
 
 ### 0.1 Background

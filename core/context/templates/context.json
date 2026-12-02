@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0.1.0",
+  "contract": {
+    "id": "core.project-context",
+    "version": "0.1.0",
+    "bundleSha256": "<verified-bundle-sha256>",
+    "origin": {
+      "coreVersion": "<trusted-core-version>",
+      "sourceCommit": "<trusted-source-commit>",
+      "registrySha256": "<independent-registry-anchor>",
+      "packageSha256": "<verified-package-sha256>"
+    }
+  },
+  "entryPoint": "README.md",
+  "contexts": [
+    {
+      "id": "project-identity",
+      "category": "identity",
+      "title": "Project identity",
+      "mode": "native",
+      "path": "project.md",
+      "loading": "always",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Initial draft; review actual evidence and record scope."
+      }
+    }
+  ]
+}
