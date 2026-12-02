@@ -1,6 +1,6 @@
-# Document Publishing — 0.11.0 local pilot candidate
+# Document Publishing — 0.11.1 local pilot candidate
 
-Independent shared infrastructure, not a Domain Module. Implements a deliberately narrow draft-only slice of approved ARC-007 v0.5.0 (DEC-044/046/047/049), PM-ART-001 and RE-ART-001. Compatible Core 0.2.x; Manager 0.5.0 supports explicit local payload installation and declared direct update from 0.9.0 or 0.10.0 of this shared component. 0.11.0 fixes UP06-B01 (required diagram failure must not promote current) and enforces selected publication Python dependencies and Node 24 for diagram rendering. Read [INSTALLED.md](INSTALLED.md) for installed use; the remainder of this README describes authoring/demo use in a trusted checkout. Runtime preparation separate; no automatic dependency install or public release.
+Independent shared infrastructure, not a Domain Module. Implements a deliberately narrow draft-only slice of approved ARC-007 v0.5.0 (DEC-044/046/047/049), PM-ART-001 and RE-ART-001. Candidate compatibility >=0.2.2 <0.3.1; explicit direct update from 0.11.0, unchanged inputs/runtime/dependencies. Verify exact endpoint compatibility and trusted Manager readiness; earlier transitions remain historical. 0.11.0 fixes UP06-B01 (required diagram failure must not promote current) and enforces selected publication Python dependencies and Node 24 for diagram rendering. Read [INSTALLED.md](INSTALLED.md) for installed use; the remainder of this README describes authoring/demo use in a trusted checkout. Runtime preparation separate; no automatic dependency install or public release.
 
 ## Environment
 

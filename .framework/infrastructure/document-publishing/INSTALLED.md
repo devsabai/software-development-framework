@@ -1,6 +1,6 @@
-# Installed Document Publishing — 0.11.0 local draft pilot
+# Installed Document Publishing — 0.11.1 local draft pilot candidate
 
-Shared infrastructure, not a Domain Module. Explicitly select through trusted Manager 0.5.0 with compatible Core 0.2.x. Install copies declared files only into .framework/infrastructure/document-publishing/. Manager status verifies payload identity, not runnable dependencies or domain work. Use installed scripts, mapping and defaults; never mix latest upstream. No implicit installation, updates, migrations, source edits or publishing. No PM/RE dependency; inputs are selected record contracts, not installed-module requirements.
+Shared infrastructure, not a Domain Module. Explicitly select through trusted compatible Manager; candidate Core range >=0.2.2 <0.3.1. Verify exact released endpoints separately. Install copies declared files only into .framework/infrastructure/document-publishing/. Manager status verifies payload identity, not runnable dependencies or domain work. Use installed scripts, mapping and defaults; never mix latest upstream. No implicit installation, updates, migrations, source edits or publishing. No PM/RE dependency; inputs are selected record contracts, not installed-module requirements.
 
 ## Runtime, outside managed payload
 
@@ -10,7 +10,7 @@ Run runtime_check.py with the chosen Python -B before publication; reports Pytho
 
 ## Workflow
 
-Read Core and selected installed Domain instructions if present. Validate actual source against accepted artifact specifications (PM/RE 0.4.0), explicit root ID, mapping 0.2.0, documents-root-v1 and effective profile. Only five supported draft recipes; no full schema, approved/issued output or migration.
+Read actual installed Core and selected installed Domain instructions if present. For Context-required Core, verify trusted Manager readiness and load authorized relevant Project Context under its installed contract before publication planning or writes; Context is not a replacement for canonical source records or a publishing authorization. Validate actual source against accepted artifact specifications (PM/RE 0.4.0), explicit root ID, mapping 0.2.0, documents-root-v1 and effective profile. Only five supported draft recipes; no full schema, approved/issued output or migration.
 
 Windows CMD example from consuming Project root (replace interpreter path with authorized environment):
 
@@ -24,4 +24,4 @@ After explicit output authorization replace validate with publish; use status to
 
 ## Upgrade boundary
 
-0.9.0 first installable candidate; 0.11.0 declares directFrom 0.9.0 and 0.10.0 with unchanged input/runtime contracts and no data migration. Manager 0.5.0 supports scoped recoverable update and mandatory affected-state restore rehearsal. Failed required rendering returns incomplete-diagram with no new current; previous verified pointer retained. If legacy current is incomplete, regenerate explicitly; no automatic repair. See Manager guide. Previous standalone exports can be inspected using supported layout/manifest readers; no automatic adoption/migration. Manager does not regenerate outputs or modify style override on install. Preserve canonical records and histories; no real adoption before approved scope and relevant ARC-008 gates.
+0.11.1 bridge candidate declares directFrom 0.11.0 with unchanged input/runtime contracts, dependency files, mappings and no data migration. Earlier 0.9.0/0.10.0 to 0.11.0 transitions remain historical. Manager 0.5.0 supports scoped recoverable update and mandatory affected-state restore rehearsal. Failed required rendering returns incomplete-diagram with no new current; previous verified pointer retained. If legacy current is incomplete, regenerate explicitly; no automatic repair. See Manager guide. Previous standalone exports can be inspected using supported layout/manifest readers; no automatic adoption/migration. Manager does not regenerate outputs or modify style override on install. Preserve canonical records and histories; no real adoption before approved scope and relevant ARC-008 gates.
