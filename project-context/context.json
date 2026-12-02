@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "0.1.0",
+  "contract": {
+    "id": "core.project-context",
+    "version": "0.1.0",
+    "bundleSha256": "907eac81bc075011288b06a0ed8ea69b0e0010e5bb5377d35c8c015d263c3338",
+    "origin": {
+      "coreVersion": "0.3.0",
+      "sourceCommit": "b41bc2ca2fab964003922a60b9e12b89ec2e0bce",
+      "registrySha256": "e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624",
+      "packageSha256": "23d90ce3a4704c7d0b3cf11e2e56d485f9676cc41ff15e03ba09bcbcc7c5b9cd"
+    }
+  },
+  "entryPoint": "README.md",
+  "contexts": [
+    {
+      "id": "project-identity",
+      "category": "identity",
+      "title": "Project identity",
+      "mode": "native",
+      "path": "project.md",
+      "loading": "always",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Identity derived from repository name, README and existing Project Context; actual Owner commitments remain in Decisions."
+      }
+    },
+    {
+      "id": "legacy-project-context",
+      "category": "project",
+      "title": "Existing Project context and authority",
+      "mode": "referenced",
+      "source": {
+        "kind": "repository-file",
+        "path": "docs/project/CONTEXT.md"
+      },
+      "loading": "always",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "development-roadmap",
+      "category": "planning",
+      "title": "Development Roadmap",
+      "mode": "referenced",
+      "source": {
+        "kind": "repository-file",
+        "path": "docs/planning/ROADMAP.md"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "approved-decisions",
+      "category": "governance",
+      "title": "Decision Register",
+      "mode": "referenced",
+      "source": {
+        "kind": "repository-file",
+        "path": "docs/planning/DECISIONS.md"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "architecture",
+      "category": "architecture",
+      "title": "Product Architecture",
+      "mode": "referenced",
+      "source": {
+        "kind": "repository-file",
+        "path": "docs/architecture/ARCHITECTURE.md"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "pm-plan",
+      "category": "planning",
+      "title": "Canonical internal dogfooding plan",
+      "mode": "referenced",
+      "source": {
+        "kind": "artifact-id",
+        "artifactId": "PLN-001"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "re-product-context",
+      "category": "product",
+      "title": "Canonical RE product context",
+      "mode": "referenced",
+      "source": {
+        "kind": "artifact-id",
+        "artifactId": "CTX-001"
+      },
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    }
+  ]
+}

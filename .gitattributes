@@ -21,3 +21,6 @@
 .framework/** -text !eol
 documents/** -text !eol
 releases/storage/** -text !eol
+
+# Project-owned Context minimum uses explicit UTF-8/LF text.
+project-context/** text eol=lf

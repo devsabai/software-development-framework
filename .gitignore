@@ -20,3 +20,7 @@ __pycache__/
 /documents/index.html
 /documents/version.html
 /documents/.portal-in-progress
+
+# Local Project Context transaction markers; never share in Git.
+/.project-context-operation
+/.pc-marker-*.tmp
