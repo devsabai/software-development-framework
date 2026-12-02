@@ -1,0 +1,40 @@
+{
+  "archive": "package.zip",
+  "archiveSha256": "087d26355102aadbbcabf99d186490fe8bb42c708d79366fab7bda2602cb72ed",
+  "commit": "b41bc2ca2fab964003922a60b9e12b89ec2e0bce",
+  "files": {
+    "README.md": "973736d51d202f2a7338e09e3dc59704a9f3095a44cad3566d9a9a9531094391",
+    "context_gate.py": "1a99d3e3515015969531e51d5adb3a627a053d53832a64733196680cfeb1f0ba",
+    "context_operations.py": "cc9347bef2be8e3464632b6d97649f61b458d484268d2c4e18353c5a4338c93b",
+    "context_transaction.py": "0077c1f7de865c77769324f2549fe33ed3edfdd1771a94fd897a330e7b184907",
+    "context_trust.py": "0208c444765a427216187667cd8b8d567c3df153f06519836e17e4a02f9ec9be",
+    "context_validator.py": "669fefd23e74548492287236406e1b46c9428f082aceccfff0dc8865373c4856",
+    "managed_coordination.py": "1ddb5e5aaf43e0d7af6e98f54d7441d8e7af5949ec91388006759ac3a38f5c93",
+    "manager.json": "2932d4a618eaf6f143e46802f645f7cf2757f8de51018662a2f24cbec4d3e68c",
+    "migrations.py": "794786ac90b870453bdca2dfa242042a665b4d7a1380230f3d81e55b085fd617",
+    "pilot.py": "0b898e02b082419b2e18a0f88ebed7441692157be761bee2e6f809e9613f848c",
+    "style_contract.py": "625c06972f35fc7785176d5a103df0beca51397d521430326b9788149ad52aad"
+  },
+  "id": "manager",
+  "kind": "manager",
+  "lfPaths": [
+    "README.md",
+    "context_gate.py",
+    "context_operations.py",
+    "context_transaction.py",
+    "context_trust.py",
+    "context_validator.py",
+    "managed_coordination.py",
+    "manager.json",
+    "migrations.py",
+    "pilot.py",
+    "style_contract.py"
+  ],
+  "payloadDigest": "611d13e7c6a6577dd9902c75944100edd201651d9d638bb1e9b6d933824bc6d6",
+  "profile": "utf8-explicit-eol-v1",
+  "schema": "local-release-manifest-v1",
+  "source": "manager",
+  "status": "local-pilot-candidate",
+  "tag": "manager/v0.8.0",
+  "version": "0.8.0"
+}
