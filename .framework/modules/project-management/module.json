@@ -2,7 +2,7 @@
   "contractVersion": "0.1.0",
   "id": "project-management",
   "name": "Project Management",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Independent documentation-first draft pilot for project planning and management",
   "classification": "software-development",
   "capabilities": [
@@ -24,7 +24,7 @@
     "validation": "VALIDATION.md"
   },
   "compatibility": {
-    "core": ">=0.2.0 <0.3.0"
+    "core": ">=0.2.2 <0.3.1"
   },
   "payload": [
     "AI.md",
@@ -110,7 +110,7 @@
     }
   ],
   "update": {
-    "directFrom": ["0.1.0"],
+    "directFrom": ["0.1.1"],
     "migrations": []
   }
 }

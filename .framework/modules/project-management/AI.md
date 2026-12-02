@@ -1,8 +1,10 @@
-# Project Management AI Instructions — 0.1.1
+# Project Management AI Instructions — 0.1.2
 
 Read the installed Core README.md and ARTIFACTS.md first, then this package's README.md, RULES.md, ARTIFACT_SPECIFICATION.md, PROCESS_SPECIFICATION.md, VALIDATION.md and relevant template. Inspect actual .framework/manifest.json and .framework/framework.lock.json; confirm installed version and integrity using trusted Manager when available. Never substitute latest upstream instructions. Project policy may narrow authority; it cannot bypass Core.
 
-## Recovery-safe session gate
+## Context-first and recovery-safe session gate
+
+When actual installed Core requires Project Context, validate its trusted Context gate and follow installed PROJECT_CONTEXT.md before any task-dependent work. Load the minimum and authorized relevant entries, record source IDs/hashes and gaps, and stop on required conflict. Legacy Core 0.2.2 retains its own installed context rules. Project Context is not a Domain dependency, approval or replacement for this Module's canonical artifacts.
 
 Before any Project write or publication, verify managed state with the trusted installed-version-compatible Manager. If an operation marker, nonterminal journal, integrity failure, or unresolved recovery is reported, stop writes and request an approved recovery plan; never clear the marker or retry a migration implicitly. If Manager cannot be run, report unverified and restrict work to read-only analysis until the state is verified. After an approved update/recovery, reload the actual installed instructions and re-read authorized records before continuing; do not resume a pre-update write plan. Publication failure is distinct from source validation: retain the last verified current generation, report the failed attempt and stale/pending state, and retry only after the issue is resolved with authorization.
 
