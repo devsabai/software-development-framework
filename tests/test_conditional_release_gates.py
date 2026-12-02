@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from legacy_source_fixture import stage_legacy
 
 ROOT=Path(__file__).resolve().parents[1]
 MANAGER=ROOT/"manager/pilot.py"
@@ -26,10 +27,16 @@ class ConditionalReleaseGateTests(unittest.TestCase):
         self.base=Path(tmp.name)
         self.project=self.base/"project"
         self.project.mkdir()
-        self.install(ROOT/"core")
+        self.recovery=self.base/"recovery"
+        self.recovery.mkdir()
+        self.legacy=self.base/"legacy"
+        stage_legacy(self.legacy/"core","core")
+        stage_legacy(self.legacy/"publishing","publishing")
+        stage_legacy(self.legacy/"modules/project-management","project-management")
+        self.install(self.legacy/"core")
 
     def cli(self,op,source=None,approval=None):
-        args=[sys.executable,"-B",str(MANAGER),op,"--project",str(self.project)]
+        args=[sys.executable,"-B",str(MANAGER),op,"--project",str(self.project),"--recovery-store",str(self.recovery)]
         if source is not None: args+=["--package",str(source)]
         if approval is not None: args+=["--approve",approval]
         return subprocess.run(args,capture_output=True,text=True,encoding="utf-8",timeout=90)
@@ -58,7 +65,7 @@ class ConditionalReleaseGateTests(unittest.TestCase):
         return dst
 
     def test_operator_blocks_all_unverified_migration_gates(self):
-        pub=ROOT/"publishing"; pm=ROOT/"modules/project-management"
+        pub=self.legacy/"publishing"; pm=self.legacy/"modules/project-management"
         self.install(pub); self.install(pm)
         before=hashes(self.project)
         for source,operation,impact,gate in [
@@ -78,10 +85,10 @@ class ConditionalReleaseGateTests(unittest.TestCase):
         archive=subprocess.check_output(["git","archive","--format=zip","e7015eb","modules/project-management"],cwd=ROOT)
         with zipfile.ZipFile(io.BytesIO(archive)) as z: z.extractall(src)
         self.install(src/"modules/project-management")
-        self.install(ROOT/"modules/project-management")
+        self.install(self.legacy/"modules/project-management")
         r=self.cli("status")
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["components"]["project-management"],"0.1.1")
         before=hashes(self.project)
-        self.install(ROOT/"modules/project-management")
+        self.install(self.legacy/"modules/project-management")
         self.assertEqual(hashes(self.project),before)

@@ -12,4 +12,4 @@ On every authorized new Project task/session: establish root, actual authority, 
 
 Manager must enforce trusted deterministic Context Gate in supported new setup and subsequent context-required operations, separate from task readiness and managed-state recovery. Structural validation alone cannot declare readiness. Preserve existing approval, Git, backup/restore and transaction boundaries; any required-byte drift during an approved managed transaction invalidates its plan before commit. Recovery remains accessible when Context invalid. See source design PC-CTR-001 and PC-SPEC-001 for engineering details; consuming agents use actual installed contract and verified Manager, not mutable source or guessed package versions.
 
-Source status: validator/assets development; not a release or actual installation. No runtime claim.
+Source status: candidate contract with Manager Context operations and coordinated managed gate tested in disposable fixtures. Actual release, target adoption and live AI task-use acceptance remain separate and unverified.

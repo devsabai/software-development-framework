@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from legacy_source_fixture import stage_legacy
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("extended_pilot",ROOT/"manager/pilot.py")
@@ -21,6 +22,9 @@ class ExtendedTests(unittest.TestCase):
         self.base=Path(tmp.name); self.project=self.base/"project"; self.project.mkdir()
         self.fw=self.project/".framework"; self.app=self.project/"app.txt"; self.app.write_bytes(b"preserve")
         self.at=datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
+        self.legacy=self.base/"legacy"
+        for cid in ("core","publishing",PM,RE):
+            stage_legacy(self.legacy/(cid if cid in ("core","publishing") else "modules/"+cid),cid)
 
     def install(self,source,at=None):
         p=pilot.make_plan(self.project,source,migration_at=at)[0]
@@ -36,7 +40,7 @@ class ExtendedTests(unittest.TestCase):
         return dst,descriptor,m
 
     def domain_target(self,cid,recipe):
-        source=ROOT/"modules"/cid
+        source=self.legacy/"modules"/cid
         desc={"id":"migrate-records","fromVersion":"0.1.1","mode":"instructions","path":"migration.json","dataImpact":"artifacts","recovery":"backup-only"}
         dst,descriptor,m=self.clone(source,"target-"+cid,"0.2.0",{"directFrom":[],"migrations":[desc]})
         m["payload"].append("migration.json"); descriptor.write_text(json.dumps(m),encoding="utf-8")
@@ -96,10 +100,10 @@ pilot.apply(project,source,approval,at)
         return pilot.recover(self.project,p["recoveryDigest"])["result"]
 
     def test_fresh_core_crash_before_journal(self):
-        self.crash(ROOT/"core","before-journal")
+        self.crash(self.legacy/"core","before-journal")
         self.assertFalse((self.fw/pilot.MARKER).exists())
         self.assertEqual(pilot.state(self.project),({},None))
-        self.install(ROOT/"core")
+        self.install(self.legacy/"core")
         self.assertEqual(set(pilot.state(self.project)[0]),{"core"})
 
     def test_fresh_core_staging_and_commit_crashes(self):
@@ -107,43 +111,48 @@ pilot.apply(project,source,approval,at)
                                ("core","rolled-back-verified"),("manifest.json","rolled-back-verified"),
                                ("framework.lock.json","rolled-back-verified")]:
             with self.subTest(point=point):
-                self.crash(ROOT/"core",point)
+                self.crash(self.legacy/"core",point)
                 with self.assertRaises(pilot.PilotError): pilot.state(self.project)
                 self.assertEqual(self.recover(),expected)
                 self.assertEqual(pilot.state(self.project),({},None))
                 self.assertEqual(self.app.read_bytes(),b"preserve")
-        self.crash(ROOT/"core","committed")
+        self.crash(self.legacy/"core","committed")
         self.assertEqual(self.recover(),"commit-verified")
         self.assertEqual(set(pilot.state(self.project)[0]),{"core"})
 
     def test_fresh_module_and_shared_install_rollback(self):
-        self.install(ROOT/"core")
+        self.install(self.legacy/"core")
         before=pilot.state(self.project)[1]
-        for source in (ROOT/"modules"/PM,ROOT/"publishing"):
+        for source in (self.legacy/"modules"/PM,self.legacy/"publishing"):
             self.crash(source,"framework.lock.json")
             self.assertEqual(self.recover(),"rolled-back-verified")
             self.assertEqual(pilot.state(self.project)[1],before)
-        self.install(ROOT/"modules"/PM); self.install(ROOT/"publishing")
+        self.install(self.legacy/"modules"/PM); self.install(self.legacy/"publishing")
         self.assertEqual(set(pilot.state(self.project)[0]),{"core",PM,"document-publishing"})
 
     def test_core_update_consumer_compatibility_and_rollback(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM); self.install(ROOT/"modules"/RE); self.install(ROOT/"publishing")
+        # Exercise an actual supported legacy version pair; arbitrary 0.2.3
+        # is intentionally rejected by the new exact capability reader.
+        previous,_,_=self.clone(self.legacy/"core","previous-core","0.2.1",{"directFrom":["0.2.0"],"migrations":[]})
+        self.install(previous); self.install(self.legacy/"modules"/PM); self.install(self.legacy/"modules"/RE); self.install(self.legacy/"publishing")
         before,stamp=pilot.state(self.project)
         v=before["core"]["version"]
-        target,_,_=self.clone(ROOT/"core","next-core","0.2.3",{"directFrom":[v],"migrations":[]})
-        incompatible,_,_=self.clone(ROOT/"core","bad-core","0.3.0",{"directFrom":[v],"migrations":[]})
+        target,_,_=self.clone(self.legacy/"core","next-core","0.2.2",{"directFrom":[v],"migrations":[]})
+        unknown,_,_=self.clone(self.legacy/"core","unknown-core","0.2.3",{"directFrom":[v],"migrations":[]})
+        with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,unknown)
+        incompatible,_,_=self.clone(self.legacy/"core","bad-core","0.3.0",{"directFrom":[v],"migrations":[]})
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,incompatible)
         self.crash(target,"framework.lock.json")
         self.assertEqual(self.recover(),"rolled-back-verified")
         self.assertEqual(pilot.state(self.project)[1],stamp)
         self.install(target)
         after,_=pilot.state(self.project)
-        self.assertEqual(after["core"]["version"],"0.2.3")
+        self.assertEqual(after["core"]["version"],"0.2.2")
         self.assertEqual({k:v for k,v in before.items() if k!="core"},{k:v for k,v in after.items() if k!="core"})
 
     def test_move_record_root_preserves_history_and_other_domain(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM); self.install(ROOT/"modules"/RE)
-        self.install(ROOT/"publishing")
+        self.install(self.legacy/"core"); self.install(self.legacy/"modules"/PM); self.install(self.legacy/"modules"/RE)
+        self.install(self.legacy/"publishing")
         records=self.records(PM,"docs")
         foreign=self.records(RE)
         old={p.name:p.read_bytes() for p in records.rglob("*.md")}
@@ -164,13 +173,13 @@ pilot.apply(project,source,approval,at)
         self.assertEqual({p.name:p.read_bytes() for p in foreign.rglob("*.md")},foreign_before)
 
     def test_directory_collision_blocks(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM)
+        self.install(self.legacy/"core"); self.install(self.legacy/"modules"/PM)
         self.records(PM,"docs"); self.records(PM)
         target=self.domain_target(PM,{"operation":"move-record-root","from":"docs/markdown/"+PM+"/records","to":"documents/markdown/"+PM+"/records"})
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,target)
 
     def test_artifact_alias_migration_and_rollback(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM)
+        self.install(self.legacy/"core"); self.install(self.legacy/"modules"/PM)
         records=self.records(PM); task=records/"TSK-001.md"
         raw=task.read_bytes().replace(b'"estimateHours"',b'"estimatedHours"')
         task.write_bytes(raw)
@@ -190,7 +199,7 @@ pilot.apply(project,source,approval,at)
         self.assertEqual(raw.split(b"```",2)[-1],task.read_bytes().split(b"```",2)[-1])
 
     def test_alias_unknown_and_evidence_preserved(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/PM)
+        self.install(self.legacy/"core"); self.install(self.legacy/"modules"/PM)
         task=self.records(PM)/"TSK-001.md"
         raw=task.read_text(encoding="utf-8")
         start=raw.index("\x60\x60\x60json\n")+8; end=raw.index("\n\x60\x60\x60",start)
@@ -213,7 +222,7 @@ pilot.apply(project,source,approval,at)
         self.assertEqual(after,env)
 
     def test_re_alias_migration_and_approved_guard(self):
-        self.install(ROOT/"core"); self.install(ROOT/"modules"/RE)
+        self.install(self.legacy/"core"); self.install(self.legacy/"modules"/RE)
         records=self.records(RE); req=records/"REQ-001.md"
         raw=req.read_bytes().replace(b'"needIds"',b'"needIDs"')
         req.write_bytes(raw.replace(b'"draft"',b'"approved"',1))
@@ -225,9 +234,9 @@ pilot.apply(project,source,approval,at)
         self.assertNotIn(b'"needIDs"',req.read_bytes())
 
     def test_missing_marker_reconciled_and_corrupt_journal_blocks(self):
-        self.install(ROOT/"core")
+        self.install(self.legacy/"core")
         before=pilot.state(self.project)[1]
-        source=ROOT/"modules"/PM
+        source=self.legacy/"modules"/PM
         self.crash(source,"framework.lock.json")
         marker=self.fw/pilot.MARKER
         tx,j=pilot.read_transaction(self.project)
@@ -244,11 +253,11 @@ pilot.apply(project,source,approval,at)
         self.assertEqual(pilot.state(self.project)[1],before)
 
     def test_effective_style_preflight(self):
-        self.install(ROOT/"core"); self.install(ROOT/"publishing")
+        self.install(self.legacy/"core"); self.install(self.legacy/"publishing")
         override=self.fw/"templates/style-override.json"; override.parent.mkdir()
         override.write_text('{"profileId":"client","profileVersion":"1.0.0","page":{"orientation":"nonsense"}}')
-        current=pilot.package(ROOT/"publishing")["version"]
-        target,_,_=self.clone(ROOT/"publishing","next-pub","0.12.0",{"directFrom":[current],"migrations":[]})
+        current=pilot.package(self.legacy/"publishing")["version"]
+        target,_,_=self.clone(self.legacy/"publishing","next-pub","0.12.0",{"directFrom":[current],"migrations":[]})
         with self.assertRaises(pilot.PilotError): pilot.make_plan(self.project,target)
         override.write_text('{"profileId":"client","profileVersion":"1.0.0","page":{"orientation":"portrait"}}')
         p=pilot.make_plan(self.project,target)[0]

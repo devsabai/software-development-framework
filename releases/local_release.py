@@ -22,6 +22,14 @@ SOURCES = {
     "document-publishing": ("publishing", "publishing.json", "shared-infrastructure"),
 }
 MANAGER_FILES = ("README.md", "manager.json", "migrations.py", "pilot.py", "style_contract.py")
+CONTEXT_MANAGER_FILES = MANAGER_FILES + ("context_validator.py","context_trust.py",
+    "context_operations.py","context_transaction.py","context_gate.py","managed_coordination.py")
+CONTEXT_ASSETS = {"PROJECT_CONTEXT.md","context/validator.py",
+    "context/schemas/project-context.schema.json","context/schemas/project-context-identity.schema.json",
+    "context/templates/README.md","context/templates/context.json","context/templates/project.md",
+    "context/prompts/SETUP.md"}
+CONTEXT_CAPABILITY = {"contractId":"core.project-context","contractVersion":"0.1.0",
+    "schemaVersion":"0.1.0","bundleManifest":"context/bundle.json"}
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 COMMIT = re.compile(r"[0-9a-f]{40}\Z")
@@ -139,6 +147,34 @@ def blob(repo, commit, name):
     return data
 
 
+def manager_files(version, descriptor):
+    if version in ("0.5.1","0.6.0","0.7.0"):
+        require("payload" not in descriptor,"Historical Manager descriptor changed")
+        return list(MANAGER_FILES)
+    require(version=="0.8.0" and isinstance(descriptor.get("payload"),list)
+            and len(descriptor["payload"])==len(CONTEXT_MANAGER_FILES)
+            and set(descriptor["payload"])==set(CONTEXT_MANAGER_FILES),
+            "Unsupported Manager payload profile")
+    return list(CONTEXT_MANAGER_FILES)
+
+
+def context_bundle_check(files, descriptor):
+    require(descriptor.get("projectContext")==CONTEXT_CAPABILITY,
+            "Unsupported Core Context capability")
+    require({n for n in files if n=="PROJECT_CONTEXT.md" or n.startswith("context/")}
+            ==CONTEXT_ASSETS|{"context/bundle.json"},"Context payload mismatch")
+    raw=files["context/bundle.json"]
+    bundle=parse(raw)
+    exact(bundle,("formatVersion","contractId","contractVersion","schemaVersion","files"))
+    require(raw==canonical(bundle)+b"\n" and bundle["formatVersion"]=="0.1.0"
+            and all(bundle[k]==CONTEXT_CAPABILITY[k] for k in
+                    ("contractId","contractVersion","schemaVersion"))
+            and isinstance(bundle["files"],dict) and set(bundle["files"])==CONTEXT_ASSETS,
+            "Invalid Context bundle inventory")
+    require(all(bundle["files"][n]==sha(files[n]) for n in CONTEXT_ASSETS),
+            "Context bundle member mismatch")
+
+
 def descriptor_check(cid, version, files):
     source, desc, kind = SOURCES[cid]
     require(desc in files, "Descriptor missing")
@@ -147,11 +183,15 @@ def descriptor_check(cid, version, files):
             "Descriptor identity mismatch")
     if kind != "module":
         require(m.get("kind") == kind, "Descriptor kind mismatch")
-    names = list(MANAGER_FILES) if cid == "manager" else m.get("payload")
+    names = manager_files(version,m) if cid == "manager" else m.get("payload")
     paths(names)
     require(set(names) == set(files), "Descriptor payload mismatch")
     if cid == "manager":
         require(m.get("helper") == "pilot.py" and m.get("entryPoint") == "README.md", "Unsupported Manager")
+    if cid=="core":
+        if version=="0.3.0":context_bundle_check(files,m)
+        else:require(version in ("0.2.0","0.2.1","0.2.2") and "projectContext" not in m,
+                     "Unsupported Core release profile")
     return kind
 
 
@@ -197,7 +237,7 @@ def make_entry(repo, item):
     require(isinstance(commit,str) and COMMIT.fullmatch(commit) and
             git(repo,"rev-parse",commit+"^{commit}").decode().strip() == commit, "Expected exact commit")
     desc = parse(blob(repo,commit,item["source"]+"/"+item["descriptor"]))
-    names = list(MANAGER_FILES) if cid == "manager" else desc.get("payload")
+    names = manager_files(ver,desc) if cid == "manager" else desc.get("payload")
     paths(names)
     lf = item["lfPaths"]
     require(isinstance(lf,list) and all(isinstance(n,str) for n in lf) and
@@ -208,6 +248,13 @@ def make_entry(repo, item):
     # Explicit profile reproduces the exact mixed historic payload identity.
     files = {n:b if n in lf else b.replace(b"\n",b"\r\n") for n,b in files.items()}
     kind = descriptor_check(cid,ver,files)
+    # Verify canonical shared source at the exact proposed commit; never import it.
+    if cid=="manager" and ver=="0.8.0":
+        require(files["context_validator.py"]==blob(repo,commit,"core/context/validator.py"),
+                "Manager/Core validator source mismatch")
+    if cid=="core" and ver=="0.3.0":
+        require(files["context/validator.py"]==blob(repo,commit,"manager/context_validator.py"),
+                "Core/Manager validator source mismatch")
     hashes = {n:sha(b) for n,b in files.items()}
     payload = sha(canonical(hashes))
     require(payload == item["payloadDigest"], f"Prior approved payload digest mismatch: {cid} {ver}")
@@ -276,8 +323,8 @@ def build(repo, spec_path, store):
                     "components":sorted(rows,key=lambda r:(r["id"],r["version"]))}
         raw = json_bytes(registry)
         (stage/"registry.json").write_bytes(raw)
-        for row in rows:
-            verify_entry(stage,row)
+        checked={(row["id"],row["version"]):verify_entry(stage,row) for row in rows}
+        verify_context_pair(checked)
         # Single authorized writer; never replace an existing snapshot.
         require(not store.exists(), "Store appeared during build")
         stage.rename(store)
@@ -335,6 +382,14 @@ def verify_entry(store,row):
     return files
 
 
+def verify_context_pair(checked):
+    core=checked.get(("core","0.3.0"))
+    manager=checked.get(("manager","0.8.0"))
+    if core is not None and manager is not None:
+        require(core["context/validator.py"]==manager["context_validator.py"],
+                "Registry Core/Manager validator mismatch")
+
+
 def select(rows,cid,ver):
     identity(cid,ver)
     matching=[r for r in rows if r["id"]==cid and r["version"]==ver]
@@ -386,8 +441,8 @@ def main():
         else:
             rows=registry(store,a.registry_sha256)
             if a.op=="verify":
-                for row in rows:
-                    verify_entry(store,row)
+                checked={(row["id"],row["version"]):verify_entry(store,row) for row in rows}
+                verify_context_pair(checked)
                 result={"result":"verified-local-candidates","components":rows}
             else:
                 result=extract(store,select(rows,a.component,a.version),absolute(a.destination))

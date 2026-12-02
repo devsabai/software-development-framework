@@ -12,7 +12,7 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 MGR=ROOT/"manager/pilot.py"
-TEMPLATE=ROOT/"docs/architecture/examples/agent/AGENTS.template.md"
+LEGACY_TEMPLATE_COMMIT="8d7b1e1fe46c68893fa6c09c0b41ae203de63ea8"
 RELEASE=ROOT/"releases/local_release.py"
 ANCHOR=(ROOT/"releases/LOCAL_PILOT_REGISTRY.sha256").read_text().strip()
 
@@ -46,13 +46,19 @@ class AgentTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(dir=self.base)
         self.addCleanup(self.temp.cleanup)
         self.project=Path(self.temp.name)
+        self.recovery=self.project.parent/(self.project.name+"-recovery")
+        self.recovery.mkdir()
+        self.addCleanup(__import__("shutil").rmtree,self.recovery)
         self.agent=self.project/"AGENTS.md"
         self.app=self.project/"app.py"; self.app.write_bytes(b"# original application\n")
 
     def cli(self,op,*args,ok=True,mgr=None):
-        r=subprocess.run([sys.executable,"-B",str(mgr or self.mgr),op,"--project",str(self.project),*map(str,args)],
+        cmd=[sys.executable,"-B",str(mgr or self.mgr),op,"--project",str(self.project),*map(str,args)]
+        if mgr is None or mgr==self.mgr:cmd+=["--recovery-store",str(self.recovery)]
+        r=subprocess.run(cmd,
                          cwd=self.project,capture_output=True,text=True,timeout=40)
-        self.assertEqual(r.returncode,0 if ok else 1,r.stderr+r.stdout)
+        if ok:self.assertEqual(r.returncode,0,r.stderr+r.stdout)
+        else:self.assertNotEqual(r.returncode,0,r.stdout)
         return json.loads(r.stdout) if ok else r.stderr
 
     def plan(self,cid="core"):
@@ -87,10 +93,16 @@ else:
         old(tx,j,phase)
         if phase==point: os._exit(77)
     pilot.checkpoint=checkpoint
-pilot.apply(project,source,approval)
+from types import SimpleNamespace
+e=SimpleNamespace(**vars(pilot))
+v=pilot.trusted_helper("context_validator")
+ops=pilot.trusted_helper("context_operations")
+ct=pilot.trusted_helper("context_transaction")
+mc=pilot.trusted_helper("managed_coordination")
+mc.apply(e,v,ops,ct,project,source,Path(sys.argv[6]),[],approval)
 """
         r=subprocess.run([sys.executable,"-B","-c",script,str(self.mgr.parent),str(self.project),
-                          str(self.packages["core"]),p["planDigest"],point],capture_output=True,text=True,timeout=40)
+                          str(self.packages["core"]),p["planDigest"],point,str(self.recovery)],capture_output=True,text=True,timeout=40)
         self.assertEqual(r.returncode,77,r.stderr)
         self.cli("status",ok=False)
 
@@ -112,7 +124,7 @@ pilot.apply(project,source,approval)
         self.assertFalse((self.project/".framework").exists())
         self.cli("apply","--package",self.packages["core"],"--approve","wrong",ok=False)
         r=self.apply(p)
-        expected=TEMPLATE.read_bytes()
+        expected=subprocess.check_output(["git","show",LEGACY_TEMPLATE_COMMIT+":docs/architecture/examples/agent/AGENTS.template.md"],cwd=ROOT)
         self.assertEqual(self.agent.read_bytes(),expected)
         self.assertEqual(hashlib.sha256(expected).hexdigest(),a["afterHash"])
         journal=json.loads(Path(r["journal"]).read_bytes())
@@ -174,7 +186,7 @@ pilot.apply(project,source,approval)
 
     def test_drift_before_apply(self):
         p=self.plan(); self.agent.write_bytes(b"new user file")
-        self.assertIn("Plan changed",self.apply(p,ok=False))
+        self.assertIn("approval",self.apply(p,ok=False))
         self.assertEqual(self.agent.read_bytes(),b"new user file")
         self.assertFalse((self.project/".framework").exists())
         self.agent.unlink()
@@ -184,7 +196,7 @@ pilot.apply(project,source,approval)
     def test_crash_after_create_rollback(self):
         self.crash("agent-linked")
         self.assertTrue(self.agent.exists())
-        self.assertEqual(self.recover()["result"],"rolled-back-verified")
+        self.assertEqual(self.recover()["result"],"rolled-back")
         self.assertFalse(self.agent.exists())
         self.assertEqual(self.cli("status")["result"],"not-installed")
         self.assertEqual(self.app.read_bytes(),b"# original application\n")
@@ -193,7 +205,7 @@ pilot.apply(project,source,approval)
     def test_crash_committed_finalize(self):
         self.crash("committed")
         before=self.agent.read_bytes()
-        self.assertEqual(self.recover()["result"],"commit-verified")
+        self.assertEqual(self.recover()["result"],"committed")
         self.assertEqual(self.agent.read_bytes(),before)
         self.assertEqual(self.cli("status")["components"],{"core":"0.2.1"})
 
@@ -207,7 +219,7 @@ pilot.apply(project,source,approval)
     def test_prepared_recovery(self):
         self.crash("prepared")
         self.assertFalse(self.agent.exists())
-        self.assertEqual(self.recover()["result"],"rolled-back-verified")
+        self.assertEqual(self.recover()["result"],"rolled-back")
         self.assertFalse(self.agent.exists())
 
     def test_existing_install_no_implicit_adoption(self):

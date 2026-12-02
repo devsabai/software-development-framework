@@ -1,10 +1,35 @@
-# Framework Manager — 0.7.0 development candidate
+# Framework Manager — 0.8.0 development candidate
 
-The verified local release remains 0.6.0 until 0.7.0 is separately approved, committed, packaged from that exact commit, and verified. Do not substitute working-source Manager in an approved real pilot.
+The verified local release remains 0.7.0; 0.8.0 is source development only until separately approved, committed, packaged from that exact commit, and verified. Do not substitute working-source Manager in an approved real pilot.
 
-Use a trusted local checkout including pilot.py, migrations.py and style_contract.py. Human selects exact component/version, reviews plan and approves digest; AI operates within authorized scope. Python standard library only. Not a production CLI, remote trust verifier or arbitrary migration runner.
+Use a verified exact external Manager package, including its declared helper inventory. The new Context-required profile uses the byte-identical bundled validator and independent registry anchors. Human selects exact component/version, reviews plan and approves digest; AI operates within authorized scope. Python standard library only. Not a production CLI, remote trust verifier or arbitrary migration runner.
 
-## Supported operations
+## Context-first candidate operator (DEC-066)
+
+Exactly two setup modes: Project Context Only and Framework with mandatory Project Context. Use independently approved registry stores and SHA-256 anchors; the first pair selects the target release and additional pairs resolve existing origin/component pins. Never fetch latest or treat self-reported hashes as trust. Use an existing approved protected external recovery directory, disjoint from Project, staged candidate and trusted release store. Retain it for continuation/recovery. All plan/apply and recovery operations below require --recovery-store in 0.8.0; historical examples later in this guide describe earlier releases, not a bypass.
+
+Example command shapes (replace placeholders with actual verified inputs; no approval implied):
+
+```text
+python -B pilot.py context-validate --project ROOT --core-version 0.3.0 --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B pilot.py context-plan --project ROOT --candidate CANDIDATE --core-version 0.3.0 --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B pilot.py context-apply --project ROOT --candidate CANDIDATE --core-version 0.3.0 --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR --approve PLAN_DIGEST
+python -B pilot.py plan --project ROOT --package PACKAGE --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B pilot.py apply --project ROOT --package PACKAGE --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR --approve PLAN_DIGEST
+python -B pilot.py status --project ROOT --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B pilot.py context-recover-plan --project ROOT --recovery-store RECOVERY
+python -B pilot.py context-recover --project ROOT --recovery-store RECOVERY --approve RECOVERY_DIGEST
+python -B pilot.py recover-plan --project ROOT --recovery-store RECOVERY
+python -B pilot.py recover --project ROOT --recovery-store RECOVERY --approve RECOVERY_DIGEST
+```
+
+The candidate contains exactly proposed project-context/ files; no automatic discovery or deletion. Invalid/incomplete existing minimum requires explicit --repair on context-plan and context-apply with the complete proposed minimum, exact old-byte/absence hashes and separate approved digest. Independently valid existing identity and contract pin cannot be replaced by repair. Context-only creates no .framework or AGENTS. Existing valid identical bytes are a no-op. Integrated setup validates the separately prepared Context before a distinct managed package approval. Core 0.3.0 requires portable trusted state and compatible selected consumers. Context-required fresh AGENTS uses project-agent-context-v2; legacy fresh installations retain v1 and existing instructions are never replaced.
+
+The only runtime dependency byte transition exception is trusted, coordinated document-publishing 0.11.0 to 0.11.1. The three declared dependency files must match their original release raw SHA-256 values and the target trusted bytes must equal their exact CRLF-to-LF transformation (or unchanged LF). The plan binds both release identities, raw and normalized file hashes; no other versions or content changes qualify. Runtime Python preflight and external diagram runtime exact-byte checks remain unchanged. Revalidate any previously prepared external diagram runtime separately; no implicit runtime replacement or provisioning.
+
+Status separates managedIntegrity, provenance, context, recovery and readiness. Exit 0 verified operation/ready status (legacy inspection not new readiness), 1 blocked, 2 unverified, 3 recovery required. A durable managed commit can remain verified while Context readiness is blocked. Recover managed bytes without needing valid Context; do not revert unrelated Context data. Common marker and external journal bind the inner managed transaction; retain recovery evidence, never clear markers manually. No claim of hostile-host sandbox, cross-store marker-loss discovery, physical power-loss guarantee or actual release/adoption acceptance. Candidate CLI and compatibility still require PC-04 review, PC-05 release and PC-06 target approval.
+
+## Supported operations (legacy behavior and retained contracts)
 
 - Explicit Core install, independent Domain Module or optional Publishing shared infrastructure install. Core mandatory for consumers. One component per operation. Stable exact SemVer and bounded ranges only; exactly one declared direct or migration transition. Same-version changed payload, downgrade, implicit multi-hop, unrecognized descriptor/schema and unsafe paths fail closed.
 - Core 0.2.1 declares directFrom 0.2.0; Core update checks every installed consumer's declared compatibility without updating those consumers. Core migration is not implemented. Older Core releases without a declared transition cannot be upgraded by guessing.

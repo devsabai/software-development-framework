@@ -8,11 +8,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from legacy_source_fixture import stage_legacy
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("upgrade_pilot",ROOT/"manager/pilot.py")
 pilot=importlib.util.module_from_spec(spec); spec.loader.exec_module(pilot)
-PUB=ROOT/"publishing"
 CID="document-publishing"
 
 class RecoveryTests(unittest.TestCase):
@@ -21,7 +21,10 @@ class RecoveryTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base=Path(tmp.name); self.project=self.base/"project"; self.project.mkdir()
         self.fw=self.project/".framework"
-        self.install(ROOT/"core")
+        self.legacy=self.base/"legacy"
+        for cid in ("core","publishing"):
+            stage_legacy(self.legacy/(cid if cid in ("core","publishing") else "modules/"+cid),cid)
+        self.install(self.legacy/"core")
         self.old=self.fixture("old","0.9.0")
         self.install(self.old)
         self.override=self.fw/"templates/style-override.json"
@@ -32,9 +35,9 @@ class RecoveryTests(unittest.TestCase):
         self.before=self.override.read_bytes()
 
     def fixture(self,name,version,migrate=False,direct=()):
-        dest=self.base/name; p=pilot.package(PUB)
+        dest=self.base/name; p=pilot.package(self.legacy/"publishing")
         for n in p["files"]:
-            path=dest/n; path.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(PUB/n,path)
+            path=dest/n; path.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(self.legacy/"publishing"/n,path)
         m=p["manifest"]; m["version"]=version
         m["update"]={"directFrom":list(direct),"migrations":[]}
         if migrate:

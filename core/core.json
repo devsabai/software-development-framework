@@ -1,20 +1,35 @@
 {
   "kind": "core",
   "id": "core",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "contractVersion": "0.1.0",
   "entryPoint": "README.md",
+  "projectContext": {
+    "contractId": "core.project-context",
+    "contractVersion": "0.1.0",
+    "schemaVersion": "0.1.0",
+    "bundleManifest": "context/bundle.json"
+  },
   "payload": [
     "core.json",
     "README.md",
     "ARTIFACTS.md",
     "AGENT_WORKFLOW.md",
     "AGENT_WORK_RECORD.md",
-    "AGENT_WORKSPACE.md"
+    "AGENT_WORKSPACE.md",
+    "PROJECT_CONTEXT.md",
+    "context/bundle.json",
+    "context/validator.py",
+    "context/schemas/project-context.schema.json",
+    "context/schemas/project-context-identity.schema.json",
+    "context/templates/README.md",
+    "context/templates/context.json",
+    "context/templates/project.md",
+    "context/prompts/SETUP.md"
   ],
   "update": {
     "directFrom": [
-      "0.2.1"
+      "0.2.2"
     ],
     "migrations": []
   }

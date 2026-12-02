@@ -244,9 +244,10 @@ pilot.apply(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
 class ContractTests(unittest.TestCase):
     def test_descriptor_and_links(self):
         descriptor=json.loads((CORE/"core.json").read_bytes())
-        self.assertEqual(descriptor["version"],"0.2.2")
-        self.assertEqual(descriptor["update"],{"directFrom":["0.2.1"],"migrations":[]})
-        self.assertEqual(set(descriptor["payload"]),{p.name for p in CORE.iterdir() if p.is_file()})
+        self.assertEqual(descriptor["version"],"0.3.0")
+        self.assertEqual(descriptor["update"],{"directFrom":["0.2.2"],"migrations":[]})
+        self.assertEqual(set(descriptor["payload"]),{
+            p.relative_to(CORE).as_posix() for p in CORE.rglob("*") if p.is_file()})
         for name in descriptor["payload"]:
             self.assertNotIn(b"\r",(CORE/name).read_bytes())
         for name in ("AGENT_WORKFLOW.md","AGENT_WORK_RECORD.md","AGENT_WORKSPACE.md"):

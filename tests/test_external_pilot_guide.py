@@ -75,7 +75,7 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 self.assertEqual(state["result"],"verified-managed-state")
                 self.assertEqual(state["components"],selected)
                 if cid=="core":
-                    template=(ROOT/"docs/architecture/examples/agent/AGENTS.template.md").read_bytes()
+                    template=subprocess.check_output(["git","show","8d7b1e1fe46c68893fa6c09c0b41ae203de63ea8:docs/architecture/examples/agent/AGENTS.template.md"],cwd=ROOT)
                     self.assertEqual((project/"AGENTS.md").read_bytes(),template)
                     self.assertEqual(plan["agentEntryPoint"]["action"],"create")
                     self.assertEqual(plan["agentEntryPoint"]["afterHash"],hashlib.sha256(template).hexdigest())

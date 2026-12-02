@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from legacy_source_fixture import stage_legacy
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("package_pilot",ROOT/"manager/pilot.py")
@@ -19,6 +20,10 @@ class DomainPackageTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.project=Path(self.temp.name)/"project"
         self.project.mkdir()
+        self.legacy=Path(self.temp.name)/"legacy"
+        stage_legacy(self.legacy/"core","core")
+        for cid in DOMAINS:
+            stage_legacy(self.legacy/"modules"/cid,cid)
         self.records=self.project/"documents"/"markdown"/"existing.md"
         self.records.parent.mkdir(parents=True)
         self.records.write_bytes(b"Preserve project-owned source and REQ-999")
@@ -33,7 +38,7 @@ class DomainPackageTests(unittest.TestCase):
     def test_actual_package_contracts_and_templates(self):
         for cid,count in DOMAINS.items():
             with self.subTest(cid=cid):
-                root=ROOT/"modules"/cid
+                root=self.legacy/"modules"/cid
                 pkg=pilot.package(root); m=pkg["manifest"]
                 self.assertEqual(m["version"],"0.1.1")
                 self.assertEqual(m["compatibility"],{"core":">=0.2.0 <0.3.0"})
@@ -58,18 +63,18 @@ class DomainPackageTests(unittest.TestCase):
 
     def verify_install(self,ids):
         before=self.records.read_bytes(),self.application.read_bytes()
-        self.install(ROOT/"core")
+        self.install(self.legacy/"core")
         override=self.project/".framework"/"templates"/"style-override.json"
         override.parent.mkdir()
         override.write_bytes(b'{"project-owned":true}')
         for cid in ids:
-            self.install(ROOT/"modules"/cid)
+            self.install(self.legacy/"modules"/cid)
         comps,_=pilot.state(self.project)
         self.assertEqual(set(comps),{"core",*ids})
         for cid in ids:
             root=self.project/".framework"/"modules"/cid
-            self.assertEqual(pilot.package(root)["files"],pilot.package(ROOT/"modules"/cid)["files"])
-            self.assertEqual(self.install(ROOT/"modules"/cid)["result"],"no-op")
+            self.assertEqual(pilot.package(root)["files"],pilot.package(self.legacy/"modules"/cid)["files"])
+            self.assertEqual(self.install(self.legacy/"modules"/cid)["result"],"no-op")
         self.assertEqual((self.records.read_bytes(),self.application.read_bytes()),before)
         self.assertEqual(override.read_bytes(),b'{"project-owned":true}')
         self.assertEqual(list(self.records.parent.iterdir()),[self.records])
@@ -88,5 +93,5 @@ class DomainPackageTests(unittest.TestCase):
     def test_requires_core_before_install(self):
         for cid in DOMAINS:
             with self.assertRaises(pilot.PilotError):
-                pilot.make_plan(self.project,ROOT/"modules"/cid)
+                pilot.make_plan(self.project,self.legacy/"modules"/cid)
         self.assertFalse((self.project/".framework").exists())

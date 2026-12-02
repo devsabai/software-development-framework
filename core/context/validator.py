@@ -359,7 +359,7 @@ def exact_child(parent, name):
     return parent / name
 
 
-def bounded_read(root, relative, limit):
+def bounded_read(root, relative, limit, allow_empty=False):
     path = root
     for part in path_segments(relative):
         path = exact_child(path, part)
@@ -368,7 +368,8 @@ def bounded_read(root, relative, limit):
             require(stat.S_ISDIR(info.st_mode), "Unsafe parent", "PC-E04")
     require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
             "Nonregular or hardlinked required file", "PC-E04")
-    require(0 < info.st_size <= limit, "Missing or oversized required file")
+    require((0 if allow_empty else 1) <= info.st_size <= limit,
+            "Missing or oversized required file")
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     # Windows stat and fstat may expose different ctime semantics. Compare
     # common identity across APIs, and ctime within each API independently.

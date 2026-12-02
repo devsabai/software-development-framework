@@ -65,23 +65,25 @@ class GitPortabilityTests(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory(dir=self.base,prefix="case-")
         self.addCleanup(tmp.cleanup);self.case=Path(tmp.name)
         self.trust=["--registry-store",str(self.store),"--registry-sha256",ANCHOR]
+        self.recovery=self.case/"recovery";self.recovery.mkdir()
 
     def ensure_fixture(self,p):
         self.assertTrue(p==self.case or self.case in p.parents,p)
 
-    def run_cli(self,p,op,*args,trust=True,ok=True,mgr=MGR):
+    def run_cli(self,p,op,*args,trust=True,ok=True,mgr=MGR,expected=None):
         self.ensure_fixture(p)
         cmd=[sys.executable,"-B",str(mgr),op,"--project",str(p),*map(str,args)]
+        if mgr==MGR:cmd+=["--recovery-store",str(self.recovery)]
         if trust:cmd+=self.trust
         r=subprocess.run(cmd,cwd=p,capture_output=True,text=True,encoding="utf-8",timeout=90)
         if ok:
-            self.assertEqual(r.returncode,0,r.stderr+r.stdout);return json.loads(r.stdout)
+            self.assertEqual(r.returncode,0 if expected is None else expected,r.stderr+r.stdout);return json.loads(r.stdout)
         self.assertNotEqual(r.returncode,0,r.stdout);return r.stderr+r.stdout
 
     def git(self,p,*args,ok=True):
         self.ensure_fixture(p)
         env={k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")}
-        env.update(GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,GIT_TERMINAL_PROMPT="0")
+        env.update(GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,GIT_TERMINAL_PROMPT="0",GIT_ALLOW_PROTOCOL="file")
         r=subprocess.run(["git","-c","commit.gpgsign=false","-c","core.hooksPath="+str(self.case/"empty-hooks"),
                           "-C",str(p),*map(str,args)],capture_output=True,env=env,timeout=60)
         if ok:self.assertEqual(r.returncode,0,r.stderr.decode("utf-8","replace"))
@@ -182,7 +184,7 @@ class GitPortabilityTests(unittest.TestCase):
         self.stage_commit(p);q=self.clone(p,"clone")
         self.assertFalse((q/".framework/transactions").exists())
         self.assertEqual(metadata(p),metadata(q))
-        offline=self.run_cli(q,"status",trust=False)
+        offline=self.run_cli(q,"status",trust=False,expected=2)
         self.assertEqual(offline["provenance"],"unverified")
         self.assertEqual(offline["integrity"],"verified")
         self.assertEqual(self.run_cli(q,"status")["stateDigest"],self.run_cli(p,"status")["stateDigest"])
@@ -247,11 +249,18 @@ else:
         old(tx,j,phase)
         if phase==point:os._exit(77)
     pilot.checkpoint=checkpoint
-if sys.argv[8]=="yes":pilot.apply_metadata_transition(p,trust,digest)
-else:pilot.apply(p,src,digest,trust=trust)
+store=Path(sys.argv[9])
+from types import SimpleNamespace
+e=SimpleNamespace(**vars(pilot))
+v=pilot.trusted_helper("context_validator")
+ops=pilot.trusted_helper("context_operations")
+ct=pilot.trusted_helper("context_transaction")
+mc=pilot.trusted_helper("managed_coordination")
+if sys.argv[8]=="yes":mc.apply_transition(e,v,ops,ct,p,store,trust,digest)
+else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
 """
         r=subprocess.run([sys.executable,"-B","-c",script,str(MGR.parent),str(p),str(source or p),
-                          plan["planDigest"],point,str(self.store),ANCHOR,"yes" if convert else "no"],
+                          plan["planDigest"],point,str(self.store),ANCHOR,"yes" if convert else "no",str(self.recovery)],
                          cwd=p,capture_output=True,text=True,encoding="utf-8",timeout=90)
         self.assertEqual(r.returncode,77,r.stderr+r.stdout)
         return plan
@@ -260,7 +269,7 @@ else:pilot.apply(p,src,digest,trust=trust)
         self.run_cli(p,"status",ok=False)
         rp=self.run_cli(p,"recover-plan",trust=False)
         self.run_cli(p,"recover","--approve","invalid",trust=False,ok=False)
-        return self.run_cli(p,"recover","--approve",rp["recoveryDigest"],trust=False)
+        return self.run_cli(p,"recover","--approve",rp["recoveryDigest"])
 
     def test_git_t07_pending_and_foreign_journal(self):
         p=self.project("pending");self.install(p,"core","0.2.1")
@@ -268,7 +277,7 @@ else:pilot.apply(p,src,digest,trust=trust)
         self.run_cli(p,"status",ok=False)
         self.run_cli(p,"plan","--package",self.packages["core","0.2.2"],ok=False)
         (p/".framework/.operation-in-progress").unlink() # fixture simulates lost marker, not repair
-        self.assertEqual(self.recover(p)["result"],"rolled-back-verified")
+        self.assertEqual(self.recover(p)["result"],"rolled-back")
         q=self.project("foreign");self.install(q)
         foreign=next((p/".framework/transactions").iterdir())
         shutil.copytree(foreign,q/".framework/transactions"/foreign.name)
@@ -286,9 +295,9 @@ else:pilot.apply(p,src,digest,trust=trust)
                 before=metadata(p);old=payloads(p)
                 self.crash(p,point,self.packages["core","0.2.2"])
                 result=self.recover(p)
-                if point=="committed":self.assertEqual(result["result"],"commit-verified")
+                if point=="committed":self.assertEqual(result["result"],"committed")
                 else:
-                    self.assertEqual(result["result"],"rolled-back-verified")
+                    self.assertEqual(result["result"],"rolled-back")
                     self.assertEqual(metadata(p),before);self.assertEqual(payloads(p),old)
                     self.install(p)
                 self.assertEqual(self.run_cli(p,"status")["components"],{"core":"0.2.2"})
@@ -297,9 +306,9 @@ else:pilot.apply(p,src,digest,trust=trust)
                 p=self.project("metadata-"+point);self.install(p,trust=False,mgr=self.legacy)
                 before=metadata(p);old=payloads(p)
                 self.crash(p,point,convert=True);result=self.recover(p)
-                if point=="committed":self.assertEqual(result["result"],"commit-verified")
+                if point=="committed":self.assertEqual(result["result"],"committed")
                 else:
-                    self.assertEqual(result["result"],"staging-aborted-verified" if point=="marker-published" else "rolled-back-verified")
+                    self.assertEqual(result["result"],"aborted" if point=="marker-published" else "rolled-back")
                     self.assertEqual(metadata(p),before)
                     plan=self.run_cli(p,"portable-plan");self.run_cli(p,"portable-apply","--approve",plan["planDigest"])
                 self.assertEqual(payloads(p),old)
@@ -361,7 +370,7 @@ else:pilot.apply(p,src,digest,trust=trust)
         self.run_cli(p,"status","--registry-store",store,"--registry-sha256",ANCHOR,trust=False,ok=False)
         lock=p/".framework/framework.lock.json";original=lock.read_bytes();d=json.loads(original)
         d["components"]["core"]["release"]["sourceCommit"]="0"*40;lock.write_bytes(canonical(d))
-        self.assertEqual(self.run_cli(p,"status",trust=False)["provenance"],"unverified")
+        self.assertEqual(self.run_cli(p,"status",trust=False,expected=2)["provenance"],"unverified")
         self.run_cli(p,"status",ok=False);lock.write_bytes(original)
         mf=p/".framework/manifest.json";original=mf.read_bytes();mf.write_bytes(original.replace(b"0.2.2",b"0.2.1"))
         self.run_cli(p,"status",ok=False);mf.write_bytes(original)
@@ -397,7 +406,7 @@ else:pilot.apply(p,src,digest,trust=trust)
         # Hold the actual OS writer lock while a second CLI attempts recovery.
         spec=importlib.util.spec_from_file_location("portable_lock_test",MGR)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-        tx=p/".framework/transactions"/recovery["operation"]
+        tx=p/".framework/transactions"/recovery["operationId"]
         with mod.transaction_lock(tx):
             self.run_cli(p,"recover","--approve",recovery["recoveryDigest"],trust=False,ok=False)
             self.run_cli(p,"plan","--package",self.packages["core","0.2.2"],ok=False)

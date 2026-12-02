@@ -2,7 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
-import shutil
+from legacy_source_fixture import stage_legacy
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -22,7 +22,7 @@ class PilotTests(unittest.TestCase):
         self.project.mkdir()
         (self.project / "existing.txt").write_text("keep me", encoding="utf-8")
         self.core = self.base / "core-package"
-        shutil.copytree(ROOT / "core", self.core)
+        stage_legacy(self.core, "core")
 
     def module(self, cid, version="0.1.0", direct=(), core=">=0.2.0 <0.3.0"):
         path = self.base / (cid + "-" + version)
