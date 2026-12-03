@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -15,10 +16,16 @@ class ContextCLI(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory(prefix="aisdf-pc-cli-")
         self.addCleanup(tmp.cleanup)
         self.base=Path(tmp.name)
-        self.project,self.source,self.candidate,self.recovery=(
-            self.base/n for n in ("project","source","candidate","recovery"))
-        for p in (self.project,self.source,self.candidate,self.recovery):p.mkdir()
-        self.registry=self.base/"registry"
+        self.project=self.base/"project"
+        home=self.project/".framework-manager"
+        self.source=home/"packages/core"
+        self.candidate=home/"staging/context"
+        self.recovery=home/"recovery"
+        for p in (self.source,self.candidate,self.recovery):p.mkdir(parents=True)
+        self.operator=home/"bin/0.9.0"
+        shutil.copytree(ROOT/"manager",self.operator,ignore=shutil.ignore_patterns("__pycache__"))
+        self.registry=home/"releases/registry"
+        self.registry.parent.mkdir()
         self.anchor,pin=synthetic_store(self.registry)
         self.docs=dict(zip(validator.REQUIRED,context_documents(pin)))
         for name,data in self.docs.items():
@@ -31,7 +38,7 @@ class ContextCLI(unittest.TestCase):
         self.payload_args=["--package",str(self.source)]
 
     def cli(self,op,*args,store=True,trust=True,expected=0):
-        cmd=[sys.executable,"-B",str(ROOT/"manager/pilot.py"),op,
+        cmd=[sys.executable,"-B",str(self.operator/"pilot.py"),op,
              "--project",str(self.project),*args]
         if store:cmd+=["--recovery-store",str(self.recovery)]
         if trust:cmd+=["--registry-store",str(self.registry),"--registry-sha256",self.anchor]
@@ -56,10 +63,25 @@ class ContextCLI(unittest.TestCase):
         self.assertEqual(self.cli("context-validate","--core-version","0.3.0",
                                   store=False)["trust"],"verified-local-release")
         self.assertEqual(self.setup_context()["result"],"context-no-op")
-        self.assertEqual(self.install()["status"]["readiness"],"ready")
+        result=self.install()
+        self.assertEqual(result["status"]["readiness"],"ready")
+        self.assertTrue((self.project/".framework-manager/transactions") in Path(result["journal"]).parents)
+        self.assertFalse((self.project/".framework/transactions").exists())
         self.assertEqual(self.install()["result"],"no-op")
         for name,data in self.docs.items():
             self.assertEqual((self.project/name).read_bytes(),data)
+
+    def test_external_paths_rejected_without_target_writes(self):
+        outside=self.base/"outside"
+        outside.mkdir()
+        self.cli("context-plan","--candidate",str(outside),"--core-version","0.3.0",expected=1)
+        self.cli("plan","--package",str(outside),expected=1)
+        self.cli("status","--recovery-store",str(outside),store=False,expected=1)
+        self.cli("status","--registry-store",str(outside),"--registry-sha256",self.anchor,
+                 trust=False,expected=1)
+        self.assertEqual(list(outside.iterdir()),[])
+        self.assertFalse((self.project/"project-context").exists())
+        self.assertFalse((self.project/".framework").exists())
 
     def test_payload_install_without_context_rejected(self):
         self.cli("plan",*self.payload_args,expected=1)

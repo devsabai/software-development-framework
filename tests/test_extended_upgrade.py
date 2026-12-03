@@ -49,7 +49,7 @@ class ExtendedTests(unittest.TestCase):
 
     def records(self,cid,root="documents"):
         path=self.project/root/"markdown"/cid/"records"
-        shutil.copytree(ROOT/"docs/modules"/cid/"examples",path)
+        shutil.copytree(ROOT/"project-context/modules"/cid/"examples",path)
         return path
 
     def crash(self,source,point,at=None):

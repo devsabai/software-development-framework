@@ -31,52 +31,43 @@
       "id": "development-roadmap",
       "category": "planning",
       "title": "Development Roadmap",
-      "mode": "referenced",
-      "source": {
-        "kind": "repository-file",
-        "path": "docs/planning/ROADMAP.md"
-      },
+      "mode": "native",
       "loading": "on-demand",
       "lifecycle": "current",
       "verification": {
         "state": "unverified",
         "reviewedAt": null,
-        "note": "Reference only; review authorized source when loaded, not a new approval."
-      }
+        "note": "Relocated authoritative Project-owned knowledge; no new semantic approval inferred."
+      },
+      "path": "planning/ROADMAP.md"
     },
     {
       "id": "approved-decisions",
       "category": "governance",
       "title": "Decision Register",
-      "mode": "referenced",
-      "source": {
-        "kind": "repository-file",
-        "path": "docs/planning/DECISIONS.md"
-      },
+      "mode": "native",
       "loading": "on-demand",
       "lifecycle": "current",
       "verification": {
         "state": "unverified",
         "reviewedAt": null,
-        "note": "Reference only; review authorized source when loaded, not a new approval."
-      }
+        "note": "Relocated authoritative Project-owned knowledge; no new semantic approval inferred."
+      },
+      "path": "planning/DECISIONS.md"
     },
     {
       "id": "architecture",
       "category": "architecture",
       "title": "Product Architecture",
-      "mode": "referenced",
-      "source": {
-        "kind": "repository-file",
-        "path": "docs/architecture/ARCHITECTURE.md"
-      },
+      "mode": "native",
       "loading": "on-demand",
       "lifecycle": "current",
       "verification": {
         "state": "unverified",
         "reviewedAt": null,
-        "note": "Reference only; review authorized source when loaded, not a new approval."
-      }
+        "note": "Relocated authoritative Project-owned knowledge; no new semantic approval inferred."
+      },
+      "path": "architecture/ARCHITECTURE.md"
     },
     {
       "id": "pm-plan",
@@ -124,6 +115,146 @@
         "state": "unverified",
         "reviewedAt": null,
         "note": "Moved existing Project-owned operator guidance; verify actual installed state and trust before use."
+      }
+    },
+    {
+      "id": "foundation",
+      "category": "foundation",
+      "title": "Framework Foundation",
+      "mode": "native",
+      "path": "foundation/FOUNDATION.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "project-local-management",
+      "category": "architecture",
+      "title": "Project-local Framework Management",
+      "mode": "native",
+      "path": "architecture/PROJECT_LOCAL_MANAGEMENT.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "module-architecture",
+      "category": "architecture",
+      "title": "Independent Module Architecture",
+      "mode": "native",
+      "path": "architecture/MODULE_ARCHITECTURE.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "module-contract",
+      "category": "contracts",
+      "title": "Module Contract",
+      "mode": "native",
+      "path": "architecture/MODULE_CONTRACT.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "context-architecture",
+      "category": "architecture",
+      "title": "Project Context Architecture",
+      "mode": "native",
+      "path": "architecture/PROJECT_CONTEXT_ARCHITECTURE.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "context-contract",
+      "category": "contracts",
+      "title": "Project Context Contract",
+      "mode": "native",
+      "path": "architecture/PROJECT_CONTEXT_CONTRACT.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "upgrade-policy",
+      "category": "architecture",
+      "title": "Upgrade and Migration Policy",
+      "mode": "native",
+      "path": "architecture/UPGRADE_MIGRATION_POLICY.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "common-standards",
+      "category": "standards",
+      "title": "Common Standards",
+      "mode": "native",
+      "path": "standards/README.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "pm-specification",
+      "category": "specifications",
+      "title": "PM Artifact Specification",
+      "mode": "native",
+      "path": "modules/project-management/ARTIFACT_SPECIFICATION.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
+      }
+    },
+    {
+      "id": "re-specification",
+      "category": "specifications",
+      "title": "RE Artifact Specification",
+      "mode": "native",
+      "path": "modules/requirement-engineering/ARTIFACT_SPECIFICATION.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
       }
     }
   ]

@@ -347,11 +347,20 @@ class TrackedContextTests(unittest.TestCase):
                 self.assertEqual(r.returncode,0,r.stderr.decode("utf-8","replace"))
                 return r.stdout.strip()
             def cli(root,operation,*args,recovery=None,trusted=True,expected=0):
-                cmd=[sys.executable,"-B",str(ROOT/"manager/pilot.py"),operation,
+                home=root/".framework-manager"
+                operator=home/"bin/0.9.0"
+                if not operator.exists():
+                    shutil.copytree(ROOT/"manager",operator,ignore=shutil.ignore_patterns("__pycache__"))
+                local_recovery=home/"recovery"
+                local_recovery.mkdir(exist_ok=True)
+                cmd=[sys.executable,"-B",str(operator/"pilot.py"),operation,
                      "--project",str(root),*map(str,args)]
-                if recovery is not None:cmd+=["--recovery-store",str(recovery)]
+                if recovery is not None:cmd+=["--recovery-store",str(local_recovery)]
                 if trusted:
-                    for reg,anchor in trust:cmd+=["--registry-store",str(reg),"--registry-sha256",anchor]
+                    for reg,anchor in trust:
+                        local=home/"releases"/anchor
+                        if not local.exists():shutil.copytree(reg,local)
+                        cmd+=["--registry-store",str(local),"--registry-sha256",anchor]
                 r=subprocess.run(cmd,cwd=root,env=env,capture_output=True,text=True,
                                  encoding="utf-8",timeout=90)
                 self.assertEqual(r.returncode,expected,r.stdout+r.stderr)
@@ -360,7 +369,7 @@ class TrackedContextTests(unittest.TestCase):
             git(project,"config","user.name","Disposable Context Fixture")
             git(project,"config","user.email","fixture@example.invalid")
             git(project,"config","core.autocrlf","true")
-            put(project,".gitignore",b"/.framework/transactions/\n/.framework/.operation-in-progress\n/.workspace/\n/.project-context-operation\n/.pc-marker-*.tmp\n")
+            put(project,".gitignore",b"/.framework-manager/\n/.framework/transactions/\n/.framework/.operation-in-progress\n/.workspace/\n/.project-context-operation\n/.pc-marker-*.tmp\n")
             put(project,".gitattributes",b"* text=auto eol=lf\n*.bat text eol=crlf\n*.cmd text eol=crlf\n.framework/** -text !eol\nproject-context/** text eol=lf\n")
             put(project,".workspace/work/local.md",b"Local fixture, not shared.\n")
             put(project,"run.cmd",b"@echo off\r\necho fixture\r\n")

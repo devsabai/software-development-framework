@@ -130,6 +130,8 @@ Project Context, Business Context, Technical Context, Architecture Knowledge, Kn
 | PRN-025 | Explicit Approval | Install, Update, Uninstall, เปลี่ยน Dependency และการเปลี่ยนแปลงสำคัญต้องได้รับอนุมัติตามแผน |
 | PRN-026 | Immutable Releases | ไม่แก้เนื้อหา Release ภายใต้ Component ID/Version เดิม; ใช้ Version ใหม่หรือเพิกถอนตามนโยบาย |
 
+**Project-local Management (Owner direction 2026-12-03):** New Framework management resources and temporary files must stay within the authorized Project root. No sibling or shared operational storage. Exact releases may be downloaded anew on demand; preserve original evidence for existing operations. See [Project-local management](../architecture/PROJECT_LOCAL_MANAGEMENT.md). Independent disaster-recovery backups remain Project Owner responsibility.
+
 ### 5.4 Knowledge and Quality Principles
 
 | ID | Principle | Rule |

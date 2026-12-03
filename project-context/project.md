@@ -25,8 +25,8 @@ The Framework Owner decides scope, consequential commitments and acceptance. The
 
 ## Source of truth
 
-- [Foundation](../docs/foundation/FOUNDATION.md), [Architecture](../docs/architecture/ARCHITECTURE.md) and [Decisions](../docs/planning/DECISIONS.md) govern product design and approved direction; development source and actual tests establish implementation.
-- [Roadmap](../docs/planning/ROADMAP.md) governs phase sequence and gates; [Dogfooding review](../docs/planning/INTERNAL_DOGFOODING_REVIEW.md) retains historical evidence. After validated adoption, PM owns detailed task status for the selected scope; no duplicate live register.
+- [Foundation](foundation/FOUNDATION.md), [Architecture](architecture/ARCHITECTURE.md) and [Decisions](planning/DECISIONS.md) govern product design and approved direction; development source and actual tests establish implementation.
+- [Roadmap](planning/ROADMAP.md) governs phase sequence and gates; [Dogfooding review](planning/INTERNAL_DOGFOODING_REVIEW.md) retains historical evidence. After validated adoption, PM owns detailed task status for the selected scope; no duplicate live register.
 - RE working drafts trace selected approved design decisions without replacing their authority or claiming customer validation. PM and RE operate independently.
 - [Framework profile](framework-profile.md) describes the installed verification workflow. Managed metadata and payload are not Project records.
 - Canonical records are Project-owned Markdown; generated outputs are derived only, not independent truth. No publication is authorized by adoption.

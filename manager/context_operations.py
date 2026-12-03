@@ -55,6 +55,35 @@ def disjoint(*roots):
                     "PC-E04: Operation roots must be disjoint")
 
 
+def project_local_path(v, project, path, role):
+    """Existing safe local directory, under the exact role-specific root."""
+    project = directory(v, project)
+    path = directory(v, path)
+    home = project / ".framework-manager"
+    expected = home / role
+    require(path == expected or expected in path.parents,
+            "PC-E04: Manager resource must be within its Project-local role")
+    # Reject aliases on Windows and case-folding filesystems.
+    for parent in (home, expected):
+        require(optional_child(v, parent.parent, parent.name) == parent,
+                "PC-E04: Missing or aliased Manager directory")
+    return path
+
+
+def operation_roots(project, *roots):
+    """Disjoint resource roots; the Project may contain local Manager resources.
+
+    Historical internal fixtures use wholly disjoint roots. Public 0.9 CLI
+    separately requires exact local roles and never admits external paths.
+    """
+    disjoint(*roots)
+    home = project / ".framework-manager"
+    for root in roots:
+        if home in root.parents:
+            continue
+        disjoint(project, root)
+
+
 def optional_child(v, parent, name):
     matches = [p.name for p in parent.iterdir() if p.name.casefold() == name.casefold()]
     require(matches in ([], [name]), "PC-E04: Ambiguous path or wrong case")
@@ -135,7 +164,7 @@ def operator_identity(engine):
     root = Path(__file__).resolve().parent
     descriptor=engine.parse_strict(engine.bounded_bytes(root/"manager.json",256*1024))
     require(descriptor.get("kind")==descriptor.get("id")=="manager" and
-            descriptor.get("version")==engine.VERSION=="0.8.0" and
+            descriptor.get("version")==engine.VERSION=="0.9.0" and
             isinstance(descriptor.get("payload"),list) and
             len(descriptor["payload"])==len(OPERATOR_FILES) and
             set(descriptor["payload"])==set(OPERATOR_FILES),
@@ -207,9 +236,9 @@ def make_context_plan(engine, v, trust_api, project, candidate, recovery_store,
     source = Path(__file__).resolve().parent.parent
     # Trust stores may be reused as read-only inputs, never as a recovery store.
     trusted_roots = [directory(v, s) for s, _ in trust]
-    disjoint(project, candidate, store, source)
+    operation_roots(project, candidate, store, source)
     for tr in trusted_roots:
-        disjoint(project, candidate, store, tr)
+        operation_roots(project, candidate, store, tr)
     require(bool(trust), "PC-E03: Explicit trusted registry required")
     assert_idle(engine, v, project, store)
     identity = root_id(v, project)

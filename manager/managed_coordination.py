@@ -78,7 +78,10 @@ def managed_plan(engine,project,source,store,trust=None,migration_at=None):
 def inner_observation(engine,v,ops,project,j):
     """Exact linked journal; no search for a different transaction."""
     p=j["plan"]["managedPlan"]
-    tx=project/".framework"/"transactions"/j["operationId"]
+    root=p.get("transactionRoot",".framework/transactions")
+    engine.require(root in (".framework/transactions",".framework-manager/transactions"),
+                   "PC-E09: Unsupported inner transaction root")
+    tx=project/root/j["operationId"]
     marker=project/".framework"/engine.MARKER
     engine.safe_chain(tx)
     engine.safe_chain(marker)
@@ -241,7 +244,7 @@ def legacy_plan(engine,v,ops,project,store):
 
 def recover_plan(engine,v,ops,transaction,project,store):
     project,store=ops.directory(v,project),ops.directory(v,store)
-    ops.disjoint(project,store,Path(__file__).resolve().parent.parent)
+    ops.operation_roots(project,store,Path(__file__).resolve().parent.parent)
     slot=ops.project_store(engine,v,project,store)
     if not slot.exists():return legacy_plan(engine,v,ops,project,store)
     with transaction.store_lock(engine,v,ops,project,store,False) as slot:
@@ -252,7 +255,7 @@ def recover_plan(engine,v,ops,transaction,project,store):
 
 def recover(engine,v,ops,transaction,project,store,approved):
     project,store=ops.directory(v,project),ops.directory(v,store)
-    ops.disjoint(project,store,Path(__file__).resolve().parent.parent)
+    ops.operation_roots(project,store,Path(__file__).resolve().parent.parent)
     approved_plan=recover_plan(engine,v,ops,transaction,project,store)
     engine.require(approved_plan["recoveryDigest"]==approved,"PC-E07: Managed recovery approval mismatch")
     with transaction.store_lock(engine,v,ops,project,store,"legacyRecovery" in approved_plan) as slot:
@@ -310,8 +313,8 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
             return result,3
         if store is not None:
             store=ops.directory(v,store)
-            ops.disjoint(project,store,Path(__file__).resolve().parent.parent)
-            for tr,_ in trust or []:ops.disjoint(project,store,tr)
+            ops.operation_roots(project,store,Path(__file__).resolve().parent.parent)
+            for tr,_ in trust or []:ops.operation_roots(project,store,tr)
             try:
                 ops.assert_external_idle(engine,v,project,store)
             except (ValueError,OSError,engine.PilotError,KeyError,TypeError):

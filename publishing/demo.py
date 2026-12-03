@@ -18,7 +18,7 @@ FIXTURES={
 def prepare(domain):
     records=safe(DEMO/"markdown"/domain/"records")
     for artifact,group in FIXTURES[domain].items():
-        source=ROOT/"docs/modules"/domain/"examples"/(artifact+".md")
+        source=ROOT/"project-context/modules"/domain/"examples"/(artifact+".md")
         target=safe(records/group/source.name)
         data=read(source)
         target.parent.mkdir(parents=True,exist_ok=True)

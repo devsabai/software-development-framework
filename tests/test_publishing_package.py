@@ -36,7 +36,7 @@ class PublishingPackageTests(unittest.TestCase):
 
     def setup_sources(self):
         for cid in ("project-management","requirement-engineering"):
-            shutil.copytree(ROOT/"docs/modules"/cid/"examples",self.records/cid/"records")
+            shutil.copytree(ROOT/"project-context/modules"/cid/"examples",self.records/cid/"records")
         return {p.relative_to(self.records):p.read_bytes() for p in self.records.rglob("*.md")}
 
     def test_descriptor_and_isolation(self):
@@ -46,7 +46,7 @@ class PublishingPackageTests(unittest.TestCase):
         self.assertEqual(p["manifest"]["update"],{"directFrom":["0.9.0","0.10.0"],"migrations":[]})
         self.assertFalse(any("node_modules" in name or "__pycache__" in name or name=="demo.py" for name in p["files"]))
         self.assertEqual(json.loads((self.legacy/"publishing"/"mappings/compositions.json").read_text(encoding="utf-8")),
-                         json.loads((ROOT/"docs/architecture/examples/publishing/compositions.json").read_text(encoding="utf-8")))
+                         json.loads((ROOT/"project-context/architecture/examples/publishing/compositions.json").read_text(encoding="utf-8")))
         with self.assertRaises(pilot.PilotError):
             pilot.make_plan(self.project,self.legacy/"publishing")
         self.assertFalse((self.project/".framework").exists())

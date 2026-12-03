@@ -107,7 +107,7 @@ class Checks(unittest.TestCase):
         install(project,self.core); install(project,old)
         for cid in (PM,RE):
             dest=project/"documents/markdown"/cid/"records"
-            shutil.copytree(ROOT/"docs/modules"/cid/"examples",dest)
+            shutil.copytree(ROOT/"project-context/modules"/cid/"examples",dest)
         override=project/".framework/templates/style-override.json"
         override.parent.mkdir(); shutil.copyfile(self.pub/"styles/override.example.json",override)
         source=hashes(project/"documents/markdown"); style=override.read_bytes()
@@ -144,7 +144,7 @@ class Checks(unittest.TestCase):
                 install(project,self.core)
                 for cid in ids:
                     install(project,old/"modules"/cid)
-                    shutil.copytree(ROOT/"docs/modules"/cid/"examples",project/"documents/markdown"/cid/"records")
+                    shutil.copytree(ROOT/"project-context/modules"/cid/"examples",project/"documents/markdown"/cid/"records")
                 data=hashes(project/"documents")
                 for cid in ids:
                     before=pilot.state(project)[0]
@@ -319,7 +319,7 @@ pilot.apply(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
         self.assertEqual(pilot.package(old)["digest"],"4fe73a5cb67c863909e7126a8d65f6493989f92857520705be6ddf1a1b727b89")
         install(self.project,self.core); install(self.project,old)
         records=self.project/"documents/markdown"/RE/"records"
-        shutil.copytree(ROOT/"docs/modules"/RE/"examples",records)
+        shutil.copytree(ROOT/"project-context/modules"/RE/"examples",records)
         args=("publish",RE,"SRS-001")
         extra=("--recipe","re-specification")
         self.cli(self.project,*args,override=False,extra=extra)

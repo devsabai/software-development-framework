@@ -72,7 +72,7 @@ Historical conceptual index (not valid against the fuller PC-03 draft schema; se
   "entryPoint": "README.md",
   "contexts": [
     {"id": "project-identity", "category": "identity", "mode": "native", "path": "project.md", "loading": "always"},
-    {"id": "system-architecture", "category": "architecture", "mode": "referenced", "source": {"kind": "repository-file", "path": "docs/architecture/ARCHITECTURE.md"}, "loading": "on-demand"}
+    {"id": "system-architecture", "category": "architecture", "mode": "referenced", "source": {"kind": "repository-file", "path": "project-context/architecture/ARCHITECTURE.md"}, "loading": "on-demand"}
   ]
 }
 ```

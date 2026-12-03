@@ -69,7 +69,7 @@ def synthetic_store(store, mutate=None, commit="a"*40):
 
 
 def context_documents(pin):
-    fixture = ROOT / "docs/architecture/examples/project-context/project-context"
+    fixture = ROOT / "project-context/architecture/examples/project-context/project-context"
     index = json.loads((fixture / "context.json").read_bytes())
     index["contract"] = pin
     return ((fixture / "README.md").read_bytes(), trust_api.canonical(index),

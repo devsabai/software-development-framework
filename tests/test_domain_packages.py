@@ -44,7 +44,7 @@ class DomainPackageTests(unittest.TestCase):
                 self.assertEqual(m["compatibility"],{"core":">=0.2.0 <0.3.0"})
                 self.assertEqual(m["update"],{"directFrom":["0.1.0"],"migrations":[]})
                 self.assertEqual(set(m["payload"]),{p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()})
-                source=(ROOT/"docs/modules"/cid/"ARTIFACT_SPECIFICATION.md").read_text(encoding="utf-8")
+                source=(ROOT/"project-context/modules"/cid/"ARTIFACT_SPECIFICATION.md").read_text(encoding="utf-8")
                 rows=re.findall(r"^\| ([A-Z]{3}) / ([a-z-]+) \| ([^|]+) \|",source,re.M)
                 self.assertEqual(len(rows),count)
                 self.assertEqual({a["type"] for a in m["artifacts"]},{cid+"."+t for _,t,_ in rows})

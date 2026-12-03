@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "docs/architecture/examples/project-context/project-context"
+FIXTURE = ROOT / "project-context/architecture/examples/project-context/project-context"
 spec = importlib.util.spec_from_file_location("pc_validator", ROOT / "core/context/validator.py")
 v = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v)
@@ -206,10 +206,23 @@ class BundleSourceTests(unittest.TestCase):
         self.assertEqual(raw, json.dumps(bundle, sort_keys=True, ensure_ascii=True,
                                          separators=(",", ":")).encode() + b"\n")
 
+    def test_live_knowledge_root_and_native_entries(self):
+        self.assertFalse((ROOT / "docs").exists())
+        context = ROOT / "project-context"
+        v.validate_minimum(ROOT)
+        index = json.loads((context / "context.json").read_bytes())
+        for entry in index["contexts"]:
+            if entry["mode"] == "native":
+                self.assertTrue((context / entry["path"]).is_file(), entry["id"])
+            elif entry["mode"] == "referenced" and entry["source"]["kind"] == "repository-file":
+                self.assertTrue((ROOT / entry["source"]["path"]).is_file(), entry["id"])
+        for folder in ("foundation", "architecture", "modules", "planning", "standards"):
+            self.assertTrue((context / folder).is_dir())
+
     def test_design_schema_copies_identical(self):
         for name in ["project-context.schema.json", "project-context-identity.schema.json"]:
             self.assertEqual((ROOT / "core/context/schemas" / name).read_bytes(),
-                             (ROOT / "docs/architecture/schemas" / name).read_bytes())
+                             (ROOT / "project-context/architecture/schemas" / name).read_bytes())
 
     def test_templates_require_real_identity_and_pin(self):
         root = ROOT / "core/context/templates"

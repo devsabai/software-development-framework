@@ -45,7 +45,7 @@ DEC-066 กำหนดสองรูปแบบการเริ่มใช
 
 Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่สร้างซ้ำหรือทับข้อมูลเดิมโดยอัตโนมัติ หากต้อง Create, Adopt หรือ Repair Context ต้องมี Exact Context Plan แยกต่างหากก่อนติดตั้ง Framework
 
-รายละเอียด: [Project Context Foundation](docs/foundation/PROJECT_CONTEXT_FOUNDATION.md) · [Architecture](docs/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) · [Contract](docs/architecture/PROJECT_CONTEXT_CONTRACT.md)
+รายละเอียด: [Project Context Foundation](project-context/foundation/PROJECT_CONTEXT_FOUNDATION.md) · [Architecture](project-context/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) · [Contract](project-context/architecture/PROJECT_CONTEXT_CONTRACT.md)
 
 ## Available Components
 
@@ -62,6 +62,8 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 ตารางนี้เป็นภาพรวมของ Candidate Snapshot ไม่ใช่ Desired Pin Authority หรือการรับรอง Domain Workflow ทั้งหมด ให้ใช้ Exact [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json), Package Descriptor และ Trusted Manager ตรวจ Version/Compatibility จริงเสมอ ห้ามเลือก latest หรืออัปเดต Component อื่นโดยอัตโนมัติ
 
 ## Quick Start
+
+**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.9.0 is under development; a verified compatible Project-local release is not yet available. New installations must stop before preparation/apply until that release is approved and verified. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). The PC-05 procedure below is historical and must not be used for a new installation under this policy.
 
 เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
@@ -110,7 +112,7 @@ PC-05 เป็น Verified Local Candidate ที่ใช้งานปัจ
 - หาก Package, Required Git Objects/Refs, Trust, Compatible Runtime หรือสิทธิ์ไม่พร้อม ให้หยุดและแจ้งสิ่งที่ขาด ไม่อ้างว่า Clone แล้วติดตั้งได้เสมอ
 - เตรียม Staging และ External Recovery Store ที่แยกจาก Target ตาม Contract; คง Backup/Restore และ Approval Gate เดิม ไม่สร้าง Recovery Store ใหม่เพื่อหลบ Pending Recovery
 
-PC-05 มีช่องทาง Download บน GitHub Pre-release แล้ว; การทดสอบจาก Anonymous Fresh Clone และ Package ที่ดาวน์โหลดจริงผ่านทั้งสอง Setup Modes ในขอบเขต Windows Disposable Projects ([Remote Distribution Review](docs/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)). หาก Download ไม่พร้อม ให้เสนอ Verified Store/Backup หรือ Exact Reconstruction ตาม Release Guide; ไม่ใช้ Working Source แทน Package. ยังไม่มี Automated Remote Registry หรือ Production Release
+PC-05 มีช่องทาง Download บน GitHub Pre-release แล้ว; การทดสอบจาก Anonymous Fresh Clone และ Package ที่ดาวน์โหลดจริงผ่านทั้งสอง Setup Modes ในขอบเขต Windows Disposable Projects ([Remote Distribution Review](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)). หาก Download ไม่พร้อม ให้เสนอ Verified Store/Backup หรือ Exact Reconstruction ตาม Release Guide; ไม่ใช้ Working Source แทน Package. ยังไม่มี Automated Remote Registry หรือ Production Release
 
 ### 4. Plan, approve and verify
 
@@ -143,7 +145,6 @@ Verify trust and inspect target
 ├── manager/                   # External Manager development source
 ├── modules/                   # Independent Domain source packages
 ├── publishing/                # Shared Publishing source
-├── docs/                      # Product design, specifications, roadmap, evidence
 ├── tests/                     # Automated tests
 ├── releases/
 │   ├── local_release.py       # Build / Verify / Extract
@@ -152,7 +153,12 @@ Verify trust and inspect target
 │   ├── LOCAL_PILOT_UP074_*    # Retained historical metadata
 │   ├── manifests/             # Tracked release metadata
 │   └── storage/               # Local snapshots and ZIPs (Git ignored)
-├── project-context/           # This repository's own Project Context
+├── project-context/           # Central Project Knowledge and Context
+│   ├── foundation/
+│   ├── architecture/          # Design, contracts, schemas and examples
+│   ├── modules/               # Product authoring specifications
+│   ├── planning/              # Decisions, roadmap and evidence
+│   └── standards/
 ├── .framework/                # This repository's tracked installed Framework
 ├── documents/                 # This repository's Project records and derived outputs
 └── .workspace/                # Disposable local working data (Git ignored)
@@ -194,7 +200,7 @@ Mode 01 มีเพียง Project-owned `project-context/` โดยไม�
 └── .workspace/                # Optional local/resumable work data
 ```
 
-External Manager, Trusted Registry Store, Candidate Staging และ External Recovery Store อยู่แยกจาก Target ตาม Contract; ตัวอย่างไม่ได้หมายความว่าทุก Directory หรือ Artifact จะถูกสร้างทันทีเมื่อ Install สำเร็จ
+สำหรับการติดตั้งใหม่ตาม Project-local policy: Manager, Registry, Packages, Candidate Staging, Recovery และ Transaction อยู่ภายใน `.framework-manager/` ของ Target; ไม่สร้าง sibling folders. PC-05 เดิมใช้ external resources และต้องรักษาหลักฐานเดิมไว้. ตัวอย่างไม่ได้หมายความว่าทุก Directory หรือ Artifact จะถูกสร้างทันทีเมื่อ Install สำเร็จ
 
 ### This repository's Project Context
 
@@ -205,13 +211,13 @@ External Manager, Trusted Registry Store, Candidate Staging และ External R
 | [project.md](project-context/project.md) | Identity, Purpose, Authority และ Operating Boundaries |
 | [framework-profile.md](project-context/framework-profile.md) | Native On-demand Context สำหรับ Manager, Trust, Verification และ Recovery |
 
-`project-context/` เป็น Live Project Context เพียงแห่งเดียว; ไฟล์ Context และ Framework Profile เดิมใน `docs/project/` ถูก Consolidate แล้ว รายงานเก่ายังอ้างถึงตำแหน่งเดิมตามประวัติ โปรดใช้ [Framework Profile](project-context/framework-profile.md) สำหรับ Operator Guidance ปัจจุบัน
+`project-context/` เป็นศูนย์กลาง Project Knowledge รวม Foundation, Architecture, Module Specifications, Planning และ Standards; ไฟล์ Context และ Framework Profile เดิมใน `docs/project/` ถูก Consolidate แล้ว รายงานเก่ายังอ้างถึงตำแหน่งเดิมตามประวัติ โปรดใช้ [Framework Profile](project-context/framework-profile.md) สำหรับ Operator Guidance ปัจจุบัน
 
 ### Backup & recovery
 
 Manager มี Scoped Transaction Backup, Restore Rehearsal และ Explicit Recovery สำหรับ Affected State; ไม่ใช่ Full Project Disaster Recovery. Tracked Installation ช่วยเก็บ Shared State ใน Git แต่ไม่ได้เก็บ Untracked/Ignored Files, External Release Stores หรือ Recovery Journals
 
-[Git-first Backup Proposal](docs/planning/GIT_FIRST_BACKUP_PROPOSAL.md) เสนอสามระดับ: Manager Transaction Backup, Dedicated Git Backup Branch และ Independent Backup/Restore ตามความเสี่ยง เป็นข้อเสนอสำหรับ UP-08 ยังไม่ใช่ Feature หรือ Approved Policy ใหม่ และไม่ยกเลิก Backup/Restore Gate เดิม Local Branch ไม่ใช่สำเนาอิสระจาก Disk ต้นทาง ห้าม Reset หรือ Checkout เพื่อข้าม Pending Manager Recovery
+[Git-first Backup Proposal](project-context/planning/GIT_FIRST_BACKUP_PROPOSAL.md) เสนอสามระดับ: Manager Transaction Backup, Dedicated Git Backup Branch และ Independent Backup/Restore ตามความเสี่ยง เป็นข้อเสนอสำหรับ UP-08 ยังไม่ใช่ Feature หรือ Approved Policy ใหม่ และไม่ยกเลิก Backup/Restore Gate เดิม Local Branch ไม่ใช่สำเนาอิสระจาก Disk ต้นทาง ห้าม Reset หรือ Checkout เพื่อข้าม Pending Manager Recovery
 
 ## Current Status
 
@@ -263,11 +269,11 @@ Actual PC-T15 scoped PM/RE Context use ผ่าน แต่ไม่ใช่ 
 
 | Evidence | ผลที่บันทึก |
 |---|---|
-| [PC-04 Final Source Acceptance](docs/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) | 246 methods: 245 passed, 1 environmental symlink-permission skip, 0 failures |
-| [PC-05 Extracted Release Review](docs/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md) | PC-R01–09 scoped pass; 13 verified extractions / 174 files; 18 focused source regression methods passed; five publishing recipes / 15 draft outputs in disposable fixtures |
-| [PC-06 Actual Adoption Review](docs/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) | Actual independent backup/restore; ready trusted Context and four component transitions; 79 shared files; 20 canonical records preserved; scoped PC-T15 pass |
-| [UP-07.4 Clone Review](docs/planning/TRACKED_INSTALLATION_CLONE_REVIEW.md) | Historical same-host portability: 260 tracked bytes checks / 70 shared hashes |
-| [UP-06.1 Remediation Review](docs/planning/UPGRADE_REMEDIATION_REVIEW.md) | Historical 14 pass / 3 unverified / 0 fail; 43 automated checks |
+| [PC-04 Final Source Acceptance](project-context/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) | 246 methods: 245 passed, 1 environmental symlink-permission skip, 0 failures |
+| [PC-05 Extracted Release Review](project-context/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md) | PC-R01–09 scoped pass; 13 verified extractions / 174 files; 18 focused source regression methods passed; five publishing recipes / 15 draft outputs in disposable fixtures |
+| [PC-06 Actual Adoption Review](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) | Actual independent backup/restore; ready trusted Context and four component transitions; 79 shared files; 20 canonical records preserved; scoped PC-T15 pass |
+| [UP-07.4 Clone Review](project-context/planning/TRACKED_INSTALLATION_CLONE_REVIEW.md) | Historical same-host portability: 260 tracked bytes checks / 70 shared hashes |
+| [UP-06.1 Remediation Review](project-context/planning/UPGRADE_REMEDIATION_REVIEW.md) | Historical 14 pass / 3 unverified / 0 fail; 43 automated checks |
 
 PC-04 environmental skip และ independent live AI/cross-platform limitations ยังไม่ถือว่าผ่านการทดสอบ; PC-05 fixture publishing ไม่ใช่การ Publish จาก Actual Project Records. UP-09 จะประเมิน Combined Regression และ Applicable Acceptance ใหม่
 
@@ -280,12 +286,12 @@ PC-04 environmental skip และ independent live AI/cross-platform limitation
 | UP-07 / PC-01–06 | Internal Dogfooding in progress; Context engineering/adoption prerequisites complete within accepted scope |
 | UP-07.06–.10 | PM real-use, RE real-use, Agent continuity, draft publishing และ Owner feedback/acceptance; แยก Scope/Approval ของแต่ละงาน |
 | UP-07.1 | Separately approved External Controlled Pilot |
-| UP-08 | Actual Migration Acceptance T06–08 เมื่อมี Transition ที่เกี่ยวข้อง; ทบทวน [Git-first Backup Proposal](docs/planning/GIT_FIRST_BACKUP_PROPOSAL.md) |
+| UP-08 | Actual Migration Acceptance T06–08 เมื่อมี Transition ที่เกี่ยวข้อง; ทบทวน [Git-first Backup Proposal](project-context/planning/GIT_FIRST_BACKUP_PROPOSAL.md) |
 | UP-09 | Final Regression & Domain Acceptance |
 | UP-10 | Release Readiness, trust/distribution, retention และ Owner Approval |
 | Phase 06 / 09 / 10 | Software Architecture Foundation / Full SA / Expansion หลัง PM/RE Feedback |
 
-Roadmap เป็น High-level Sequence ไม่ใช่ Delivery Calendar หรือ Approval Grant; รายละเอียดงาน Internal Scope ใช้ [PLN-001](documents/markdown/project-management/records/plans/PLN-001.md) เป็น Canonical PM Plan และ [Roadmap](docs/planning/ROADMAP.md), [Decisions](docs/planning/DECISIONS.md) เป็นแหล่งกำหนดทิศทางและ Gate
+Roadmap เป็น High-level Sequence ไม่ใช่ Delivery Calendar หรือ Approval Grant; รายละเอียดงาน Internal Scope ใช้ [PLN-001](documents/markdown/project-management/records/plans/PLN-001.md) เป็น Canonical PM Plan และ [Roadmap](project-context/planning/ROADMAP.md), [Decisions](project-context/planning/DECISIONS.md) เป็นแหล่งกำหนดทิศทางและ Gate
 
 ## Documentation
 
@@ -299,41 +305,41 @@ Roadmap เป็น High-level Sequence ไม่ใช่ Delivery Calendar �
 | [Release Guide](releases/README.md) / [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) | Exact Local Releases, Build/Verify/Extract |
 | [Core](core/README.md) / [Manager](manager/README.md) | Source Rules, CLI, Compatibility และ Recovery |
 | [Publishing](publishing/README.md) / [Installed Publishing](publishing/INSTALLED.md) | Authoring, Runtime, Draft Publishing |
-| [External Pilot Guide](docs/planning/EXTERNAL_PROJECT_PILOT.md) / [AI Prompts](docs/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Historical UP-06.5/Manager 0.6.0 walkthrough; ใช้เฉพาะ Legacy Scope ที่อนุมัติ ไม่ใช่ Setup Instructions สำหรับ PC-05 |
+| [External Pilot Guide](project-context/planning/EXTERNAL_PROJECT_PILOT.md) / [AI Prompts](project-context/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Historical UP-06.5/Manager 0.6.0 walkthrough; ใช้เฉพาะ Legacy Scope ที่อนุมัติ ไม่ใช่ Setup Instructions สำหรับ PC-05 |
 
 ### Foundation & Architecture
 
 | เอกสาร | ขอบเขต |
 |---|---|
-| [Framework Foundation](docs/foundation/FOUNDATION.md) / [Framework Architecture](docs/architecture/ARCHITECTURE.md) | Parent Working Design |
-| [Independent Module Architecture](docs/architecture/MODULE_ARCHITECTURE.md) / [Module Contract](docs/architecture/MODULE_CONTRACT.md) | Component Boundaries, Compatibility และ Ownership |
-| [Common Information Model](docs/architecture/INFORMATION_MODEL.md) / [Common Standards](docs/standards/README.md) / [Cross-Module References](docs/architecture/MODULE_REFERENCES.md) | Information, Artifact Identity และ References |
-| [Context Foundation](docs/foundation/PROJECT_CONTEXT_FOUNDATION.md) / [Context Architecture](docs/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) / [Context Contract](docs/architecture/PROJECT_CONTEXT_CONTRACT.md) | Context-first Design และ Schema |
-| [Artifact & Template Contract](docs/architecture/TEMPLATE_CONTRACT.md) / [Publishing Architecture](docs/architecture/DOCUMENT_PUBLISHING.md) | Canonical Data และ Derived Output |
-| [Upgrade & Migration Policy](docs/architecture/UPGRADE_MIGRATION_POLICY.md) | Transition, Backup, Restore และ Acceptance Gates |
+| [Framework Foundation](project-context/foundation/FOUNDATION.md) / [Framework Architecture](project-context/architecture/ARCHITECTURE.md) | Parent Working Design |
+| [Independent Module Architecture](project-context/architecture/MODULE_ARCHITECTURE.md) / [Module Contract](project-context/architecture/MODULE_CONTRACT.md) | Component Boundaries, Compatibility และ Ownership |
+| [Common Information Model](project-context/architecture/INFORMATION_MODEL.md) / [Common Standards](project-context/standards/README.md) / [Cross-Module References](project-context/architecture/MODULE_REFERENCES.md) | Information, Artifact Identity และ References |
+| [Context Foundation](project-context/foundation/PROJECT_CONTEXT_FOUNDATION.md) / [Context Architecture](project-context/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) / [Context Contract](project-context/architecture/PROJECT_CONTEXT_CONTRACT.md) | Context-first Design และ Schema |
+| [Artifact & Template Contract](project-context/architecture/TEMPLATE_CONTRACT.md) / [Publishing Architecture](project-context/architecture/DOCUMENT_PUBLISHING.md) | Canonical Data และ Derived Output |
+| [Upgrade & Migration Policy](project-context/architecture/UPGRADE_MIGRATION_POLICY.md) | Transition, Backup, Restore และ Acceptance Gates |
 
 ### Domain Specifications
 
 | Domain | Foundation | Process | Artifact |
 |---|---|---|---|
-| PM | [Foundation](docs/modules/project-management/FOUNDATION.md) | [Process](docs/modules/project-management/PROCESS_SPECIFICATION.md) | [Artifact Specification](docs/modules/project-management/ARTIFACT_SPECIFICATION.md) |
-| RE | [Foundation](docs/modules/requirement-engineering/FOUNDATION.md) | [Process](docs/modules/requirement-engineering/PROCESS_SPECIFICATION.md) | [Artifact Specification](docs/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) |
+| PM | [Foundation](project-context/modules/project-management/FOUNDATION.md) | [Process](project-context/modules/project-management/PROCESS_SPECIFICATION.md) | [Artifact Specification](project-context/modules/project-management/ARTIFACT_SPECIFICATION.md) |
+| RE | [Foundation](project-context/modules/requirement-engineering/FOUNDATION.md) | [Process](project-context/modules/requirement-engineering/PROCESS_SPECIFICATION.md) | [Artifact Specification](project-context/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) |
 
-[ISO Reference Mapping](docs/modules/ISO_MAPPING.md) — Selective PM/RE mapping, ไม่ใช่เอกสารรับรองมาตรฐาน
+[ISO Reference Mapping](project-context/modules/ISO_MAPPING.md) — Selective PM/RE mapping, ไม่ใช่เอกสารรับรองมาตรฐาน
 
 ### Planning, Reviews & Historical References
 
 | เอกสาร | จุดประสงค์ |
 |---|---|
-| [Roadmap](docs/planning/ROADMAP.md) / [Decision Register](docs/planning/DECISIONS.md) / [Pilot Readiness](docs/planning/PILOT_READINESS.md) | Current direction and gates |
-| [Git-first Backup Proposal](docs/planning/GIT_FIRST_BACKUP_PROPOSAL.md) | UP-08 design review |
-| [PC-04](docs/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) / [PC-05](docs/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md) / [PC-06](docs/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) | Current scoped acceptance chain |
-| [Internal Dogfooding](docs/planning/INTERNAL_DOGFOODING_REVIEW.md) / [UP-07.05 Review](docs/planning/INTERNAL_DOGFOODING_ADOPTION_REVIEW.md) | Historical baseline and actual draft adoption |
-| [Tracked Installation Design](docs/planning/TRACKED_INSTALLATION_DESIGN.md) / [Release Review](docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) / [Clone Review](docs/planning/TRACKED_INSTALLATION_CLONE_REVIEW.md) | UP-07.4 portability evidence |
-| [Agent Entry Point](docs/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) / [Agent Work Management](docs/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | UP-06.4/06.5 historical candidate reviews |
-| [Repository Standardization](docs/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) / [Local Release](docs/planning/LOCAL_RELEASE_REVIEW.md) | UP-06.3/06.2 historical reviews |
-| [Upgrade Remediation](docs/planning/UPGRADE_REMEDIATION_REVIEW.md) / [Initial Acceptance](docs/planning/UPGRADE_ACCEPTANCE_REVIEW.md) / [Extended Upgrade](docs/planning/EXTENDED_UPGRADE_REVIEW.md) | Historical recovery and upgrade evidence |
-| [Shared Publishing Package](docs/planning/SHARED_PUBLISHING_PACKAGE_REVIEW.md) / [Domain Package](docs/planning/DOMAIN_PACKAGE_REVIEW.md) / [Phase 02/03](docs/planning/PHASE_02_03_REVIEW.md) | Historical packaging and design evidence |
+| [Roadmap](project-context/planning/ROADMAP.md) / [Decision Register](project-context/planning/DECISIONS.md) / [Pilot Readiness](project-context/planning/PILOT_READINESS.md) | Current direction and gates |
+| [Git-first Backup Proposal](project-context/planning/GIT_FIRST_BACKUP_PROPOSAL.md) | UP-08 design review |
+| [PC-04](project-context/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) / [PC-05](project-context/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md) / [PC-06](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) | Current scoped acceptance chain |
+| [Internal Dogfooding](project-context/planning/INTERNAL_DOGFOODING_REVIEW.md) / [UP-07.05 Review](project-context/planning/INTERNAL_DOGFOODING_ADOPTION_REVIEW.md) | Historical baseline and actual draft adoption |
+| [Tracked Installation Design](project-context/planning/TRACKED_INSTALLATION_DESIGN.md) / [Release Review](project-context/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) / [Clone Review](project-context/planning/TRACKED_INSTALLATION_CLONE_REVIEW.md) | UP-07.4 portability evidence |
+| [Agent Entry Point](project-context/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) / [Agent Work Management](project-context/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | UP-06.4/06.5 historical candidate reviews |
+| [Repository Standardization](project-context/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) / [Local Release](project-context/planning/LOCAL_RELEASE_REVIEW.md) | UP-06.3/06.2 historical reviews |
+| [Upgrade Remediation](project-context/planning/UPGRADE_REMEDIATION_REVIEW.md) / [Initial Acceptance](project-context/planning/UPGRADE_ACCEPTANCE_REVIEW.md) / [Extended Upgrade](project-context/planning/EXTENDED_UPGRADE_REVIEW.md) | Historical recovery and upgrade evidence |
+| [Shared Publishing Package](project-context/planning/SHARED_PUBLISHING_PACKAGE_REVIEW.md) / [Domain Package](project-context/planning/DOMAIN_PACKAGE_REVIEW.md) / [Phase 02/03](project-context/planning/PHASE_02_03_REVIEW.md) | Historical packaging and design evidence |
 | [Historical UP-06.5 Registry](releases/LOCAL_PILOT_UP06_5_REGISTRY.json) / [UP-07.4 Registry](releases/LOCAL_PILOT_UP074_REGISTRY.json) | Exact retained historical release identities |
 
 สำหรับผู้พัฒนา: อ่าน [AGENTS.md](AGENTS.md) ก่อนเขียน Source, ตรวจ Source Text ด้วย `python -B releases/check_source_text.py` และทดสอบตาม `tests/run_tests.py` ใน Compatible Isolated Environment ตาม [Publishing Environment Guide](publishing/README.md#environment) เมื่อได้รับอนุญาต ไม่ใช้ Source Packages แทน Installed Framework

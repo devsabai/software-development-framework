@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED=json.loads((ROOT/"docs/planning/UPGRADE_REMEDIATION_EVIDENCE.json").read_text(encoding="utf-8"))["finalPackages"]
+EXPECTED=json.loads((ROOT/"project-context/planning/UPGRADE_REMEDIATION_EVIDENCE.json").read_text(encoding="utf-8"))["finalPackages"]
 
 
 EXPECTED["core"]={"version":"0.2.2","digest":"9820fcba6fc80785efe2f2b24b559efe1190275c21d83a253580e408f59c4061"}
@@ -97,7 +97,7 @@ class ExternalPilotGuideTests(unittest.TestCase):
                 self.assertTrue((project/".framework/modules"/cid/"AI.md").is_file())
             # Explicit test-only fixture selection, not real adoption or a live AI workflow.
             records=project/"documents/markdown/project-management/records"
-            shutil.copytree(ROOT/"docs/modules/project-management/examples",records)
+            shutil.copytree(ROOT/"project-context/modules/project-management/examples",records)
             fixture_before=inventory(project)
             pub=project/".framework/infrastructure/document-publishing"
             # Working source is LF, historical package bytes are not. Use the extracted

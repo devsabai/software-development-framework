@@ -27,14 +27,14 @@ class PublishingTests(unittest.TestCase):
         self.mapping=self.base/"mapping.json"
         self.style=self.base/"profile.json"
         self.out=self.base/"out"
-        example=ROOT/"docs/architecture/examples/publishing"
+        example=ROOT/"project-context/architecture/examples/publishing"
         shutil.copyfile(example/"compositions.json",self.mapping)
         shutil.copyfile(example/"style-profile.json",self.style)
         self.domain("project-management")
 
     def domain(self, name):
         if self.records.exists(): shutil.rmtree(self.records)
-        shutil.copytree(ROOT/"docs/modules"/name/"examples",self.records)
+        shutil.copytree(ROOT/"project-context/modules"/name/"examples",self.records)
 
     def args(self, recipe="pm-project-plan", root="PLN-001"):
         return self.records,self.mapping,self.style,self.out,recipe,root

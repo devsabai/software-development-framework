@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -157,7 +158,9 @@ class GateTests(unittest.TestCase):
     def test_status_never_reports_required_fixture_ready(self):
         self.context()
         self.seed_required_fixture()
-        r=subprocess.run([sys.executable,"-B",str(ROOT/"manager/pilot.py"),"status",
+        operator=self.project/".framework-manager/bin/0.9.0"
+        shutil.copytree(ROOT/"manager",operator,ignore=shutil.ignore_patterns("__pycache__"))
+        r=subprocess.run([sys.executable,"-B",str(operator/"pilot.py"),"status",
                           "--project",str(self.project)],capture_output=True,text=True,encoding="utf-8")
         self.assertEqual(r.returncode,2,r.stderr)
         self.assertEqual(json.loads(r.stdout)["readiness"],"unverified")

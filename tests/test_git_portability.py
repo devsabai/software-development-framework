@@ -137,7 +137,7 @@ class GitPortabilityTests(unittest.TestCase):
     def records(self,p):
         for cid in ("project-management","requirement-engineering"):
             dst=p/"documents/markdown"/cid/"records"
-            shutil.copytree(ROOT/"docs/modules"/cid/"examples",dst)
+            shutil.copytree(ROOT/"project-context/modules"/cid/"examples",dst)
 
     def test_git_t01_fresh_portable(self):
         p=self.project("core-only");self.install(p)

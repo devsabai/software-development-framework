@@ -213,7 +213,7 @@ pilot.apply(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
         (ws/"temp").mkdir(); (ws/"temp/raw.log").write_bytes(b"local\n")
         (self.project/"app.py").write_bytes(b"assert 2+2==4\n")
         records=self.project/"documents/markdown/project-management/records"
-        shutil.copytree(ROOT/"docs/modules/project-management/examples",records)
+        shutil.copytree(ROOT/"project-context/modules/project-management/examples",records)
         agent=(self.project/"AGENTS.md"); agent.write_bytes(agent.read_bytes()+b"\n# Local customization\n")
         preserved=inventory(ws); source=inventory(records); agent_hash=sha(agent)
         plan=self.apply(self.target)

@@ -16,12 +16,18 @@ EXCLUDED = (".framework/", ".workspace/", "documents/", "releases/storage/")
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--normalize", action="store_true", help="Explicitly normalize source text only")
+    parser.add_argument("--allow-deleted", action="store_true",
+                        help="For a reviewed move only: exclude tracked paths absent from working tree")
     args = parser.parse_args()
     names = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z", "--cached",
                                      "--others", "--exclude-standard"]).decode("utf-8").split("\0")
+    deleted = set()
+    if args.allow_deleted:
+        deleted = set(subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z", "--deleted"]).decode("utf-8").split("\0")) - {""}
+        print(f"Reviewed tracked deletions excluded: {len(deleted)}")
     checked, changes, errors = 0, [], []
     # Preflight all selected paths before any writes.
-    for name in sorted(set(names)-{""}):
+    for name in sorted(set(names)-{""}-deleted):
         if name.startswith(EXCLUDED):
             continue
         p = ROOT/name

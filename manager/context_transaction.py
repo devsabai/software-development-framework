@@ -435,14 +435,14 @@ def recovery_snapshot(engine,v,ops,project,store,slot):
 
 def recover_plan(engine,v,ops,project,store):
     project,store=ops.directory(v,project),ops.directory(v,store)
-    ops.disjoint(project,store,Path(__file__).resolve().parent.parent)
+    ops.operation_roots(project,store,Path(__file__).resolve().parent.parent)
     with store_lock(engine,v,ops,project,store,False) as slot:
         return recovery_snapshot(engine,v,ops,project,store,slot)[0]
 
 
 def recover_context(engine,v,ops,project,store,approved):
     project,store=ops.directory(v,project),ops.directory(v,store)
-    ops.disjoint(project,store,Path(__file__).resolve().parent.parent)
+    ops.operation_roots(project,store,Path(__file__).resolve().parent.parent)
     with store_lock(engine,v,ops,project,store,False) as slot:
         observed,tx,j=recovery_snapshot(engine,v,ops,project,store,slot)
         engine.require(observed["recoveryDigest"]==approved,
