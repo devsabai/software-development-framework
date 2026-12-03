@@ -1,0 +1,61 @@
+{
+  "contractVersion": "0.1.0",
+  "id": "document-publishing",
+  "kind": "shared-infrastructure",
+  "version": "0.11.1",
+  "status": "local-pilot-candidate",
+  "entryPoint": "INSTALLED.md",
+  "helper": "publish.py",
+  "contract": "ARC-007 v0.5.0",
+  "compatibility": {
+    "core": ">=0.2.2 <0.3.1"
+  },
+  "inputs": {
+    "artifactSpecifications": {
+      "project-management": "0.4.0",
+      "requirement-engineering": "0.4.0"
+    },
+    "mappingVersion": "0.2.0",
+    "documentLayout": "documents-root-v1",
+    "styleProfile": "two-level-v1"
+  },
+  "runtime": {
+    "python": ">=3.13.0 <3.14.0",
+    "requirements": "requirements.txt",
+    "check": "runtime_check.py",
+    "optionalDiagrams": {
+      "node": ">=24.0.0 <25.0.0",
+      "lock": "diagram-runtime/package-lock.json",
+      "package": "diagram-runtime/package.json",
+      "renderer": "diagram-runtime/render.mjs"
+    }
+  },
+  "payload": [
+    "INSTALLED.md",
+    "README.md",
+    "diagram-runtime/package-lock.json",
+    "diagram-runtime/package.json",
+    "diagram-runtime/render.mjs",
+    "document_views.py",
+    "history.py",
+    "mappings/compositions.json",
+    "model.py",
+    "narrative.py",
+    "office_style.py",
+    "portal.py",
+    "projections.py",
+    "publish.py",
+    "publishing.json",
+    "render.py",
+    "requirements.txt",
+    "rich_render.py",
+    "runtime_check.py",
+    "styles/default.json",
+    "styles/override.example.json",
+    "theme.py"
+  ],
+  "update": {
+    "directFrom": ["0.11.0"],
+    "migrations": []
+  }
+}

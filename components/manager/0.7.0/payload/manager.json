@@ -1,0 +1,11 @@
+{
+  "kind": "manager",
+  "id": "manager",
+  "version": "0.7.0",
+  "status": "local-pilot-candidate",
+  "entryPoint": "README.md",
+  "helper": "pilot.py",
+  "supportedContractVersions": [
+    "0.1.0"
+  ]
+}

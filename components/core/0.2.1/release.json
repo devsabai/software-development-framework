@@ -1,0 +1,20 @@
+{
+  "archive": "package.zip",
+  "archiveSha256": "670999b8d779f557409fa173d544995af347f9466c8645001053096f187415e9",
+  "commit": "b1dad7313bc7287d3d0d9b46bc793429e2d1f116",
+  "files": {
+    "ARTIFACTS.md": "7cd1be50a2eb676ba39946006298ac6276ad31f7146d6995c88053af761b6ee8",
+    "README.md": "783fd2b4c36d190eda8b3194534cdb1abe3fc9c601a1b6dd1d382c32e3948066",
+    "core.json": "26cceb2ff27c2dd1fbd8d7f8332886f0f747fc0e4b5e87d557bb15355ff92693"
+  },
+  "id": "core",
+  "kind": "core",
+  "lfPaths": [],
+  "payloadDigest": "aff2e0e37d1b41ea5824c77188260832b7340fbda2a3ce76cc5b6852f33e7e44",
+  "profile": "utf8-explicit-eol-v1",
+  "schema": "local-release-manifest-v1",
+  "source": "core",
+  "status": "local-pilot-candidate",
+  "tag": "core/v0.2.1",
+  "version": "0.2.1"
+}

@@ -1,0 +1,28 @@
+{
+  "archive": "package.zip",
+  "archiveSha256": "ec26128d532f5d31733b7b067d5b0a73a2e0dfb50c027be84c88f60129f0e48a",
+  "commit": "7f50fa889a8461257ae69e62a04b78bd1f836fdf",
+  "files": {
+    "README.md": "b6ccaac9e06ccf5b5f9478675a94b73c14af2a93bd349ee9f7aae7ba5bb08335",
+    "manager.json": "8e661f13ac579c584250aaecbc1e9a24590e2152515acf01b7e29542ed8f5a9c",
+    "migrations.py": "794786ac90b870453bdca2dfa242042a665b4d7a1380230f3d81e55b085fd617",
+    "pilot.py": "38e9c68eb6f00481476a6d3503f9d84d33dd84b2957d19bf3a2a9b991d41b5f3",
+    "style_contract.py": "625c06972f35fc7785176d5a103df0beca51397d521430326b9788149ad52aad"
+  },
+  "id": "manager",
+  "kind": "manager",
+  "lfPaths": [
+    "README.md",
+    "manager.json",
+    "migrations.py",
+    "pilot.py",
+    "style_contract.py"
+  ],
+  "payloadDigest": "3f1cceacffb691afbf62890c1c57c7fd3c72ac36c2a72c5a731257b407151254",
+  "profile": "utf8-explicit-eol-v1",
+  "schema": "local-release-manifest-v1",
+  "source": "manager",
+  "status": "local-pilot-candidate",
+  "tag": "manager/v0.6.0",
+  "version": "0.6.0"
+}

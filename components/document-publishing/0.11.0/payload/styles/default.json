@@ -1,0 +1,63 @@
+{
+  "profileId": "framework-default",
+  "profileVersion": "0.1.0",
+  "language": "th",
+  "branding": {
+    "organization": "AI-Assisted Software Development Framework",
+    "header": "Project Documents",
+    "footer": "Draft — for review"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "marginsMm": {
+      "top": 20,
+      "bottom": 20,
+      "left": 22,
+      "right": 22
+    }
+  },
+  "typography": {
+    "fontFamily": "Sarabun",
+    "bodySizePt": 12,
+    "headingSizesPt": [
+      20,
+      16,
+      14
+    ],
+    "lineSpacing": 1.6
+  },
+  "colors": {
+    "heading": "#1E3A5F",
+    "tableHeader": "#1E3A5F",
+    "tableHeaderText": "#FFFFFF",
+    "text": "#1F2937",
+    "alternateRow": "#F1F5F9",
+    "border": "#D7DFEB",
+    "background": "#F4F6FA",
+    "surface": "#FFFFFF",
+    "muted": "#475569",
+    "link": "#17457E"
+  },
+  "table": {
+    "borderWidthPt": 0.5,
+    "headerRepeat": true,
+    "alternateRows": true,
+    "dateFormat": "yyyy-mm-dd",
+    "numberFormat": "0.##"
+  },
+  "formats": {
+    "html": {
+      "title": "Project Documents",
+      "navigation": true,
+      "print": true
+    },
+    "xlsx": {
+      "freezeHeader": true,
+      "filter": true
+    },
+    "docx": {
+      "pageNumbering": true
+    }
+  }
+}
