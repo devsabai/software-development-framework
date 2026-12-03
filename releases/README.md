@@ -10,6 +10,26 @@ The five exact candidates from frozen source b41bc2ca2fab964003922a60b9e12b89ec2
 
 [Input](LOCAL_PILOT_PC05_INPUT.json) | [Registry](LOCAL_PILOT_PC05_REGISTRY.json) | [Anchor](LOCAL_PILOT_PC05_REGISTRY.sha256). Verify with exact anchor e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624; extract to fresh disjoint external paths. Manager 0.8.0 requires explicit external recovery store for writes; use trusted Core contract for Context-only or mandatory Context Framework. For legacy upgrade, prepare Context and apply individual consumer bridges before Core, using exact plans and current target backup/restore; no migration or provisioning implied. Use actual package guide, not source or latest. Do not rebuild an existing snapshot.
 
+## Repository-first release acquisition
+
+Start from [Bootstrap](../bootstrap.md) and the current reviewed catalogue. The repository discovery location is https://github.com/sarankon/software-development-framework; the URL and main branch are not release identities or independent trust anchors. This is operator/AI guidance for the current local candidate, not a new remote distribution feature.
+
+1. Inspect accessible approved local checkouts and release stores read-only. Propose the exact source, target, store, registry anchor, external operator/staging and target-bound recovery locations rather than requiring the user to know machine-specific paths. Confirm target scope, prerequisites and independent trust with the Human. A remote checkout, if needed and authorized, must be separate from the consuming target.
+2. Prefer reuse of the existing PC-05 snapshot or restoration of an independently verified backup. Confirm the PC-05 registry anchor against the independently approved acceptance evidence, not against a digest from an untrusted store alone. Verify the whole snapshot with a trusted release tool before extraction.
+3. If no verified store is available, a fresh clone alone is insufficient: releases/storage/ and the ZIPs are Git-ignored. Propose reconstruction only from the exact reviewed [PC-05 input](LOCAL_PILOT_PC05_INPUT.json), pinned source commits and required tag identities, using a trusted compatible build tool and a new approved store. Check every input commit and referenced source blob is present; reconcile required tag identities against approved evidence (local candidate tags may not exist on the remote). Never fabricate or move a tag or replace an existing store. If required objects/refs or trust evidence are unavailable, stop and request an authorized verified source or backup.
+4. After separate preparation approval, build only if absent and verify the resulting registry against the original accepted anchor. Compare exact catalogue, manifest, archive and payload identities. Any mismatch blocks use; never adopt a new digest just because reconstruction completed.
+5. Extract only to fresh approved disjoint paths, verify extracted Manager/helper inventory and use its actual guide. Preserve historical operator/registry identities and existing recovery evidence. Target Context/component plans, per-digest approval, backups and verification remain separate.
+
+Illustrative PC-05 commands for an authorized trusted checkout; choose an approved store path, not an existing snapshot to overwrite:
+
+```text
+python -B releases/local_release.py build --repo . --spec releases/LOCAL_PILOT_PC05_INPUT.json --store <new-approved-store>
+python -B releases/local_release.py verify --store <approved-store> --registry-sha256 e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624
+python -B releases/local_release.py extract --store <approved-store> --registry-sha256 e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624 --component manager --version 0.8.0 --destination <new-external-manager-directory>
+```
+
+The build command is conditional, not part of routine install when an accepted store exists. The anchor shown must be independently confirmed. No public ZIP endpoint, automated remote registry, signed provenance, arbitrary-host acceptance or remote-only installation guarantee exists yet; UP-10 distribution/retention gates remain. If only remote discovery is possible and release preparation cannot be verified, report blocked/unverified rather than claiming installation readiness. No push, publication, runtime provisioning or target changes are implied by discovery.
+
 ## Current portable local candidate — UP-07.4 (DEC-065)
 
 Manager 0.7.0, local tag `manager/v0.7.0`, exact source commit `5534d5f8cf729b6128f7c7d3e287c057563fb966`; verified new snapshot `releases/storage/local-pilot-up074/` contains eight versions including all seven prior exact identities. Supports explicit portable state 0.3.0, trusted release admission, exact metadata transition and read-only Git check; legacy workflows retained. 15/15 extracted Manager portability tests passed. See [release review](../docs/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md), [input](LOCAL_PILOT_UP074_INPUT.json), [registry](LOCAL_PILOT_UP074_REGISTRY.json), [anchor](LOCAL_PILOT_UP074_REGISTRY.sha256), [Manager manifest](manifests/manager/0.7.0/release.json). Use only for explicitly approved portable operations; no real transition or shared commit implied. Original UP-06.5 legacy walkthrough remains pinned. No signed/public release.

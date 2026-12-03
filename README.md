@@ -63,64 +63,54 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 
 ## Quick Start
 
-เส้นทางนี้อ้างอิง PC-05 ที่ Owner รับรองสำหรับ Windows Local Candidate และผล PC-06 ของ Internal Project เท่านั้น การนำไปใช้กับ Project อื่นยังต้องอนุมัติ Target, Scope, Backup/Restore และแผนเฉพาะ Operation
+เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
-### 1. Prepare trusted environment
+เส้นทางนี้ใช้ PC-05 ที่ Owner รับรองในขอบเขต Windows Local Candidate; External Pilot ต้องอนุมัติ Target, Scope, Backup/Restore และ Exact Plan ก่อนเขียนข้อมูล
 
-- ระบุ Absolute Path ของ Framework Repository, Target Project และ Approved Scope; เริ่มจาก Project ใหม่ที่ไม่ใช่ Production หรือสำเนาที่ใช้ทดลองได้
-- เตรียม Git, Compatible Python และ Verified External Manager 0.8.0 จาก Exact Release Package ไม่ใช้ Working Source แทน Released Operator; PC-05 ทดสอบบน Windows/Python 3.13.12
-- ใช้ [PC-05 Release Guide](releases/README.md#pc-05-context-required-local-candidate-dec-066), [Build Input](releases/LOCAL_PILOT_PC05_INPUT.json), [Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) และ [Trusted Anchor](releases/LOCAL_PILOT_PC05_REGISTRY.sha256)
-- Release Store เริ่มต้นคือ `releases/storage/local-pilot-pc05/` หรือ Store ภายนอกที่ได้รับอนุมัติ; ZIP Store ถูก Git Ignore จึงอาจไม่อยู่ใน Clone ใหม่
-- เตรียม Approved Protected External Recovery Store แยกจาก Target, Candidate และ Trusted Release Store; เก็บ Recovery Evidence เดิมและ Backup ตาม Gate ที่เกี่ยวข้อง ไม่สร้าง Store ใหม่เพื่อหลบ Pending Recovery
-- Publishing เป็น Optional; ตรวจ Runtime Descriptor และ Dependencies ของ Package ที่เลือกจริงก่อนใช้งาน โดยแยกการอนุมัติ Provision/Publish ออกจากการติดตั้ง
-
-### 2. Verify release snapshot
-
-ตัวอย่างคำสั่ง Read-only จาก Framework Repository เมื่อ PC-05 Store มีอยู่แล้ว:
+### 1. Copy the Bootstrap Prompt
 
 ```text
-python -B releases/local_release.py verify --store releases/storage/local-pilot-pc05 --registry-sha256 e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624
+ผมต้องการนำ AI-Assisted Software Development Framework มาใช้กับ Project ปัจจุบัน
+
+Framework Repository:
+https://github.com/sarankon/software-development-framework
+
+เข้าถึง Repository แล้วอ่าน README.md และ bootstrap.md เพื่อเรียนรู้
+Installation Workflow และ Release ที่ได้รับอนุมัติจาก Framework
+
+ตรวจสอบ Project ปัจจุบันและ Environment แบบ Read-only
+เสนอ Setup Mode, Components และ Version ที่เหมาะสม
+ค้นหาและตรวจสอบ Verified Release ที่รองรับ
+เสนอวิธีจัดเตรียม Package, Backup/Restore และ Recovery Store
+โดยไม่ให้ผมต้องระบุรายละเอียดทางเทคนิคเหล่านี้ล่วงหน้า
+
+ขออนุมัติ Target, Scope และ Exact Plan ตาม Approval Gate
+แล้วดำเนินการติดตั้งและตรวจสอบความพร้อมจริง
+รักษาข้อมูลเดิมและ Source Code ของ Project
+หากติดข้อจำกัดด้านการเข้าถึง, Trust หรือ Release Availability
+ให้รายงานและเสนอวิธีแก้ไขก่อนดำเนินการต่อ
 ```
 
-ใช้ SHA-256 จาก Trusted Anchor ที่ได้รับการยืนยันอย่างอิสระ ไม่ใช่ค่าที่ Untrusted Store รายงานเอง เมื่อ Store ไม่อยู่หรือ Verification ไม่ผ่าน ให้หยุดและเสนอแผนกู้คืน/สร้างคืนจาก Exact Reviewed Input ตาม Release Guide ห้ามเขียนทับ Snapshot เดิม หรือ Normalize Historical Release Bytes
+Prompt นี้เป็น Intent สำหรับเริ่ม Discovery ไม่ใช่การอนุมัติ Apply หรือการให้สิทธิ์เข้าถึงข้อมูลอื่นโดยอัตโนมัติ ผู้ใช้เลือก Mode และอนุมัติแผนที่ AI เสนอ
 
-Extract Package ที่เลือกไปยัง Staging Directory ใหม่ภายนอก Target และ Store หลังได้รับอนุญาต สำหรับ Existing Installation ที่มี Historical Pins ให้ใช้ Registry/Anchor เพิ่มเติมตาม Exact Compatibility Plan
+### 2. AI discovers the Framework and Project
 
-### 3. Start with AI
+- ใช้ [Framework Repository](https://github.com/sarankon/software-development-framework) เป็น Discovery Entry Point แล้วอ่าน [Bootstrap](bootstrap.md), [Release Guide](releases/README.md) และ [Setup Prompts](core/context/prompts/SETUP.md)
+- หากมี Trusted Local Checkout อยู่แล้ว ให้เสนอใช้ Checkout นั้นหลังตรวจ Repository Identity และ Exact Release; หากไม่มี ให้เสนอ Clone ภายนอก Project เป้าหมายเมื่อได้รับอนุญาต ห้าม Clone ทับ Target
+- ตรวจ Absolute Path, Existing Context, Git/Backup, Managed State, Runtime, Permissions และ Recovery Evidence จาก Environment จริง ห้ามเดา Path หรือแก้ไข Application
+- AI เสนอ Mode 01 (Project Context Only) หรือ Mode 02 (Framework with mandatory Project Context) พร้อม Compatible Components และ Exact Release Identities; Human เป็นผู้เลือกและอนุมัติ
 
-ใช้ Prompt ต่อไปนี้เป็น Intent Template ใน AI Environment ที่มีสิทธิ์และเครื่องมือจริง ไม่ใช่คำสั่งที่อนุมัติ Apply โดยอัตโนมัติ
+### 3. AI prepares verified releases
 
-```text
-ใช้ AI-Assisted Software Development Framework สำหรับ Controlled Pilot
+PC-05 เป็น Verified Local Candidate ที่ใช้งานปัจจุบัน ดู [Release Guide](releases/README.md#pc-05-context-required-local-candidate-dec-066), [Input](releases/LOCAL_PILOT_PC05_INPUT.json), [Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) และ [Anchor](releases/LOCAL_PILOT_PC05_REGISTRY.sha256)
 
-Trusted Framework checkout: [absolute path]
-Verified release store / trusted anchors: [approved paths and identities]
-External Manager / recovery store: [approved paths]
-Target Project: [absolute path]
-Setup mode: [01 Project Context Only / 02 Framework with Project Context]
-Selected components (Mode 02 only): [Core 0.3.0 + optional PM/RE 0.1.2 / Publishing 0.11.1]
+- หากมี Local Release Store ที่ได้รับอนุญาต ให้ Verify Exact Snapshot ก่อน Extract Package
+- หาก Clone จาก GitHub ใหม่ อาจไม่มี Package ZIP เนื่องจาก `releases/storage/` ถูก Git Ignore; ให้ AI ค้นหา Verified Backup/Store ที่ได้รับอนุญาต หรือเสนอ Exact Reconstruction จาก Reviewed Input และ Source Identities ตาม [Release Acquisition](releases/README.md#repository-first-release-acquisition) ห้ามสร้างทับ Store เดิมหรือใช้ Working Source เป็น Package
+- GitHub URL เป็นจุดเริ่มค้นหา ไม่ใช่หลักฐาน Trust; ยืนยัน Trusted Registry Anchor และ Exact Package/Operator กับหลักฐานที่ได้รับอนุมัติอย่างอิสระ
+- หาก Package, Required Git Objects/Refs, Trust, Compatible Runtime หรือสิทธิ์ไม่พร้อม ให้หยุดและแจ้งสิ่งที่ขาด ไม่อ้างว่า Clone แล้วติดตั้งได้เสมอ
+- เตรียม Staging และ External Recovery Store ที่แยกจาก Target ตาม Contract; คง Backup/Restore และ Approval Gate เดิม ไม่สร้าง Recovery Store ใหม่เพื่อหลบ Pending Recovery
 
-อ่าน Release Guide, Project Context Contract และ Setup Starter Prompts
-จาก Trusted Checkout/Verified Package; ตรวจ Actual Target, Permissions,
-Existing Context, Managed State, Trust, Compatibility และ Backup/Restore
-แบบ Read-only ก่อน
-
-Mode 01: เสนอ Exact Context Plan, รออนุมัติ Digest, Apply และ Validate
-โดยไม่ติดตั้ง Framework, Core, Modules หรือสร้าง AGENTS.md
-Mode 02: Reuse Context ที่ Compatible หรือเสนอ Create/Repair Plan แยก
-จากนั้นเสนอ Exact Package Plan ทีละ Component เริ่มจาก Core สำหรับ
-Fresh Install; Existing Upgrade ต้องตรวจ Transition/Consumer Order จริง
-แสดง Scope, Before/After Identity, Limitations, Recovery และ planDigest
-รอ Human อนุมัติแต่ละแผนก่อน Apply และตรวจผลหลังทุก Operation
-
-ห้ามใช้ latest, เปลี่ยน Application, Migration, Provision Dependencies,
-Publish, Commit หรือ Push โดยไม่ได้รับอนุญาตแยก
-หากพบ Drift, Conflict, Pending Recovery หรือ Unverified Trust ให้หยุด
-หากเข้าถึงไฟล์หรือรันคำสั่งไม่ได้ ให้รายงานข้อจำกัดและ Manual Steps
-ห้ามอ้างผลสำเร็จโดยไม่มีหลักฐานจริง
-```
-
-อ่าน [Bootstrap](bootstrap.md) และ [สอง Setup Starter Prompts](core/context/prompts/SETUP.md) สำหรับรูปแบบ Intent เพิ่มเติม; เอกสารต้นฉบับมีคำอธิบาย Source Candidate ให้ใช้หลักฐาน PC-05/PC-06 และ Verified Released Package เป็นตัวตัดสินสถานะปัจจุบัน ไม่ใช้คำอธิบายจากรุ่นเก่าแทน Contract ที่ติดตั้งจริง
+ยังไม่มี Public Package Download Endpoint หรือ Automated Remote Registry; การใช้งานเครื่องใหม่จึงขึ้นกับความพร้อมของ Approved Release Store หรือ Exact Reconstruction ไม่ใช่การติดตั้งจาก GitHub Source โดยตรง
 
 ### 4. Plan, approve and verify
 
