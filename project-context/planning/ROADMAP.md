@@ -79,7 +79,7 @@ Execution sequence: UP-07.05 and PC-01-06 completed within accepted local scope;
 
 ## Git-native Manager 0.10.0 (DEC-068)
 
-Clinic One 0.9 failed at Context marker publication before payload writes. Owner directed Git-native distribution, no hard/symbolic links and Git-based managed integrity. See [architecture](../architecture/GIT_NATIVE_DISTRIBUTION.md) and [readiness review](PROJECT_LOCAL_MANAGER_010_READINESS.md). Complete regression, exact source/distribution commit acceptance and separate publication before new pilot. Preserve Clinic One's pending evidence; staging abort requires a fresh recovery plan and target-specific approval.
+Clinic One 0.9 failed at Context marker publication before payload writes. Owner directed Git-native distribution, no hard/symbolic links and Git-based managed integrity. See [architecture](../architecture/GIT_NATIVE_DISTRIBUTION.md) and [readiness review](PROJECT_LOCAL_MANAGER_010_READINESS.md). Regression, exact source/distribution acceptance, publication and remote Git acceptance completed within Windows controlled scope; see [0.10.0 release review](PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md). Actual Clinic One pilot remains separate. Preserve Clinic One's pending evidence; staging abort requires a fresh recovery plan and target-specific approval.
 
 ## Project-local Manager 0.9.0 readiness
 

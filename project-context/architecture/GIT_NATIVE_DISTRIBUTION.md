@@ -1,6 +1,6 @@
 # Git-native distribution and regular-file transactions — Manager 0.10.0
 
-DEC-068 | Owner-directed source development | Windows controlled pilot candidate; not yet a published 0.10 release.
+DEC-068 | Owner-directed source development | Windows verified controlled pre-release; see [exact release review](../planning/PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md).
 
 ## Trigger and mandatory rules
 

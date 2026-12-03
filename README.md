@@ -49,21 +49,21 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 
 ## Available Components
 
-Manager 0.10.0 เป็น Git-native regular-file source candidate สำหรับ Windows Controlled Pilot; ยังไม่เผยแพร่ ส่วน 0.9.0 เป็น Historical Pre-release ที่พบ Hard Link Permission Incident ใน Clinic One. Component เดิมจาก PC-05 รักษา Exact Release Identity ไว้
+Manager 0.10.0 เป็น [Git-native regular-file Windows Controlled Pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.10.0) ที่ผ่าน Remote Git Acceptance ส่วน 0.9.0 เป็น Historical Pre-release ที่พบ Hard Link Permission Incident ใน Clinic One. Component เดิมจาก PC-05 รักษา Exact Release Identity ไว้
 
 | Component | Project-local Pilot Version | การเลือกใช้ | ความสามารถ |
 |---|---|---|---|
 | [Framework Core](core/README.md) | 0.3.0 | Required ใน Mode 02 | Common Rules, Mandatory Context Contract, Artifact Conventions, Agent Workflow |
-| [Framework Manager](manager/README.md) | 0.10.0 (candidate) | Git-native Project-local Operator | Context Plan/Apply/Validate, Install, Direct Update, Status, Git Check, Recovery |
+| [Framework Manager](manager/README.md) | 0.10.0 | Git-native Project-local Operator | Context Plan/Apply/Validate, Install, Direct Update, Status, Git Check, Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.2 | Optional Domain | Plan, Objective, Milestone, Task, Risk, Progress, Change; 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.2 | Optional Domain | Product Context, Needs, Specification, Requirements, Business Rules; 8 Artifact Types |
 | [Document Publishing](publishing/README.md) | 0.11.1 | Optional Infrastructure | Draft HTML/XLSX/DOCX, Style Profile, Portal, Version History |
 
-ตารางนี้เป็นภาพรวมของ Candidate Snapshot ไม่ใช่ Desired Pin Authority หรือการรับรอง Domain Workflow ทั้งหมด ให้ใช้ Exact Registry ที่ได้รับอนุมัติสำหรับ 0.9.0, Package Descriptor และ Trusted Manager ตรวจ Version/Compatibility จริงเสมอ ห้ามเลือก latest หรืออัปเดต Component อื่นโดยอัตโนมัติ
+ตารางนี้เป็นภาพรวมของ Controlled Pre-release Snapshot ไม่ใช่ Desired Pin Authority หรือการรับรอง Domain Workflow ทั้งหมด ให้ใช้ Exact Git distribution และ retained registry ที่ได้รับการตรวจรับสำหรับ 0.10.0, Package Descriptor และ Trusted Manager ตรวจ Version/Compatibility จริงเสมอ ห้ามเลือก latest หรืออัปเดต Component อื่นโดยอัตโนมัติ
 
 ## Quick Start
 
-**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.10.0 is a Git-native Windows source candidate. New installations are blocked until exact Git distribution acceptance/publication. Do not fall back to Manager 0.9.0 after the Clinic One hard-link incident. No hard links, symbolic links or junctions. Verify exact Git identities and obtain target-specific approval before preparation/apply. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical PC-05 instructions are evidence only, not a fallback for new installation.
+**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.10.0 is the [verified Git-native Windows controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.10.0). Do not fall back to Manager 0.9.0 after the Clinic One hard-link incident. No hard links, symbolic links or junctions. Verify exact Git identities and obtain target-specific approval before preparation/apply. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical PC-05 instructions are evidence only, not a fallback for new installation.
 
 เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
@@ -106,7 +106,7 @@ Prompt นี้เป็น Intent สำหรับเริ่ม Discovery 
 
 ### 3. AI prepares verified releases
 
-Manager 0.10.0 is a source candidate; use [Bootstrap](bootstrap.md), [Git-native design](project-context/architecture/GIT_NATIVE_DISTRIBUTION.md) and [readiness review](project-context/planning/PROJECT_LOCAL_MANAGER_010_READINESS.md). No approved public Git distribution identity exists yet; stop before new-install preparation.
+Manager 0.10.0 is published and remote Git acceptance passed 5/5. Use [Bootstrap](bootstrap.md), [Git-native design](project-context/architecture/GIT_NATIVE_DISTRIBUTION.md) and [exact release identities](project-context/planning/PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md). Stop on unverified identity, unsupported capability or missing target-specific approval.
 
 - Fetch only the approved Git commit into a separate bare repository under .framework-manager/releases/<snapshot>/repository, verify exact catalogue/registry and regular blobs with the trusted release tool, then materialize selected regular files into packages/. No ZIP or checkout.
 - The Manager runs from .framework-manager/bin/0.10.0/. Context candidates are under staging/; recovery/ is the fixed target-bound recovery store. All operational data stays within the target, never a sibling.
@@ -241,7 +241,7 @@ Manager มี Scoped Transaction Backup, Restore Rehearsal และ Explicit R
 | PC-06 Internal Context Adoption | Completed; Actual trusted Context, four verified component upgrades, 79 shared files, 20 canonical records preserved |
 | UP-07.06 PM Real-use | Next task; ต้องมี Scope/Authorization แยก |
 | UP-07.1 External Pilot | Historical guide/preparation available; รออนุมัติ Target, Scope และ Actual Pilot |
-| Public Controlled Pre-release | 0.9.0 historical: remote verification passed but Clinic One hit a hard-link permission incident; 0.10.0 Git-native candidate not published |
+| Public Controlled Pre-release | 0.9.0 historical: remote verification passed but Clinic One hit a hard-link permission incident; 0.10.0 Git-native published; Remote Git Acceptance 5/5 passed |
 | Stable / Production Release | ยังไม่พร้อม |
 
 Internal installation ปัจจุบันใช้ Core 0.3.0, PM/RE 0.1.2, Publishing 0.11.1 และ External Manager 0.8.0; Desired Pins และ Observed Identity ให้ตรวจจาก [Manifest](.framework/manifest.json), [Lock](.framework/framework.lock.json) และ Trusted Manager ไม่ใช้ README เป็น Pin Authority
@@ -266,7 +266,7 @@ Actual PC-T15 scoped PM/RE Context use ผ่าน แต่ไม่ใช่ 
 - Full PM/RE Domain Acceptance, Formal Lifecycle/Issued Automation, Word/Excel GUI/Print Visual QA และ Independent Live AI Session ยังไม่ครบ
 - Windows Local Pilot ไม่รับรอง Linux/macOS, Hostile-host Security, Physical Power-loss หรือ Whole-project Recovery; ต้องรักษา Single Writer และ Backup/Restore ตาม Gate
 - Fresh Publishing Install เป็น Payload-only; ต้อง Verify Runtime จริง และ Publish แยก; ไม่รองรับ Export ทุก Artifact Type
-- Manager 0.9.0 และ PC-05 เป็น Historical Release; Manager 0.10.0 Git-native ยังเป็น Source Candidate; ยังไม่มี Stable/Production Release, Signed Provenance, Automated Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
+- Manager 0.9.0 และ PC-05 เป็น Historical Release; Manager 0.10.0 Git-native เป็น Verified Controlled Pre-release; ยังไม่มี Stable/Production Release, Signed Provenance, Automated Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
 
 ## Validation & Acceptance
 

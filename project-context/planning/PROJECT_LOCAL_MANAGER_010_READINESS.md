@@ -30,4 +30,4 @@ Other suites cover existing Context, managed coordination, upgrade/recovery, Git
 - Verify actual distribution commit, catalogue hash, retained registry anchor, verifier digest, exact 0.10 payload, and repeat acceptance with actual pinned distribution. Publish only verified regular Git files, not a new ZIP. Verify anonymous remote acquisition and repeat disposable smoke; enable new Bootstrap only after success.
 - Clinic One target recovery and installation require separate fresh exact plan/digest approvals in its session. Preserve the original 0.9 journal and other evidence. No real target mutation or live restricted sandbox acceptance in this development step.
 
-Current state: source implementation and full suite regression verified; exact real release build, remote distribution and actual target acceptance not yet completed.
+Historical source checkpoint: full suite regression verified. Superseded for distribution readiness by [0.10.0 release review](PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md); actual target acceptance remains separate.

@@ -6,7 +6,7 @@ Start with the exact current consuming Project, not the Framework development re
 
 ## Release selection gate
 
-Manager 0.10.0 is the Git-native regular-file source candidate. **New installations are blocked until its exact source/distribution commit, catalogue, retained registry, verifier and controlled release evidence are reviewed and published.** Manager 0.9.0 is a historical ZIP pre-release; its Clinic One pilot revealed hard-link denial during marker publication. Do not use 0.9 or PC-05/0.8 as a new-install fallback. See [Git-native contract](project-context/architecture/GIT_NATIVE_DISTRIBUTION.md) and [release guide](releases/README.md). Preserve historical packages/journals; no automatic migration.
+Manager 0.10.0 is the published and remotely verified [Git-native Windows controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.10.0). Use the exact independently reviewed identities below and [release review](project-context/planning/PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md); obtain target-specific approval before preparation/apply. Manager 0.9.0 is a historical ZIP pre-release; its Clinic One pilot revealed hard-link denial during marker publication. Do not use 0.9 or PC-05/0.8 as a new-install fallback. See [Git-native contract](project-context/architecture/GIT_NATIVE_DISTRIBUTION.md) and [release guide](releases/README.md). Preserve historical packages/journals; no automatic migration.
 
 ## 1. Discover and approve preparation
 
@@ -33,6 +33,14 @@ Use only needed regular directories inside the authorized root:
 ```
 
 For Git Projects, review existing policies and obtain approval before adding rules. Ignore the entire `/.framework-manager/`, historical `/.framework/transactions/`, `/.framework/.operation-in-progress`, `/.project-context-operation`, `/.pc-marker-*.tmp` and `/.workspace/`; preserve managed bytes with `.framework/** -text !eol`. No automatic commit or push. Keep auxiliary temp paths inside the Project.
+
+Use the following exact independently reviewed identities (confirm against the release review and Human approval; never resolve latest as trust):
+
+- Source commit: `de4cec6ac058c8aae34554c10ee320e64edd4ac4`
+- COMMIT (distribution): `d992653c5a77282c8563feb301283fbae3b0a745`
+- ANCHOR (retained registry SHA-256): `27596f71bd948991d8065dbd830afd5d155dfcc62159c16493961f616fd99c51`
+- CATALOG (catalogue SHA-256): `5fd3f725e2c91db780209de794cc693d7247a3eb9e91e50d71baa1f479878485`
+- [Exact verifier](https://raw.githubusercontent.com/sarankon/software-development-framework/de4cec6ac058c8aae34554c10ee320e64edd4ac4/releases/git_distribution.py): 18585 bytes; SHA-256 `8f9c6d9e4f92b5c88fd240db018fe919fbdcdffd6ed2a1ae4e5c154aac6eb28a`.
 
 After independent acceptance of the exact distribution commit, create a fresh approved local bare repository with empty template and fetch the exact commit into a dedicated ref. Illustrative commands (resolve absolute placeholders; never use latest):
 
