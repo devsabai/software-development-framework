@@ -49,7 +49,7 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 
 ## Available Components
 
-ขอบเขต Project-local Controlled Pilot ใช้ Manager 0.9.0 (source candidate จนกว่าจะผ่าน Release Acceptance) และ Component เดิมจาก PC-05 โดยรักษา Exact Release Identity ไว้
+ขอบเขต Project-local Controlled Pilot ใช้ Manager 0.9.0 ([verified Windows controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.9.0)) และ Component เดิมจาก PC-05 โดยรักษา Exact Release Identity ไว้
 
 | Component | Project-local Pilot Version | การเลือกใช้ | ความสามารถ |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 
 ## Quick Start
 
-**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.9.0 is under development; a verified compatible Project-local release is not yet available. New installations must stop before preparation/apply until that release is approved and verified. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical PC-05 instructions are evidence only, not a fallback for new installation.
+**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.9.0 is available as a [verified Project-local Windows controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.9.0). Verify exact release identities and obtain target-specific approval before preparation/apply. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical PC-05 instructions are evidence only, not a fallback for new installation.
 
 เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
@@ -106,7 +106,7 @@ Prompt นี้เป็น Intent สำหรับเริ่ม Discovery 
 
 ### 3. AI prepares verified releases
 
-Manager 0.9.0 is a source candidate; the accepted release identity, transport SHA-256 and registry anchor are not yet available. Follow [Bootstrap](bootstrap.md) for the Project-local procedure. Stop if no independently accepted 0.9.0 release is available.
+Manager 0.9.0 controlled pre-release is published and anonymous acquisition/installation smoke passed. Follow [Bootstrap](bootstrap.md) and [reviewed release identities](project-context/planning/PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Use exact [release assets](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.9.0), independently confirm the anchor and hashes, and stop on missing trust or target approval.
 
 - Download the exact approved release transport and verification tool to .framework-manager/downloads/ and bin/ within the target, then verify and extract the complete snapshot into releases/ and exact packages into packages/.
 - The Manager runs from .framework-manager/bin/0.9.0/. Context candidates are under staging/; recovery/ is the fixed target-bound recovery store. All operational data stays within the target, never a sibling.
@@ -242,7 +242,7 @@ Manager มี Scoped Transaction Backup, Restore Rehearsal และ Explicit R
 | PC-06 Internal Context Adoption | Completed; Actual trusted Context, four verified component upgrades, 79 shared files, 20 canonical records preserved |
 | UP-07.06 PM Real-use | Next task; ต้องมี Scope/Authorization แยก |
 | UP-07.1 External Pilot | Historical guide/preparation available; รออนุมัติ Target, Scope และ Actual Pilot |
-| Public Controlled Pre-release | PC-05 Assets verified; fresh-clone/disposable installation smoke passed |
+| Public Controlled Pre-release | Manager 0.9.0 Project-local: anonymous assets and disposable installation smoke verified; PC-05 retained historically |
 | Stable / Production Release | ยังไม่พร้อม |
 
 Internal installation ปัจจุบันใช้ Core 0.3.0, PM/RE 0.1.2, Publishing 0.11.1 และ External Manager 0.8.0; Desired Pins และ Observed Identity ให้ตรวจจาก [Manifest](.framework/manifest.json), [Lock](.framework/framework.lock.json) และ Trusted Manager ไม่ใช้ README เป็น Pin Authority
@@ -267,7 +267,7 @@ Actual PC-T15 scoped PM/RE Context use ผ่าน แต่ไม่ใช่ 
 - Full PM/RE Domain Acceptance, Formal Lifecycle/Issued Automation, Word/Excel GUI/Print Visual QA และ Independent Live AI Session ยังไม่ครบ
 - Windows Local Pilot ไม่รับรอง Linux/macOS, Hostile-host Security, Physical Power-loss หรือ Whole-project Recovery; ต้องรักษา Single Writer และ Backup/Restore ตาม Gate
 - Fresh Publishing Install เป็น Payload-only; ต้อง Verify Runtime จริง และ Publish แยก; ไม่รองรับ Export ทุก Artifact Type
-- มี PC-05 Public Controlled Pre-release เท่านั้น; ยังไม่มี Stable/Production Release, Signed Provenance, Automated Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
+- มี Manager 0.9.0 Project-local Public Controlled Pre-release และ PC-05 เป็น Historical Release; ยังไม่มี Stable/Production Release, Signed Provenance, Automated Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
 
 ## Validation & Acceptance
 

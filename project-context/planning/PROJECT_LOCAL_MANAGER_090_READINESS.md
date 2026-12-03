@@ -37,4 +37,4 @@ Persistent suite logs in ignored .workspace/work/090-*; no test success inferred
 4. Separate approval for tag, push and controlled GitHub pre-release distribution. Verify actual anonymous remote download and exact hashes. Update Bootstrap/README release gate only when verified release available; do not invent URL or approved digest.
 5. Clinic One pilot performed by Owner with AI in Clinic One session, separate target/backup/scope and exact plans. Preserve external pilot evidence; no migration or deletion of old journals. Internal dogfooding operator adoption remains separate.
 
-Current state: improved source candidate with focused evidence; not installation-ready for a real target and no approval or publication inferred.
+Historical checkpoint state: improved source candidate with focused evidence; not installation-ready for a real target at that checkpoint. Superseded for release readiness by [Manager 0.9.0 controlled pre-release review](PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md); this earlier evidence does not itself authorize installation.

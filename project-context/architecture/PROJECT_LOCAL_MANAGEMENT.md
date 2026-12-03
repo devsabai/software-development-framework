@@ -1,6 +1,6 @@
 # Project-local Framework Management
 
-Status: Owner direction confirmed 2026-12-03; Manager 0.9.0 source candidate, not a published or accepted release. Supersedes external storage for new installations only. PC-05/0.8.0 releases and existing journals remain immutable historical evidence.
+Status: Owner direction confirmed 2026-12-03; Manager 0.9.0 verified Windows controlled pre-release; see [release review](../planning/PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Supersedes external storage for new installations only. PC-05/0.8.0 releases and existing journals remain immutable historical evidence.
 
 ## Storage and ownership
 

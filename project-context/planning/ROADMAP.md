@@ -79,7 +79,7 @@ Execution sequence: UP-07.05 and PC-01-06 completed within accepted local scope;
 
 ## Project-local Manager 0.9.0 readiness
 
-Owner-directed Project-local storage and DEC-067 Knowledge Consolidation are source development. See [0.9.0 readiness review](PROJECT_LOCAL_MANAGER_090_READINESS.md) for verified focused tests and open gates. Full regression, exact source freeze, extracted release acceptance and separately approved distribution are prerequisites to new Clinic One installation. Preserve original PC-05/06 evidence; canonical PM task states remain unchanged.
+Owner-directed Project-local storage and DEC-067 Knowledge Consolidation are source development. See [0.9.0 readiness review](PROJECT_LOCAL_MANAGER_090_READINESS.md) for historical focused tests and the original gates. Full regression, exact source freeze, extracted release acceptance and separately approved distribution have been completed within the Windows controlled pilot scope; see [0.9.0 release review](PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Actual Clinic One installation remains Owner-led in its own session with target-specific approvals. Preserve original PC-05/06 evidence; canonical PM task states remain unchanged.
 
 ## Priorities
 
