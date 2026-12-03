@@ -353,7 +353,7 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
             return result,2
         return result,0
     try:
-        structural=v.validate_minimum(project)
+        structural=ops.validate_local_minimum(v,project)
     except (v.ContextError,OSError):
         result.update(context="fail",readiness="context-blocked")
         return result,1

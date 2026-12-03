@@ -10,6 +10,10 @@ The five exact candidates from frozen source b41bc2ca2fab964003922a60b9e12b89ec2
 
 [Input](LOCAL_PILOT_PC05_INPUT.json) | [Registry](LOCAL_PILOT_PC05_REGISTRY.json) | [Anchor](LOCAL_PILOT_PC05_REGISTRY.sha256). Verify with exact anchor e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624; extract to fresh disjoint external paths. Manager 0.8.0 requires explicit external recovery store for writes; use trusted Core contract for Context-only or mandatory Context Framework. For legacy upgrade, prepare Context and apply individual consumer bridges before Core, using exact plans and current target backup/restore; no migration or provisioning implied. Use actual package guide, not source or latest. Do not rebuild an existing snapshot.
 
+## Project-local 0.9.0 preparation (not an accepted release)
+
+For new installations follow [Bootstrap](../bootstrap.md) and the [Project-local contract](../project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Prepare only inside the approved target, including the verified release tool, exact transport and snapshot, operator at `.framework-manager/bin/0.9.0/`, extracted packages, staging and fixed recovery store. The final accepted 0.9.0 registry anchor, transport and verifier digest must be recorded after extracted acceptance and separately approved distribution. No release URL or trusted digest exists yet. The following PC-05 section is historical; never use it as a new-install fallback.
+
 ## Repository-first release acquisition
 
 Start from [Bootstrap](../bootstrap.md) and the current reviewed catalogue. The repository discovery location is https://github.com/sarankon/software-development-framework; the URL and main branch are not release identities or independent trust anchors. The [PC-05 controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.8.0) publishes the exact previously accepted snapshot using the existing manager/v0.8.0 tag. This is a transport anchor, not a unified Framework version or automatic remote registry. See [remote distribution review](../project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md).

@@ -40,7 +40,7 @@ def snapshot(engine,v,ops,trust_api,project,core_entry,trust):
                    "PC-E03: Context-required Core needs trusted portable identity")
     admitted=engine.trusted_entry("core",core_entry,trust)
     identity=ops.root_id(v,project)
-    structural=v.validate_minimum(project)
+    structural=ops.validate_local_minimum(v,project)
     checked=trust_api.verify_context(engine,structural,trust,
                                     admitted["version"],admitted["release"]["registrySha256"])
     engine.require(checked["targetCoreRelease"]==admitted["release"] and

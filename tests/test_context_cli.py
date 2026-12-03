@@ -83,6 +83,27 @@ class ContextCLI(unittest.TestCase):
         self.assertFalse((self.project/"project-context").exists())
         self.assertFalse((self.project/".framework").exists())
 
+    def test_management_data_cannot_be_context(self):
+        def protected_entry():
+            return {"id":"manager-journal","category":"operations","title":"Private operational data",
+                    "mode":"referenced","source":{"kind":"repository-file",
+                    "path":".framework-manager/recovery/journal.json"},
+                    "loading":"on-demand","lifecycle":"current",
+                    "verification":{"state":"unverified","reviewedAt":None,"note":"negative fixture"}}
+        p=self.candidate/"project-context/context.json"
+        original=p.read_bytes()
+        index=json.loads(original)
+        index["contexts"].append(protected_entry())
+        p.write_bytes(json.dumps(index).encode()+b"\n")
+        self.cli("context-plan",*self.context_args,expected=1)
+        self.assertFalse((self.project/"project-context").exists())
+        p.write_bytes(original)
+        self.setup_context()
+        self.install()
+        (self.project/"project-context/context.json").write_bytes(json.dumps(index).encode()+b"\n")
+        self.cli("context-validate","--core-version","0.3.0",expected=1)
+        self.assertEqual(self.cli("status",expected=1)["readiness"],"context-blocked")
+
     def test_payload_install_without_context_rejected(self):
         self.cli("plan",*self.payload_args,expected=1)
         self.assertFalse((self.project/".framework").exists())

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from project_local_fixture import prepare_operator, local_args, stage
 
 ROOT=Path(__file__).resolve().parents[1]
 MGR=ROOT/"manager/pilot.py"
@@ -53,8 +54,10 @@ class AgentTests(unittest.TestCase):
         self.app=self.project/"app.py"; self.app.write_bytes(b"# original application\n")
 
     def cli(self,op,*args,ok=True,mgr=None):
-        cmd=[sys.executable,"-B",str(mgr or self.mgr),op,"--project",str(self.project),*map(str,args)]
-        if mgr is None or mgr==self.mgr:cmd+=["--recovery-store",str(self.recovery)]
+        actual,recovery=prepare_operator(self.project,mgr or self.mgr)
+        if recovery is not None:args=local_args(self.project,args)
+        cmd=[sys.executable,"-B",str(actual),op,"--project",str(self.project),*map(str,args)]
+        if mgr is None or mgr==self.mgr:cmd+=["--recovery-store",str(recovery or self.recovery)]
         r=subprocess.run(cmd,
                          cwd=self.project,capture_output=True,text=True,timeout=40)
         if ok:self.assertEqual(r.returncode,0,r.stderr+r.stdout)
@@ -101,8 +104,10 @@ ct=pilot.trusted_helper("context_transaction")
 mc=pilot.trusted_helper("managed_coordination")
 mc.apply(e,v,ops,ct,project,source,Path(sys.argv[6]),[],approval)
 """
-        r=subprocess.run([sys.executable,"-B","-c",script,str(self.mgr.parent),str(self.project),
-                          str(self.packages["core"]),p["planDigest"],point,str(self.recovery)],capture_output=True,text=True,timeout=40)
+        operator,recovery=prepare_operator(self.project,self.mgr)
+        source=stage(self.project,self.packages["core"],"packages") if recovery is not None else self.packages["core"]
+        r=subprocess.run([sys.executable,"-B","-c",script,str(operator.parent),str(self.project),
+                          str(source),p["planDigest"],point,str(recovery or self.recovery)],capture_output=True,text=True,timeout=40)
         self.assertEqual(r.returncode,77,r.stderr)
         self.cli("status",ok=False)
 

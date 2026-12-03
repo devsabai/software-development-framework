@@ -63,11 +63,18 @@ def project_local_path(v, project, path, role):
     expected = home / role
     require(path == expected or expected in path.parents,
             "PC-E04: Manager resource must be within its Project-local role")
-    # Reject aliases on Windows and case-folding filesystems.
-    for parent in (home, expected):
-        require(optional_child(v, parent.parent, parent.name) == parent,
+    # Check the actual names of every descendant, not only the role root.
+    # Path comparisons on Windows alone accept wrong-case aliases.
+    parts = path.relative_to(project).parts
+    require(parts[:2] == (".framework-manager", role),
+            "PC-E04: Manager resource has a noncanonical path")
+    v.path_segments("/".join(parts))
+    current = project
+    for name in parts:
+        current = optional_child(v, current, name)
+        require(current is not None and stat.S_ISDIR(v.safe_stat(current).st_mode),
                 "PC-E04: Missing or aliased Manager directory")
-    return path
+    return current
 
 
 def operation_roots(project, *roots):
@@ -223,6 +230,35 @@ def assert_external_idle(engine, v, root, store):
                 "PC-E09: Terminal marker cleanup pending")
 
 
+def validate_local_index(v, data):
+    """Additional 0.9 operator policy; do not change the frozen Core validator."""
+    index = v.strict_json(v.text_bytes(data, v.MANIFEST_LIMIT))
+    for entry in index["contexts"]:
+        paths = [entry["path"]] if entry["mode"] in ("native", "derived") else []
+        sources = ([entry["source"]] if entry["mode"] == "referenced" else
+                   [obs["source"] for obs in entry.get("sources", [])])
+        paths.extend(s["path"] for s in sources if s["kind"] == "repository-file")
+        for path in paths:
+            v.require(".framework-manager" not in
+                      {part.casefold() for part in v.path_segments(path)},
+                      "Local management resources are not Project knowledge", "PC-E04")
+
+
+def validate_local_documents(v, *documents):
+    snapshot = v.validate_documents(*documents)
+    validate_local_index(v, documents[1])
+    return snapshot
+
+
+def validate_local_minimum(v, project):
+    snapshot = v.validate_minimum(project)
+    raw = v.bounded_read(project, "project-context/context.json", v.MANIFEST_LIMIT)
+    v.require(sha(raw) == snapshot["requiredFiles"]["project-context/context.json"],
+              "Context index changed during local policy validation", "PC-E07")
+    validate_local_index(v, raw)
+    return snapshot
+
+
 def make_context_plan(engine, v, trust_api, project, candidate, recovery_store,
                       trust, target_version, repair=False):
     """Return deterministic plan and transient staged bytes; do not mutate.
@@ -260,7 +296,7 @@ def make_context_plan(engine, v, trust_api, project, candidate, recovery_store,
         try:
             require(all(old[n] is not None for n in v.REQUIRED),
                     "PC-E05: Existing minimum incomplete; reviewed repair required")
-            before = v.validate_documents(*(old[n] for n in v.REQUIRED))
+            before = validate_local_documents(v, *(old[n] for n in v.REQUIRED))
         except (ValueError, v.ContextError):
             require(repair and set(v.REQUIRED)<=set(staged),
                     "PC-E05: Explicit repair with complete proposed minimum required")
@@ -284,7 +320,7 @@ def make_context_plan(engine, v, trust_api, project, candidate, recovery_store,
     require(not repair or repair_evidence is not None,
             "PC-E05: Repair requires existing invalid or incomplete minimum")
     overlay = {n: staged.get(n, old[n]) for n in v.REQUIRED}
-    snapshot = v.validate_documents(*(overlay[n] for n in v.REQUIRED))
+    snapshot = validate_local_documents(v, *(overlay[n] for n in v.REQUIRED))
     if repair_evidence is not None:
         require(repair_evidence["priorProjectId"] in (None,snapshot["projectId"]) and
                 repair_evidence["priorContract"] in (None,snapshot["contract"]),

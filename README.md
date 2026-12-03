@@ -16,7 +16,7 @@ Framework ไม่ใช่ระบบพัฒนา Application อัตโ
 |---|---|
 | Project Context | ระบุ Identity, Purpose, Scope, Authority, ข้อมูลอ้างอิง และ Gaps ของ Project |
 | Core | กฎร่วม, Artifact Identity, Ownership, Human Approval, Agent Workflow และ Session Continuity |
-| Manager | เครื่องมือภายนอกสำหรับ Context, Install, Direct Update, Trust, Status และ Transaction Recovery |
+| Manager | เครื่องมือจัดการ Framework แยก Version จาก Installed Payload โดย 0.9.0 ใช้ Project-local Storage |
 | Domain Modules | กฎ, Process และ Artifact เฉพาะ Domain ที่เลือกใช้งาน |
 | Shared Infrastructure | ความสามารถสนับสนุน เช่น Document Publishing จาก Canonical Records |
 
@@ -41,7 +41,7 @@ DEC-066 กำหนดสองรูปแบบการเริ่มใช
 | Core | ไม่ติดตั้ง | Required |
 | PM, RE, Publishing | ไม่ติดตั้ง | Optional ตาม Compatibility และ Scope |
 | .framework/ และ AGENTS.md | ไม่สร้างใน Mode นี้ | Managed Installation และ Project-owned Agent Entry Point ตามแผนที่อนุมัติ |
-| Operator | Trusted External Manager | Trusted External Manager |
+| Operator | Trusted Project-local Manager | Trusted Project-local Manager |
 
 Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่สร้างซ้ำหรือทับข้อมูลเดิมโดยอัตโนมัติ หากต้อง Create, Adopt หรือ Repair Context ต้องมี Exact Context Plan แยกต่างหากก่อนติดตั้ง Framework
 
@@ -49,25 +49,25 @@ Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่�
 
 ## Available Components
 
-ชุด PC-05 ที่ผ่าน Scoped Local Release Acceptance ประกอบด้วยห้า Candidate Versions ใหม่และแปด Historical Versions ที่รักษา Exact Release Identity ไว้
+ขอบเขต Project-local Controlled Pilot ใช้ Manager 0.9.0 (source candidate จนกว่าจะผ่าน Release Acceptance) และ Component เดิมจาก PC-05 โดยรักษา Exact Release Identity ไว้
 
-| Component | PC-05 Version | การเลือกใช้ | ความสามารถ |
+| Component | Project-local Pilot Version | การเลือกใช้ | ความสามารถ |
 |---|---|---|---|
 | [Framework Core](core/README.md) | 0.3.0 | Required ใน Mode 02 | Common Rules, Mandatory Context Contract, Artifact Conventions, Agent Workflow |
-| [Framework Manager](manager/README.md) | 0.8.0 | External Operator | Context Plan/Apply/Validate, Install, Direct Update, Status, Git Check, Recovery |
+| [Framework Manager](manager/README.md) | 0.9.0 | Project-local Operator | Context Plan/Apply/Validate, Install, Direct Update, Status, Git Check, Recovery |
 | [Project Management (PM)](modules/project-management/README.md) | 0.1.2 | Optional Domain | Plan, Objective, Milestone, Task, Risk, Progress, Change; 14 Artifact Types |
 | [Requirement Engineering (RE)](modules/requirement-engineering/README.md) | 0.1.2 | Optional Domain | Product Context, Needs, Specification, Requirements, Business Rules; 8 Artifact Types |
 | [Document Publishing](publishing/README.md) | 0.11.1 | Optional Infrastructure | Draft HTML/XLSX/DOCX, Style Profile, Portal, Version History |
 
-ตารางนี้เป็นภาพรวมของ Candidate Snapshot ไม่ใช่ Desired Pin Authority หรือการรับรอง Domain Workflow ทั้งหมด ให้ใช้ Exact [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json), Package Descriptor และ Trusted Manager ตรวจ Version/Compatibility จริงเสมอ ห้ามเลือก latest หรืออัปเดต Component อื่นโดยอัตโนมัติ
+ตารางนี้เป็นภาพรวมของ Candidate Snapshot ไม่ใช่ Desired Pin Authority หรือการรับรอง Domain Workflow ทั้งหมด ให้ใช้ Exact Registry ที่ได้รับอนุมัติสำหรับ 0.9.0, Package Descriptor และ Trusted Manager ตรวจ Version/Compatibility จริงเสมอ ห้ามเลือก latest หรืออัปเดต Component อื่นโดยอัตโนมัติ
 
 ## Quick Start
 
-**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.9.0 is under development; a verified compatible Project-local release is not yet available. New installations must stop before preparation/apply until that release is approved and verified. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). The PC-05 procedure below is historical and must not be used for a new installation under this policy.
+**New Project-local installation policy:** all Framework operational files must be within the authorized Project, under `.framework-manager/`. No new sibling directories or external storage. Manager 0.9.0 is under development; a verified compatible Project-local release is not yet available. New installations must stop before preparation/apply until that release is approved and verified. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical PC-05 instructions are evidence only, not a fallback for new installation.
 
 เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
-เส้นทางนี้ใช้ PC-05 ที่ Owner รับรองในขอบเขต Windows Local Candidate; External Pilot ต้องอนุมัติ Target, Scope, Backup/Restore และ Exact Plan ก่อนเขียนข้อมูล
+เส้นทางใหม่ใช้ Manager 0.9.0 หลังผ่าน Release Acceptance ในขอบเขต Windows Controlled Pilot; ต้องอนุมัติ Target, Scope, Backup/Restore และ Exact Plan ก่อนเขียนข้อมูล
 
 ### 1. Copy the Bootstrap Prompt
 
@@ -84,6 +84,8 @@ Installation Workflow และ Release ที่ได้รับอนุม�
 เสนอ Setup Mode, Components และ Version ที่เหมาะสม
 ค้นหาและตรวจสอบ Verified Release ที่รองรับ
 เสนอวิธีจัดเตรียม Package, Backup/Restore และ Recovery Store
+โดยใช้พื้นที่ทั้งหมดภายใน Project ปัจจุบันเท่านั้น
+ไม่สร้าง Folder หรือ Checkout ภายนอก Project
 โดยไม่ให้ผมต้องระบุรายละเอียดทางเทคนิคเหล่านี้ล่วงหน้า
 
 ขออนุมัติ Target, Scope และ Exact Plan ตาม Approval Gate
@@ -97,22 +99,19 @@ Prompt นี้เป็น Intent สำหรับเริ่ม Discovery 
 
 ### 2. AI discovers the Framework and Project
 
-- ใช้ [Framework Repository](https://github.com/sarankon/software-development-framework) เป็น Discovery Entry Point แล้วอ่าน [Bootstrap](bootstrap.md), [Release Guide](releases/README.md) และ [Setup Prompts](core/context/prompts/SETUP.md)
-- หากมี Trusted Local Checkout อยู่แล้ว ให้เสนอใช้ Checkout นั้นหลังตรวจ Repository Identity และ Exact Release; หากไม่มี ให้เสนอ Clone ภายนอก Project เป้าหมายเมื่อได้รับอนุญาต ห้าม Clone ทับ Target
+- ใช้ [Framework Repository](https://github.com/sarankon/software-development-framework) เป็น Discovery Entry Point แล้วอ่าน [Bootstrap](bootstrap.md), [Release Guide](releases/README.md) และใช้ Bootstrap 0.9 เป็นเส้นทางหลัก; [Setup Prompts](core/context/prompts/SETUP.md) ของ Core 0.3.0 มีตัวอย่าง Storage รุ่นเดิม ห้ามใช้ขัดกับ Project-local policy
+- อ่าน Repository ผ่านช่องทาง Read-only ที่ได้รับอนุญาต ไม่สร้าง Checkout ภายนอก Project และไม่ Clone Framework Source เข้า Target
 - ตรวจ Absolute Path, Existing Context, Git/Backup, Managed State, Runtime, Permissions และ Recovery Evidence จาก Environment จริง ห้ามเดา Path หรือแก้ไข Application
 - AI เสนอ Mode 01 (Project Context Only) หรือ Mode 02 (Framework with mandatory Project Context) พร้อม Compatible Components และ Exact Release Identities; Human เป็นผู้เลือกและอนุมัติ
 
 ### 3. AI prepares verified releases
 
-PC-05 เป็น Verified Local Candidate ที่ใช้งานปัจจุบัน ดู [Release Guide](releases/README.md#pc-05-context-required-local-candidate-dec-066), [Input](releases/LOCAL_PILOT_PC05_INPUT.json), [Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) และ [Anchor](releases/LOCAL_PILOT_PC05_REGISTRY.sha256)
+Manager 0.9.0 is a source candidate; the accepted release identity, transport SHA-256 and registry anchor are not yet available. Follow [Bootstrap](bootstrap.md) for the Project-local procedure. Stop if no independently accepted 0.9.0 release is available.
 
-- หากมี Local Release Store ที่ได้รับอนุญาต ให้ Verify Exact Snapshot ก่อน Extract Package
-- หากไม่มี Local Release Store ให้ใช้ [PC-05 GitHub Pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.8.0) และดาวน์โหลด [local-pilot-pc05.zip](https://github.com/sarankon/software-development-framework/releases/download/manager/v0.8.0/local-pilot-pc05.zip) ไปยังพื้นที่ภายนอก Target ที่ได้รับอนุมัติ ตรวจ Transport SHA-256 และ Independent Registry Anchor ตาม [Release Acquisition](releases/README.md#repository-first-release-acquisition) ก่อน Extract และ Verify ทั้ง Snapshot ไม่ต้อง Build ใหม่เมื่อ Download ผ่าน
-- GitHub URL เป็นจุดเริ่มค้นหา ไม่ใช่หลักฐาน Trust; ยืนยัน Trusted Registry Anchor และ Exact Package/Operator กับหลักฐานที่ได้รับอนุมัติอย่างอิสระ
-- หาก Package, Required Git Objects/Refs, Trust, Compatible Runtime หรือสิทธิ์ไม่พร้อม ให้หยุดและแจ้งสิ่งที่ขาด ไม่อ้างว่า Clone แล้วติดตั้งได้เสมอ
-- เตรียม Staging และ External Recovery Store ที่แยกจาก Target ตาม Contract; คง Backup/Restore และ Approval Gate เดิม ไม่สร้าง Recovery Store ใหม่เพื่อหลบ Pending Recovery
-
-PC-05 มีช่องทาง Download บน GitHub Pre-release แล้ว; การทดสอบจาก Anonymous Fresh Clone และ Package ที่ดาวน์โหลดจริงผ่านทั้งสอง Setup Modes ในขอบเขต Windows Disposable Projects ([Remote Distribution Review](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)). หาก Download ไม่พร้อม ให้เสนอ Verified Store/Backup หรือ Exact Reconstruction ตาม Release Guide; ไม่ใช้ Working Source แทน Package. ยังไม่มี Automated Remote Registry หรือ Production Release
+- Download the exact approved release transport and verification tool to .framework-manager/downloads/ and bin/ within the target, then verify and extract the complete snapshot into releases/ and exact packages into packages/.
+- The Manager runs from .framework-manager/bin/0.9.0/. Context candidates are under staging/; recovery/ is the fixed target-bound recovery store. All operational data stays within the target, never a sibling.
+- Preserve approval and backup/restore gates, Git policy, original data and historical recovery evidence. Do not replace a pending recovery store, run working-source code or use automatic latest.
+- PC-05/0.8.0 remains historical evidence for previously authorized operations only ([remote distribution review](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)); do not use it for a new install.
 
 ### 4. Plan, approve and verify
 
@@ -188,9 +187,16 @@ Mode 01 มีเพียง Project-owned `project-context/` โดยไม�
 │   │   └── requirement-engineering/
 │   ├── infrastructure/document-publishing/
 │   ├── templates/             # Optional Project-owned settings
-│   ├── transactions/          # Local managed transaction evidence where applicable
 │   ├── manifest.json          # Desired component pins
 │   └── framework.lock.json    # Installed identities and hashes
+├── .framework-manager/       # Git-ignored Project-local operations
+│   ├── bin/0.9.0/
+│   ├── downloads/
+│   ├── releases/
+│   ├── packages/
+│   ├── staging/
+│   ├── transactions/
+│   └── recovery/
 ├── documents/
 │   ├── markdown/<module-id>/records/
 │   ├── generated/<module-id>/

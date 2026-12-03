@@ -258,7 +258,7 @@ def apply_context(engine,v,ops,trust_api,project,candidate,store,trust,version,a
             before=files[name]["before"] if name in files else plan["requiredFilesAfter"][name]
             engine.require(digest_or_absent(v,ops,project,name)==before,
                            "PC-E07: Required Context changed during rehearsal")
-        approved_snapshot=v.validate_documents(*(current_candidate[n] if n in current_candidate
+        approved_snapshot=ops.validate_local_documents(v,*(current_candidate[n] if n in current_candidate
             else ops.read_optional(v,project,n,v.REQUIRED[n])[0] for n in v.REQUIRED))
         trusted=trust_api.verify_context(engine,approved_snapshot,trust,version,trust[0][1])
         engine.require(trusted["requiredFiles"]==plan["requiredFilesAfter"] and
@@ -285,7 +285,7 @@ def apply_context(engine,v,ops,trust_api,project,candidate,store,trust,version,a
         for name,entry in files.items():
             data=read_slot(engine,v,ops,tx,"after",entry,"after")
             publish_file(engine,v,ops,project,name,j,entry,data,entry["before"])
-        verified=v.validate_minimum(project)
+        verified=ops.validate_local_minimum(v,project)
         verified=trust_api.verify_context(engine,verified,trust,version,trust[0][1])
         engine.require(verified["requiredFiles"]==plan["requiredFilesAfter"] and
                        verified["projectId"]==plan["projectId"] and

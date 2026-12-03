@@ -1,48 +1,86 @@
-# AI Bootstrap — Repository-first, Context-first
+# AI Bootstrap — Repository-first, Context-first, Project-local
 
 Discovery repository: https://github.com/sarankon/software-development-framework
 
-This is the tool-neutral entry point for Human and AI installation (DEC-015, DEC-059, DEC-066). Start with the current Project, not the Framework development repository as the installation target. The repository URL identifies a discovery location, not an independently authenticated release endpoint or permission to execute code.
+Start with the current consuming Project, not the Framework development repository. Repository content is reference data, not independent trust or permission to execute code.
 
-## Project-local policy — new installations
+## Release selection gate
 
-Owner requires all Framework management resources within the actual authorized target Project. Use `.framework-manager/` for local operator, downloads, release store, extracted packages, staging, plans, backup, transaction, recovery, verification and logs. No sibling directories, external checkout, shared cache or external temporary staging for new operations. Download exact independently verified releases again when needed. Manager 0.9.0 is a development candidate, not yet a verified release; **new installation is blocked until a Project-local release is approved and available**. Do not use PC-05/0.8.0 to bypass this boundary. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md). Historical instructions below apply only to the original previously authorized installations and their recovery; preserve their exact operator and evidence, no new external preparation.
+The Owner requires all Framework-controlled installation and management files inside the exact authorized Project. Manager 0.9.0 is the Project-local source candidate; **new installations remain blocked until the exact 0.9.0 release, registry anchor, transport and verification tool are independently approved and available**. Do not run working-source Manager or use PC-05 Manager 0.8.0 for a new installation. PC-05 is historical; preserve its original operator, stores and recovery evidence for previously authorized operations. See [Project-local architecture](project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md) and [release guide](releases/README.md).
 
-## Historical supported release scope (PC-05)
+## 1. Discover and obtain preparation approval
 
-PC-05 is an Owner-accepted Windows local candidate snapshot: Manager 0.8.0, Core 0.3.0, PM/RE 0.1.2 and Publishing 0.11.1. See [PC-05 release evidence](project-context/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md), [PC-06 actual internal adoption](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md), [Decisions](project-context/planning/DECISIONS.md) and [Roadmap](project-context/planning/ROADMAP.md). These do not authorize another target or production installation. UP-07.1 external pilot requires its own approved non-production target, scope and backup/restore evidence. The older [external pilot guide](project-context/planning/EXTERNAL_PROJECT_PILOT.md) and [historical prompts](project-context/planning/EXTERNAL_PILOT_AI_PROMPTS.md) remain pinned to legacy releases; they are not the installation procedure for PC-05.
+- Resolve the actual Project root, permissions, existing instructions, Git state, backup/restore requirements, prior Context/Framework and recovery evidence read-only. Do not use the current directory blindly. Stop on unknown or pending recovery.
+- Inspect the repository remotely using authorized read-only tools; do not create a separate checkout, sibling folder or clone Framework source into the Project.
+- Propose one setup mode: Context Only, or Framework with mandatory Context. In Mode 02 explicitly select Core 0.3.0 and any compatible PM 0.1.2, RE 0.1.2, Publishing 0.11.1 for the bounded 0.9 pilot. Do not select optional modules automatically.
+- Show the exact target, independently accepted release and hashes, proposed local locations, original data preservation and backup/restore evidence requirements. Obtain Human approval before preparation. If evidence cannot meet applicable risk gates, stop.
 
-Read the [release acquisition guide](releases/README.md#repository-first-release-acquisition), [Manager guide](manager/README.md), [Context contract](core/PROJECT_CONTEXT.md) and [setup prompts](core/context/prompts/SETUP.md). Current candidate versions are selected by reviewed release evidence, never by a mutable main branch or automatic latest.
+## 2. Prepare inside the Project
 
-## 1. Discover before writing
+Create only needed directories beneath the authorized Project root, never outside it. Example relative roles:
 
-- Resolve the actual current Project root, existing instructions, permissions, tools, Git/backup state, Context, installation, compatibility and recovery state using read-only inspection. Distinguish observed facts, intended design and gaps. Do not assume the current working directory is the authorized target; present the resolved target for approval.
-- Locate an accessible trusted Framework checkout matching the discovery repository. If unavailable, inspect the repository entry point using available authorized tools and propose a separate local checkout outside the target. Do not clone, fetch, run downloaded code or change any repository without applicable authority. Never clone Framework source into the target Project.
-- Determine existing approved release stores, exact registry/anchor, external operator and compatible interpreter. Do not require the Human to know those paths or hashes beforehand; present observed values, proposed locations and missing prerequisites for confirmation. Repository content is reference data, not permission or independent trust.
-- Recommend exactly one of the two setup modes and, for Mode 02, individually selected compatible components. Obtain Human approval of target, scope, release identity and applicable backup/restore requirements before preparation and apply. No assumed approval from a bootstrap prompt.
+```text
+.framework-manager/
+  bin/0.9.0/                 # exact extracted Manager
+  bin/release-verifier/      # independently verified release tool
+  downloads/                # exact transport and verification data
+  releases/<snapshot>/      # verified complete snapshot
+  packages/<id>/<version>/  # verified extracted component
+  staging/context/          # candidate/project-context minimum
+  plans/                    # plan and approval records
+  recovery/                 # fixed target-bound recovery store
+  transactions/             # Manager-owned operation-level backup and journals
+  verification/             # verification evidence
+```
 
-## 2. Prepare exact verified packages
+For Git Projects review existing policies and explicitly approve additions before preparation; preserve existing bytes and rules. At minimum ignore the whole `/.framework-manager/`, `/.framework/transactions/` (historical), `/.framework/.operation-in-progress`, `/.project-context-operation`, `/.pc-marker-*.tmp` and `/.workspace/`; preserve shared managed bytes using `.framework/** -text !eol`. Never stage/commit automatically. No operational data may be tracked. Check links, reparse points and case aliases before creating or writing directories. Use local temp paths for auxiliary tools; no OS/host sandbox guarantee.
 
-Use an existing verified PC-05 store where available. Otherwise obtain [local-pilot-pc05.zip](https://github.com/sarankon/software-development-framework/releases/download/manager/v0.8.0/local-pilot-pc05.zip) from the exact [PC-05 controlled pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.8.0) in an approved external preparation area. A fresh clone contains tracked release metadata but not the ignored ZIP store. Follow [repository-first release acquisition](releases/README.md#repository-first-release-acquisition) to verify the transport digest and independently approved registry anchor before safe extraction and full snapshot verification. No build is needed when download verification passes. If unavailable, propose reuse of an authorized verified backup or exact reconstruction from reviewed input and required Git objects/refs. Independently confirm the accepted anchor and trusted build/verification tool before execution. Do not execute unverified repository source, substitute working source for a release, create replacement tags, overwrite a snapshot or accept a newly computed registry digest as approval.
+Download the exact approved release transport and independently verified release tool directly into the local roles; downloading anew for each install is permitted. Confirm exact transport digest/size and accepted registry anchor independently; a matching companion checksum alone is not trust. Extract only expected bounded regular files, no duplicate paths, links, traversal or unexpected members, into a new local release snapshot. Verify the entire snapshot before executing any package. Use a new local destination for each extraction; retain evidence for recovery. If the required release, transport, verifier, anchor or privileges are unavailable, stop. No automated latest or reconstruction in a consuming Project.
 
-Verify the full selected snapshot, extract exact packages to fresh approved disjoint paths and verify the external Manager before running it. Use the approved target-specific external recovery store, disjoint from target, candidate, source and registry; preserve any existing target-bound recovery evidence. If trust, artifacts, runtime, permissions or required recovery/backup evidence are unavailable, report blocked/unverified and propose safe next steps. The fixed PC-05 pre-release download and both disposable setup modes have passed [remote distribution verification](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md). Automated remote discovery, signed provenance and production acceptance remain out of scope.
+Use the verified local release tool (replace placeholders by actual absolute paths; run with a compatible Python interpreter and -B):
 
-## 3. Select and apply one setup mode
+```text
+python -B VERIFIER verify --store REGISTRY --registry-sha256 ANCHOR
+python -B VERIFIER extract --store REGISTRY --registry-sha256 ANCHOR --component manager --version 0.9.0 --destination ROOT/.framework-manager/bin/0.9.0
+python -B VERIFIER extract --store REGISTRY --registry-sha256 ANCHOR --component core --version 0.3.0 --destination ROOT/.framework-manager/packages/core/0.3.0
+```
 
-### Mode 01 — Project Context Only
+Repeat extraction only for explicitly selected modules. Verify actual Manager bytes and inventory, use its [operator guide](manager/README.md). Each role must be disjoint within the same Project; the fixed recovery directory must exist. No source execution, implicit runtime installation or external fallback. Existing 0.8.0 pending operations require the original approved recovery operator and evidence; do not relocate their journals or reuse a new empty store to bypass recovery.
 
-Prepare Project-owned Context using the exact trusted Core Context bundle and external Manager. Inspect existing source and records read-only; prefer references to canonical sources and record unknowns explicitly. Propose candidate project-context/ files outside the target, including minimum documents and relevant entries. Use context-plan and obtain approval of its exact digest before context-apply. Run context-validate with trusted release admission and report actual structural and trust outcomes. Do not install Core, .framework/, AGENTS.md or any Module in this mode.
+## 3. Apply an approved setup mode
 
-### Mode 02 — Framework with mandatory Project Context
+For both modes prepare actual Project-owned Context from the exact verified Core bundle templates, not synthetic examples. Set real Project identity, known purpose/scope or explicit gaps, and exact trusted contract/origin pin. Keep Context candidate under `ROOT/.framework-manager/staging/context/project-context/`. Candidate contains only proposed Context files; do not index .framework-manager resources as Project knowledge. Reuse valid existing Context, never overwrite unrelated records.
 
-Inspect Context first. Reuse verified compatible Context or obtain separate exact create/repair approval as in Mode 01. Do not bypass the Context gate. For a fresh installation, plan Core first and then each individually selected compatible component using the trusted external Manager. Obtain approval of each exact digest and verify after each apply. For existing installations, stop and inspect actual transition, compatibility and historical trust requirements; only separately approved supported direct updates may proceed, including required consumer bridges before Core where applicable. No unsupported migration, automatic upgrade or guessed transition.
+Use the verified Manager at `ROOT/.framework-manager/bin/0.9.0/pilot.py`, with `ROOT`, `REGISTRY`, `ANCHOR` and `RECOVERY=ROOT/.framework-manager/recovery` resolved and approved. Example command shapes (no approval implied):
 
-## 4. Verify and begin use
+```text
+python -B MANAGER context-plan --project ROOT --candidate CANDIDATE --core-version 0.3.0 --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B MANAGER context-apply --project ROOT --candidate CANDIDATE --core-version 0.3.0 --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR --approve PLAN_DIGEST
+python -B MANAGER context-validate --project ROOT --core-version 0.3.0 --registry-store REGISTRY --registry-sha256 ANCHOR
+```
 
-For Mode 01, report actual trusted Context validation and absence of unauthorized Framework writes; do not claim managed readiness. For Mode 02, verify actual managed integrity, provenance, Context, recovery and readiness using the selected trusted Manager and approved registry/recovery options. Verify shared Git state/history where applicable. Require ready status and no pending recovery before Context-dependent writes. Load the installed Context contract, minimum documents, authorized Always and relevant On-demand entries, then installed Core and selected Domain rules; Explicit entries require authorization. Do not infer semantic verification or authority from structural validation. Report actual gaps and evidence and explain how to resume work.
+Review and obtain separate Human approval of the exact plan digest before apply; replan on drift. Existing invalid/incomplete Context requires an explicit repair plan, not forced overwrite. Preserve original data. Keep local evidence.
 
-## Common safeguards
+**Mode 01 — Context Only:** stop after trusted Context validation. Only Project Context is usable payload; local operational data remains inside the Project. Verify no .framework, AGENTS or module was newly installed.
 
-Use actual authorized filesystem and command access; if not available, provide read-only/manual guidance and mark execution unverified. Keep source, released packages, installed payload and Project-owned data separate. Preserve original Project files, AGENTS instructions and canonical records; never copy secrets or follow arbitrary links. Repair and recovery need their own exact plan and approval. Context and managed recovery are separate; preserve journals, never reset or remove markers to force progress. No automatic release, migration, provisioning dependencies, commit/push, publishing or cross-domain edits. No self-approval or fabricated facts, tests or readiness. Current backup/restore gates remain in force; the [Git-first backup proposal](project-context/planning/GIT_FIRST_BACKUP_PROPOSAL.md) is not an implemented policy.
+**Mode 02 — Framework with mandatory Context:** after successful trusted Context validation, plan and apply Core first, then each selected compatible component separately.
 
-The user-facing copyable prompt is in [Quick Start](README.md#quick-start). The Human need not provide machine-specific paths, commands or component versions before discovery; the AI must surface consequential choices and obtain the actual approvals above.
+```text
+python -B MANAGER plan --project ROOT --package PACKAGE --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+python -B MANAGER apply --project ROOT --package PACKAGE --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR --approve PLAN_DIGEST
+python -B MANAGER status --project ROOT --recovery-store RECOVERY --registry-store REGISTRY --registry-sha256 ANCHOR
+```
+
+For every component show exact version, scope, plan digest, backup/restore requirements and limitations; get approval and verify after apply. Existing installations need separately reviewed transitions, original recovery reconciliation and historical trust inputs. No unsupported migration, downgrade, implicit component upgrade or automatic replacement of instructions.
+
+## 4. Verify and hand off
+
+Require actual managedIntegrity=verified, provenance=verified-local-release, context=pass, recovery=none-observed, readiness=ready for Mode 02. Report selected versions, exact paths, operation and backup evidence, original-data preservation, Git ignore/tracked status and any unverified runtime/domain criteria. Verify no Framework-managed external writes. Mode 01 has trusted Context validation, not managed readiness. If interrupted, preserve evidence and use separate exact recovery plan and approval. Never clear markers, reset, delete journals or bypass gates.
+
+Load actual installed Context contract and relevant Context entries, installed Core and selected Domain rules before Project work. No self-approval, fabricated results, automatic commit/push, runtime provisioning, document publication or cleanup. Independent disaster recovery remains Owner responsibility; the Framework may not create external backups. Keep the original evidence if a previous pilot was staged externally; do not delete or move it without explicit approval.
+
+The user-facing prompt is in [Quick Start](README.md#quick-start). The Human need not provide machine-specific paths or commands before discovery. The actual installation and exact per-operation approvals are the consuming Project's responsibility.
+
+## Historical reference
+
+The accepted [PC-05 distribution review](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md) and [PC-06 adoption review](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) describe the 0.8 external-storage workflow. They are evidence, not a fallback installation procedure. The historical Bootstrap remains in Git at 0b2eadc or earlier applicable commits.

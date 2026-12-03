@@ -14,13 +14,14 @@ import sys
 import tempfile
 import time
 import unittest
+from project_local_fixture import prepare_operator, local_args, stage
 
 ROOT=Path(__file__).resolve().parents[1]
 MGR=ROOT/"manager/pilot.py"
 RELEASE=ROOT/"releases/local_release.py"
 ANCHOR=(ROOT/"releases/LOCAL_PILOT_UP06_5_REGISTRY.sha256").read_text().strip()
 PINS={"core":"0.2.2","project-management":"0.1.1","requirement-engineering":"0.1.1","document-publishing":"0.11.0"}
-IGNORE=b"/.framework/transactions/\n/.framework/.operation-in-progress\n/.workspace/\n/documents/generated/\n/documents/versions/\n/documents/index.html\n/documents/version.html\n/documents/.portal-in-progress\n/.venv-publishing/\n"
+IGNORE=b"/.framework-manager/\n/.framework/transactions/\n/.framework/.operation-in-progress\n/.workspace/\n/documents/generated/\n/documents/versions/\n/documents/index.html\n/documents/version.html\n/documents/.portal-in-progress\n/.venv-publishing/\n"
 ATTRS=b"* text=auto eol=lf\n.framework/** -text !eol\ndocuments/** -text !eol\n"
 
 def hashes(path):
@@ -72,9 +73,11 @@ class GitPortabilityTests(unittest.TestCase):
 
     def run_cli(self,p,op,*args,trust=True,ok=True,mgr=MGR,expected=None):
         self.ensure_fixture(p)
-        cmd=[sys.executable,"-B",str(mgr),op,"--project",str(p),*map(str,args)]
-        if mgr==MGR:cmd+=["--recovery-store",str(self.recovery)]
-        if trust:cmd+=self.trust
+        actual,recovery=prepare_operator(p,mgr)
+        combined=[*args,*(self.trust if trust else [])]
+        if recovery is not None:combined=local_args(p,combined)
+        cmd=[sys.executable,"-B",str(actual),op,"--project",str(p),*map(str,combined)]
+        if mgr==MGR:cmd+=["--recovery-store",str(recovery or self.recovery)]
         r=subprocess.run(cmd,cwd=p,capture_output=True,text=True,encoding="utf-8",timeout=90)
         if ok:
             self.assertEqual(r.returncode,0 if expected is None else expected,r.stderr+r.stdout);return json.loads(r.stdout)
@@ -182,14 +185,14 @@ class GitPortabilityTests(unittest.TestCase):
             self.install(p,source=stage)
         self.assertFalse(stage.exists())
         self.stage_commit(p);q=self.clone(p,"clone")
-        self.assertFalse((q/".framework/transactions").exists())
+        self.assertFalse((q/".framework-manager/transactions").exists())
         self.assertEqual(metadata(p),metadata(q))
         offline=self.run_cli(q,"status",trust=False,expected=2)
         self.assertEqual(offline["provenance"],"unverified")
         self.assertEqual(offline["integrity"],"verified")
         self.assertEqual(self.run_cli(q,"status")["stateDigest"],self.run_cli(p,"status")["stateDigest"])
         self.assertFalse((q/"documents").exists())
-        self.assertFalse((q/".framework/transactions").exists())
+        self.assertFalse((q/".framework-manager/transactions").exists())
         self.assertEqual(self.run_cli(q,"git-check")["sharedFiles"],8)
 
     def test_git_t05_update_after_clone_preserves_records(self):
@@ -208,13 +211,13 @@ class GitPortabilityTests(unittest.TestCase):
 
     def test_git_t06_coherent_git_integration_with_terminal_journal(self):
         p=self.project("repo",True);self.install(p,"core","0.2.1");base=self.stage_commit(p)
-        old=hashes(p/".framework/transactions")
+        old=hashes(p/".framework-manager/transactions")
         q=self.clone(p,"producer");self.install(q);tip=self.stage_commit(q,"fixture core update")
         self.run_cli(p,"status")
         self.git(p,"fetch","--no-tags",q,"main")
         self.git(p,"merge","--ff-only","FETCH_HEAD")
         self.assertEqual(self.git(p,"rev-parse","HEAD").decode(),tip)
-        self.assertEqual(hashes(p/".framework/transactions"),old)
+        self.assertEqual(hashes(p/".framework-manager/transactions"),old)
         self.assertEqual(self.run_cli(p,"status")["components"],{"core":"0.2.2"})
         self.assertEqual(self.run_cli(p,"git-check","--history-base",base,"--history-tip",tip)["commitsChecked"],[tip])
 
@@ -259,8 +262,11 @@ mc=pilot.trusted_helper("managed_coordination")
 if sys.argv[8]=="yes":mc.apply_transition(e,v,ops,ct,p,store,trust,digest)
 else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
 """
-        r=subprocess.run([sys.executable,"-B","-c",script,str(MGR.parent),str(p),str(source or p),
-                          plan["planDigest"],point,str(self.store),ANCHOR,"yes" if convert else "no",str(self.recovery)],
+        operator,recovery=prepare_operator(p,MGR)
+        staged=stage(p,source,"packages") if source is not None else p
+        registry=stage(p,self.store,"releases")
+        r=subprocess.run([sys.executable,"-B","-c",script,str(operator.parent),str(p),str(staged),
+                          plan["planDigest"],point,str(registry),ANCHOR,"yes" if convert else "no",str(recovery)],
                          cwd=p,capture_output=True,text=True,encoding="utf-8",timeout=90)
         self.assertEqual(r.returncode,77,r.stderr+r.stdout)
         return plan
@@ -279,13 +285,13 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
         (p/".framework/.operation-in-progress").unlink() # fixture simulates lost marker, not repair
         self.assertEqual(self.recover(p)["result"],"rolled-back")
         q=self.project("foreign");self.install(q)
-        foreign=next((p/".framework/transactions").iterdir())
-        shutil.copytree(foreign,q/".framework/transactions"/foreign.name)
+        foreign=next((p/".framework-manager/transactions").iterdir())
+        shutil.copytree(foreign,q/".framework-manager/transactions"/foreign.name)
         snapshot=hashes(q/".framework")
         self.run_cli(q,"status",ok=False);self.run_cli(q,"recover-plan",ok=False)
         self.assertEqual(hashes(q/".framework"),snapshot)
         r=self.project("malformed");self.install(r)
-        j=next((r/".framework/transactions").rglob("journal.json"));j.write_bytes(b'{"broken":true}')
+        j=next((r/".framework-manager/transactions").rglob("journal.json"));j.write_bytes(b'{"broken":true}')
         self.run_cli(r,"status",ok=False)
 
     def test_git_t08_interrupt_and_recover(self):
@@ -330,6 +336,8 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
     def test_git_t10_full_legacy_metadata_transition(self):
         p=self.project("legacy",True);self.full(p,trust=False,mgr=self.legacy);self.records(p)
         (p/".framework/templates").mkdir();(p/".framework/templates/style-override.json").write_bytes(b'{"profileId":"fixture"}')
+        prepare_operator(p,MGR)
+        stage(p,self.store,"releases")
         before=hashes(p);backup=self.case/"backup";restore=self.case/"restore"
         shutil.copytree(p,backup);self.assertEqual(hashes(backup),before)
         shutil.copytree(backup,restore);self.assertEqual(hashes(restore),before)
@@ -359,12 +367,12 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
         desc=unknown/"core.json";u=json.loads(desc.read_bytes());u["version"]="0.2.99";desc.write_bytes(canonical(u))
         self.run_cli(p,"plan","--package",unknown,ok=False)
         q=self.project("stale")
-        valid=self.case/"mutable-stage";shutil.copytree(self.packages["core","0.2.2"],valid)
+        valid=q/".framework-manager/packages/mutable-stage";shutil.copytree(self.packages["core","0.2.2"],valid)
         plan=self.run_cli(q,"plan","--package",valid)
         (valid/"README.md").write_bytes(b"tampered after approval")
         self.run_cli(q,"apply","--package",valid,"--approve",plan["planDigest"],ok=False)
         self.assertFalse((q/".framework").exists())
-        store=self.case/"tampered-store";shutil.copytree(self.store,store)
+        store=p/".framework-manager/releases/tampered-store";shutil.copytree(self.store,store)
         self.run_cli(p,"status","--registry-store",store,"--registry-sha256","0"*64,trust=False,ok=False)
         archive=store/"core/0.2.2/package.zip";archive.write_bytes(archive.read_bytes()+b"tamper")
         self.run_cli(p,"status","--registry-store",store,"--registry-sha256",ANCHOR,trust=False,ok=False)
@@ -406,7 +414,7 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
         # Hold the actual OS writer lock while a second CLI attempts recovery.
         spec=importlib.util.spec_from_file_location("portable_lock_test",MGR)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-        tx=p/".framework/transactions"/recovery["operationId"]
+        tx=p/".framework-manager/transactions"/recovery["operationId"]
         with mod.transaction_lock(tx):
             self.run_cli(p,"recover","--approve",recovery["recoveryDigest"],trust=False,ok=False)
             self.run_cli(p,"plan","--package",self.packages["core","0.2.2"],ok=False)
@@ -433,7 +441,7 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
         (src/"extra.txt").write_bytes(b"extra")
         self.run_cli(q,"plan","--package",src,ok=False)
         # On Windows use a disposable directory junction if symlink privileges are unavailable.
-        linked=self.case/"linked";target=self.packages["core","0.2.2"]
+        linked=q/".framework-manager/packages/linked";target=self.packages["core","0.2.2"]
         try:linked.symlink_to(target,target_is_directory=True)
         except OSError:
             if os.name!="nt":raise
@@ -453,7 +461,7 @@ else:mc.apply(e,v,ops,ct,p,src,store,trust,digest)
         self.run_cli(p,"git-check")
         self.run_cli(p,"git-check","--history-base",base,"--history-tip",tip,ok=False)
         q=self.clone(p,"clone")
-        self.assertFalse((q/".framework/transactions").exists())
+        self.assertFalse((q/".framework-manager/transactions").exists())
         self.assertFalse((q/".workspace").exists())
         self.assertEqual(self.run_cli(q,"status")["stateDigest"],self.run_cli(p,"status")["stateDigest"])
 
