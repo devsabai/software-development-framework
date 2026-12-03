@@ -105,12 +105,12 @@ Prompt นี้เป็น Intent สำหรับเริ่ม Discovery 
 PC-05 เป็น Verified Local Candidate ที่ใช้งานปัจจุบัน ดู [Release Guide](releases/README.md#pc-05-context-required-local-candidate-dec-066), [Input](releases/LOCAL_PILOT_PC05_INPUT.json), [Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) และ [Anchor](releases/LOCAL_PILOT_PC05_REGISTRY.sha256)
 
 - หากมี Local Release Store ที่ได้รับอนุญาต ให้ Verify Exact Snapshot ก่อน Extract Package
-- หาก Clone จาก GitHub ใหม่ อาจไม่มี Package ZIP เนื่องจาก `releases/storage/` ถูก Git Ignore; ให้ AI ค้นหา Verified Backup/Store ที่ได้รับอนุญาต หรือเสนอ Exact Reconstruction จาก Reviewed Input และ Source Identities ตาม [Release Acquisition](releases/README.md#repository-first-release-acquisition) ห้ามสร้างทับ Store เดิมหรือใช้ Working Source เป็น Package
+- หากไม่มี Local Release Store ให้ใช้ [PC-05 GitHub Pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.8.0) และดาวน์โหลด [local-pilot-pc05.zip](https://github.com/sarankon/software-development-framework/releases/download/manager/v0.8.0/local-pilot-pc05.zip) ไปยังพื้นที่ภายนอก Target ที่ได้รับอนุมัติ ตรวจ Transport SHA-256 และ Independent Registry Anchor ตาม [Release Acquisition](releases/README.md#repository-first-release-acquisition) ก่อน Extract และ Verify ทั้ง Snapshot ไม่ต้อง Build ใหม่เมื่อ Download ผ่าน
 - GitHub URL เป็นจุดเริ่มค้นหา ไม่ใช่หลักฐาน Trust; ยืนยัน Trusted Registry Anchor และ Exact Package/Operator กับหลักฐานที่ได้รับอนุมัติอย่างอิสระ
 - หาก Package, Required Git Objects/Refs, Trust, Compatible Runtime หรือสิทธิ์ไม่พร้อม ให้หยุดและแจ้งสิ่งที่ขาด ไม่อ้างว่า Clone แล้วติดตั้งได้เสมอ
 - เตรียม Staging และ External Recovery Store ที่แยกจาก Target ตาม Contract; คง Backup/Restore และ Approval Gate เดิม ไม่สร้าง Recovery Store ใหม่เพื่อหลบ Pending Recovery
 
-ยังไม่มี Public Package Download Endpoint หรือ Automated Remote Registry; การใช้งานเครื่องใหม่จึงขึ้นกับความพร้อมของ Approved Release Store หรือ Exact Reconstruction ไม่ใช่การติดตั้งจาก GitHub Source โดยตรง
+PC-05 มีช่องทาง Download บน GitHub Pre-release แล้ว; การทดสอบจาก Anonymous Fresh Clone และ Package ที่ดาวน์โหลดจริงผ่านทั้งสอง Setup Modes ในขอบเขต Windows Disposable Projects ([Remote Distribution Review](docs/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)). หาก Download ไม่พร้อม ให้เสนอ Verified Store/Backup หรือ Exact Reconstruction ตาม Release Guide; ไม่ใช้ Working Source แทน Package. ยังไม่มี Automated Remote Registry หรือ Production Release
 
 ### 4. Plan, approve and verify
 
@@ -230,7 +230,8 @@ Manager มี Scoped Transaction Backup, Restore Rehearsal และ Explicit R
 | PC-06 Internal Context Adoption | Completed; Actual trusted Context, four verified component upgrades, 79 shared files, 20 canonical records preserved |
 | UP-07.06 PM Real-use | Next task; ต้องมี Scope/Authorization แยก |
 | UP-07.1 External Pilot | Historical guide/preparation available; รออนุมัติ Target, Scope และ Actual Pilot |
-| Public / Production Release | ยังไม่พร้อม |
+| Public Controlled Pre-release | PC-05 Assets verified; fresh-clone/disposable installation smoke passed |
+| Stable / Production Release | ยังไม่พร้อม |
 
 Internal installation ปัจจุบันใช้ Core 0.3.0, PM/RE 0.1.2, Publishing 0.11.1 และ External Manager 0.8.0; Desired Pins และ Observed Identity ให้ตรวจจาก [Manifest](.framework/manifest.json), [Lock](.framework/framework.lock.json) และ Trusted Manager ไม่ใช้ README เป็น Pin Authority
 
@@ -254,7 +255,7 @@ Actual PC-T15 scoped PM/RE Context use ผ่าน แต่ไม่ใช่ 
 - Full PM/RE Domain Acceptance, Formal Lifecycle/Issued Automation, Word/Excel GUI/Print Visual QA และ Independent Live AI Session ยังไม่ครบ
 - Windows Local Pilot ไม่รับรอง Linux/macOS, Hostile-host Security, Physical Power-loss หรือ Whole-project Recovery; ต้องรักษา Single Writer และ Backup/Restore ตาม Gate
 - Fresh Publishing Install เป็น Payload-only; ต้อง Verify Runtime จริง และ Publish แยก; ไม่รองรับ Export ทุก Artifact Type
-- ยังไม่มี Public Release, Signed Provenance, Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
+- มี PC-05 Public Controlled Pre-release เท่านั้น; ยังไม่มี Stable/Production Release, Signed Provenance, Automated Remote Discovery/Registry หรือ General Downgrade/Uninstall; ไม่มี Automatic Latest, Arbitrary Migration Script หรือ Implicit Cross-domain Writes
 
 ## Validation & Acceptance
 
@@ -339,4 +340,4 @@ Roadmap เป็น High-level Sequence ไม่ใช่ Delivery Calendar �
 
 ---
 
-Public GitHub Distribution เป็นเป้าหมาย (DEC-015) แต่ยังไม่มี Public Release Endpoint หรือ Authenticated Catalogue ที่ Framework รองรับ ชื่อย่อ AISDF และ Official Repository Slug ยังเป็นข้อเสนอ (DEC-029)
+[PC-05 Controlled Pre-release](https://github.com/sarankon/software-development-framework/releases/tag/manager/v0.8.0) เป็นช่องทางเผยแพร่ Package ที่ได้รับอนุมัติแบบจำกัดขอบเขตตาม DEC-015; ยังไม่มี Signed/Authenticated Remote Catalogue หรือ Stable Release. ชื่อย่อ AISDF และ Official Repository Slug ยังเป็นข้อเสนอ (DEC-029)
