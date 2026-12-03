@@ -24,24 +24,7 @@
       "verification": {
         "state": "unverified",
         "reviewedAt": null,
-        "note": "Identity derived from repository name, README and existing Project Context; actual Owner commitments remain in Decisions."
-      }
-    },
-    {
-      "id": "legacy-project-context",
-      "category": "project",
-      "title": "Existing Project context and authority",
-      "mode": "referenced",
-      "source": {
-        "kind": "repository-file",
-        "path": "docs/project/CONTEXT.md"
-      },
-      "loading": "always",
-      "lifecycle": "current",
-      "verification": {
-        "state": "unverified",
-        "reviewedAt": null,
-        "note": "Reference only; review authorized source when loaded, not a new approval."
+        "note": "Identity and operating context consolidated from existing Project-owned evidence; Owner commitments remain in Decisions. No new semantic verification or approval inferred."
       }
     },
     {
@@ -127,6 +110,20 @@
         "state": "unverified",
         "reviewedAt": null,
         "note": "Reference only; review authorized source when loaded, not a new approval."
+      }
+    },
+    {
+      "id": "framework-profile",
+      "category": "operations",
+      "title": "Framework profile",
+      "mode": "native",
+      "path": "framework-profile.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Moved existing Project-owned operator guidance; verify actual installed state and trust before use."
       }
     }
   ]
