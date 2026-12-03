@@ -85,11 +85,11 @@ import pilot
 project,source,approval,point=Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],sys.argv[5]
 pilot._OPERATOR_RELEASE_GATES=True
 if point=="agent-linked":
-    old=pilot.os.link
+    old=pilot.os.rename
     def link(src,dst):
         old(src,dst)
         if Path(dst).name=="AGENTS.md": os._exit(77)
-    pilot.os.link=link
+    pilot.os.rename=link
 else:
     old=pilot.checkpoint
     def checkpoint(tx,j,phase):

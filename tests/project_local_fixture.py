@@ -8,7 +8,7 @@ import shutil
 def prepare_operator(project, manager):
     home=project/".framework-manager"
     version=json.loads((manager.parent/"manager.json").read_bytes())["version"]
-    if version!="0.9.0":
+    if version!="0.10.0":
         return manager, None
     operator=home/"bin"/version
     if not operator.exists():

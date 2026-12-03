@@ -256,6 +256,20 @@
         "reviewedAt": null,
         "note": "Project-owned authoritative design or specification; inspect lifecycle, evidence and approval in source."
       }
+    },
+    {
+      "id": "git-native-distribution",
+      "category": "architecture",
+      "title": "Git-native Distribution and Regular-file Transactions",
+      "mode": "native",
+      "path": "architecture/GIT_NATIVE_DISTRIBUTION.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Owner-directed design DEC-068; inspect source and release acceptance status."
+      }
     }
   ]
 }

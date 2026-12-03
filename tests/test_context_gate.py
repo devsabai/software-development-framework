@@ -158,7 +158,7 @@ class GateTests(unittest.TestCase):
     def test_status_never_reports_required_fixture_ready(self):
         self.context()
         self.seed_required_fixture()
-        operator=self.project/".framework-manager/bin/0.9.0"
+        operator=self.project/".framework-manager/bin/0.10.0"
         shutil.copytree(ROOT/"manager",operator,ignore=shutil.ignore_patterns("__pycache__"))
         r=subprocess.run([sys.executable,"-B",str(operator/"pilot.py"),"status",
                           "--project",str(self.project)],capture_output=True,text=True,encoding="utf-8")

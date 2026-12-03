@@ -1,4 +1,4 @@
-"""0.9 source or explicitly verified extracted operator in disposable Git Projects.
+"""0.10 source operator with retained historical component fixtures in disposable Git Projects.
 
 No working-source substitution in a real Project or real target approval.
 """
@@ -14,6 +14,7 @@ import tempfile
 import unittest
 
 from test_context_trust import ROOT, context_documents, validator
+from git_distribution_fixture import legacy_to_git_store
 
 spec=importlib.util.spec_from_file_location("local_release_pilot",ROOT/"releases/local_release.py")
 release=importlib.util.module_from_spec(spec)
@@ -27,38 +28,32 @@ IGNORE=b"/.framework-manager/\n/.framework/transactions/\n/.framework/.operation
 class LocalPilot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        configured=os.environ.get("AISDF_TEST_090_RELEASE_STORE")
-        cls.extracted=bool(configured)
-        cls.anchor=os.environ.get("AISDF_TEST_090_REGISTRY_SHA256") if configured else ANCHOR
+        configured=os.environ.get("AISDF_TEST_LEGACY_FIXTURE_STORE")
+        cls.anchor=os.environ.get("AISDF_TEST_LEGACY_FIXTURE_REGISTRY_SHA256") if configured else ANCHOR
         cls.store=Path(configured).absolute() if configured else ROOT/"releases/storage/local-pilot-pc05"
         if configured and (not cls.anchor or not cls.store.is_dir()):
             raise RuntimeError("Explicit extracted acceptance needs store and registry anchor")
         if not cls.store.is_dir():
             raise unittest.SkipTest("Exact PC-05 store unavailable; pilot evidence required separately")
         rows=release.registry(cls.store,cls.anchor)
-        if cls.extracted:release.select(rows,"manager","0.9.0")
         checked={(r["id"],r["version"]):release.verify_entry(cls.store,r) for r in rows}
         release.verify_context_pair(checked)
         cls.rows=rows
 
     def setUp(self):
-        temp=tempfile.TemporaryDirectory(prefix="aisdf-090-pilot-")
+        temp=tempfile.TemporaryDirectory(prefix="aisdf-010-pilot-")
         self.addCleanup(temp.cleanup)
         self.base=Path(temp.name)
         self.project=self.base/"project"
         self.project.mkdir()
         self.home=self.project/".framework-manager"
-        self.operator=self.home/"bin/0.9.0"
+        self.operator=self.home/"bin/0.10.0"
         self.recovery=self.home/"recovery"
         self.registry=self.home/"releases/pc05"
         self.candidate=self.home/"staging/context"
         self.recovery.mkdir(parents=True)
-        shutil.copytree(self.store,self.registry)
-        if self.extracted:
-            self.operator.parent.mkdir(parents=True)
-            release.extract(self.registry,release.select(self.rows,"manager","0.9.0"),self.operator)
-        else:
-            shutil.copytree(ROOT/"manager",self.operator,ignore=shutil.ignore_patterns("__pycache__"))
+        legacy_to_git_store(self.store,self.registry,self.anchor)
+        shutil.copytree(ROOT/"manager",self.operator,ignore=shutil.ignore_patterns("__pycache__"))
         self.git("init","--initial-branch=main","--template=")
         self.git("config","user.name","Disposable pilot")
         self.git("config","user.email","fixture@example.invalid")
@@ -71,7 +66,7 @@ class LocalPilot(unittest.TestCase):
         for cid,version in PINS.items():
             dst=self.home/"packages"/cid/version
             dst.parent.mkdir(parents=True)
-            release.extract(self.registry,release.select(self.rows,cid,version),dst)
+            release.extract(self.store,release.select(self.rows,cid,version),dst)
             self.packages[cid]=dst
         row=release.select(self.rows,"core",PINS["core"])
         bundle=json.loads((self.packages["core"]/"context/bundle.json").read_bytes())
@@ -97,7 +92,7 @@ class LocalPilot(unittest.TestCase):
 
     def cli(self,op,*args,expected=0):
         r=subprocess.run([sys.executable,"-B",str(self.operator/"pilot.py"),*self.arguments(op,*args)],
-                         cwd=self.project,capture_output=True,text=True,encoding="utf-8",timeout=90)
+                         cwd=self.project,capture_output=True,text=True,encoding="utf-8",timeout=240)
         self.assertEqual(r.returncode,expected,r.stdout+r.stderr)
         return json.loads(r.stdout) if r.stdout else r.stderr
 

@@ -2,6 +2,8 @@
 
 Status: Owner direction confirmed 2026-12-03; Manager 0.9.0 verified Windows controlled pre-release; see [release review](../planning/PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Supersedes external storage for new installations only. PC-05/0.8.0 releases and existing journals remain immutable historical evidence.
 
+The 0.9 release subsequently encountered a restricted-host hard-link failure. DEC-068 directs the new [Git-native 0.10 architecture](GIT_NATIVE_DISTRIBUTION.md) with regular files only; the storage roles below describe the 0.9 baseline. New installations follow DEC-068, not the historical ZIP preparation.
+
 ## Storage and ownership
 
 ```text

@@ -77,6 +77,10 @@ Owner-approved Context-first direction: exactly two setup modes (Project Context
 
 Execution sequence: UP-07.05 and PC-01-06 completed within accepted local scope; UP-07.06 and subsequent real-use tasks require their own scope and acceptance. Preserve existing UP/TSK IDs and canonical PM task statuses. Actual internal installation uses Core 0.3.0, PM/RE 0.1.2, Publishing 0.11.1, external Manager 0.8.0 and mandatory Project Context; ready verified. PC-05 controlled pre-release transport is available (see UP-07.1); actual external pilot, T06-08 migration, full domain/customer acceptance and stable/production release remain separate. Optional actual-record Publishing validation blocked by existing null priority; do not infer values. See [PC-REV-014](PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md).
 
+## Git-native Manager 0.10.0 (DEC-068)
+
+Clinic One 0.9 failed at Context marker publication before payload writes. Owner directed Git-native distribution, no hard/symbolic links and Git-based managed integrity. See [architecture](../architecture/GIT_NATIVE_DISTRIBUTION.md) and [readiness review](PROJECT_LOCAL_MANAGER_010_READINESS.md). Complete regression, exact source/distribution commit acceptance and separate publication before new pilot. Preserve Clinic One's pending evidence; staging abort requires a fresh recovery plan and target-specific approval.
+
 ## Project-local Manager 0.9.0 readiness
 
 Owner-directed Project-local storage and DEC-067 Knowledge Consolidation are source development. See [0.9.0 readiness review](PROJECT_LOCAL_MANAGER_090_READINESS.md) for historical focused tests and the original gates. Full regression, exact source freeze, extracted release acceptance and separately approved distribution have been completed within the Windows controlled pilot scope; see [0.9.0 release review](PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Actual Clinic One installation remains Owner-led in its own session with target-specific approvals. Preserve original PC-05/06 evidence; canonical PM task states remain unchanged.

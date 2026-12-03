@@ -13,7 +13,7 @@ This Project consumes the AI-Assisted Software Development Framework. This Proje
 
 Exactly two setup intents: Project Context Only; Framework with mandatory Project Context. The former uses a trusted Project-local Manager and creates only Project-owned project-context/ as usable payload; the latter first validates or separately prepares/repairs that Context, then applies an independently approved trusted package plan. Existing compatible Context and Agent instructions are preserved. Do not self-approve or reuse an approval after drift.
 
-Use actual supported Manager commands and exact approved inputs. For the Context-required profile the fixed Project-local recovery store and independently approved registry anchors are mandatory for readiness and managed operations. See the installed Core contract and trusted Project-local Manager guide. Manager 0.9.0 storage rules supersede historical external-storage examples; never follow those examples for a new installation. Example shapes, not approvals:
+Use actual supported Manager commands and exact approved inputs. For the Context-required profile the fixed Project-local recovery store and independently approved registry anchors are mandatory for readiness and managed operations. See the installed Core contract and trusted Project-local Manager guide. Manager 0.10.0 storage rules supersede historical external-storage examples; never follow those examples for a new installation. Example shapes, not approvals:
 
 ```text
 python -B <trusted-manager>/pilot.py status --project <root> --recovery-store <approved-store> --registry-store <registry> --registry-sha256 <anchor>

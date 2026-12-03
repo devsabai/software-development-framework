@@ -19,7 +19,7 @@ release=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 
 BASELINE="8d7b1e1fe46c68893fa6c09c0b41ae203de63ea8"
-CANDIDATES={"core":"0.3.0","manager":"0.9.0","project-management":"0.1.2",
+CANDIDATES={"core":"0.3.0","manager":"0.10.0","project-management":"0.1.2",
             "requirement-engineering":"0.1.2","document-publishing":"0.11.1"}
 LEGACY={"core":"0.2.2","project-management":"0.1.1",
         "requirement-engineering":"0.1.1","document-publishing":"0.11.0"}
@@ -54,7 +54,7 @@ class InventoryTests(unittest.TestCase):
                 d,files=source_files(cid)
                 self.assertEqual(d["version"],version)
                 self.assertEqual(release.descriptor_check(cid,version,files),release.SOURCES[cid][2])
-        self.assertEqual(engine.VERSION,"0.9.0")
+        self.assertEqual(engine.VERSION,"0.10.0")
         self.assertEqual(set(source_files("manager")[1]),set(ops.OPERATOR_FILES))
         self.assertEqual(set(source_files("core")[1]),{
             p.relative_to(ROOT/"core").as_posix() for p in (ROOT/"core").rglob("*") if p.is_file()})
@@ -62,14 +62,14 @@ class InventoryTests(unittest.TestCase):
     def test_shared_validator_and_agent_templates(self):
         core=source_files("core")[1]
         manager=source_files("manager")[1]
-        release.verify_context_pair({("core","0.3.0"):core,("manager","0.9.0"):manager})
+        release.verify_context_pair({("core","0.3.0"):core,("manager","0.10.0"):manager})
         self.assertEqual(engine.CONTEXT_AGENT_BYTES,
             (ROOT/"project-context/architecture/examples/agent/AGENTS.template.md").read_bytes())
         old=subprocess.check_output(["git","show",BASELINE+":docs/architecture/examples/agent/AGENTS.template.md"],cwd=ROOT)
         self.assertEqual(engine.AGENT_BYTES,old)
         bad={**manager,"context_validator.py":b"different"}
         with self.assertRaises(release.ReleaseError):
-            release.verify_context_pair({("core","0.3.0"):core,("manager","0.9.0"):bad})
+            release.verify_context_pair({("core","0.3.0"):core,("manager","0.10.0"):bad})
 
     def test_historical_manager_profiles_remain_exact(self):
         for version in ("0.5.1","0.6.0","0.7.0"):
@@ -79,11 +79,11 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(release.descriptor_check("manager",version,files),"manager")
         d,files=source_files("manager")
         with self.assertRaises(release.ReleaseError):
-            release.descriptor_check("manager","0.9.0",
+            release.descriptor_check("manager","0.10.0",
                 {n:b for n,b in files.items() if n!="managed_coordination.py"})
-        d["version"]="0.10.0"
+        d["version"]="0.11.0"
         with self.assertRaises(release.ReleaseError):
-            release.manager_files("0.10.0",d)
+            release.manager_files("0.11.0",d)
 
     def test_bridge_preserves_owned_artifacts_and_runtime(self):
         for cid in ("project-management","requirement-engineering","document-publishing"):

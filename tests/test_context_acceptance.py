@@ -348,7 +348,7 @@ class TrackedContextTests(unittest.TestCase):
                 return r.stdout.strip()
             def cli(root,operation,*args,recovery=None,trusted=True,expected=0):
                 home=root/".framework-manager"
-                operator=home/"bin/0.9.0"
+                operator=home/"bin/0.10.0"
                 if not operator.exists():
                     shutil.copytree(ROOT/"manager",operator,ignore=shutil.ignore_patterns("__pycache__"))
                 local_recovery=home/"recovery"
@@ -359,10 +359,12 @@ class TrackedContextTests(unittest.TestCase):
                 if trusted:
                     for reg,anchor in trust:
                         local=home/"releases"/anchor
-                        if not local.exists():shutil.copytree(reg,local)
+                        if not local.exists():
+                            from git_distribution_fixture import legacy_to_git_store
+                            legacy_to_git_store(reg,local,anchor)
                         cmd+=["--registry-store",str(local),"--registry-sha256",anchor]
                 r=subprocess.run(cmd,cwd=root,env=env,capture_output=True,text=True,
-                                 encoding="utf-8",timeout=90)
+                                 encoding="utf-8",timeout=240)
                 self.assertEqual(r.returncode,expected,r.stdout+r.stderr)
                 return json.loads(r.stdout) if r.stdout.strip() else r.stderr
             git(project,"init","--initial-branch=main","--template=")

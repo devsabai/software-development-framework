@@ -72,7 +72,7 @@ def marker_paths(ops, project, j):
 def exact_marker(engine, v, path, expected):
     info = v.safe_stat(path)
     engine.require(stat.S_ISREG(info.st_mode) and info.st_size == len(expected)
-                   and info.st_nlink in (1,2) and path.read_bytes() == expected,
+                   and info.st_nlink == 1 and path.read_bytes() == expected,
                    "PC-E09: Context marker conflict")
     return info
 
@@ -82,24 +82,19 @@ def marker_state(engine, v, ops, project, j):
     expected = marker_bytes(engine,j)
     a = exact_marker(engine,v,marker,expected) if ops.optional_child(v,project,marker.name) else None
     b = exact_marker(engine,v,temp,expected) if ops.optional_child(v,project,temp.name) else None
-    if a is not None:
-        engine.require(b is not None and a.st_dev==b.st_dev and a.st_ino==b.st_ino
-                       and a.st_nlink==b.st_nlink==2,
-                       "PC-E09: Marker ownership cannot be verified")
-    elif b is not None:
-        engine.require(b.st_nlink==1, "PC-E09: Marker temp has unexpected alias")
+    engine.require(a is None or b is None,
+                   "PC-E09: Conflicting regular marker and temporary marker")
     return {"marker":a is not None,"temp":b is not None}
 
 
 def publish_marker(engine, v, ops, project, j):
     marker,temp=marker_paths(ops,project,j)
     status=marker_state(engine,v,ops,project,j)
-    if not status["temp"]:
-        create_file(engine,temp,marker_bytes(engine,j))
     if not status["marker"]:
-        os.link(temp,marker)  # exclusive, same filesystem; no unsafe fallback
-        engine.sync_directory(project)
-    engine.require(marker_state(engine,v,ops,project,j)=={"marker":True,"temp":True},
+        if not status["temp"]:
+            create_file(engine,temp,marker_bytes(engine,j))
+        engine.exclusive_publish(temp,marker)
+    engine.require(marker_state(engine,v,ops,project,j)=={"marker":True,"temp":False},
                    "PC-E09: Marker publication failed")
 
 
@@ -160,13 +155,6 @@ def observe_file(engine,v,ops,project,name,j,entry):
     h=ops.sha(raw)
     engine.require(h in {entry["before"],entry["after"]},
                    "PC-E09: Transaction temp has conflicting bytes")
-    if info.st_nlink==2:
-        other=v.safe_stat(path)
-        engine.require(stat.S_ISREG(other.st_mode) and
-                       other.st_dev==info.st_dev and other.st_ino==info.st_ino and
-                       other.st_nlink==2 and path.read_bytes()==raw,
-                       "PC-E09: Unexpected temporary hardlink")
-        return {"hash":h,"temp":h,"linked":True}
     engine.require(info.st_nlink==1,"PC-E09: Unexpected temporary aliases")
     return {"hash":digest_or_absent(v,ops,project,name),"temp":h,"linked":False}
 
@@ -180,9 +168,7 @@ def publish_file(engine,v,ops,project,name,j,entry,data,before):
     engine.require(digest_or_absent(v,ops,project,name)==before,
                    "PC-E07: Context changed before publication")
     if before is None:
-        os.link(tmp,path)
-        engine.sync_directory(path.parent)
-        tmp.unlink()
+        engine.exclusive_publish(tmp,path)
     else:
         os.replace(tmp,path)
     engine.sync_directory(path.parent)
@@ -222,6 +208,7 @@ def apply_context(engine,v,ops,trust_api,project,candidate,store,trust,version,a
                        all(digest_or_absent(v,ops,project,n)==ops.sha(data)
                            for n,data in candidate_before.items() if n not in staged),
                        "PC-E07: Candidate changed before journaling")
+        engine.capability_preflight(project)
         operation=uuid.uuid4().hex
         tx=slot/operation
         tx.mkdir()
@@ -374,7 +361,10 @@ def find_pending(engine,v,ops,project,store,slot):
         _,temp=marker_paths(ops,project,j)
         # The shared marker may belong to another operation. Only inspect its
         # contents after finding the unique pending journal.
-        if j["phase"] not in ops.TERMINAL or ops.optional_child(v,project,temp.name):
+        marker=project/ops.MARKER
+        owns_marker=(ops.optional_child(v,project,marker.name) is not None and
+                     engine.bounded_bytes(marker,65536)==marker_bytes(engine,j))
+        if j["phase"] not in ops.TERMINAL or owns_marker or ops.optional_child(v,project,temp.name):
             engine.require(j.get("kind")!="managed","PC-E09: Managed recovery required instead")
             pending.append((tx,j))
     engine.require(len(pending)==1,"PC-E09: No unique pending Context journal")
@@ -428,7 +418,8 @@ def recovery_snapshot(engine,v,ops,project,store,slot):
             "operationId":j["operationId"],"phase":j["phase"],
             "journalDigest":j["journalDigest"],"markers":markers,"files":observed,
             "directories":directory_observations,
-            "action":"finalize" if j["phase"] in ops.TERMINAL else "rollback"}
+            "action":"finalize" if j["phase"] in ops.TERMINAL else
+                     "abort-staging" if j["phase"]=="staging" else "rollback"}
     result["recoveryDigest"]=engine.digest(result)
     return result,tx,j
 
@@ -447,7 +438,10 @@ def recover_context(engine,v,ops,project,store,approved):
         observed,tx,j=recovery_snapshot(engine,v,ops,project,store,slot)
         engine.require(observed["recoveryDigest"]==approved,
                        "PC-E07: Recovery approval mismatch")
-        publish_marker(engine,v,ops,project,j)
+        # Staging has not changed payload. The approved exact snapshot and
+        # writer lock suffice to abort without re-publishing a failed marker.
+        if j["phase"]!="staging":
+            publish_marker(engine,v,ops,project,j)
         engine.state(project)
         if j["phase"] not in ops.TERMINAL:
             if j["phase"]=="staging":

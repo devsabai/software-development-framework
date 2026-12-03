@@ -151,7 +151,7 @@ def manager_files(version, descriptor):
     if version in ("0.5.1","0.6.0","0.7.0"):
         require("payload" not in descriptor,"Historical Manager descriptor changed")
         return list(MANAGER_FILES)
-    require(version in ("0.8.0","0.9.0") and isinstance(descriptor.get("payload"),list)
+    require(version in ("0.8.0","0.9.0","0.10.0") and isinstance(descriptor.get("payload"),list)
             and len(descriptor["payload"])==len(CONTEXT_MANAGER_FILES)
             and set(descriptor["payload"])==set(CONTEXT_MANAGER_FILES),
             "Unsupported Manager payload profile")
@@ -227,9 +227,15 @@ def unpack(data, hashes):
     return files
 
 
+def stable_new_manager(version):
+    return isinstance(version,str) and VERSION.fullmatch(version) and tuple(map(int,version.split("."))) >= (0,10,0)
+
+
 def make_entry(repo, item):
     exact(item, ("id","version","source","descriptor","payloadDigest","commit","tag","lfPaths"))
     cid, ver, commit = item["id"], item["version"], item["commit"]
+    require(not (cid=="manager" and stable_new_manager(ver)),
+            "Manager 0.10.0 and later require Git-native distribution, not ZIP build")
     tag = identity(cid, ver)
     require(item["tag"] == tag and (item["source"],item["descriptor"]) == SOURCES[cid][:2],
             "Source/tag convention mismatch")
@@ -249,7 +255,7 @@ def make_entry(repo, item):
     files = {n:b if n in lf else b.replace(b"\n",b"\r\n") for n,b in files.items()}
     kind = descriptor_check(cid,ver,files)
     # Verify canonical shared source at the exact proposed commit; never import it.
-    if cid=="manager" and ver in ("0.8.0","0.9.0"):
+    if cid=="manager" and ver in ("0.8.0","0.9.0","0.10.0"):
         require(files["context_validator.py"]==blob(repo,commit,"core/context/validator.py"),
                 "Manager/Core validator source mismatch")
     if cid=="core" and ver=="0.3.0":
@@ -384,7 +390,7 @@ def verify_entry(store,row):
 
 def verify_context_pair(checked):
     core=checked.get(("core","0.3.0"))
-    for version in ("0.8.0","0.9.0"):
+    for version in ("0.8.0","0.9.0","0.10.0"):
         manager=checked.get(("manager",version))
         if core is not None and manager is not None:
             require(core["context/validator.py"]==manager["context_validator.py"],

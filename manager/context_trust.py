@@ -50,56 +50,49 @@ def trusted_bundle(engine, trust, version, anchor):
     store = stores[0]
     row = engine.trust_rows(store, anchor).get(("core", version))
     engine.require(row is not None, "PC-E03: Core origin not trusted")
-    root = store / "core" / version
-    raw = engine.bounded_bytes(root / "release.json", 1024 * 1024)
-    engine.require(sha(raw) == row["manifestSha256"], "PC-E03: Release manifest mismatch")
-    manifest = engine.parse_strict(raw)
+    manifest = engine.release_manifest(store,row)
     entry = {"kind": "core", "version": version,
              "digest": row["payloadDigest"], "files": manifest["files"]}
     admitted = engine.trusted_entry("core", entry, trust, anchor)
-    # Re-read archive under the same immutable approved digest; do not rely
-    # on the previous read having remained unchanged.
-    archive = engine.bounded_bytes(root / "package.zip", 34 * 1024 * 1024)
-    engine.require(sha(archive) == admitted["release"]["packageSha256"],
-                   "PC-E03: Archive changed after admission")
-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-        descriptor = engine.parse_strict(z.read("core.json"))
-        engine.keys(descriptor, ("kind", "id", "version", "contractVersion",
-                                 "entryPoint", "payload", "projectContext"), ("update",))
-        engine.require(descriptor["projectContext"] == PROFILE and
-                       descriptor["version"] == CORE_VERSION and
-                       descriptor["kind"] == descriptor["id"] == "core" and
-                       descriptor["contractVersion"] == engine.CONTRACT_VERSION and
-                       descriptor["entryPoint"] == "README.md" and
-                       "README.md" in admitted["files"],
-                       "PC-E03: Unsupported Context capability")
-        members = set(admitted["files"])
-        expected = BUNDLE_ASSETS | {"context/bundle.json"}
-        actual = {name for name in members
-                  if name == "PROJECT_CONTEXT.md" or name.startswith("context/")}
-        engine.require(actual == expected, "PC-E03: Bundle payload inventory mismatch")
-        bundle_bytes = z.read("context/bundle.json")
-        engine.require(len(bundle_bytes) <= 256 * 1024, "PC-E03: Bundle too large")
-        bundle = engine.parse_strict(bundle_bytes)
-        engine.keys(bundle, ("formatVersion", "contractId", "contractVersion",
-                             "schemaVersion", "files"))
-        engine.require(bundle_bytes == canonical(bundle) and
-                       bundle["formatVersion"] == "0.1.0" and
-                       all(bundle[k] == PROFILE[k] for k in
-                           ("contractId", "contractVersion", "schemaVersion")) and
-                       isinstance(bundle["files"], dict) and
-                       set(bundle["files"]) == BUNDLE_ASSETS,
-                       "PC-E03: Invalid canonical bundle inventory")
-        for name, expected_hash in bundle["files"].items():
-            engine.checked_hash(expected_hash)
-            engine.require(expected_hash == admitted["files"][name] == sha(z.read(name)),
-                           "PC-E03: Bundle member hash mismatch")
-        # Compare against the trusted operator's own implementation bytes.
-        # Never import/execute validator code from the candidate archive.
-        local = engine.bounded_bytes(Path(__file__).resolve().with_name("context_validator.py"),
-                                     1024 * 1024)
-        engine.require(local == z.read("context/validator.py"),
-                       "PC-E03: Operator and Core validator mismatch")
+    # Re-read verified Git blobs or historical archive bytes.
+    payload = engine.release_payload(store,row,manifest)
+    descriptor = engine.parse_strict(payload["core.json"])
+    engine.keys(descriptor, ("kind", "id", "version", "contractVersion",
+                             "entryPoint", "payload", "projectContext"), ("update",))
+    engine.require(descriptor["projectContext"] == PROFILE and
+                   descriptor["version"] == CORE_VERSION and
+                   descriptor["kind"] == descriptor["id"] == "core" and
+                   descriptor["contractVersion"] == engine.CONTRACT_VERSION and
+                   descriptor["entryPoint"] == "README.md" and
+                   "README.md" in admitted["files"],
+                   "PC-E03: Unsupported Context capability")
+    members = set(admitted["files"])
+    expected = BUNDLE_ASSETS | {"context/bundle.json"}
+    actual = {name for name in members
+              if name == "PROJECT_CONTEXT.md" or name.startswith("context/")}
+    engine.require(actual == expected, "PC-E03: Bundle payload inventory mismatch")
+    bundle_bytes = payload["context/bundle.json"]
+    engine.require(len(bundle_bytes) <= 256 * 1024, "PC-E03: Bundle too large")
+    bundle = engine.parse_strict(bundle_bytes)
+    engine.keys(bundle, ("formatVersion", "contractId", "contractVersion",
+                         "schemaVersion", "files"))
+    engine.require(bundle_bytes == canonical(bundle) and
+                   bundle["formatVersion"] == "0.1.0" and
+                   all(bundle[k] == PROFILE[k] for k in
+                       ("contractId", "contractVersion", "schemaVersion")) and
+                   isinstance(bundle["files"], dict) and
+                   set(bundle["files"]) == BUNDLE_ASSETS,
+                   "PC-E03: Invalid canonical bundle inventory")
+    for name, expected_hash in bundle["files"].items():
+        engine.checked_hash(expected_hash)
+        engine.require(expected_hash == admitted["files"][name] == sha(payload[name]),
+                       "PC-E03: Bundle member hash mismatch")
+    # Compare against the trusted operator's own implementation bytes.
+    # Never import/execute validator code from the candidate archive.
+    local = engine.bounded_bytes(Path(__file__).resolve().with_name("context_validator.py"),
+                                 1024 * 1024)
+    engine.require(local == payload["context/validator.py"],
+                   "PC-E03: Operator and Core validator mismatch")
     return {"release": admitted["release"], "coreVersion": version,
             "bundleSha256": sha(bundle_bytes), "validatorSha256": sha(local)}
 

@@ -67,11 +67,11 @@ if point=="before-journal":
         orig(tx,j,phase)
     pilot.checkpoint=checkpoint
 elif point=="marker":
-    orig=pilot.os.link
+    orig=pilot.os.rename
     def link(src,dst):
         orig(src,dst)
         if Path(dst).name==pilot.MARKER: os._exit(79)
-    pilot.os.link=link
+    pilot.os.rename=link
 elif point in ("prepared","committed"):
     orig=pilot.checkpoint
     def checkpoint(tx,j,phase):

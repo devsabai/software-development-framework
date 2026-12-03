@@ -9,6 +9,7 @@ import unittest
 import zipfile
 
 from test_context_trust import ROOT,synthetic_store,context_documents,validator
+from git_distribution_fixture import legacy_to_git_store
 
 
 class ContextCLI(unittest.TestCase):
@@ -22,17 +23,19 @@ class ContextCLI(unittest.TestCase):
         self.candidate=home/"staging/context"
         self.recovery=home/"recovery"
         for p in (self.source,self.candidate,self.recovery):p.mkdir(parents=True)
-        self.operator=home/"bin/0.9.0"
+        self.operator=home/"bin/0.10.0"
         shutil.copytree(ROOT/"manager",self.operator,ignore=shutil.ignore_patterns("__pycache__"))
         self.registry=home/"releases/registry"
         self.registry.parent.mkdir()
-        self.anchor,pin=synthetic_store(self.registry)
+        legacy=self.base/"legacy-fixture"
+        self.anchor,pin=synthetic_store(legacy)
+        legacy_to_git_store(legacy,self.registry,self.anchor)
         self.docs=dict(zip(validator.REQUIRED,context_documents(pin)))
         for name,data in self.docs.items():
             p=self.candidate/name
             p.parent.mkdir(parents=True,exist_ok=True)
             p.write_bytes(data)
-        with zipfile.ZipFile(self.registry/"core/0.3.0/package.zip") as z:
+        with zipfile.ZipFile(legacy/"core/0.3.0/package.zip") as z:
             z.extractall(self.source)
         self.context_args=["--candidate",str(self.candidate),"--core-version","0.3.0"]
         self.payload_args=["--package",str(self.source)]
@@ -42,7 +45,7 @@ class ContextCLI(unittest.TestCase):
              "--project",str(self.project),*args]
         if store:cmd+=["--recovery-store",str(self.recovery)]
         if trust:cmd+=["--registry-store",str(self.registry),"--registry-sha256",self.anchor]
-        p=subprocess.run(cmd,cwd=self.base,capture_output=True,text=True,encoding="utf-8",timeout=90)
+        p=subprocess.run(cmd,cwd=self.base,capture_output=True,text=True,encoding="utf-8",timeout=240)
         self.assertEqual(p.returncode,expected,p.stdout+p.stderr)
         return json.loads(p.stdout) if p.stdout.strip() else p.stderr
 

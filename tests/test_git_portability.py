@@ -235,11 +235,11 @@ import pilot
 p=Path(sys.argv[2]);src=Path(sys.argv[3]);digest=sys.argv[4];point=sys.argv[5];trust=[(Path(sys.argv[6]),sys.argv[7])]
 pilot._OPERATOR_RELEASE_GATES=True
 if point=="marker-published":
-    old=pilot.os.link
+    old=pilot.os.rename
     def link(src,dst):
         old(src,dst)
         if Path(dst)==p/".framework/.operation-in-progress":os._exit(77)
-    pilot.os.link=link
+    pilot.os.rename=link
 elif point=="manifest-written":
     old=pilot.durable
     def durable(path,data,temp_root=None):

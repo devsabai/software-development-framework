@@ -51,7 +51,7 @@ class Coordination:
         actual=read_outer(e,self.v,self.ops,self.tx,project,store)
         e.require(actual==self.j and actual["phase"]=="applying" and
                   self.transaction.marker_state(e,self.v,self.ops,project,actual)==
-                  {"marker":True,"temp":True},"PC-E09: Managed coordination lost")
+                  {"marker":True,"temp":False},"PC-E09: Managed coordination lost")
 
     def bind(self,plan):
         self.engine.require(plan==self.j["plan"]["managedPlan"],
@@ -114,8 +114,9 @@ def inner_observation(engine,v,ops,project,j):
         engine.require(engine.read_json(saved)==expected,"PC-E09: Inner marker copy differs")
         if present:
             a,b=v.safe_stat(marker),v.safe_stat(saved)
-            engine.require(a.st_dev==b.st_dev and a.st_ino==b.st_ino and a.st_nlink==2 and
-                           b.st_nlink==2,"PC-E09: Inner marker ownership differs")
+            engine.require(a.st_nlink==b.st_nlink==1 and
+                           (a.st_dev,a.st_ino)!=(b.st_dev,b.st_ino),
+                           "PC-E09: Inner marker must be separate regular files")
     else:
         engine.require(not present and phase in ("staging","aborted"),"PC-E09: Missing inner marker copy")
     if phase in ("staging","aborted"):
@@ -181,6 +182,7 @@ def execute(engine,v,ops,transaction,project,store,approved,plan_factory,apply_i
     with transaction.store_lock(engine,v,ops,project,store,True) as slot:
         plan=plan_factory()
         engine.require(plan["planDigest"]==approved,"PC-E07: Managed plan drift")
+        engine.capability_preflight(project)
         outer,j,coord=start_envelope(engine,v,ops,transaction,project,store,slot,plan)
         result=apply_inner(coord)
         engine.require(finish(engine,v,ops,transaction,project,store,outer,j)=="committed",
@@ -211,7 +213,10 @@ def pending(engine,v,ops,transaction,project,store,slot,allow_none=False):
         else:
             j=transaction.read_journal(engine,v,ops,project,store,outer)
         _,temp=transaction.marker_paths(ops,project,j)
-        if j["phase"] not in ops.TERMINAL or ops.optional_child(v,project,temp.name):
+        marker=project/ops.MARKER
+        owns_marker=(ops.optional_child(v,project,marker.name) is not None and
+                     engine.bounded_bytes(marker,65536)==transaction.marker_bytes(engine,j))
+        if j["phase"] not in ops.TERMINAL or owns_marker or ops.optional_child(v,project,temp.name):
             engine.require(j.get("kind")=="managed","PC-E09: Context recovery required instead")
             matches.append((outer,j))
     if allow_none and not matches:return None
@@ -285,7 +290,7 @@ def recover(engine,v,ops,transaction,project,store,approved):
                         engine.checkpoint(inner,actual,"aborted")
                     else:
                         if not marker.exists():
-                            engine.os.link(inner/"marker.json",marker)
+                            engine.publish_regular_copy(inner/"marker.json",marker)
                             engine.sync_directory(marker.parent)
                         engine.restore_transaction(project,inner,actual)
         terminal=finish(engine,v,ops,transaction,project,store,outer,j)
@@ -299,7 +304,7 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
     installed Core is likewise not Framework readiness.
     """
     result={"result":"managed-state-inspected","components":{},"stateDigest":None,
-            "managedIntegrity":"unverified","provenance":"unverified",
+            "managedIntegrity":"unverified","provenance":"unverified","gitReleaseIntegrity":"unverified",
             "context":"not-checked","recovery":"unverified","readiness":"unverified",
             "domainCriteria":"not-run"}
     try:
@@ -326,7 +331,8 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
                       managedIntegrity="verified",integrity="verified",
                       agentEntryPoint=engine.agent_status(project))
     except (ValueError,OSError,engine.PilotError,KeyError,TypeError):
-        result.update(managedIntegrity="fail",readiness="managed-state-blocked")
+        result.update(managedIntegrity="fail",gitReleaseIntegrity="blocked-by-managed-state",
+                      readiness="managed-state-blocked")
         return result,1
     if not comps:
         result.update(result="not-installed",context="not-applicable",
@@ -338,10 +344,14 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
         result["stateFormat"]=engine.PORTABLE_STATE
         if trust:
             try:
-                engine.trusted_components(comps,trust)
+                admitted=engine.trusted_components(comps,trust)
                 result["provenance"]="verified-local-release"
+                stores={a:s for s,a in trust}
+                result["gitReleaseIntegrity"]=("verified" if all(
+                    engine.git_release_pin(stores[e["release"]["registrySha256"]])
+                    for e in admitted.values()) else "historical-archive")
             except (ValueError,OSError,engine.PilotError,KeyError,TypeError):
-                result["readiness"]="unverified"
+                result.update(readiness="unverified",gitReleaseIntegrity="failed-or-unverified")
                 return result,2
     elif required:
         result.update(context="fail",readiness="context-blocked")
