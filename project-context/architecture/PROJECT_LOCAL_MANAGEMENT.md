@@ -31,7 +31,9 @@ Create directories only as needed. Retain exact Manager, registry and journal in
 
 Manager 0.9 CLI accepts only its own operator under bin, registry stores under releases, package source under packages, Context candidate under staging, and the fixed recovery directory. Existing paths must be safe directories; no symlink, reparse point or overlapping resource roots. Git repositories must ignore manager data before preparation; no tracked operational files. Keep approved shared byte-preserving attributes and local marker ignore rules. Verify exact registry anchors independently; no automatic latest or new release identities based on mutable source. Release transport acquisition/extraction remains an approved operator procedure, not an automated downloader in this candidate. Manager 0.9 applies an additional Context index policy rejecting references to .framework-manager without changing the frozen Core 0.3.0 validator or its bundle pin.
 
-## Installation and recovery
+## Installation and recovery (historical 0.9 interaction)
+
+For current routine 0.10 Git-native setup use [DEC-069 one-selection workflow](SETUP_WORKFLOW.md) and [Bootstrap](../../bootstrap.md). The steps below retain the historical 0.9 per-plan interaction; the current bounded setup authorization replaces repeated routine confirmations, not exact plan verification, recovery or backup gates.
 
 1. Discover exact Project root read-only. Confirm mode, selected components and version, then approve local preparation, Git policy and backup scope.
 2. Prepare verified operator and exact release within the local layout; download anew when needed. Do not execute an unverified operator. Validate target and trust.

@@ -81,6 +81,10 @@ Execution sequence: UP-07.05 and PC-01-06 completed within accepted local scope;
 
 Clinic One 0.9 failed at Context marker publication before payload writes. Owner directed Git-native distribution, no hard/symbolic links and Git-based managed integrity. See [architecture](../architecture/GIT_NATIVE_DISTRIBUTION.md) and [readiness review](PROJECT_LOCAL_MANAGER_010_READINESS.md). Regression, exact source/distribution acceptance, publication and remote Git acceptance completed within Windows controlled scope; see [0.10.0 release review](PROJECT_LOCAL_MANAGER_010_RELEASE_REVIEW.md). Actual Clinic One pilot remains separate. Preserve Clinic One's pending evidence; staging abort requires a fresh recovery plan and target-specific approval.
 
+## One-selection setup (DEC-069)
+
+Owner directed simpler consuming setup: classify install/reuse/update automatically, present one Mode 01/02 and optional component selection with explicit bounded authorization, then execute checked exact plans sequentially. See [Setup Workflow](../architecture/SETUP_WORKFLOW.md) and [Bootstrap](../../bootstrap.md). Repository-level AI interaction policy uses the immutable 0.10.0 operator; source documentation updated, live independent AI interaction acceptance pending. Actual target recovery/repair/unsupported transitions and scope exceptions remain separate. No Component version or prior release identity change.
+
 ## Project-local Manager 0.9.0 readiness
 
 Owner-directed Project-local storage and DEC-067 Knowledge Consolidation are source development. See [0.9.0 readiness review](PROJECT_LOCAL_MANAGER_090_READINESS.md) for historical focused tests and the original gates. Full regression, exact source freeze, extracted release acceptance and separately approved distribution have been completed within the Windows controlled pilot scope; see [0.9.0 release review](PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Actual Clinic One installation remains Owner-led in its own session with target-specific approvals. Preserve original PC-05/06 evidence; canonical PM task states remain unchanged.

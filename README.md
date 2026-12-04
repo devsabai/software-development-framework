@@ -43,7 +43,7 @@ DEC-066 กำหนดสองรูปแบบการเริ่มใช
 | .framework/ และ AGENTS.md | ไม่สร้างใน Mode นี้ | Managed Installation และ Project-owned Agent Entry Point ตามแผนที่อนุมัติ |
 | Operator | Trusted Project-local Manager | Trusted Project-local Manager |
 
-Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่สร้างซ้ำหรือทับข้อมูลเดิมโดยอัตโนมัติ หากต้อง Create, Adopt หรือ Repair Context ต้องมี Exact Context Plan แยกต่างหากก่อนติดตั้ง Framework
+Mode 02 ใช้ Context เดิมที่ Compatible ได้ ไม่สร้างซ้ำหรือทับข้อมูลเดิมโดยอัตโนมัติ การ Create Context ใหม่ยังใช้ Exact Context Plan ภายใต้การอนุมัติขอบเขตครั้งเดียว (DEC-069); การ Adopt หรือ Repair ข้อมูลเดิมที่ผิดเงื่อนไขต้องพิจารณาและอนุมัติแยก
 
 รายละเอียด: [Project Context Foundation](project-context/foundation/PROJECT_CONTEXT_FOUNDATION.md) · [Architecture](project-context/architecture/PROJECT_CONTEXT_ARCHITECTURE.md) · [Contract](project-context/architecture/PROJECT_CONTEXT_CONTRACT.md)
 
@@ -67,7 +67,7 @@ Manager 0.10.0 เป็น [Git-native regular-file Windows Controlled Pre-rele
 
 เริ่มจากการวาง Bootstrap Prompt ใน AI Session ของ Project เป้าหมายได้ทันที ไม่ต้องกรอก Framework Path, Version, Registry Hash หรือ Recovery Store เอง ให้ AI ตรวจสอบและเสนอข้อมูลเหล่านี้ตาม Repository และ Environment จริง
 
-เส้นทางใหม่ใช้ Manager 0.10.0 หลังผ่าน Git-native Release Acceptance ในขอบเขต Windows Controlled Pilot; ต้องอนุมัติ Target, Scope, Backup/Restore และ Exact Plan ก่อนเขียนข้อมูล
+**One-selection setup (DEC-069):** AI ตรวจสอบ Project เดิมก่อน แล้วเลือก Install หรือ Update/Extend จากสถานะจริงโดยอัตโนมัติ แสดง Target, Exact Release, Mode และ Module ที่เลือกได้ในคำถามเดียว เมื่อ Human เลือกตามคำถามที่ระบุขอบเขตการอนุมัติชัดเจน AI ดำเนินการต่อได้เลยโดยไม่ต้องถามทุกขั้นตอน ยังใช้ Exact Plan Digest และตรวจสอบผลแต่ละ Operation; ถ้ามี Recovery ค้างหรือข้อยกเว้นต้องหยุดและขออนุมัติเฉพาะเรื่องนั้น ดู [Setup Workflow](project-context/architecture/SETUP_WORKFLOW.md).
 
 ### 1. Copy the Bootstrap Prompt
 
@@ -80,29 +80,26 @@ https://github.com/sarankon/software-development-framework
 เข้าถึง Repository แล้วอ่าน README.md และ bootstrap.md เพื่อเรียนรู้
 Installation Workflow และ Release ที่ได้รับอนุมัติจาก Framework
 
-ตรวจสอบ Project ปัจจุบันและ Environment แบบ Read-only
-เสนอ Setup Mode, Components และ Version ที่เหมาะสม
-ค้นหาและตรวจสอบ Verified Release ที่รองรับ
-เสนอวิธีจัดเตรียม Package, Backup/Restore และ Recovery Store
-โดยใช้พื้นที่ทั้งหมดภายใน Project ปัจจุบันเท่านั้น
-ไม่สร้าง Folder หรือ Checkout ภายนอก Project
-โดยไม่ให้ผมต้องระบุรายละเอียดทางเทคนิคเหล่านี้ล่วงหน้า
-
-ขออนุมัติ Target, Scope และ Exact Plan ตาม Approval Gate
-แล้วดำเนินการติดตั้งและตรวจสอบความพร้อมจริง
-รักษาข้อมูลเดิมและ Source Code ของ Project
-หากติดข้อจำกัดด้านการเข้าถึง, Trust หรือ Release Availability
-ให้รายงานและเสนอวิธีแก้ไขก่อนดำเนินการต่อ
+ตรวจสอบ Project ปัจจุบันแบบ Read-only
+ถ้ายังไม่มี Framework ให้ Install; ถ้ามีที่ตรวจสอบได้ให้ Update/Extend
+แสดง Target, Release, Mode 1/2 และ Module ที่เลือกได้ในคำถามเดียว
+ระบุว่าการเลือกเป็นการอนุมัติขอบเขต Setup ที่แสดง
+เมื่อผมตอบ ให้ดำเนินการจนเสร็จโดยไม่ถามอนุมัติแต่ละขั้นตอน
+ใช้ Exact Plan Digest และตรวจผลจริงทุก Operation
+ใช้พื้นที่ทั้งหมดภายใน Project เท่านั้น ไม่ใช้ ZIP หรือ Filesystem Links
+รักษา Context, Application และ Module เดิมที่ไม่ได้เลือก
+หากพบ Recovery ค้าง, Drift, Trust ไม่ผ่าน, Update ไม่รองรับ
+หรือมีงานนอกขอบเขต ให้หยุดและขออนุมัติเฉพาะข้อยกเว้น
 ```
 
-Prompt นี้เป็น Intent สำหรับเริ่ม Discovery ไม่ใช่การอนุมัติ Apply หรือการให้สิทธิ์เข้าถึงข้อมูลอื่นโดยอัตโนมัติ ผู้ใช้เลือก Mode และอนุมัติแผนที่ AI เสนอ
+Prompt นี้เริ่ม Discovery เท่านั้น การตอบเลือก Mode และ Module ต่อคำถามที่ระบุขอบเขตและผลของการอนุมัติอย่างชัดเจน คือการอนุมัติ Setup ครั้งเดียว ไม่ใช่การอนุมัติ Recovery, Migration หรือการแก้ข้อมูลนอกขอบเขต
 
 ### 2. AI discovers the Framework and Project
 
 - ใช้ [Framework Repository](https://github.com/sarankon/software-development-framework) เป็น Discovery Entry Point แล้วอ่าน [Bootstrap](bootstrap.md), [Release Guide](releases/README.md) และใช้ Bootstrap 0.10 เป็นเส้นทางหลัก; [Setup Prompts](core/context/prompts/SETUP.md) ของ Core 0.3.0 มีตัวอย่าง Storage รุ่นเดิม ห้ามใช้ขัดกับ Project-local policy
 - อ่าน Repository ผ่านช่องทาง Read-only ที่ได้รับอนุญาต ไม่สร้าง Checkout ภายนอก Project และไม่ Clone Framework Source เข้า Target
 - ตรวจ Absolute Path, Existing Context, Git/Backup, Managed State, Runtime, Permissions และ Recovery Evidence จาก Environment จริง ห้ามเดา Path หรือแก้ไข Application
-- AI เสนอ Mode 01 (Project Context Only) หรือ Mode 02 (Framework with mandatory Project Context) พร้อม Compatible Components และ Exact Release Identities; Human เป็นผู้เลือกและอนุมัติ
+- AI จำแนก Fresh Install, Context-only Reuse หรือ Verified Update/Extend จากสถานะจริง และเสนอ Mode 01/02 พร้อม Compatible Components, Installed/Target Versions, Exact Release Identities และขอบเขตในคำถามเดียว Human เลือก Mode 2 + PM/RE/Publishing (เลือกหลายรายการหรือ Core only ได้) หรือ Mode 1; ตอบแล้วดำเนินการได้ภายในขอบเขตที่แจ้ง
 
 ### 3. AI prepares verified releases
 
@@ -113,17 +110,20 @@ Manager 0.10.0 is published and remote Git acceptance passed 5/5. Use [Bootstrap
 - Preserve approval and backup/restore gates, Git policy, original data and historical recovery evidence. Do not replace a pending recovery store, run working-source code or use automatic latest.
 - PC-05/0.8.0 remains historical evidence for previously authorized operations only ([remote distribution review](project-context/planning/PC05_REMOTE_DISTRIBUTION_REVIEW.md)); do not use it for a new install.
 
-### 4. Plan, approve and verify
+### 4. Execute and verify
 
 ```text
-Verify trust and inspect target
-    -> Context plan -> Human approval -> Context apply / validate
+Read-only discovery -> Install / Update / Reuse classification
+    -> One mode/module selection + bounded Human authorization
+    -> Prepare/verify exact Git release and required local policies
+    -> Create missing Context (exact checked plan) or reuse valid Context
     -> [Mode 01: finish with verified Context]
-    -> [Mode 02: exact component plan -> approval -> apply -> status]
-    -> Repeat for each individually selected compatible component
+    -> [Mode 02: Core, then selected compatible components]
+    -> Each: plan -> scope check -> exact digest apply -> status
+    -> Final verification and summary; ask again only on exception
 ```
 
-ใช้คำสั่ง `context-plan`, `context-apply`, `context-validate`, `plan`, `apply`, `status` และ `git-check` ตาม [Manager Guide](manager/README.md) ของ Exact Verified Operator พร้อม Recovery Store, Registry/Anchor และ Approved Plan Digest ตามที่คำสั่งนั้นกำหนด ตรวจ Exit Code และผลจริง ห้ามนำ Digest จากแผนอื่นมาใช้แทนหรือใช้ Internal Test API เพื่อข้าม Gate
+ใช้คำสั่ง `context-plan`, `context-apply`, `context-validate`, `plan`, `apply`, `status` และ `git-check` ตาม [Manager Guide](manager/README.md) ของ Exact Verified Operator พร้อม Recovery Store, Registry/Anchor และ Exact Plan Digest ตามที่คำสั่งนั้นกำหนด AI ตรวจแผนกับขอบเขตที่ Human อนุมัติครั้งเดียวและบันทึกผล ไม่อ้างว่า Human อนุมัติแต่ละ Digest โดยตรง ตรวจ Exit Code และผลจริง ห้ามนำ Digest จากแผนอื่นมาใช้แทนหรือใช้ Internal Test API เพื่อข้าม Gate. หากพบ Recovery/Drift/Unsupported Transition ให้หยุด ไม่ติดตั้งทับ
 
 ### 5. Work with an installed Framework
 

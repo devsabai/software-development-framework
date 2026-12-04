@@ -29,6 +29,8 @@ Retain all 14 previously published component identities from 0.9 and add the new
 
 ## Acquisition and installation
 
+[DEC-069 one-selection setup](SETUP_WORKFLOW.md) governs current routine AI interaction over this unchanged released operator: discover read-only, classify install/reuse/update, obtain one explicit target/mode/module scope authorization, then verify and apply each exact plan. Separate exception approvals and all trust, recovery and compatibility gates remain. This is repository-level orchestration, not a new Manager payload.
+
 ```text
 .framework-manager/
   bin/0.10.0/

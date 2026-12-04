@@ -9,7 +9,7 @@ This is the central Project knowledge root. The former root docs/ categories are
 | Category | Entry point |
 |---|---|
 | Foundation | [Framework Foundation](foundation/FOUNDATION.md) |
-| Architecture and contracts | [Architecture](architecture/ARCHITECTURE.md), [Project-local management](architecture/PROJECT_LOCAL_MANAGEMENT.md) |
+| Architecture and contracts | [Architecture](architecture/ARCHITECTURE.md), [Project-local management](architecture/PROJECT_LOCAL_MANAGEMENT.md), [Git-native distribution](architecture/GIT_NATIVE_DISTRIBUTION.md), [One-selection setup](architecture/SETUP_WORKFLOW.md) |
 | Module specifications | [PM](modules/project-management/ARTIFACT_SPECIFICATION.md), [RE](modules/requirement-engineering/ARTIFACT_SPECIFICATION.md) |
 | Planning and decisions | [Roadmap](planning/ROADMAP.md), [Decisions](planning/DECISIONS.md) |
 | Standards | [Common standards](standards/README.md) |

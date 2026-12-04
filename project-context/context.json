@@ -270,6 +270,20 @@
         "reviewedAt": null,
         "note": "Owner-directed design DEC-068; inspect source and release acceptance status."
       }
+    },
+    {
+      "id": "one-selection-setup",
+      "category": "architecture",
+      "title": "One-selection Setup Workflow",
+      "mode": "native",
+      "path": "architecture/SETUP_WORKFLOW.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Owner-directed interaction policy DEC-069; live independent AI acceptance pending."
+      }
     }
   ]
 }
