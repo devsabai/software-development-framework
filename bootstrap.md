@@ -6,9 +6,9 @@ Read [README](README.md), [Release Guide](releases/README.md), [Setup Workflow](
 
 ## Release selection gate
 
-The current published controlled distribution is V4 (388c18644a4da94bd70c3051ac4e5f8b258d522f), Manager 0.12.1, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. Independent source/distribution/registry/catalogue/launcher/verifier anchors are recorded in [the V4 release review](project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md). Verify the exact approved anchors and target, not a branch name, README or unreviewed latest. Obtain trusted launcher/verifier bytes from the approved exact source and verify before execution; never execute an unverified working copy.
+Controlled Local V5: Manager 0.13.0; distribution `11cc07adba3eb5f9c66c698a24c0ef0e87c17ba2`. Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0 unchanged. See [exact release review](project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md) and [V5 verified setup guide](releases/ins-v5/README.md). Local V5 exact CLI acceptance 4/4 and source regression 8/8. Remote and actual AISDF still V4: do not install V5 from GitHub until its exact distribution and delivery files are accessible and independently reviewed.
 
-**Capability gate:** V4 actual AISDF Linux migration and installed status, shared Git and personal setup gates are verified. V4 does not admit general fresh production installation or arbitrary shared update/recovery. The INS One Approval installer is an unreleased source candidate; do not execute its internal fixture APIs against a consuming Project or fall back to older Manager versions. Proposed Manager 0.13.0 is not yet a released identity.
+The independently authenticated bootstrap launcher admits bounded existing fresh Linux roots (Mode 01/02) and clean clone onboarding. The installed launcher admits status, shared Git verification, personal setup and session selection. General update/migration/recovery apply is not admitted. Do not use historical fixture API, manufacture approval or resolve an unreviewed latest. Stop if release, capability or target is unavailable.
 
 ## 1. Read-only discovery
 
@@ -18,11 +18,11 @@ Identify exact Project root, existing instructions, Git status/index, Context, i
 
 Present actual target, exact release and supported route. Select Mode 01 (Context Only) or Mode 02 (Core mandatory, optional shared PM/RE/Publishing), personal installed Domain allowlist (empty valid), explicit Git staging choice, necessary backup and external control scope. For verified clone onboarding choose personal modules only. For Context reuse preserve existing bytes. Explain expected paths and effect. Discovery prompt is not permission to install.
 
-Within the exact approved scope, acquire and verify release, create/check plan digest, apply, verify shared bytes and Context, apply the approved personal allowlist and recheck. No repeated approval of routine steps; distinct internal transactions and digest validation remain required. If no released capability supports the route, report the blocker and stop. Do not present source candidate tests as production installation evidence.
+After approval of the displayed bounded setup scope, acquire and verify the release, prepare reviewed minimum Context and explicit grant in disjoint roles, obtain `fresh-plan` or `clone-plan`, compare every planned effect to the approved scope, then invoke the corresponding `fresh-apply` or `clone-apply` with the exact digest. The released operator verifies shared bytes, Context and the approved personal allowlist. The AI records scope approval and verified digest; it must not claim the Human explicitly approved a digest they did not see. No repeated approval of routine steps; distinct internal transactions and digest validation remain required. If no released capability supports the route, report the blocker and stop. Do not present source candidate tests as production installation evidence.
 
 ## 3. Exception gates
 
-Separate explicit approval is required for conflicting existing instructions, invalid Context repair, unsupported migration/update, recovery, missing/inadequate backup, drift, role collision, runtime provisioning, privileges, destructive change, commit, push or other expanded scope. Keep all transaction evidence and backup; do not auto-rollback or silently delete. No automatic Node fallback or install; Python is default. Node links are admitted only in the exact ignored/untracked legacy npm executable-link role under DEC-072.
+Use `inspect-interruption` for read-only journal inspection; preserve pending markers and control evidence. Separate explicit approval is required for conflicting existing instructions, invalid Context repair, unsupported migration/update, recovery, missing/inadequate backup, drift, role collision, runtime provisioning, privileges, destructive change, commit, push or other expanded scope. Keep all transaction evidence and backup; do not auto-rollback or silently delete. No automatic Node fallback or install; Python is default. Node links are admitted only in the exact ignored/untracked legacy npm executable-link role under DEC-072.
 
 ## 4. Installed use and verification
 

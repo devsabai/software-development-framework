@@ -1,8 +1,8 @@
-# Current release and installation gate — DEC-071/072
+# Current release and installation gate — INS / DEC-071/072
 
-Published controlled V4 distribution: `388c18644a4da94bd70c3051ac4e5f8b258d522f`. Manager 0.12.1, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. The exact independently reviewed release anchors are in [DEC-072 controlled release review](../project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md). Actual AISDF Linux adoption, 107 managed-file Git integrity and remote synchronization were completed. Use exact released payloads, never working source as installed code. Python default, explicit Node optional, narrow npm link exception; no general fresh production installation claim.
+Controlled Local V5 distribution: `11cc07adba3eb5f9c66c698a24c0ef0e87c17ba2`, Manager 0.13.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V5 exact review](../project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md) and [V5 verified setup guide](ins-v5/README.md). V5 is local-only pending explicit push. Source regressions 8/8 and public exact-release CLI tests 4/4 passed on Linux. Bounded fresh and clone onboarding are admitted through the independent bootstrap launcher; no generic update, migration or automatic recovery.
 
-INS One Approval fresh/clone is a source candidate; proposed Manager 0.13.0 is not released. See [Installation Readiness](../project-context/planning/INSTALLATION_READINESS_REVIEW.md) and [Bootstrap](../bootstrap.md). All following older build/package/transport guides are historical evidence for their exact release and separately authorized scope, not current new-install instructions.
+Remote and actual AISDF remain V4: distribution `388c18644a4da94bd70c3051ac4e5f8b258d522f`, Manager 0.12.1. [DEC-072 controlled release review](../project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md) documents scoped historical acceptance; 107 managed-file Git integrity and remote sync completed. Preserve original identities. Python default, explicit Node optional, narrow npm link exception. All following older guides are historical, not a new-install fallback.
 
 ---
 

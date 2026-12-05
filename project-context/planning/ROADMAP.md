@@ -103,7 +103,7 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## Installation readiness and documentation alignment — INS
 
-[INS review](INSTALLATION_READINESS_REVIEW.md): INS-01–05 bounded fresh existing-root and clean clone one-approval source candidate, 8/8 focused Linux tests with authenticated V4 helpers; INS-06 entry documentation aligned. INS-07 new Manager 0.13.0 composition, independently admitted bootstrap, exact-release acceptance and controlled release pending. Keep current released V4 identities and AISDF installed baseline unchanged until explicitly approved. Recovery and unsupported routes stop; no blanket production acceptance.
+[INS review](INSTALLATION_READINESS_REVIEW.md): INS-01–06 source implementation, focused regression and docs completed; INS-07 [controlled local V5 release](INS_CONTROLLED_RELEASE_0130_REVIEW.md), Manager 0.13.0, exact public CLI Linux acceptance 4/4 plus source regressions 8/8. Local distribution 11cc07a; remote and actual AISDF remain V4 until separately approved. Real external Project acceptance, general update/recovery, Windows and cross-host evidence remain gated; no blanket production acceptance.
 
 ## Priorities
 

@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled V4 Release — Verified AISDF Linux Adoption; One Approval Installer อยู่ระหว่าง Release Integration**
+**สถานะ: Controlled Local V5 Release — Manager 0.13.0 One Approval ผ่าน Linux Acceptance; ยังไม่ Push V5 หรือเป็น Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -34,21 +34,21 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 
 ## Available Components
 
-**Controlled V4 Release — Actual Linux Adoption verified in AISDF; not a general production installer.**
+**Controlled Local V5 Release — bounded fresh/clone Linux acceptance passed. Published remote and actual AISDF remain V4 / Manager 0.12.1.**
 
 | Component | Exact released version | บทบาท |
 |---|---|---|
-| [Manager](manager/README.md) | 0.12.1 | Shared Layout, Migration, Personal Setup |
+| [Manager](manager/README.md) | 0.13.0 | Bounded fresh setup, clone onboarding, personal activation |
 | [Core](core/README.md) | 0.3.1 | Required in Mode 02 |
 | [Project Management](modules/project-management/README.md) | 0.1.3 | Optional Domain |
 | [Requirement Engineering](modules/requirement-engineering/README.md) | 0.1.3 | Optional Domain |
 | [Document Publishing](publishing/README.md) | 0.12.0 | Optional Infrastructure |
 
-Exact V4 Distribution: `388c18644a4da94bd70c3051ac4e5f8b258d522f`. See [controlled release review](project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md) for independently reviewed anchors. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
+Exact Local V5 Distribution: `11cc07adba3eb5f9c66c698a24c0ef0e87c17ba2`. See [INS controlled release review](project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md) and [verified delivery files](releases/ins-v5/README.md) for exact independent anchors and instructions. V4 remains the remote and actual AISDF baseline. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
 
 ## Quick Start
 
-ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **ปัจจุบัน One Approval Fresh Install/Clone เป็น Source Candidate ที่ผ่าน Linux fixture tests 8/8 แต่ยังไม่ได้ออก Release เป็น Manager 0.13.0.** Manager 0.12.1 ไม่รองรับ general-purpose fresh production install. ห้ามใช้ Internal Test API หรือย้อน Manager รุ่นเก่าเพื่อข้ามข้อจำกัด.
+ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Manager 0.13.0 มี Controlled Local Release V5 แล้ว; Fresh Install และ Clone ผ่านการตรวจ Exact Release บน Linux.** ยังไม่ Push V5: ถ้าเข้าถึงเฉพาะ GitHub Remote ให้หยุดเมื่อ Exact V5 ไม่พร้อม ห้ามใช้ V4 หรือ Source/Fixture API เพื่อข้าม Gate. ดู [V5 Setup Guide](releases/ins-v5/README.md).
 
 คัดลอก Prompt นี้ไปยัง AI Session ของ Project เป้าหมาย:
 
@@ -114,10 +114,10 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
 | Shared Git Integrity | 107 managed files verified at adoption |
-| Source / Distribution baseline | main d8f71bc; distribution 388c186 |
-| INS-01–05 | Fresh/Clone One Approval source candidate; 8/8 focused Linux tests |
-| INS-06 | Current documentation alignment in source |
-| INS-07 | New Manager release integration and exact-release acceptance pending |
+| Source / Distribution baseline | local INS source 189827e; local distribution 11cc07a; remote main d8f71bc / distribution 388c186 |
+| INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
+| INS-06 | Documentation alignment completed |
+| INS-07 | Controlled Local V5 release, local Manager 0.13.0 tag; external real Project acceptance and remote publication separate |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 
@@ -127,19 +127,19 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 
 - Python เป็น Default Diagram Renderer เสมอ; Node.js เป็น Explicit Optional Backend; ไม่มี automatic fallback. Python drawing engine จะพัฒนาตาม real-use. Required Diagram ที่ยังสร้างไม่ได้ไม่ promote generation (DEC-072).
 - Symbolic links อนุญาตเฉพาะ npm executable links ที่ ignored/untracked ภายใน legacy `publishing/diagram-runtime/node_modules/.bin/` และชี้ไป regular file ใน runtime เดียวกันตาม exact policy. ไม่อนุญาตทั่วไปสำหรับ Managed Payload, Context, Git หรือ Recovery.
-- V4 มี Actual Linux Migration ที่ตรวจรับแล้ว; Windows/Browser, exhaustive crash/power-loss, cross-host และ generic fresh/upgrade/recovery ยังมีขอบเขตจำกัด.
-- INS source candidate รองรับ fresh existing root และ clean clone ใน scope ที่ทดสอบ. Existing instructions, incompatible Context, dirty Git, unsupported updates, recovery และ role collisions เป็น exceptions. ไม่ใช้ candidate เป็น released installer.
+- V4 มี Actual Linux Migration ที่ตรวจรับแล้ว; V5 มี bounded fresh/clone Linux fixture acceptance. Windows/Browser, exhaustive crash/power-loss, cross-host, general upgrade/migration และ recovery apply ยังไม่ตรวจรับใน V5.
+- V5 รองรับ fresh existing root และ clean clone ใน scope ที่ทดสอบผ่าน independent Bootstrap Launcher. Existing instructions, incompatible Context, dirty Git, existing personal workspace, unsupported updates, pending recovery และ role collisions เป็น exceptions. Recovery inspection เท่านั้น; ไม่มี automatic rollback.
 - Publishing ไม่สร้าง Records หรือ Publish อัตโนมัติจาก Install; ต้องตรวจ Canonical Inputs และ Runtime พร้อม authorization แยก.
 
 ## Validation & Acceptance
 
 - [DEC-072 Controlled V4 Review](project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md): 387 files, 23 release identities, 17 focused passes.
-- [Installation Readiness Review](project-context/planning/INSTALLATION_READINESS_REVIEW.md): 8 focused source tests; release acceptance pending.
+- [Installation Readiness Review](project-context/planning/INSTALLATION_READINESS_REVIEW.md) และ [INS V5 Release Review](project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md): 8 source + 4 exact CLI passes, 414 distribution files / 24 identities.
 - [Historical Context Acceptance](project-context/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) และ [Upgrade Remediation](project-context/planning/UPGRADE_REMEDIATION_REVIEW.md): scoped historical evidence, not current release approval.
 
 ## Development Roadmap
 
-INS-06/07 — align documentation and complete released installation workflow before external pilot. Then scoped UP-07.06–.10 real-use, UP-08 migration acceptance, UP-09 regression and UP-10 release readiness. SA and other Domain expansion follows PM/RE feedback. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
+INS-06/07 — documentation and controlled local release complete; remote publication and target-specific real external pilot remain separately gated. Then scoped UP-07.06–.10 real-use, UP-08 migration acceptance, UP-09 regression and UP-10 release readiness. SA and other Domain expansion follows PM/RE feedback. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
 
 ## Documentation
 

@@ -10,7 +10,7 @@ The [controlled V4 review](DRE_CONTROLLED_RELEASE_0121_REVIEW.md) remains the au
 - INS-04: [clone_session.py](../../candidates/ins/clone_session.py) authenticates clean committed clone shared payload and index, hydrates exact ignored local store if absent, writes personal configuration only. It rejects an existing personal workspace; context reuse requires the three supplied reviewed minimum documents to match existing bytes.
 - INS-05: [test_install_session_candidate.py](../../tests/test_install_session_candidate.py) passed 8/8 on Linux with independently pinned exact V4 helper bytes. Includes both modes, Context reuse, clone, invalid personal choice/Context, wrong digest, stale input, retained application, and injected interruption with retained journal and blocked retry. Two staging checks initially failed due to incorrect NUL parsing, fixed and rerun passed. This is source candidate testing, not final release acceptance.
 - INS-06: README, bootstrap, release guide and setup workflow aligned to current V4 and explicitly distinguish source candidate from released capability. Historical component source README/package bytes remain untouched so exact released compositions remain reproducible.
-- INS-07: pending new versioned Manager 0.13.0 composition, independent bootstrap CLI admission, full exact-release tests and controlled local release. Manager 0.12.1 still restricts generic fresh/shared install. Do not bypass those limits with internal fixture APIs.
+- INS-07: [Controlled Local V5 Release](INS_CONTROLLED_RELEASE_0130_REVIEW.md), Manager 0.13.0, exact public CLI 4/4 plus source regression 8/8. Local distribution and tag created; remote and actual AISDF remain V4. General update/migration/recovery apply not admitted; no internal fixture bypass.
 
 ## Explicit one-approval contract
 
@@ -18,10 +18,10 @@ Read-only discovery first. One human decision binds the actual target, compatibl
 
 ## Remaining acceptance gates
 
-Candidate controls are external, disjoint same-filesystem directories; retained journal supports interruption inspection, not a general approved automatic recovery/rollback implementation. More crash-window, recovery admission, mode transition/update, independent production launcher, external-target and platform tests are needed. Current candidate supports a bounded fresh existing root with no Framework/AGENTS/workspace conflicts or a clean committed clone without personal workspace. No release or actual installation claim. Python engine development remains deferred; Node-only link exception unchanged.
+Candidate controls are external, disjoint same-filesystem directories; retained journal supports interruption inspection, not a general approved automatic recovery/rollback implementation. More crash-window, recovery admission, mode transition/update, actual external-target and platform tests are needed. Controlled V5 supports a bounded fresh existing root with no Framework/AGENTS/workspace conflicts or a clean committed clone without personal workspace through its independent launcher. No actual external or AISDF V5 installation claim. Python engine development remains deferred; Node-only link exception unchanged.
 
 Run the focused suite with an independently authenticated V4 release directory:
 ```sh
 AISDF_INS_V4_RELEASE=/path/to/verified-v4-release python -B -m unittest discover -s tests -p test_install_session_candidate.py -v
 ```
-Do not treat an absent environment variable and skipped suite as acceptance. No source commit, new tag, remote push or installed Framework change made by this source work.
+Do not treat an absent environment variable and skipped suite as acceptance. Source commit and controlled local tag made in INS-07. No remote push or installed Framework change.
