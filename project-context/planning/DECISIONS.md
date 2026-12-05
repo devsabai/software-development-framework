@@ -156,4 +156,6 @@ Publishing implementation proposal (DEC-045): independent Document Publishing lo
 
 **DEC-070 controlled Linux execution (2026-12-05):** Owner authorized isolated Publishing runtime, local commit and controlled local Manager 0.11.0 release, and actual AISDF Linux clone adoption after exact verification; independent backup waived for Manager change only. Linux Manager regression and scoped integration acceptance passed; Chromium host sandbox prevents full browser Publishing acceptance, Windows remains unverified. Do not bypass those gates or publish/push/migrate. See [Manager 0.11.0 plan](MANAGER_011_PLAN.md).
 
+**DEC-070 local Linux release/adoption closure (2026-12-05):** Actual target acceptance completed for the exact Manager 0.11.0 source and V2 local distribution identified in [Linux release review](MANAGER_011_LINUX_RELEASE_REVIEW.md). Owner-waived independent backup is operation-specific; new Linux recovery scope does not replace historical Windows recovery. No Component migration or payload change; Windows and browser Publishing acceptance remain open. No push or public release.
+
 รายละเอียดใหม่ใน Architecture draft ไม่ถือว่าได้รับอนุมัติโดยอัตโนมัติ การเปลี่ยน Decision ให้บันทึกเหตุผล ผลกระทบ และการอนุมัติ; ไม่เปลี่ยน ID ที่มีการอ้างอิงแล้วโดยไม่จำเป็น

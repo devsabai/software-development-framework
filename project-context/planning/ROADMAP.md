@@ -87,7 +87,7 @@ Owner directed simpler consuming setup: classify install/reuse/update automatica
 
 ## Manager 0.11.0 cross-platform and historical Git trust (DEC-070)
 
-Owner approved development to a Linux-usable version. See [development and acceptance plan](MANAGER_011_PLAN.md). Source candidate uses native Linux no-replace and V2 historical exact registry resolution while preserving 0.10 and older identities. Linux exact-Git disposable clone acceptance passed (ready, 79 shared paths, Core no-op, 379 tracked files unchanged); full regression remains open for Publishing runtime prerequisites and Windows. Exact source/release approval, live adoption and bootstrap promotion remain separate gates. For this Linux clone resolve Manager readiness before UP-07.06; preserve existing PM records and task IDs. Do not infer a block for an independently accepted Windows target.
+Owner-authorized Manager 0.11.0 controlled local Linux release and actual AISDF Linux adoption completed. See [exact Linux release review](MANAGER_011_LINUX_RELEASE_REVIEW.md) and [development plan](MANAGER_011_PLAN.md). Native Linux no-replace, V2 historical trust, all four exact release no-ops in the disposable clone, real target trusted status ready, Context pass, 79 shared paths verified and native probe passed. The Linux Manager readiness prerequisite for UP-07.06 is satisfied; the PM task still requires its own authorization. Preserve existing PM records/task IDs and all installed component pins. Windows regression, browser Publishing (host sandbox) and public release/bootstrap promotion remain separate gates. No push, public release or migration.
 
 ## Project-local Manager 0.9.0 readiness
 

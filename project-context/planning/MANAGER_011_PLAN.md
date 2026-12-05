@@ -1,6 +1,6 @@
 # Manager 0.11.0 — Cross-platform and historical Git trust
 
-DEC-070 | Owner-approved development direction | Source candidate; not published or activated.
+DEC-070 | Controlled local Linux Manager release and actual adoption accepted; no public or Windows release.
 
 ## Scope and sequence
 
@@ -37,3 +37,7 @@ Owner separately authorized isolated Publishing runtime provisioning, local sour
 Python 3.13.15 isolated environment, all eight exact pinned Python dependencies, Node 24.20.0 isolated distribution (official SHA-256 matched), and 141 locked npm packages installed without scripts. Existing Chromium 145.0.7632.6 reports no usable browser sandbox; no security-policy change or sandbox bypass. Manager/release/Context and non-browser integration regression: 23 suites, 238 pass and 2 skips, followed by the previously skipped external runtime metadata case passing, leaving Windows junction coverage not run. Git-native suite 7/7, PC05 pilot 3/3, Git portability 15/15, extended upgrade 11/11, candidate compatibility 12/12. Full Publishing suite initially had 19 passes, 2 errors, 2 browser skips; real-browser follow-up failed due to host sandbox restrictions, including RE diagram-dependent publication. Browser Publishing acceptance and Windows regression remain open; no full Framework or dual-platform release claim. The current Owner-approved controlled local release is bounded to Manager on Linux, not browser-based Publishing. No new Publishing version or changed dependency contract.
 
 Manager payload SHA-256 aggregate `0d18d385e7f0baad3438f658312fe493dac1be46ce826727b80c7f4086abb695` matches the passed r2 exact candidate. Source acceptance within the scoped Linux Manager gate permits freeze; exact committed source/distribution verification and real target adoption remain separate steps. Full regression and browser security exceptions are not marked passed.
+
+### Controlled local Linux closure
+
+M11-07–10 completed within the Owner-approved local Linux Manager scope; actual verified target ready, exact local source tag/distribution retained, profile and Agent routing handed off. See [release and adoption evidence](MANAGER_011_LINUX_RELEASE_REVIEW.md). No public bootstrap promotion. Windows and browser Publishing acceptance remain open.

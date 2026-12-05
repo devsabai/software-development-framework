@@ -10,7 +10,9 @@ The five exact candidates from frozen source b41bc2ca2fab964003922a60b9e12b89ec2
 
 [Input](LOCAL_PILOT_PC05_INPUT.json) | [Registry](LOCAL_PILOT_PC05_REGISTRY.json) | [Anchor](LOCAL_PILOT_PC05_REGISTRY.sha256). Verify with exact anchor e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624; extract to fresh disjoint external paths. Manager 0.8.0 requires explicit external recovery store for writes; use trusted Core contract for Context-only or mandatory Context Framework. For legacy upgrade, prepare Context and apply individual consumer bridges before Core, using exact plans and current target backup/restore; no migration or provisioning implied. Use actual package guide, not source or latest. Do not rebuild an existing snapshot.
 
-## Manager 0.11.0 V2 source candidate (DEC-070)
+## Manager 0.11.0 V2 controlled local Linux release (DEC-070)
+
+The exact local Linux release and adoption are recorded in [release review](../project-context/planning/MANAGER_011_LINUX_RELEASE_REVIEW.md). No public release or change to the published bootstrap; Windows and browser Publishing are unaccepted. Use this release only on the specifically accepted Linux scope after exact verification.
 
 The working source builder/verifier supports V2 (and backward V1 verification). V2 preserves the primary retained 0.9 registry, adds the original UP-07.4 and PC-05 registry blobs, preserves all 15 prior identities including the exact 0.10 Git Manager, and adds only the exact 0.11 Git Manager identity. Historical archive hashes are identity metadata only. The candidate requires explicit independently reviewed commit, catalogue, primary and applicable historical anchors, and verifier identity; no latest resolution, implicit trust or new ZIP. See [0.11 plan](../project-context/planning/MANAGER_011_PLAN.md). No published 0.11 snapshot or changed bootstrap is implied.
 
