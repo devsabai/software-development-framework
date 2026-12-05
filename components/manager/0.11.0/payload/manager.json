@@ -1,0 +1,25 @@
+{
+  "kind": "manager",
+  "id": "manager",
+  "version": "0.11.0",
+  "status": "local-pilot-candidate",
+  "entryPoint": "README.md",
+  "helper": "pilot.py",
+  "payload": [
+    "README.md",
+    "manager.json",
+    "migrations.py",
+    "pilot.py",
+    "style_contract.py",
+    "context_validator.py",
+    "context_trust.py",
+    "context_operations.py",
+    "context_transaction.py",
+    "context_gate.py",
+    "managed_coordination.py",
+    "platform_operations.py"
+  ],
+  "supportedContractVersions": [
+    "0.1.0"
+  ]
+}
