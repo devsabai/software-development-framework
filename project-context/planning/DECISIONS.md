@@ -176,4 +176,6 @@ Publishing implementation proposal (DEC-045): independent Document Publishing lo
 
 **DEC-072 versioned pre-install preparation (2026-12-05):** Owner requested continuation up to the Install gate. [Pre-install candidate review](DRE_PREINSTALL_REVIEW.md) records new Manager 0.12.1/Publishing 0.12.0 composition, retained V3 identities and 16 passing focused tests including actual-snapshot migration/rollback preserving 12 Node executable links. Python engine development remains deferred. Exact DEC-072 commit/controlled release and final actual backup/plan remain separately gated. No actual source commit, release, relocation, push or installation performed.
 
+**DEC-072 controlled local release (2026-12-06):** Owner explicitly authorized local source commit, V4 controlled release, Linux exact-release acceptance, fresh independent backup and actual read-only plan, with Node runtime preserved and Python engine deferred. [Release evidence](DRE_CONTROLLED_RELEASE_0121_REVIEW.md): 67b0b62/388c186, Manager 0.12.1 and Publishing 0.12.0, 17/17 focused passes; retained prior identities. Actual Install remains separately gated by exact external plan digest; no push or actual migration.
+
 รายละเอียดใหม่ใน Architecture draft ไม่ถือว่าได้รับอนุมัติโดยอัตโนมัติ การเปลี่ยน Decision ให้บันทึกเหตุผล ผลกระทบ และการอนุมัติ; ไม่เปลี่ยน ID ที่มีการอ้างอิงแล้วโดยไม่จำเป็น
