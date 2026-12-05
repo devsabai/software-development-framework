@@ -18,6 +18,7 @@ OPERATOR_FILES = (
     "pilot.py", "manager.json", "README.md", "migrations.py", "style_contract.py",
     "context_validator.py", "context_trust.py", "context_operations.py",
     "context_transaction.py", "context_gate.py", "managed_coordination.py",
+    "platform_operations.py",
 )
 
 
@@ -171,7 +172,7 @@ def operator_identity(engine):
     root = Path(__file__).resolve().parent
     descriptor=engine.parse_strict(engine.bounded_bytes(root/"manager.json",256*1024))
     require(descriptor.get("kind")==descriptor.get("id")=="manager" and
-            descriptor.get("version")==engine.VERSION=="0.10.0" and
+            descriptor.get("version")==engine.VERSION=="0.11.0" and
             isinstance(descriptor.get("payload"),list) and
             len(descriptor["payload"])==len(OPERATOR_FILES) and
             set(descriptor["payload"])==set(OPERATOR_FILES),

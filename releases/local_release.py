@@ -151,11 +151,12 @@ def manager_files(version, descriptor):
     if version in ("0.5.1","0.6.0","0.7.0"):
         require("payload" not in descriptor,"Historical Manager descriptor changed")
         return list(MANAGER_FILES)
-    require(version in ("0.8.0","0.9.0","0.10.0") and isinstance(descriptor.get("payload"),list)
-            and len(descriptor["payload"])==len(CONTEXT_MANAGER_FILES)
-            and set(descriptor["payload"])==set(CONTEXT_MANAGER_FILES),
+    expected = CONTEXT_MANAGER_FILES + (("platform_operations.py",) if version=="0.11.0" else ())
+    require(version in ("0.8.0","0.9.0","0.10.0","0.11.0") and isinstance(descriptor.get("payload"),list)
+            and len(descriptor["payload"])==len(expected)
+            and set(descriptor["payload"])==set(expected),
             "Unsupported Manager payload profile")
-    return list(CONTEXT_MANAGER_FILES)
+    return list(expected)
 
 
 def context_bundle_check(files, descriptor):
@@ -390,7 +391,7 @@ def verify_entry(store,row):
 
 def verify_context_pair(checked):
     core=checked.get(("core","0.3.0"))
-    for version in ("0.8.0","0.9.0","0.10.0"):
+    for version in ("0.8.0","0.9.0","0.10.0","0.11.0"):
         manager=checked.get(("manager",version))
         if core is not None and manager is not None:
             require(core["context/validator.py"]==manager["context_validator.py"],

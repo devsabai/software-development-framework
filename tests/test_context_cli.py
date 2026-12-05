@@ -23,7 +23,7 @@ class ContextCLI(unittest.TestCase):
         self.candidate=home/"staging/context"
         self.recovery=home/"recovery"
         for p in (self.source,self.candidate,self.recovery):p.mkdir(parents=True)
-        self.operator=home/"bin/0.10.0"
+        self.operator=home/"bin/0.11.0"
         shutil.copytree(ROOT/"manager",self.operator,ignore=shutil.ignore_patterns("__pycache__"))
         self.registry=home/"releases/registry"
         self.registry.parent.mkdir()

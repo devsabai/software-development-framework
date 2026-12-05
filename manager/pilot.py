@@ -14,7 +14,7 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 # The supported operator interface enforces release gates on every replan.
 # Imported engine functions are internal to the disposable test harness.
 _OPERATOR_RELEASE_GATES = False
@@ -614,8 +614,21 @@ def release_manifest(store,row):
 
 
 def trust_rows(store,anchor):
-    raw=release_file(store,"registry.json",1024*1024)
-    require(hashlib.sha256(raw).hexdigest()==checked_hash(anchor),"Trusted registry hash mismatch")
+    primary=release_file(store,"registry.json",1024*1024)
+    raw=primary
+    checked_hash(anchor)
+    historical=False
+    if hashlib.sha256(primary).hexdigest()!=anchor and git_release_pin(store) is not None:
+        # The independent verifier authenticates the complete V2 catalogue;
+        # the Manager still requires the caller's exact historical anchor.
+        catalog=parse_strict(release_file(store,"distribution.json",1024*1024))
+        require(isinstance(catalog,dict) and catalog.get("schema")=="git-distribution-v2" and
+                catalog.get("registrySha256")==hashlib.sha256(primary).hexdigest() and
+                isinstance(catalog.get("historicalRegistrySha256"),list) and
+                anchor in catalog["historicalRegistrySha256"],"Missing historical registry anchor")
+        raw=release_file(store,"registries/"+anchor+"/registry.json",1024*1024)
+        historical=True
+    require(hashlib.sha256(raw).hexdigest()==anchor,"Trusted registry hash mismatch")
     r=parse_strict(raw)
     keys(r,("schema","status","profile","components"))
     require(r["schema"]=="local-release-registry-v1" and r["status"]=="local-pilot-candidate"
@@ -630,6 +643,9 @@ def trust_rows(store,anchor):
         for k in ("payloadDigest","archiveSha256","manifestSha256"):checked_hash(row[k])
         require((cid,ver) not in result,"Duplicate release identity")
         result[cid,ver]=row
+    if historical:
+        current=trust_rows(store,hashlib.sha256(primary).hexdigest())
+        require(all(current.get(k)==v for k,v in result.items()),"Historical registry identity conflict")
     return result
 
 def trusted_entry(cid,entry,trust,anchor=None):
@@ -1172,6 +1188,20 @@ def make_plan(project, source, allow_marker=False, migration_at=None, trust=None
     if portable:
         actual_tree(source,pkg["files"])
         admitted=trusted_entry(cid,pkg,trust,trust[0][1])
+        existing=comps.get(cid)
+        if existing and existing["version"]==pkg["version"] and existing!=admitted:
+            # A same-version request through an equivalent V2 historical pin
+            # is a no-op, not a rebind. Authenticate both exact identities.
+            prior_anchor=existing["release"]["registrySha256"]
+            primary_store,primary_anchor=trust[0]
+            require(prior_anchor!=primary_anchor and (primary_store,prior_anchor) in trust and
+                    git_release_pin(primary_store) is not None,
+                    "Same-version release identity differs; no implicit rebind")
+            prior=trusted_entry(cid,pkg,trust,prior_anchor)
+            require(prior==existing and
+                    {**prior,"release":{**prior["release"],"registrySha256":primary_anchor}}==admitted,
+                    "Same-version release identity differs; no implicit rebind")
+            admitted=prior
         git_preflight=git_mutation_preflight(project,comps,allow_marker)
     if required_profile:
         effective=admitted if cid=="core" else comps["core"]
@@ -1315,12 +1345,13 @@ def sync_directory(path):
 
 
 def exclusive_publish(src,dst):
-    """Windows same-volume regular-file rename, never replace an existing path."""
+    """Native same-volume regular-file publication, never replace an existing path."""
     safe_chain(src); safe_chain(dst)
-    require(os.name=="nt","PC-E08: No-replace rename capability unsupported on this host")
     require(src.is_file() and not dst.exists(),"PC-E09: Exclusive publication conflict")
     try:
-        os.rename(src,dst)
+        trusted_helper("platform_operations").rename_noreplace(src,dst)
+    except FileExistsError as exc:
+        raise PilotError("PC-E09: Exclusive publication conflict") from exc
     except OSError as exc:
         raise PilotError("PC-E08: exclusive regular-file rename failed (os error %s)" %
                          (getattr(exc,"winerror",None) or exc.errno)) from exc
@@ -1354,7 +1385,6 @@ def capability_preflight(project):
 
 def probe_regular_operations(project):
     """Check no-replace, replace, lock and cleanup in the actual authorized Project."""
-    require(os.name=="nt","PC-E08: Windows no-replace rename required")
     home=project/".framework-manager"
     # Internal disposable fixtures may not have a Manager home.
     for base in (project,home) if home.is_dir() else (project,):
@@ -1364,7 +1394,7 @@ def probe_regular_operations(project):
             with a.open("xb") as f:f.write(b"a");f.flush();os.fsync(f.fileno())
             exclusive_publish(a,b)
             with c.open("xb") as f:f.write(b"c");f.flush();os.fsync(f.fileno())
-            try:os.rename(c,b)
+            try:trusted_helper("platform_operations").rename_noreplace(c,b)
             except FileExistsError:pass
             else:raise PilotError("PC-E08: No-replace rename probe failed")
             require(b.read_bytes()==b"a" and c.read_bytes()==b"c","PC-E08: Probe conflict")

@@ -348,7 +348,7 @@ class TrackedContextTests(unittest.TestCase):
                 return r.stdout.strip()
             def cli(root,operation,*args,recovery=None,trusted=True,expected=0):
                 home=root/".framework-manager"
-                operator=home/"bin/0.10.0"
+                operator=home/"bin/0.11.0"
                 if not operator.exists():
                     shutil.copytree(ROOT/"manager",operator,ignore=shutil.ignore_patterns("__pycache__"))
                 local_recovery=home/"recovery"

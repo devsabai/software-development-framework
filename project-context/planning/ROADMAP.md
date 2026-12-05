@@ -85,6 +85,10 @@ Clinic One 0.9 failed at Context marker publication before payload writes. Owner
 
 Owner directed simpler consuming setup: classify install/reuse/update automatically, present one Mode 01/02 and optional component selection with explicit bounded authorization, then execute checked exact plans sequentially. See [Setup Workflow](../architecture/SETUP_WORKFLOW.md) and [Bootstrap](../../bootstrap.md). Repository-level AI interaction policy uses the immutable 0.10.0 operator; source documentation updated, live independent AI interaction acceptance pending. Actual target recovery/repair/unsupported transitions and scope exceptions remain separate. No Component version or prior release identity change.
 
+## Manager 0.11.0 cross-platform and historical Git trust (DEC-070)
+
+Owner approved development to a Linux-usable version. See [development and acceptance plan](MANAGER_011_PLAN.md). Source candidate uses native Linux no-replace and V2 historical exact registry resolution while preserving 0.10 and older identities. Linux exact-Git disposable clone acceptance passed (ready, 79 shared paths, Core no-op, 379 tracked files unchanged); full regression remains open for Publishing runtime prerequisites and Windows. Exact source/release approval, live adoption and bootstrap promotion remain separate gates. For this Linux clone resolve Manager readiness before UP-07.06; preserve existing PM records and task IDs. Do not infer a block for an independently accepted Windows target.
+
 ## Project-local Manager 0.9.0 readiness
 
 Owner-directed Project-local storage and DEC-067 Knowledge Consolidation are source development. See [0.9.0 readiness review](PROJECT_LOCAL_MANAGER_090_READINESS.md) for historical focused tests and the original gates. Full regression, exact source freeze, extracted release acceptance and separately approved distribution have been completed within the Windows controlled pilot scope; see [0.9.0 release review](PROJECT_LOCAL_MANAGER_090_RELEASE_REVIEW.md). Actual Clinic One installation remains Owner-led in its own session with target-specific approvals. Preserve original PC-05/06 evidence; canonical PM task states remain unchanged.

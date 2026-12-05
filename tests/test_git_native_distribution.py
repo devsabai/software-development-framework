@@ -42,7 +42,7 @@ class GitNativeTests(unittest.TestCase):
         self.home=self.project/".framework-manager"
         self.store=self.home/"releases/git-fixture"
         self.recovery=self.home/"recovery"
-        self.operator=self.home/"bin/0.10.0"
+        self.operator=self.home/"bin/0.11.0"
         self.candidate=self.home/"staging/context"
         for p in (self.recovery,self.operator.parent,self.candidate):p.mkdir(parents=True)
         fetch_bare(self.dist,self.store/"repository",self.commit)
@@ -52,7 +52,7 @@ class GitNativeTests(unittest.TestCase):
         (self.project/"app.txt").write_bytes(b"original application\n")
         git(self.project,"add","--",".gitignore",".gitattributes","app.txt")
         git(self.project,"commit","-m","Fixture baseline")
-        distribution.materialize(self.project,self.store,self.commit,ANCHOR,self.catalog,"manager","0.10.0")
+        distribution.materialize(self.project,self.store,self.commit,ANCHOR,self.catalog,"manager","0.11.0")
         self.packages={}
         for cid,ver in PINS.items():
             target=self.home/"packages"/cid/ver
@@ -92,7 +92,7 @@ class GitNativeTests(unittest.TestCase):
         return self.cli("apply",*args,"--approve",plan["planDigest"])
 
     def test_no_links_no_zip_full_install_and_committed_drift(self):
-        self.assertEqual(self.info["componentIdentities"],15)
+        self.assertEqual(self.info["componentIdentities"],16)
         self.assertEqual(self.context()["result"],"context-verified")
         self.assertFalse((self.project/".framework").exists())
         self.assertFalse((self.project/"AGENTS.md").exists())
@@ -126,7 +126,18 @@ class GitNativeTests(unittest.TestCase):
         plan=self.cli("context-plan",*self.context_args())
         denied=DENY_LINKS.replace("sys.argv=sys.argv[1:]","""def no_rename(*a,**k):
     raise PermissionError(5,"fixture rename denied")
-os.rename=no_rename
+# Intercept the actual native adapter on either host (not Linux os.rename).
+import importlib.util
+original_loader=importlib.util.spec_from_file_location
+def patched_spec(name,*a,**k):
+    spec=original_loader(name,*a,**k)
+    if name=="aisdf_platform_operations":
+        original=spec.loader.exec_module
+        def load(module):
+            original(module);module.rename_noreplace=no_rename
+        spec.loader.exec_module=load
+    return spec
+importlib.util.spec_from_file_location=patched_spec
 sys.argv=sys.argv[1:]""")
         raw=self.cli("context-apply",*self.context_args(),"--approve",plan["planDigest"],expected=1,wrapper=denied)
         self.assertEqual(json.loads(raw)["failedStep"],"capability-preflight")
@@ -134,12 +145,23 @@ sys.argv=sys.argv[1:]""")
         self.assertFalse((self.project/"project-context").exists())
         # Fail only at actual marker publication; the preflight still passes.
         marker_fail=DENY_LINKS.replace("sys.argv=sys.argv[1:]","""from pathlib import Path
-old=os.rename
-def rename(src,dst):
-    if Path(dst).name==".project-context-operation":
-        raise PermissionError(5,"fixture marker denied")
-    return old(src,dst)
-os.rename=rename
+import importlib.util
+original_loader=importlib.util.spec_from_file_location
+def patched_spec(name,*a,**k):
+    spec=original_loader(name,*a,**k)
+    if name=="aisdf_platform_operations":
+        original=spec.loader.exec_module
+        def load(module):
+            original(module)
+            old=module.rename_noreplace
+            def rename(src,dst):
+                if Path(dst).name==".project-context-operation":
+                    raise PermissionError(5,"fixture marker denied")
+                return old(src,dst)
+            module.rename_noreplace=rename
+        spec.loader.exec_module=load
+    return spec
+importlib.util.spec_from_file_location=patched_spec
 sys.argv=sys.argv[1:]""")
         raw=self.cli("context-apply",*self.context_args(),"--approve",plan["planDigest"],expected=3,wrapper=marker_fail)
         self.assertEqual(json.loads(raw)["osError"],5)
@@ -208,6 +230,58 @@ sys.argv=sys.argv[1:]""")
         with self.assertRaises(distribution.DistributionError):
             distribution.verify(bad,commit,ANCHOR,self.catalog)
         self.assertFalse((self.project/"project-context").exists())
+
+    def test_historical_pc05_pins_verify_without_rebinding(self):
+        historical="e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624"
+        # A frozen old-origin installation, using exact original registry bytes.
+        original_args=self.args
+        def historical_args(op,*args):
+            values=original_args(op,*args)
+            values[values.index("--registry-sha256")+1]=historical
+            return values
+        self.args=historical_args
+        index=self.candidate/"project-context/context.json"
+        value=json.loads(index.read_bytes())
+        value["contract"]["origin"]["registrySha256"]=historical
+        index.write_bytes(distribution.json_bytes(value))
+        self.context()
+        for cid in PINS:
+            self.install(cid)
+        lock=self.project/".framework/framework.lock.json"
+        context=self.project/"project-context/context.json"
+        before=(lock.read_bytes(),context.read_bytes())
+        self.args=original_args
+        self.assertEqual(self.cli("status",expected=2)["provenance"],"unverified")
+        extra=("--registry-store",self.store,"--registry-sha256",historical)
+        result=self.cli("status",*extra)
+        self.assertEqual(result["gitReleaseIntegrity"],"verified")
+        self.assertEqual(result["provenance"],"verified-local-release")
+        self.assertEqual(result["context"],"pass")
+        self.assertEqual(result["readiness"],"ready")
+        self.assertEqual(self.cli("context-validate","--core-version","0.3.0",*extra)["trust"],"verified-local-release")
+        # A same-version request from the new primary is a no-op, never a rebind.
+        for cid in PINS:
+            args=("--package",self.packages[cid],*extra)
+            plan=self.cli("plan",*args)
+            self.assertEqual(plan["action"],"no-op")
+            self.assertEqual(plan["metadataWrites"],[])
+            self.assertEqual(plan["portableEntry"]["release"]["registrySha256"],historical)
+            self.assertEqual(self.cli("apply",*args,"--approve",plan["planDigest"])["result"],"no-op")
+        self.assertEqual((lock.read_bytes(),context.read_bytes()),before)
+
+    def test_tampered_historical_registry_rejected(self):
+        anchor="e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624"
+        bad=self.home/"releases/bad-historical/repository"
+        fetch_bare(self.dist,bad,self.commit)
+        git(bad,"read-tree",self.commit)
+        path="registries/"+anchor+"/registry.json"
+        raw=git(bad,"show",self.commit+":"+path)+b" "
+        oid=git(bad,"hash-object","-w","--stdin",data=raw).decode().strip()
+        git(bad,"update-index","--cacheinfo","100644,"+oid+","+path)
+        tree=git(bad,"write-tree").decode().strip()
+        commit=git(bad,"commit-tree",tree,"-p",self.commit,"-m","Tampered historical registry fixture").decode().strip()
+        with self.assertRaises(distribution.DistributionError):
+            distribution.verify(bad,commit,ANCHOR,self.catalog)
 
     def test_exact_commit_and_catalog_mismatch(self):
         with self.assertRaises(distribution.DistributionError):

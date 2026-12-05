@@ -306,7 +306,8 @@ def status(engine,v,ops,trust_api,project,store=None,trust=None):
     result={"result":"managed-state-inspected","components":{},"stateDigest":None,
             "managedIntegrity":"unverified","provenance":"unverified","gitReleaseIntegrity":"unverified",
             "context":"not-checked","recovery":"unverified","readiness":"unverified",
-            "domainCriteria":"not-run"}
+            "domainCriteria":"not-run",
+            "transactionCapability":"not-assessed"}
     try:
         project=ops.directory(v,project)
         if any(p.name.casefold()==ops.MARKER or

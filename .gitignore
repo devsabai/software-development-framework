@@ -24,3 +24,6 @@ __pycache__/
 # Local Project Context transaction markers; never share in Git.
 /.project-context-operation
 /.pc-marker-*.tmp
+
+# Project-local Framework Manager operational data
+/.framework-manager/

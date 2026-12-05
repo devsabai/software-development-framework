@@ -26,6 +26,31 @@ COMPONENTS = {"core":"core","manager":"manager","project-management":"modules/pr
               "requirement-engineering":"modules/requirement-engineering","document-publishing":"publishing"}
 REGISTRY_NAME = "registry.json"
 CATALOG_NAME = "distribution.json"
+HISTORICAL_REGISTRIES = {
+    "07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0": "LOCAL_PILOT_UP074_REGISTRY.json",
+    "e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624": "LOCAL_PILOT_PC05_REGISTRY.json",
+}
+PRIOR_MANAGER = {"id":"manager", "version":"0.10.0",
+                 "sourceCommit":"de4cec6ac058c8aae34554c10ee320e64edd4ac4",
+                 "manifestSha256":"8500b6037d7f86f855a15b568e1a0b3aa5bbb2614ca1ef1a9c4fa539da422fdd",
+                 "payloadDigest":"761458b4c197220da89bb584db4c50095d6dbcce9aa215018b29fc990378b6e4"}
+
+
+def manager_files(repo, commit, version, files):
+    tree=inventory(repo,commit,prefix="manager/")
+    d=parse(blobs(repo,{"manager/manager.json":tree["manager/manager.json"]})["manager/manager.json"])
+    require(d["id"]=="manager" and d["version"]==version,"Wrong Manager descriptor version")
+    names_ok(d["payload"])
+    payload=source_payload(repo,commit,"manager",d["payload"],d["payload"])
+    hashes=file_map(payload)
+    manifest={"schema":"git-manager-release-v1","id":"manager","version":version,
+              "sourceCommit":commit,"payloadDigest":sha(canonical(hashes)),"files":hashes}
+    raw=json_bytes(manifest); prefix="components/manager/"+version+"/"
+    files[prefix+"release.json"]=raw
+    files.update({prefix+"payload/"+n:b for n,b in payload.items()})
+    return {"id":"manager","version":version,"sourceCommit":commit,
+            "manifestSha256":sha(raw),"payloadDigest":manifest["payloadDigest"]}
+
 
 
 class DistributionError(ValueError):pass
@@ -263,21 +288,25 @@ def build(repo,commit,dest,registry,anchor):
         prefix="components/"+cid+"/"+ver+"/"
         files[prefix+"release.json"]=mraw
         files.update({prefix+"payload/"+n:b for n,b in payload.items()})
-    manager_tree=inventory(repo,commit,prefix="manager/")
-    descriptor=parse(blobs(repo,{"manager/manager.json":manager_tree["manager/manager.json"]})["manager/manager.json"])
-    require(descriptor["id"]=="manager" and descriptor["version"]=="0.10.0","Expected 0.10.0 descriptor")
-    names_ok(descriptor["payload"])
-    payload=source_payload(repo,commit,"manager",descriptor["payload"],descriptor["payload"])
-    hashes=file_map(payload)
-    manifest={"schema":"git-manager-release-v1","id":"manager","version":"0.10.0",
-              "sourceCommit":commit,"payloadDigest":sha(canonical(hashes)),"files":hashes}
-    mraw=json_bytes(manifest)
-    prefix="components/manager/0.10.0/"
-    files[prefix+"release.json"]=mraw
-    files.update({prefix+"payload/"+n:b for n,b in payload.items()})
-    catalog={"schema":"git-distribution-v1","registrySha256":anchor,
-             "manager":{"id":"manager","version":"0.10.0","sourceCommit":commit,
-                        "manifestSha256":sha(mraw),"payloadDigest":manifest["payloadDigest"]}}
+    tree=inventory(repo,commit,prefix="manager/")
+    descriptor=parse(blobs(repo,{"manager/manager.json":tree["manager/manager.json"]})["manager/manager.json"])
+    version=descriptor["version"]
+    require(version in ("0.10.0","0.11.0"),"Unsupported Manager release version")
+    ref=manager_files(repo,commit,version,files)
+    catalog={"schema":"git-distribution-v1","registrySha256":anchor,"manager":ref}
+    count=len(rows)+1
+    if version=="0.11.0":
+        for historical,name in sorted(HISTORICAL_REGISTRIES.items()):
+            path="releases/"+name
+            raw=blobs(repo,inventory(repo,commit,prefix=path))[path]
+            old=registry_rows(raw,historical)
+            require(all(rows.get(k)==v for k,v in old.items()),"Historical registry identity conflict")
+            files["registries/"+historical+"/registry.json"]=raw
+        prior=manager_files(repo,PRIOR_MANAGER["sourceCommit"],"0.10.0",files)
+        require(prior==PRIOR_MANAGER,"Prior Git Manager identity changed")
+        catalog.update(schema="git-distribution-v2",historicalRegistrySha256=sorted(HISTORICAL_REGISTRIES),
+                       retainedManagers=[prior])
+        count+=1
     files[CATALOG_NAME]=json_bytes(catalog)
     names_ok(list(files));require(sum(map(len,files.values()))<=MAX_TOTAL,"Distribution too large")
     dest.mkdir()
@@ -285,7 +314,7 @@ def build(repo,commit,dest,registry,anchor):
         path=dest/n;path.parent.mkdir(parents=True,exist_ok=True);safe(path)
         with path.open("xb") as out:out.write(b)
     return {"result":"distribution-prepared","sourceCommit":commit,"registrySha256":anchor,
-            "catalogSha256":sha(files[CATALOG_NAME]),"files":len(files),"componentIdentities":len(rows)+1,
+            "catalogSha256":sha(files[CATALOG_NAME]),"files":len(files),"componentIdentities":count,
             "manager":catalog["manager"]}
 
 
@@ -295,12 +324,23 @@ def verify(repo,commit,anchor,catalog_anchor):
     allfiles=blobs(repo,tree,bare=True)
     require(sha(allfiles[CATALOG_NAME])==hash_value(catalog_anchor),"Distribution catalogue hash mismatch")
     catalog=parse(allfiles[CATALOG_NAME])
-    exact(catalog,("schema","registrySha256","manager"))
-    require(catalog["schema"]=="git-distribution-v1" and catalog["registrySha256"]==anchor,
+    require(isinstance(catalog,dict),"Invalid distribution catalogue")
+    v2=catalog.get("schema")=="git-distribution-v2"
+    exact(catalog,("schema","registrySha256","manager","historicalRegistrySha256","retainedManagers") if v2
+          else ("schema","registrySha256","manager"))
+    require(catalog["schema"] in ("git-distribution-v1","git-distribution-v2") and catalog["registrySha256"]==anchor,
             "Distribution registry identity mismatch")
     rows=registry_rows(allfiles[REGISTRY_NAME],anchor)
     expected={REGISTRY_NAME,CATALOG_NAME,".gitattributes"}
     require(allfiles[".gitattributes"]==b"* -text !eol\n","Distribution byte profile mismatch")
+    if v2:
+        require(catalog["historicalRegistrySha256"]==sorted(HISTORICAL_REGISTRIES),"Historical registry inventory mismatch")
+        require(catalog["retainedManagers"]==[PRIOR_MANAGER],"Retained Manager identity mismatch")
+        for historical in catalog["historicalRegistrySha256"]:
+            path="registries/"+historical+"/registry.json"
+            old=registry_rows(allfiles[path],historical)
+            require(all(rows.get(k)==v for k,v in old.items()),"Historical registry identity conflict")
+            expected.add(path)
     payloads={}
     for (cid,ver),row in rows.items():
         prefix="components/"+cid+"/"+ver+"/"
@@ -309,22 +349,25 @@ def verify(repo,commit,anchor,catalog_anchor):
         payload={n:allfiles[p] for n,p in paths.items()}
         require(file_map(payload)==m["files"],"Git payload hash mismatch")
         expected|={mp,*paths.values()};payloads[cid,ver]=payload
-    ref=catalog["manager"];exact(ref,("id","version","sourceCommit","manifestSha256","payloadDigest"))
-    require(ref["id"]=="manager" and ref["version"]=="0.10.0","Wrong Manager release")
-    commit_value(ref["sourceCommit"])
-    mp="components/manager/0.10.0/release.json";raw=allfiles[mp]
-    require(sha(raw)==hash_value(ref["manifestSha256"]),"Git Manager manifest mismatch")
-    m=parse(raw);exact(m,("schema","id","version","sourceCommit","payloadDigest","files"))
-    require(m["schema"]=="git-manager-release-v1" and all(m[k]==ref[k] for k in ("id","version","sourceCommit","payloadDigest")),
-            "Git Manager identity mismatch")
-    names_ok(list(m["files"]));paths={n:"components/manager/0.10.0/payload/"+n for n in m["files"]}
-    payload={n:allfiles[p] for n,p in paths.items()}
-    require(file_map(payload)==m["files"] and sha(canonical(m["files"]))==ref["payloadDigest"],
-            "Git Manager payload mismatch")
-    d=parse(payload["manager.json"])
-    require(d["id"]=="manager" and d["version"]=="0.10.0" and set(d["payload"])==set(payload)
-            and len(d["payload"])==len(payload),"Manager descriptor inventory mismatch")
-    expected|={mp,*paths.values()};payloads["manager","0.10.0"]=payload
+    selected="0.11.0" if v2 else "0.10.0"
+    refs=[(catalog["manager"],selected)]+([(PRIOR_MANAGER,"0.10.0")] if v2 else [])
+    for ref,version in refs:
+        exact(ref,("id","version","sourceCommit","manifestSha256","payloadDigest"))
+        require(ref["id"]=="manager" and ref["version"]==version,"Wrong Manager release")
+        commit_value(ref["sourceCommit"])
+        mp="components/manager/"+version+"/release.json";raw=allfiles[mp]
+        require(sha(raw)==hash_value(ref["manifestSha256"]),"Git Manager manifest mismatch")
+        m=parse(raw);exact(m,("schema","id","version","sourceCommit","payloadDigest","files"))
+        require(m["schema"]=="git-manager-release-v1" and all(m[k]==ref[k] for k in ("id","version","sourceCommit","payloadDigest")),
+                "Git Manager identity mismatch")
+        names_ok(list(m["files"]));paths={n:"components/manager/"+version+"/payload/"+n for n in m["files"]}
+        payload={n:allfiles[p] for n,p in paths.items()}
+        require(file_map(payload)==m["files"] and sha(canonical(m["files"]))==ref["payloadDigest"],
+                "Git Manager payload mismatch")
+        d=parse(payload["manager.json"])
+        require(d["id"]=="manager" and d["version"]==version and set(d["payload"])==set(payload)
+                and len(d["payload"])==len(payload),"Manager descriptor inventory mismatch")
+        expected|={mp,*paths.values()};payloads["manager",version]=payload
     require(set(allfiles)==expected,"Unexpected Git distribution tree entries")
     return catalog,payloads,len(allfiles)
 
@@ -343,7 +386,7 @@ def bind_store(project,store,commit):
 def materialize(project,store,commit,anchor,catalog_anchor,cid,ver):
     catalog,payloads,_=verify(store/"repository",commit,anchor,catalog_anchor)
     require((cid,ver) in payloads,"Unknown exact release")
-    require(cid!="manager" or ver=="0.10.0","Historical Manager cannot be installed by this tool")
+    require(cid!="manager" or ver==catalog["manager"]["version"],"Historical Manager cannot be installed by this tool")
     home=project/".framework-manager"
     dest=home/"bin"/ver if cid=="manager" else home/"packages"/cid/ver
     safe(dest);require(dest.parent.is_dir() and not dest.exists(),"New destination required")

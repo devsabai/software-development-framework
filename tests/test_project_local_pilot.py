@@ -47,7 +47,7 @@ class LocalPilot(unittest.TestCase):
         self.project=self.base/"project"
         self.project.mkdir()
         self.home=self.project/".framework-manager"
-        self.operator=self.home/"bin/0.10.0"
+        self.operator=self.home/"bin/0.11.0"
         self.recovery=self.home/"recovery"
         self.registry=self.home/"releases/pc05"
         self.candidate=self.home/"staging/context"
