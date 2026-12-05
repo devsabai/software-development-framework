@@ -1,0 +1,10 @@
+{
+  "name": "aisdf-local-diagram-renderer",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mermaid": "12.3.0",
+    "puppeteer-core": "25.19.0"
+  }
+}

@@ -1,0 +1,3 @@
+# Personal Module Activation — Core 0.3.1 candidate
+
+After exact trusted Manager/Context/recovery validation, use the Manager personal setup and session gate. Read only selected enabled Domain entry points. Missing, invalid or stale local allowlist blocks Domain execution. No auto-enable, cross-domain writes or access-control claim. Recheck before writes/resume. Core and Context remain mandatory; Publishing is separately authorized. Personal preferences live only in ignored .workspace/config/framework.json. The workspace is disposable; its deletion resets preferences, not shared installation or recovery.
