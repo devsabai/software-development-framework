@@ -160,6 +160,20 @@
       }
     },
     {
+      "id": "shared-installation-activation",
+      "category": "architecture",
+      "title": "Shared installation and personal activation",
+      "mode": "native",
+      "path": "architecture/SHARED_INSTALLATION_ACTIVATION.md",
+      "loading": "on-demand",
+      "lifecycle": "current",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Owner-approved direction; detailed design and implementation acceptance remain separate."
+      }
+    },
+    {
       "id": "module-contract",
       "category": "contracts",
       "title": "Module Contract",

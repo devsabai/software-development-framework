@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-SUITES=["test_pilot.py","test_domain_packages.py","test_publishing_package.py","test_upgrade_recovery.py","test_extended_upgrade.py","test_conditional_release_gates.py","test_local_release.py","test_project_agent.py","test_agent_workspace.py","test_external_pilot_guide.py","test_git_portability.py","test_publishing.py","test_project_context.py","test_context_trust.py","test_context_operations.py","test_context_transaction.py","test_context_gate.py","test_managed_coordination.py","test_context_cli.py","test_context_candidates.py","test_context_acceptance.py","test_project_local_pilot.py","test_git_native_distribution.py","test_platform_operations.py"]
+SUITES=["test_pilot.py","test_domain_packages.py","test_publishing_package.py","test_upgrade_recovery.py","test_extended_upgrade.py","test_conditional_release_gates.py","test_local_release.py","test_project_agent.py","test_agent_workspace.py","test_external_pilot_guide.py","test_git_portability.py","test_publishing.py","test_project_context.py","test_context_trust.py","test_context_operations.py","test_context_transaction.py","test_context_gate.py","test_managed_coordination.py","test_context_cli.py","test_context_candidates.py","test_context_acceptance.py","test_project_local_pilot.py","test_git_native_distribution.py","test_platform_operations.py","test_shared_installation_activation.py","test_shared_output_review.py","test_mfm_integrated.py","test_mfm_versioned.py"]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

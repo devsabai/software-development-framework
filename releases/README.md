@@ -10,6 +10,12 @@ The five exact candidates from frozen source b41bc2ca2fab964003922a60b9e12b89ec2
 
 [Input](LOCAL_PILOT_PC05_INPUT.json) | [Registry](LOCAL_PILOT_PC05_REGISTRY.json) | [Anchor](LOCAL_PILOT_PC05_REGISTRY.sha256). Verify with exact anchor e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624; extract to fresh disjoint external paths. Manager 0.8.0 requires explicit external recovery store for writes; use trusted Core contract for Context-only or mandatory Context Framework. For legacy upgrade, prepare Context and apply individual consumer bridges before Core, using exact plans and current target backup/restore; no migration or provisioning implied. Use actual package guide, not source or latest. Do not rebuild an existing snapshot.
 
+## DEC-071 V3 controlled local release (composition profile)
+
+For the DEC-071 targets (Core 0.3.1, PM/RE 0.1.3, Publishing 0.11.2 and Manager 0.12.0), the exact source tag/commit identifies the inputs to the reviewed deterministic `candidates/mfm/compose.py` composition, not an already changed historical source descriptor. This is a scoped composition profile: frozen legacy source and released identities remain unchanged. `candidates/mfm/controlled_build.py` reads regular Git blobs at the exact source commit, verifies the independently reviewed composer and composed-inventory SHA-256, and prepares the V3 distribution tree without publishing. Review the resulting manifest, catalogue, registry, payload map, verifier and external trusted launcher digests and separately verify the exact distribution commit. Do not reinterpret earlier tags using this profile.
+
+Local source tags and a local distribution commit do not imply public release or actual installation authority. Exercise the exact controlled release only in the separately approved disposable acceptance scope; refer to the [DEC-071 pre-install review](../project-context/planning/MFM_PREINSTALL_REVIEW.md). Windows, browser and actual migration/backup gates remain distinct.
+
 ## Manager 0.11.0 V2 controlled local Linux release (DEC-070)
 
 The exact local Linux release and adoption are recorded in [release review](../project-context/planning/MANAGER_011_LINUX_RELEASE_REVIEW.md). No public release or change to the published bootstrap; Windows and browser Publishing are unaccepted. Use this release only on the specifically accepted Linux scope after exact verification.
