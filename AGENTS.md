@@ -59,12 +59,25 @@ Before finishing, report the actual change, paths, relevant validation and obser
 Read this file, then refresh current repository state and the relevant authoritative files. The latest committed history, current working tree and reviewed project records are authoritative; optional local AWR is working handoff, not Project truth or assumed persistent conversation. If an installation has been approved and performed, use the installed session entry points for its Project work. Read the current Roadmap rather than assuming that any particular next task has already been approved.
 
 
-## Consuming-Project workflow (UP-07.05)
+## Consuming-Project workflow (DEC-071/072)
 
-For source development keep all preceding rules and source guidance. For Project management, requirement or publishing work, classify the requested intent and read [Project Context](project-context/README.md) and [Framework profile](project-context/framework-profile.md). Verify actual managed state using the trusted compatible Manager selected for the actual authorized host in the Framework profile before writes. If missing, unverified, drifted or recovery pending, restrict consuming-Project work to read-only analysis and request an authorized plan. Never substitute source packages for installed versions.
+For source development retain all preceding source-repository rules. For
+consuming-Project work, classify the requested intent and read
+[Project Context](project-context/README.md) and
+[Framework profile](project-context/framework-profile.md). Verify actual
+shared installation, exact release, Context and recovery via the independently
+verified Manager launcher. Shared Git inventory must match before Domain work.
+Do not substitute source packages or the latest version for installed bytes.
 
-Read [installed Core](.framework/core/README.md), [artifact conventions](.framework/core/ARTIFACTS.md), [workflow](.framework/core/AGENT_WORKFLOW.md), [work record](.framework/core/AGENT_WORK_RECORD.md), [workspace](.framework/core/AGENT_WORKSPACE.md), then selected [PM](.framework/modules/project-management/AI.md), [RE](.framework/modules/requirement-engineering/AI.md) or [Publishing](.framework/infrastructure/document-publishing/INSTALLED.md) guidance as applicable. Use the installed contracts for consuming work; separate the two roles in mixed requests. Respect Project authority, evidence, revisions and approval gates; no automatic cross-domain writes, install, synchronization or publication. Keep canonical records independent of local workspace; use the existing Git policy and preserve the managed payload and local journals.
+Read [installed Core](.framework/installed/core/README.md), the
+[Context contract](.framework/installed/core/PROJECT_CONTEXT.md) and
+[personal activation rules](.framework/installed/core/MODULE_ACTIVATION.md).
+Load only relevant, enabled Domain entry points returned by the verified
+Manager session gate. Missing or invalid personal setup is a stop condition,
+not a default enable-all. Core and Project Context remain mandatory.
+Personal choices are in ignored .workspace/config/framework.json and do not
+change the shared installation. Publishing remains separately authorized.
 
-## Context-first consuming workflow (DEC-066 / PC-06)
-
-The actual internal installation now requires [Project Context](project-context/README.md). For consuming-Project work, select the exact host-scoped operator and recovery store in the [Framework profile](project-context/framework-profile.md): the accepted AISDF Linux clone uses controlled local Manager 0.11.0 with independently verified V2 distribution and explicit historical anchors (DEC-070); original Windows PC-06 retains its historical external Manager 0.8.0 and original recovery evidence. Do not substitute source or latest, transplant recovery journals, or infer acceptance on another host. Require ready status and trusted Context validation, then load the installed [Context contract](.framework/core/PROJECT_CONTEXT.md), minimum documents and authorized relevant entries before Domain work. The root project-context/ is the sole live knowledge and Context entry point; project.md consolidates the former Project context. Design, Decisions and canonical records retain authority in their own scopes. Retain original source-development rules and authority boundaries. No automatic publication, migration or approval. See [actual adoption review](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md).
+Preserve canonical records, independent Module responsibilities, historical
+release identities, original recovery evidence and Human authority.
+No implicit install, migration, cross-Domain writes, publication or Git action.

@@ -1,0 +1,23 @@
+# DEC-071 candidate consuming-project additions (not applied to the live repository).
+# Merge only after reviewing existing ignore rules and tracked history.
+# Tracked: .framework/installed/, .framework/manager/bin/, shared config,
+# documents/markdown/, documents/generated/, documents/versions/, portal indexes.
+/.workspace/
+/.framework/manager/releases/
+/.framework/manager/packages/
+/.framework/manager/staging/
+/.framework/manager/recovery/
+/.framework/manager/plans/
+/.framework/manager/verification/
+/.framework/transactions/
+/.framework/.operation-in-progress
+/.framework-manager/
+/.project-context-operation
+/.pc-marker-*.tmp
+/documents/.portal-in-progress
+/documents/.portal-*.tmp
+/documents/.history-*.tmp
+/documents/generated/**/.publishing
+/documents/generated/**/.stage-*/
+/documents/generated/**/.pointer-*.json
+/documents/versions/**/.history-*.tmp

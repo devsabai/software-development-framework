@@ -1,41 +1,70 @@
-# Framework Profile
+# Framework Profile - DEC-071/072 controlled Linux adoption
 
-Tracked installation mode approved under DEC-065; see [actual clone acceptance](planning/TRACKED_INSTALLATION_CLONE_REVIEW.md). This operator guide is not a duplicate pin catalogue. [Manifest](../.framework/manifest.json) is desired component selection authority and [portable lock](../.framework/framework.lock.json) records exact installed identities. Actual Manager verification is required before Project writes.
+**Controlled Linux handoff.** Active only after separately approved exact migration and verified readback. Windows, browser rendering and Python drawing implementation remain deferred.
 
-## Verified Linux operator (DEC-070, controlled local scope)
+## Shared installation
 
-For the explicitly accepted AISDF Linux clone `/home/sarankon/serena/project/software-development-framework`, use independently verified project-local Manager **0.11.0** at `.framework-manager/bin/0.11.0/pilot.py`, verifier `.framework-manager/bin/release-verifier/0.11.0/git_distribution.py`, release store `.framework-manager/releases/011/`, and distinct clone-local recovery store `.framework-manager/recovery/`. This is the controlled local release only; do not assume any other clone or Windows host has this operator or recovery scope. See [exact Linux release and adoption review](planning/MANAGER_011_LINUX_RELEASE_REVIEW.md). Preserve original external PC-06 and local 0.10 evidence; do not overwrite or move historical journals. No migration or remote release.
+[Project configuration](../.framework/project-config.json) records the shared
+Manager identity and activation policy. [Manifest](../.framework/installed/manifest.json)
+is desired selection authority; [portable lock](../.framework/installed/framework.lock.json)
+records exact Component identities. Manager 0.12.1 and Publishing 0.12.0 are the exact version targets;
+the final source commit, distribution commit and verifier/launcher digests
+must be independently approved, not inferred from these files.
 
-Verify the root, local source tag and exact distribution commit, verifier SHA-256 `f4f967bff7e1c1813edbb92785f4eabc8fa7009441bbea99f617c0714e1b1b12`, complete Git V2 distribution and the materialized Manager inventory against the accepted manifest and payload digest in the review. For this clone only, with the verified isolated Python 3.13 interpreter and the exact reviewed paths, the following read-only command shapes apply (Bash/sh):
+Portable Manager and verifier are tracked under .framework/manager/bin/.
+Release stores, packages, plans, staging, verification and recovery stay local
+under .framework/manager/. Do not carry old journals into the new recovery
+identity. Keep the historical retirement/backup evidence recoverable.
+The original Linux and Windows accepted paths and evidence remain documented
+in their historical reviews.
+
+Before executing any tracked Manager code, use the independently authenticated
+launcher outside the Project with the reviewed trust JSON and SHA-256, exact
+Project and release-store paths. Run status and git-check, then personal-plan
+or session within the authorized scope. Do not run the legacy mutating CLI.
+Production shared mutation and recovery must use the separately accepted
+operation-specific plan. No automatic update, migration or publication.
+
+## Personal setup and documents
+
+Use explicit personal-plan and personal-apply approval for the local allowlist.
+Read installed Core and only enabled Domain entry points returned by session.
+New Modules are not automatically enabled. Shared config and team profiles
+are project-owned; personal choices are ignored and not access control.
+Canonical and validated generated documents are tracked, excluding operational
+markers and temporary staging. No automatic issue, commit or push.
+
+## Historical evidence
+
+Retain [DEC-070 Linux acceptance](planning/MANAGER_011_LINUX_RELEASE_REVIEW.md),
+[PC-06 adoption](planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md),
+and [DEC-071 pre-install review](planning/MFM_PREINSTALL_REVIEW.md).
+
+## Exact DEC-072 release and operator anchors
+
+| Identity | Value |
+|---|---|
+| catalogSha256 | 9bb5fd30f02428e50187cc5c6320b6b2b11ac308795ac34ac44104dd668b0f9e |
+| distributionCommit | 388c18644a4da94bd70c3051ac4e5f8b258d522f |
+| historicalRegistrySha256 | 07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0, 1aaf9090055ced59fc2cf36bef04e09f4c34054e83d72ea9f8d93f7396679e94, 27596f71bd948991d8065dbd830afd5d155dfcc62159c16493961f616fd99c51, e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624 |
+| manifestSha256 | b6fb5ad36f22b0ed6beaf505d24ab54bd3f325c0476360839e9b650f1d0e3803 |
+| payloadDigest | 95eb38129b8418dd42acb7f4f21c486259d35590ce5e21da30c6842aba811e41 |
+| registrySha256 | 0c42c12dc0736afaadd6a66808549526b79c195b170838ad058c3addee7d3bcc |
+| sourceCommit | 67b0b62676b834f442d8db34f1fee614b55a0ff1 |
+| verifierSha256 | aede1b58dac9b6557d10bf508e0bb80ff5a085682265aabca193669924ec6afb |
+| version | 0.12.1 |
+| trust JSON SHA-256 | d2d2121825125ee3b0ef424b11ab3271f81f0ab24a062c0a52ab889d38ae73f7 |
+| launcher SHA-256 | 7cc7d524a231bb68ad216a0a5f202b79494289c00225139e18176bb87e79eb50 |
+
+Use the independently verified launcher outside the Project. Verify these anchors against the separately reviewed release evidence before executing tracked code. Do not infer trust from this profile.
 
 ```sh
-ROOT=/home/sarankon/serena/project/software-development-framework
-PY="$ROOT/.workspace/runtime/m11-publishing/bin/python"
-M="$ROOT/.framework-manager/bin/0.11.0/pilot.py"
-V="$ROOT/.framework-manager/bin/release-verifier/0.11.0/git_distribution.py"
-S="$ROOT/.framework-manager/releases/011"
-R="$ROOT/.framework-manager/recovery"
-A=27596f71bd948991d8065dbd830afd5d155dfcc62159c16493961f616fd99c51
-H=e25b48ee164b823f6f7d31f74c30b53dc8603a84d0d6c6535b5cac46c071d624
-H2=07c4528ef47b6e0e723de91e688181fd70763b3b90a4f333dad596b1e3691dd0
-C=e6bad6be9f5d2eb4cf9bd776d78d7c74ee08c2d2
-K=1d9c6d5d723edebef6e91b0aae5755c07d22bd37c7cd18d4f4abde000009d600
-printf '%s  %s\n' 'f4f967bff7e1c1813edbb92785f4eabc8fa7009441bbea99f617c0714e1b1b12' "$V" | sha256sum -c -
-"$PY" -B "$V" verify --project "$ROOT" --store "$S" --commit "$C" --registry-sha256 "$A" --catalog-sha256 "$K"
-# Check materialized Manager bytes against exact released manifest and payload; never run unverified bytes.
-"$PY" -B "$M" status --project "$ROOT" --recovery-store "$R" --registry-store "$S" --registry-sha256 "$A" --registry-store "$S" --registry-sha256 "$H" --registry-store "$S" --registry-sha256 "$H2"
-"$PY" -B "$M" context-validate --project "$ROOT" --core-version 0.3.0 --registry-store "$S" --registry-sha256 "$A" --registry-store "$S" --registry-sha256 "$H" --registry-store "$S" --registry-sha256 "$H2"
-"$PY" -B "$M" git-check --project "$ROOT" --recovery-store "$R" --registry-store "$S" --registry-sha256 "$A" --registry-store "$S" --registry-sha256 "$H" --registry-store "$S" --registry-sha256 "$H2"
+/home/sarankon/serena/project/software-development-framework/.workspace/runtime/m11-publishing/bin/python -I -B /home/sarankon/serena/aisdf-adoption-0121-20261206/release/trusted_launch.py --project /home/sarankon/serena/project/software-development-framework --store /home/sarankon/serena/project/software-development-framework/.framework/manager/releases/fixture --trust-file /home/sarankon/serena/aisdf-adoption-0121-20261206/release/trust.json --trust-sha256 d2d2121825125ee3b0ef424b11ab3271f81f0ab24a062c0a52ab889d38ae73f7 status
+/home/sarankon/serena/project/software-development-framework/.workspace/runtime/m11-publishing/bin/python -I -B /home/sarankon/serena/aisdf-adoption-0121-20261206/release/trusted_launch.py --project /home/sarankon/serena/project/software-development-framework --store /home/sarankon/serena/project/software-development-framework/.framework/manager/releases/fixture --trust-file /home/sarankon/serena/aisdf-adoption-0121-20261206/release/trust.json --trust-sha256 d2d2121825125ee3b0ef424b11ab3271f81f0ab24a062c0a52ab889d38ae73f7 git-check
 ```
 
-Require exit 0, managed and Git release integrity verified, provenance verified-local-release, Context pass, recovery none-observed, readiness ready. The `transactionCapability` field in read-only status is not-assessed; actual native capability was separately probed, and any mutation still requires its own preflight and approvals. Missing/drifted paths, anchors, pending recovery or ambiguous host require read-only reconciliation. Independent backup waiver applied only to this Manager change, not later operations. Browser Publishing remains blocked by Chromium sandbox; no unsafe fallback. The original Windows adoption below remains historical/host-specific, not an instruction to use 0.8 on this Linux clone.
+Preserve the existing ignored Node.js runtime without moving or deleting it. Only direct ignored/untracked npm executable links under publishing/diagram-runtime/node_modules/.bin are admitted by migration inventory. Other link protections remain unchanged. Python default uses no Node runtime or fallback; required diagrams remain incomplete/not-promoted until the deferred Python renderer is implemented. Explicit Node selection is optional and actual browser acceptance remains deferred.
 
-## Historical verified operator (original Windows PC-06 scope)
+Retain the protected backup at /home/sarankon/serena/aisdf-adoption-0121-20261206/backup and transition control at /home/sarankon/serena/aisdf-adoption-0121-20261206/control. No automatic cleanup, Git staging, commit or push. Reconcile shared Git index after migration by separately authorized staging review; personal activation remains setup-required until explicitly selected.
 
-Actual internal adoption completed under DEC-066; see [PC-REV-014](planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md). Use independently verified external Manager 0.8.0, [PC05 catalogue](../releases/LOCAL_PILOT_PC05_REGISTRY.json), [PC05 trusted anchor](../releases/LOCAL_PILOT_PC05_REGISTRY.sha256), [historical UP074 catalogue](../releases/LOCAL_PILOT_UP074_REGISTRY.json) and [historical anchor](../releases/LOCAL_PILOT_UP074_REGISTRY.sha256). Use exact verified extracted bytes, never source or latest. Approved local operator area is the sibling pc06-operator-9949ae2, with packages/manager/0.8.0, registries/local-pilot-pc05, registries/local-pilot-up074 and original recovery/ root. Resolve actual paths, verify root identity and exact packages/anchors; do not create a replacement recovery directory or silently move journals. On a separate clone establish its own approved disjoint operator/recovery scope. Retain Manager 0.7.0 and historical store for legacy recovery. See [release guide](../releases/README.md).
-
-Run trusted Manager status and git-check using both explicit registry-store/registry-sha256 pairs, PC05 first, and explicit --recovery-store for status and operations. Use context-validate --core-version 0.3.0 with the same trust. Require readiness ready, managedIntegrity verified, provenance verified-local-release, context pass and recovery none-observed before Context-dependent work. Offline integrity is not trusted readiness. Review applicable Git history; no automatic update/reinstallation on clone.
-
-## Session and recovery
-
-Read [Project Context](README.md), its index and identity under the installed [Context contract](../.framework/core/PROJECT_CONTEXT.md) before Domain tasks. [Project identity and operating context](project.md) is the live Context; canonical records retain their own authority. Read [installed Core](../.framework/core/README.md) and selected Module entry points, [PM](../.framework/modules/project-management/AI.md) or [RE](../.framework/modules/requirement-engineering/AI.md). Stop writes if Manager reports drift, active operation or pending recovery; preserve journals and request exact authorized recovery. Local transaction/marker, workspace, release storage, runtime and derived outputs are ignored; shared payload and manifest/lock are tracked. Keep independent verified backups and do not copy local journals to another target. Source and installed bytes are separate. No dependency installation or publication without separate approval.
+See [controlled V4 release review](planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md).

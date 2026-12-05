@@ -15,10 +15,6 @@ __pycache__/
 /.framework/.operation-in-progress
 
 # Local derived document outputs and portal transaction state.
-/documents/generated/
-/documents/versions/
-/documents/index.html
-/documents/version.html
 /documents/.portal-in-progress
 
 # Local Project Context transaction markers; never share in Git.
@@ -27,3 +23,17 @@ __pycache__/
 
 # Project-local Framework Manager operational data
 /.framework-manager/
+
+# DEC-071 shared Framework and local operational exclusions
+/.framework/manager/releases/
+/.framework/manager/packages/
+/.framework/manager/staging/
+/.framework/manager/recovery/
+/.framework/manager/plans/
+/.framework/manager/verification/
+/documents/.portal-*.tmp
+/documents/.history-*.tmp
+/documents/generated/**/.publishing
+/documents/generated/**/.stage-*/
+/documents/generated/**/.pointer-*.json
+/documents/versions/**/.history-*.tmp
