@@ -1,3 +1,11 @@
+# Current release and installation gate — DEC-071/072
+
+Published controlled V4 distribution: `388c18644a4da94bd70c3051ac4e5f8b258d522f`. Manager 0.12.1, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. The exact independently reviewed release anchors are in [DEC-072 controlled release review](../project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md). Actual AISDF Linux adoption, 107 managed-file Git integrity and remote synchronization were completed. Use exact released payloads, never working source as installed code. Python default, explicit Node optional, narrow npm link exception; no general fresh production installation claim.
+
+INS One Approval fresh/clone is a source candidate; proposed Manager 0.13.0 is not released. See [Installation Readiness](../project-context/planning/INSTALLATION_READINESS_REVIEW.md) and [Bootstrap](../bootstrap.md). All following older build/package/transport guides are historical evidence for their exact release and separately authorized scope, not current new-install instructions.
+
+---
+
 # Component Release & Distribution Foundation — UP-06.2 / UP-06.3
 
 DEC-060 / DEC-061 | local-pilot-candidate | offline, AI-agnostic and tool-agnostic

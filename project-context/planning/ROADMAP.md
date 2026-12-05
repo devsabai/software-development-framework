@@ -101,6 +101,10 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 [Approved architecture](../architecture/DIAGRAM_RENDERER_ARCHITECTURE.md) and [source progress](DRE_SOURCE_PROGRESS.md): DRE-01 contract and DRE-03 optional backend selection, DRE-04 initial composition/freshness/provenance, DRE-05 focused Linux 9/9 tests and actual read-only Node inventory passed. DRE-02 and DRE-07 Python drawing capabilities are deferred to actual use by Owner; missing diagram rendering remains incomplete/not-promoted. The narrow ignored/untracked npm .bin symbolic link exception is a source candidate only; no blanket link permission. [DRE-06 pre-install candidate review](DRE_PREINSTALL_REVIEW.md): Manager 0.12.1 and Publishing 0.12.0 composed, V4 verifies 23 identities, retains all historical V3 bytes, and actual-snapshot disposable migration/rollback with all 12 Node links passed without relocation. 16 focused cases passed. [Controlled local V4 release review](DRE_CONTROLLED_RELEASE_0121_REVIEW.md): source 67b0b62, distribution 388c186, 387 files/23 identities, two new local tags and 17/17 focused tests including 3/3 exact release cases. Actual backup and plan are separately verified external operational evidence; actual Install remains Owner-gated before MFM-08. No runtime relocation or install of the existing 0.12.0 release to bypass the blocker.
 
+## Installation readiness and documentation alignment — INS
+
+[INS review](INSTALLATION_READINESS_REVIEW.md): INS-01–05 bounded fresh existing-root and clean clone one-approval source candidate, 8/8 focused Linux tests with authenticated V4 helpers; INS-06 entry documentation aligned. INS-07 new Manager 0.13.0 composition, independently admitted bootstrap, exact-release acceptance and controlled release pending. Keep current released V4 identities and AISDF installed baseline unchanged until explicitly approved. Recovery and unsupported routes stop; no blanket production acceptance.
+
 ## Priorities
 
 P0: Foundation, Framework Architecture, Module Contract/Common Standards, Core, Manager, AI Integration, Knowledge/Context, PM, RE.

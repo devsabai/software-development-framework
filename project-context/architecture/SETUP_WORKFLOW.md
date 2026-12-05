@@ -1,3 +1,11 @@
+# Current setup contract — DEC-069 / DEC-071 / DEC-072 / INS
+
+**Current capability:** published V4 Manager 0.12.1 supports the scoped actual AISDF migration and installed personal/status/session gates; generic fresh/shared installation remains limited to reviewed candidate scope. INS source candidate passed eight focused Linux tests; see [Installation Readiness](../planning/INSTALLATION_READINESS_REVIEW.md). The following historical DEC-069 workflow is the policy foundation, not permission to invoke an unavailable operation or an older layout.
+
+Routine one-approval decision includes the exact approved release, target, route, Mode 01/02, shared selection, explicit personal Domain allowlist (including empty), Git staging choice, verified backup/control scope and planned effects. Shared and personal remain separate exact checked transactions internally. A verified clone reuses its shared baseline; its only routine selection is personal activation and necessary approved local store hydration. Exception gates remain independent. Do not automatically create or merge instructions, repair, migrate, provision runtimes, commit or push outside that bounded grant.
+
+---
+
 # One-selection setup workflow (DEC-069)
 
 Owner-directed AI interaction contract for routine setup and compatible direct update. The Manager remains the exact released operator; this is an orchestration policy, not a new Manager binary, migration mechanism or permission to install a particular Project. Source policy becomes available to consuming agents when reviewed and published. Earlier per-plan Human confirmation instructions remain historical/default outside this narrowly delegated setup session.
