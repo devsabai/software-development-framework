@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled V7 — Manager 0.15.0 ผ่าน Verified Safe Git State Linux Acceptance และ Actual AISDF Adoption; remote readback ตรวจแยก; ยังไม่ใช่ Stable/Production Release**
+**สถานะ: Controlled V7 — Manager 0.15.0 ผ่าน Verified Safe Git State Linux Acceptance และ Actual AISDF Adoption และ Remote Readback; ยังไม่ใช่ Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -114,14 +114,14 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
 | Shared Git Integrity | 115 managed files verified at V7 adoption (V6: 113) |
-| Source / Distribution baseline | GSM source 439fb07; local V7 distribution 750ca9a; last observed remote V6 |
+| Source / Distribution baseline | GSM source 439fb07; V7 distribution 750ca9a; exact remote readback verified |
 | INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
 | INS-06 | Documentation alignment completed |
 | INS-07 | Controlled V5 release; remote main/distribution/tag verified on 2026-12-06; historical baseline |
 | MUP-01–07 | DEC-073 Manager-only V6 controlled Linux release: 19 focused passes; local distribution/tag verified |
 | MUP-08–10 | Historical V6 adoption f512c18 and remote readback verified |
 | GSM-01–09 | DEC-074 verified-safe Git state; 29 focused methods passed, local V7 release recorded |
-| GSM-10 | Actual AISDF V7 adoption 224e529 and preserved personal configuration verified; remote readback pending |
+| GSM-10 | Actual AISDF V7 adoption 224e529, preserved personal configuration, remote main/distribution/tag and 476-file readback verified |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 
