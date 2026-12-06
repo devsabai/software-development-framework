@@ -6,7 +6,7 @@ Read [README](README.md), [Release Guide](releases/README.md), [Setup Workflow](
 
 ## Release selection gate
 
-Controlled Local V7: Manager 0.15.0; distribution `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`. Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0 unchanged. See [exact release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md), [V7 setup and upgrade guide](releases/gsm-v7/README.md) and [Git preservation contract](project-context/architecture/GIT_STATE_PRESERVATION.md). 29 focused Linux methods passed. Independently verify exact delivery, target release access and actual adoption; no Stable/Production claim.
+Controlled V7: Manager 0.15.0; distribution `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`. Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0 unchanged. See [exact release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md), [V7 setup and upgrade guide](releases/gsm-v7/README.md) and [Git preservation contract](project-context/architecture/GIT_STATE_PRESERVATION.md). 29 focused Linux methods passed. Independently verify exact delivery, target release access and actual adoption; no Stable/Production claim.
 
 The independently authenticated bootstrap admits fresh Linux roots (Mode 01/02), clone onboarding, exact V4/V5/V6 Manager-only upgrade and recognized upgrade rollback/reconciliation with verified-safe unrelated Git changes. Fresh/clone interruption recovery remains inspection-only. The installed launcher admits status, Git verification, personal setup and session selection. No generic migration or unreviewed latest; stop if release, capability or target unavailable.
 

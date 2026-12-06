@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled Local V7 — Manager 0.15.0 ผ่าน Verified Safe Git State Linux Acceptance; actual AISDF adoption และ remote readback รอตรวจแยก; ยังไม่ใช่ Stable/Production Release**
+**สถานะ: Controlled V7 — Manager 0.15.0 ผ่าน Verified Safe Git State Linux Acceptance และ Actual AISDF Adoption; remote readback ตรวจแยก; ยังไม่ใช่ Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -34,7 +34,7 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 
 ## Available Components
 
-**Controlled Local V7 — exact V4/V5/V6 Manager-only upgrade, fresh and clone with unrelated Git changes verified in Linux fixtures.**
+**Controlled V7 — exact V4/V5/V6 Manager-only upgrade, fresh and clone with unrelated Git changes verified in Linux fixtures; actual AISDF V6-to-V7 adoption verified.**
 
 | Component | Exact released version | บทบาท |
 |---|---|---|
@@ -44,7 +44,7 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 | [Requirement Engineering](modules/requirement-engineering/README.md) | 0.1.3 | Optional Domain |
 | [Document Publishing](publishing/README.md) | 0.12.0 | Optional Infrastructure |
 
-Exact V7 Distribution: `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`. See [GSM controlled release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md) and [verified delivery files](releases/gsm-v7/README.md). Actual adoption and remote availability must be independently verified. Do not infer authority from a version table or install an unreviewed latest. Historical component source READMEs are not current release entry points.
+Exact V7 Distribution: `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`. See [GSM controlled release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md) and [verified delivery files](releases/gsm-v7/README.md). [Actual AISDF adoption](project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) verified; independently verify remote availability. Do not infer authority from a version table or install an unreviewed latest. Historical component source READMEs are not current release entry points.
 
 ## Quick Start
 
@@ -113,7 +113,7 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 | Workstream | สถานะ |
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
-| Shared Git Integrity | 113 managed files verified at V6 adoption (V4: 107) |
+| Shared Git Integrity | 115 managed files verified at V7 adoption (V6: 113) |
 | Source / Distribution baseline | GSM source 439fb07; local V7 distribution 750ca9a; last observed remote V6 |
 | INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
 | INS-06 | Documentation alignment completed |
@@ -121,7 +121,7 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 | MUP-01–07 | DEC-073 Manager-only V6 controlled Linux release: 19 focused passes; local distribution/tag verified |
 | MUP-08–10 | Historical V6 adoption f512c18 and remote readback verified |
 | GSM-01–09 | DEC-074 verified-safe Git state; 29 focused methods passed, local V7 release recorded |
-| GSM-10 | Actual AISDF V7 adoption and remote readback pending |
+| GSM-10 | Actual AISDF V7 adoption 224e529 and preserved personal configuration verified; remote readback pending |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 

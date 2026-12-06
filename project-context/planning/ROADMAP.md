@@ -103,7 +103,7 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## Git State Management & Safe Installation — GSM (DEC-074)
 
-[Git preservation contract](../architecture/GIT_STATE_PRESERVATION.md): GSM-01–08 implementation, verification and documentation complete in controlled Linux scope (29 focused methods), including disposable Serena Tunnel configuration reproduction. GSM-09 [controlled local V7 release](GSM_CONTROLLED_RELEASE_0150_REVIEW.md) recorded; remote publication and GSM-10 actual AISDF adoption remain gated. Fresh/clone recovery inspect-only; recognized dirty upgrade rollback verified.
+[Git preservation contract](../architecture/GIT_STATE_PRESERVATION.md): GSM-01–08 implementation, verification and documentation complete in controlled Linux scope (29 focused methods), including disposable Serena Tunnel configuration reproduction. GSM-09 [controlled local V7 release](GSM_CONTROLLED_RELEASE_0150_REVIEW.md) recorded; [actual AISDF V7 adoption](GSM_ACTUAL_ADOPTION_REVIEW.md) verified (224e529), personal setup preserved. Remote publication/readback pending. Fresh/clone recovery inspect-only; recognized dirty upgrade rollback verified.
 
 ## Manager Upgrade & Self-Update — MUP (DEC-073)
 
