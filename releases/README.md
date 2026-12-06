@@ -1,8 +1,8 @@
 # Current release and installation gate — MUP / DEC-073
 
-Controlled Local V6 distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`, Manager 0.14.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V6 exact review](../project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [V6 verified setup/upgrade guide](mup-v6/README.md). 19 focused Linux tests passed. Exact V4/V5 Manager-only upgrade, backup/restore, bounded recovery, fresh and clone routes are admitted under the documented gates; no general component migration or Stable/Production claim.
+Controlled V6 distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`, Manager 0.14.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V6 exact review](../project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [V6 verified setup/upgrade guide](mup-v6/README.md). 19 focused Linux tests passed. Exact V4/V5 Manager-only upgrade, backup/restore, bounded recovery, fresh and clone routes are admitted under the documented gates; no general component migration or Stable/Production claim.
 
-V5 was verified remotely; actual adoption and remote V6 readback are recorded separately. Preserve all historical identities and trust pins. Personal configuration stays unchanged by upgrade. The following older guides are historical, not a new-install fallback.
+[Actual AISDF V6 adoption](../project-context/planning/MUP_ACTUAL_ADOPTION_REVIEW.md) verified. Independently confirm remote V6 refs and exact delivery. Preserve all historical identities and trust pins. Personal configuration stays unchanged by upgrade. The following older guides are historical, not a new-install fallback.
 
 ---
 

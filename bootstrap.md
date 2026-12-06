@@ -6,7 +6,7 @@ Read [README](README.md), [Release Guide](releases/README.md), [Setup Workflow](
 
 ## Release selection gate
 
-Controlled Local V6: Manager 0.14.0; distribution `fb4a20b4546fce76c0308a20a076749e772a2d92`. Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0 unchanged. See [exact release review](project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [V6 verified setup and upgrade guide](releases/mup-v6/README.md). 19 focused Linux test methods passed. Verify actual access to exact distribution and independently reviewed delivery files; do not assume remote publication or actual adoption from this entry point.
+Controlled V6: Manager 0.14.0; distribution `fb4a20b4546fce76c0308a20a076749e772a2d92`. Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0 unchanged. See [exact release review](project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [V6 verified setup and upgrade guide](releases/mup-v6/README.md). 19 focused Linux test methods passed. Verify actual access to exact distribution and independently reviewed delivery files; see the [actual AISDF adoption review](project-context/planning/MUP_ACTUAL_ADOPTION_REVIEW.md) and independently verify remote availability.
 
 The independently authenticated bootstrap launcher admits bounded existing fresh Linux roots (Mode 01/02), clean clone onboarding, and exact Manager-only V4/V5 → V6 upgrade and reviewed rollback/reconciliation. The installed launcher admits status, shared Git verification, personal setup and session selection. General update/migration/recovery apply is not admitted. Do not use historical fixture API, manufacture approval or resolve an unreviewed latest. Stop if release, capability or target is unavailable.
 

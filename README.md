@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled Local V6 Release — Manager 0.14.0 ผ่าน Exact Manager Upgrade/Fresh/Clone Linux Acceptance; actual adoption และ remote V6 readback แยกตรวจรับ; ยังไม่ใช่ Stable/Production Release**
+**สถานะ: Controlled V6 Release — Manager 0.14.0 ผ่าน Exact Manager Upgrade/Fresh/Clone Linux Acceptance และ Actual AISDF Adoption; remote readback ตรวจแยก; ยังไม่ใช่ Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -34,7 +34,7 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 
 ## Available Components
 
-**Controlled Local V6 Release — bounded Manager-only upgrade/fresh/clone Linux acceptance passed. Remote V5 verified before release; actual AISDF remains V4 until verified adoption.**
+**Controlled V6 Release — bounded Manager-only upgrade/fresh/clone Linux acceptance and actual AISDF V4-to-V6 adoption verified.**
 
 | Component | Exact released version | บทบาท |
 |---|---|---|
@@ -44,7 +44,7 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 | [Requirement Engineering](modules/requirement-engineering/README.md) | 0.1.3 | Optional Domain |
 | [Document Publishing](publishing/README.md) | 0.12.0 | Optional Infrastructure |
 
-Exact Local V6 Distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`. See [MUP controlled release review](project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [verified delivery files](releases/mup-v6/README.md) for exact independent anchors and instructions. Remote V6 publication and actual adoption require observed readback. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
+Exact V6 Distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`. See [MUP controlled release review](project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [verified delivery files](releases/mup-v6/README.md) for exact independent anchors and instructions. Actual adoption is recorded in the [MUP adoption review](project-context/planning/MUP_ACTUAL_ADOPTION_REVIEW.md); remote availability must be independently verified. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
 
 ## Quick Start
 
@@ -113,13 +113,13 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 | Workstream | สถานะ |
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
-| Shared Git Integrity | 107 managed files verified at adoption |
-| Source / Distribution baseline | MUP source a128fcb; local V6 distribution fb4a20b; last observed remote V5 distribution 11cc07a |
+| Shared Git Integrity | 113 managed files verified at V6 adoption (V4: 107) |
+| Source / Distribution baseline | MUP source a128fcb; V6 distribution fb4a20b; independently verify remote refs |
 | INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
 | INS-06 | Documentation alignment completed |
 | INS-07 | Controlled V5 release; remote main/distribution/tag verified on 2026-12-06; historical baseline |
 | MUP-01–07 | DEC-073 Manager-only V6 controlled Linux release: 19 focused passes; local distribution/tag verified |
-| MUP-08–10 | Actual AISDF upgrade, preserve personal setup, shared commit and remote readback pending |
+| MUP-08–10 | Actual AISDF upgrade and shared commit f512c18 verified; personal setup preserved; remote readback recorded separately |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 
