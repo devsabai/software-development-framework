@@ -10,6 +10,7 @@ import stat
 import sys
 
 import pilot
+import git_state
 from fresh_setup import _load_verified
 from layout_transaction import _context, _git_policy, _identity
 from manager_upgrade_contract import TARGET_VERSION, source_pin, validate_transition
@@ -22,8 +23,8 @@ MARKER = ".project-context-operation"
 INS_MARKER = ".framework/manager/plans/ins-in-progress.json"
 HOME = ".framework/manager"
 CONFIG = ".framework/project-config.json"
-NEW_STORE = HOME + "/releases/upgrade-0.14.0"
-SCOPE = "manager-only-v4-v5-to-v6-linux"
+NEW_STORE = HOME + "/releases/upgrade-0.15.0"
+SCOPE = "manager-only-v4-v5-v6-to-v7-linux"
 
 
 def need(ok, message):
@@ -117,8 +118,7 @@ def clean(project):
     for n in ("index.lock", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD",
               "rebase-apply", "rebase-merge", "sequencer"):
         need(not (project/".git"/n).exists(), "Pending Git operation")
-    need(not pilot.git_bytes(project, "status", "--porcelain=v1", "--untracked-files=all"),
-         "Clean committed Git Project required")
+    git_state.inspect(project)
     pilot.safe_chain(project/INS_MARKER)
     need(not (project/INS_MARKER).exists(), "Pending INS setup")
 
@@ -220,6 +220,7 @@ def make_plan(project, control, backup, rehearsal, *, source, source_store,
             "source": source, "target": target, "transition": review,
             "beforeDigest": pilot.digest(before), "sourceReady": ready, "sourceIndex": index,
             "actions": actions, "personal": "preserve", "stageShared": False,
+            "gitState": git_state.inspect(project),
             "gitHead": pilot.git_bytes(project, "rev-parse", "HEAD").decode().strip()}
     return {**plan, "planDigest": pilot.digest(plan)}
 
@@ -294,6 +295,7 @@ def verify_live(project, plan, *, old, marker):
     trust = [(store,a) for a in [pin["registrySha256"], *pin["historicalRegistrySha256"]]]
     need(_context(project, locked["components"]["core"], trust) == plan["sourceReady"]["contextGate"],
          "Project Context differs")
+    git_state.verify(project,plan["gitState"],allowed=tuple(a["path"] for a in plan["actions"])+(MARKER,),staged=False)
     _git_policy(project)
     profiles(project, snap["domains"])
     return snap

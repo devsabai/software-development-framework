@@ -13,6 +13,8 @@ import stat
 
 import pilot
 import node_inventory
+import git_state
+import setup_backup
 import fresh_setup
 from platform_operations import rename_noreplace
 from layout_transaction import _admit, _stage, _identity, _git_policy
@@ -61,12 +63,11 @@ def roots(project, control, docs, store, verifier):
                                MARKER, "agents.md"},
                   "Existing Framework, workspace, instructions or recovery requires separate review")
     pilot.require(not any(n.startswith(".pc-marker-") for n in names), "Pending Context operation")
-    # Existing Git repositories must be clean, have a commit, and be exact roots.
+    # Existing Git repositories must have a committed, verified-safe exact root.
     is_git = pilot.git_root(project)
     if is_git:
         pilot.require((project / ".git").is_dir(), "Worktree or external Git metadata requires review")
-        pilot.require(not pilot.git_bytes(project, "--no-optional-locks", "status", "--porcelain"),
-                      "Existing Git changes require review")
+        git_state.inspect(project)
     return project, control, docs, store, verifier, is_git
 
 
@@ -120,20 +121,22 @@ def inputs(project, docs, mode, selection, enabled, approved, store, verifier):
     return raw, payloads, count, documents, comps, existing, policy
 
 
-def plan(project, control, *, mode, approved, store, verifier, docs, selection, enabled, stage_shared=False):
+def plan(project, control, *, mode, approved, store, verifier, docs, selection, enabled, backup, rehearsal, stage_shared=False):
     project, control, docs, store, verifier, is_git = roots(project, control, docs, store, verifier)
     pilot.require(type(stage_shared) is bool and (not stage_shared or is_git),
                   "Explicit Git staging choice required")
+    evidence = setup_backup.verify(project, control, backup, rehearsal)
     before = snapshot(project)
     modes = {n:stat.S_IMODE((project/n.rstrip("/")).lstat().st_mode) for n in before}
     raw,payloads,count,documents,comps,existing,policy = inputs(
         project, docs, mode, selection, enabled, approved, store, verifier)
+    setup_backup.check_policy_effect(rehearsal, policy, evidence["gitState"])
     p = {"schemaVersion":"0.1.0","scope":SCOPE,"rootIdentity":_identity(project),
          "controlIdentity":_identity(control),"project":str(project),"control":str(control),
          "mode":mode,"operator":approved,"store":str(store),"verifier":str(verifier),"docs":str(docs),
          "selection":selection,"enabledModules":sorted(enabled),"stageShared":stage_shared,
          "git":is_git,"gitHead":pilot.git_bytes(project,"rev-parse","HEAD").decode().strip() if is_git else None,
-         "before":before,"beforeModes":modes,"contextAction":"reuse" if existing else "create",
+         "backupEvidence":evidence,"before":before,"beforeModes":modes,"contextAction":"reuse" if existing else "create",
          "contextFiles":{n:sha(b) for n,b in documents.items()},
          "policyFiles":{n:sha(b) for n,b in policy.items()},"components":comps,
          "distributionFiles":count,"automaticCommit":False,"automaticPush":False}
@@ -160,7 +163,8 @@ def apply(p, *, approved_digest):
                   "Exact bounded setup approval required")
     project,control=Path(p["project"]),Path(p["control"])
     options={k:p[k] for k in ("mode","store","verifier","docs","selection")}
-    options.update(approved=p["operator"],enabled=p["enabledModules"],stage_shared=p["stageShared"])
+    options.update(approved=p["operator"],enabled=p["enabledModules"],stage_shared=p["stageShared"],
+                   backup=p["backupEvidence"]["backup"],rehearsal=p["backupEvidence"]["rehearsal"])
     pilot.require(plan(project,control,**options)==p, "Stale or changed setup plan")
     raw,payloads,_,docs,comps,existing,policy=inputs(project,Path(p["docs"]),p["mode"],
         p["selection"],p["enabledModules"],p["operator"],Path(p["store"]),Path(p["verifier"]))
@@ -203,6 +207,8 @@ def apply(p, *, approved_digest):
                   "Target drift before mutation")
     pilot.require(all(sha(b)==p["policyFiles"][n] for n,b in policy.items()),"Policy drift")
     pilot.require(all(sha(b)==p["contextFiles"][n] for n,b in docs.items()),"Context drift")
+    if p["git"]:
+        pilot.require(git_state.inspect(project)==p["backupEvidence"]["gitState"], "Git state changed before mutation")
     # Stage the persistent gate before exposing managed bytes. The installed
     # operator refuses use while this marker exists; internal exact setup is
     # allowed to finish and removes it only after completed journal readback.
@@ -278,9 +284,9 @@ def apply(p, *, approved_digest):
                       "Unsafe Git transformation on handoff files")
         # Explicit files only, never a broad directory add or ignored runtime.
         requested=sorted(set(managed+expected))
-        pilot.git_bytes(project,"add","--",*requested)
-        staged=set(pilot.git_bytes(project,"diff","--cached","--no-renames","--name-only","-z").decode().strip("\0").split("\0"))-{""}
-        pilot.require(staged<=set(requested),"Unexpected staged paths")
+        git_state.verify(project,p["backupEvidence"]["gitState"],allowed=tuple(allowed)+(".workspace",),staged=False)
+        pilot.git_bytes(project,"-c","core.hooksPath="+os.devnull,"add","--",*requested)
+        git_state.verify(project,p["backupEvidence"]["gitState"],allowed=requested,staged=True)
         index=pilot.git_records(project)
         for n in requested:
             pilot.require(n in index and index[n][0] in ("100644","100755") and
@@ -291,6 +297,7 @@ def apply(p, *, approved_digest):
 
         if comps is not None:git_check=shared_git_check(project,approved=p["operator"],store=live_store)
     if p["git"]:
+        git_state.verify(project,p["backupEvidence"]["gitState"],allowed=requested if p["stageShared"] else tuple(allowed)+(".workspace",),staged=p["stageShared"])
         pilot.require(pilot.git_bytes(project,"rev-parse","HEAD").decode().strip()==p["gitHead"],
                       "Git HEAD changed")
     final=snapshot(project)

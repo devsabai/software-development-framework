@@ -14,7 +14,7 @@ import sys
 import tempfile
 import uuid
 
-VERSION = "0.14.0"
+VERSION = "0.15.0"
 # The supported operator interface enforces release gates on every replan.
 # Imported engine functions are internal to the disposable test harness.
 _OPERATOR_RELEASE_GATES = False
@@ -622,7 +622,7 @@ def trust_rows(store,anchor):
         # The independent verifier authenticates the complete V2 catalogue;
         # the Manager still requires the caller's exact historical anchor.
         catalog=parse_strict(release_file(store,"distribution.json",1024*1024))
-        require(isinstance(catalog,dict) and catalog.get("schema") in ("git-distribution-v2", "git-distribution-v3", "git-distribution-v4", "git-distribution-v5", "git-distribution-v6") and
+        require(isinstance(catalog,dict) and catalog.get("schema") in ("git-distribution-v2", "git-distribution-v3", "git-distribution-v4", "git-distribution-v5", "git-distribution-v6", "git-distribution-v7") and
                 catalog.get("registrySha256")==hashlib.sha256(primary).hexdigest() and
                 isinstance(catalog.get("historicalRegistrySha256"),list) and
                 anchor in catalog["historicalRegistrySha256"],"Missing historical registry anchor")

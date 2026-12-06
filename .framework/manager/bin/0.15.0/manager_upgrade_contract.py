@@ -5,8 +5,8 @@ authenticated by the versioned distribution verifier.
 """
 from hashlib import sha256
 
-SOURCE_VERSIONS = ("0.12.1", "0.13.0")
-TARGET_VERSION = "0.14.0"
+SOURCE_VERSIONS = ("0.12.1", "0.13.0", "0.14.0")
+TARGET_VERSION = "0.15.0"
 SOURCE_PINS = {
     "0.12.1": {
         "distributionCommit": "388c18644a4da94bd70c3051ac4e5f8b258d522f",
@@ -24,6 +24,7 @@ SOURCE_PINS = {
         "payloadDigest": "4030cc98e03118981f3e8272cae7dd91fc85ef3c58dc57feab7fa3e45b6c16b8",
         "verifierSha256": "b893517b135ddd36bbc3328c02bdd5808edb7a0c18c2caf6e63d3885ebad3cd4",
     },
+    "0.14.0": {'catalogSha256': '99637259998cf7f30e37fdb94c4c06abf7f4f776826fd14a1cc4718844414ede', 'distributionCommit': 'fb4a20b4546fce76c0308a20a076749e772a2d92', 'manifestSha256': 'cb122724eea30b31881fbdd5eec26de841eb3cbb38f5cfe4288329ede41c12fa', 'payloadDigest': '978fc5fae5181e97ce55168890be4d1167735f68513abf3255a2659014fa834f', 'sourceCommit': 'a128fcbbf061026e51b4e39055fcae7146cc20af', 'verifierSha256': 'ca46194d2059cffb91345bd5dbe2ca64167581e26b8bf26504e71922dbfbcab6'},
 }
 REGISTRY = "0c42c12dc0736afaadd6a66808549526b79c195b170838ad058c3addee7d3bcc"
 HISTORICAL = [
@@ -86,7 +87,7 @@ def validate_transition(source_trust, target_trust, source_payloads, target_payl
     require(all((cid, ver) in source_payloads for cid, ver in COMPONENTS.items()),
             "Expected component identity absent")
     require(all(key in target_payloads for key in (("manager", v) for v in SOURCE_VERSIONS)),
-            "Both historical Manager identities must be retained")
+            "All historical Manager identities must be retained")
     require(set(target_payloads) - set(source_payloads) <=
             {("manager", v) for v in (*SOURCE_VERSIONS, TARGET_VERSION)},
             "Unexpected new non-Manager release identity")

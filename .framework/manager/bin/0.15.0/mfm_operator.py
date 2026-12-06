@@ -52,9 +52,9 @@ def _target(args):
         # The independent launcher must authenticate code before execution;
         # repeat the exact tracked/active operator inventory check here.
         from shared_installation import verify_operator
-        pilot.require(opts["approved"]["version"] == "0.14.0", "New release profile required")
+        pilot.require(opts["approved"]["version"] == "0.15.0", "New release profile required")
         operator = verify_operator(project, **opts)
-        payload = operator["payloads"]["manager", "0.14.0"]
+        payload = operator["payloads"]["manager", "0.15.0"]
         pilot.actual_tree(HERE, {n: hashlib.sha256(b).hexdigest() for n,b in payload.items()})
         from install_session import PENDING
         pilot.safe_chain(project/PENDING)
@@ -129,7 +129,7 @@ def main(argv=None):
             origin=snapshot["contract"]["origin"]
             api.verify_context(pilot,snapshot,op["trust"],origin["coreVersion"],origin["registrySha256"])
             pilot.require(not (project/"AGENTS.md").exists(),"Unexpected Context-only instructions")
-            return {"mode":"context-only","context":"pass","managerVersion":"0.14.0",
+            return {"mode":"context-only","context":"pass","managerVersion":"0.15.0",
                     "recovery":"none-observed","components":{}}
         return workflow.readiness(project, **opts)
     if a.op == "git-check":

@@ -7,3 +7,5 @@ DEC-072 Manager 0.12.1: exact ignored Node npm .bin link exception in migration 
 INS Manager 0.13.0: separately authenticated bootstrap launcher for bounded Linux fresh and clone setup. One approved plan, explicit personal allowlist. Pending INS marker blocks installed use. No generic update, migration or automatic recovery.
 
 MUP Manager 0.14.0: exact V4/V5 to V6 Manager-only upgrade through authenticated bootstrap; full verified backup and restore rehearsal, exact plan, retained old state and reviewed rollback. No generic migration or automatic Git actions.
+
+GSM Manager 0.15.0: verified-safe Git state, unrelated staged/unstaged/untracked preservation, full protected backup and rehearsal, exact V4/V5/V6 Manager transitions. See reviewed V7 guide. No generic migration or automatic Git actions.

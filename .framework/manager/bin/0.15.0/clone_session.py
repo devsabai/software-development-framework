@@ -1,11 +1,14 @@
 """Source-only clone onboarding. Exact V4 shared bytes; one personal grant.
 
-A clean committed Git clone is required. Hydrate only its ignored exact
+A verified-safe committed Git clone is required. Hydrate only its ignored exact
 release-store role if absent. No shared install, Git mutation or repair.
 """
 import os
 from pathlib import Path
 import shutil
+import stat
+import git_state
+import setup_backup
 
 import pilot
 import fresh_setup
@@ -18,7 +21,7 @@ from install_session import snapshot, write, journal, sha, DOMAINS, PENDING, reg
 SCOPE = "clone-personal-onboarding-candidate-v1"
 
 
-def plan(project, control, *, approved, store, verifier, enabled):
+def plan(project, control, *, approved, store, verifier, enabled, backup, rehearsal):
     project,control,store,verifier=map(pilot.absolute,(project,control,store,verifier))
     pilot.require(project.is_dir() and control.is_dir() and not any(control.iterdir()),
                   "Existing clone and new empty control required")
@@ -28,14 +31,15 @@ def plan(project, control, *, approved, store, verifier, enabled):
     pilot.require(project.stat().st_dev==control.stat().st_dev,"Same-filesystem control required")
     pilot.require(not (project/"candidates/mfm").exists(),"Development source target excluded")
     pilot.git_root(project,required=True)
-    pilot.require((project/".git").is_dir() and
-                  not pilot.git_bytes(project,"status","--porcelain"),"Clean committed clone required")
+    git_state.inspect(project)
     pilot.require(not (project/".workspace").exists(),"Existing personal workspace requires separate setup review")
     assert_idle(project)
     pilot.safe_chain(project/PENDING)
     pilot.require(not (project/PENDING).exists(),"Pending INS setup requires review")
     _git_policy(project)
+    evidence=setup_backup.verify(project,control,backup,rehearsal)
     before=snapshot(project)
+    modes={n:stat.S_IMODE((project/n.rstrip("/")).lstat().st_mode) for n in before}
     raw,payloads,count=fresh_setup._load_verified(verifier,approved,store)
     fw=project/".framework";ver=approved["version"]
     actual=fw/"manager/bin"/ver
@@ -86,7 +90,7 @@ def plan(project, control, *, approved, store, verifier, enabled):
     p={"scope":SCOPE,"project":str(project),"control":str(control),"rootIdentity":_identity(project),
        "controlIdentity":_identity(control),"operator":approved,"store":str(store),"verifier":str(verifier),
        "enabledModules":sorted(enabled),"gitHead":pilot.git_bytes(project,"rev-parse","HEAD").decode().strip(),
-       "before":before,"sharedFiles":expected,"lockSha256":lh,"hydrate":not local.exists(),
+       "backupEvidence":evidence,"before":before,"beforeModes":modes,"sharedFiles":expected,"lockSha256":lh,"hydrate":not local.exists(),
        "distributionFiles":count,"automaticCommit":False,"automaticPush":False}
     pilot.require(snapshot(project)==before,"Clone changed during plan")
     return {**p,"planDigest":pilot.digest(p)}
@@ -97,7 +101,8 @@ def apply(p, *, approved_digest):
                   pilot.digest({k:v for k,v in p.items() if k!="planDigest"})==approved_digest,
                   "Exact clone setup approval required")
     project,control=Path(p["project"]),Path(p["control"])
-    opts=dict(approved=p["operator"],store=p["store"],verifier=p["verifier"],enabled=p["enabledModules"])
+    opts=dict(approved=p["operator"],store=p["store"],verifier=p["verifier"],enabled=p["enabledModules"],
+              backup=p["backupEvidence"]["backup"],rehearsal=p["backupEvidence"]["rehearsal"])
     pilot.require(plan(project,control,**opts)==p,"Stale clone setup plan")
     write(control/"writer.lock",b"clone personal setup\n");journal(control,p,"staging")
     local=project/".framework/manager/releases/fixture"
@@ -129,7 +134,9 @@ def apply(p, *, approved_digest):
         return {n:v for n,v in inv.items() if not n.startswith((".workspace/",".framework/manager/releases/",
                                       ".framework/manager/recovery/",".framework/manager/plans/"))}
     pilot.require(retained(snapshot(project))==retained(p["before"]),"Unrelated clone bytes changed")
-    pilot.require(not pilot.git_bytes(project,"status","--porcelain"),"Unexpected Git changes")
+    pilot.require(all(stat.S_IMODE((project/n.rstrip("/")).lstat().st_mode)==p["beforeModes"][n]
+                      for n in retained(p["before"])), "Preserved clone mode changed")
+    git_state.verify(project,p["backupEvidence"]["gitState"],staged=False)
     journal(control,p,"completed",activation=ready["activation"],gitCheck=checked)
     pilot.require(regular(pending)==marker,"Clone completion marker differs")
     pending.unlink();pilot.sync_directory(pending.parent)

@@ -11,6 +11,8 @@ import sys
 
 import pilot
 import fresh_setup
+import git_state
+import setup_backup
 import install_session as install
 import clone_session as clone
 
@@ -26,11 +28,19 @@ def main(argv=None):
     for name in ("project","control","store","verifier","trust-file","trust-sha256"):
         p.add_argument("--"+name,required=True)
     q=p.add_subparsers(dest="op",required=True)
+    q.add_parser("git-discover",allow_abbrev=False)
+    a=q.add_parser("setup-backup",allow_abbrev=False)
+    a.add_argument("--backup",required=True)
+    a.add_argument("--rehearsal",required=True)
     a=q.add_parser("fresh-plan",allow_abbrev=False)
     a.add_argument("--docs",required=True)
     a.add_argument("--grant",required=True)
+    a.add_argument("--backup",required=True)
+    a.add_argument("--rehearsal",required=True)
     a=q.add_parser("clone-plan",allow_abbrev=False)
     a.add_argument("--grant",required=True)
+    a.add_argument("--backup",required=True)
+    a.add_argument("--rehearsal",required=True)
     for name in ("fresh-apply","clone-apply"):
         a=q.add_parser(name,allow_abbrev=False)
         a.add_argument("--plan",required=True)
@@ -47,12 +57,17 @@ def main(argv=None):
     raw=pilot.bounded_bytes(external(trust_file),65536)
     pilot.require(hashlib.sha256(raw).hexdigest()==a.trust_sha256,"Independent trust digest differs")
     approved=pilot.parse_strict(raw)
-    pilot.require(approved["version"]=="0.14.0" and pilot.VERSION=="0.14.0",
+    pilot.require(approved["version"]=="0.15.0" and pilot.VERSION=="0.15.0",
                   "Exact INS Manager release required")
     _,payloads,_=fresh_setup._load_verified(verifier,approved,store)
-    pilot.actual_tree(HERE,{n:hashlib.sha256(b).hexdigest() for n,b in payloads["manager","0.14.0"].items()})
+    pilot.actual_tree(HERE,{n:hashlib.sha256(b).hexdigest() for n,b in payloads["manager","0.15.0"].items()})
     opts=dict(approved=approved,store=store,verifier=verifier)
+    if a.op=="git-discover":
+        return git_state.discovery(project) if pilot.git_root(project) else {"classification":"non-git"}
+    if a.op=="setup-backup":
+        return setup_backup.backup(project,control,external(a.backup),external(a.rehearsal))
     if a.op.endswith("-plan"):
+        opts.update(backup=external(a.backup),rehearsal=external(a.rehearsal))
         grant=pilot.parse_strict(pilot.bounded_bytes(external(a.grant),65536))
         if a.op=="fresh-plan":
             pilot.keys(grant,("mode","shared","personal","stageShared"))
