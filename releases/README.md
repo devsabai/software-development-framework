@@ -1,8 +1,8 @@
-# Current release and installation gate — INS / DEC-071/072
+# Current release and installation gate — MUP / DEC-073
 
-Controlled Local V5 distribution: `11cc07adba3eb5f9c66c698a24c0ef0e87c17ba2`, Manager 0.13.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V5 exact review](../project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md) and [V5 verified setup guide](ins-v5/README.md). V5 is local-only pending explicit push. Source regressions 8/8 and public exact-release CLI tests 4/4 passed on Linux. Bounded fresh and clone onboarding are admitted through the independent bootstrap launcher; no generic update, migration or automatic recovery.
+Controlled Local V6 distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`, Manager 0.14.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V6 exact review](../project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [V6 verified setup/upgrade guide](mup-v6/README.md). 19 focused Linux tests passed. Exact V4/V5 Manager-only upgrade, backup/restore, bounded recovery, fresh and clone routes are admitted under the documented gates; no general component migration or Stable/Production claim.
 
-Remote and actual AISDF remain V4: distribution `388c18644a4da94bd70c3051ac4e5f8b258d522f`, Manager 0.12.1. [DEC-072 controlled release review](../project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md) documents scoped historical acceptance; 107 managed-file Git integrity and remote sync completed. Preserve original identities. Python default, explicit Node optional, narrow npm link exception. All following older guides are historical, not a new-install fallback.
+V5 was verified remotely; actual adoption and remote V6 readback are recorded separately. Preserve all historical identities and trust pins. Personal configuration stays unchanged by upgrade. The following older guides are historical, not a new-install fallback.
 
 ---
 

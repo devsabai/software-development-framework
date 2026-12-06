@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled Local V5 Release — Manager 0.13.0 One Approval ผ่าน Linux Acceptance; ยังไม่ Push V5 หรือเป็น Stable/Production Release**
+**สถานะ: Controlled Local V6 Release — Manager 0.14.0 ผ่าน Exact Manager Upgrade/Fresh/Clone Linux Acceptance; actual adoption และ remote V6 readback แยกตรวจรับ; ยังไม่ใช่ Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -34,21 +34,21 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 
 ## Available Components
 
-**Controlled Local V5 Release — bounded fresh/clone Linux acceptance passed. Published remote and actual AISDF remain V4 / Manager 0.12.1.**
+**Controlled Local V6 Release — bounded Manager-only upgrade/fresh/clone Linux acceptance passed. Remote V5 verified before release; actual AISDF remains V4 until verified adoption.**
 
 | Component | Exact released version | บทบาท |
 |---|---|---|
-| [Manager](manager/README.md) | 0.13.0 | Bounded fresh setup, clone onboarding, personal activation |
+| [Manager](manager/README.md) | 0.14.0 | Bounded V4/V5 → V6 Manager upgrade, fresh setup, clone onboarding, personal activation |
 | [Core](core/README.md) | 0.3.1 | Required in Mode 02 |
 | [Project Management](modules/project-management/README.md) | 0.1.3 | Optional Domain |
 | [Requirement Engineering](modules/requirement-engineering/README.md) | 0.1.3 | Optional Domain |
 | [Document Publishing](publishing/README.md) | 0.12.0 | Optional Infrastructure |
 
-Exact Local V5 Distribution: `11cc07adba3eb5f9c66c698a24c0ef0e87c17ba2`. See [INS controlled release review](project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md) and [verified delivery files](releases/ins-v5/README.md) for exact independent anchors and instructions. V4 remains the remote and actual AISDF baseline. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
+Exact Local V6 Distribution: `fb4a20b4546fce76c0308a20a076749e772a2d92`. See [MUP controlled release review](project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md) and [verified delivery files](releases/mup-v6/README.md) for exact independent anchors and instructions. Remote V6 publication and actual adoption require observed readback. Do not derive authority from this version table or install an unreviewed latest. Component source READMEs describe their historical source/package baselines; consult the exact released payload and release review for current capabilities.
 
 ## Quick Start
 
-ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Manager 0.13.0 มี Controlled Local Release V5 แล้ว; Fresh Install และ Clone ผ่านการตรวจ Exact Release บน Linux.** ยังไม่ Push V5: ถ้าเข้าถึงเฉพาะ GitHub Remote ให้หยุดเมื่อ Exact V5 ไม่พร้อม ห้ามใช้ V4 หรือ Source/Fixture API เพื่อข้าม Gate. ดู [V5 Setup Guide](releases/ins-v5/README.md).
+ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Manager 0.14.0 มี Controlled Local V6 Release; Exact V4/V5 Manager Upgrade, Fresh Install และ Clone ผ่าน Linux Acceptance.** หาก Exact V6 ไม่พร้อมหรือ Route ไม่รองรับ ให้หยุด ห้ามใช้ Historical Source/Fixture API เพื่อข้าม Gate. ดู [V6 Setup & Upgrade Guide](releases/mup-v6/README.md).
 
 คัดลอก Prompt นี้ไปยัง AI Session ของ Project เป้าหมาย:
 
@@ -114,10 +114,12 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
 | Shared Git Integrity | 107 managed files verified at adoption |
-| Source / Distribution baseline | local INS source 189827e; local distribution 11cc07a; remote main d8f71bc / distribution 388c186 |
+| Source / Distribution baseline | MUP source a128fcb; local V6 distribution fb4a20b; last observed remote V5 distribution 11cc07a |
 | INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
 | INS-06 | Documentation alignment completed |
-| INS-07 | Controlled Local V5 release, local Manager 0.13.0 tag; external real Project acceptance and remote publication separate |
+| INS-07 | Controlled V5 release; remote main/distribution/tag verified on 2026-12-06; historical baseline |
+| MUP-01–07 | DEC-073 Manager-only V6 controlled Linux release: 19 focused passes; local distribution/tag verified |
+| MUP-08–10 | Actual AISDF upgrade, preserve personal setup, shared commit and remote readback pending |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 
@@ -127,8 +129,8 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 
 - Python เป็น Default Diagram Renderer เสมอ; Node.js เป็น Explicit Optional Backend; ไม่มี automatic fallback. Python drawing engine จะพัฒนาตาม real-use. Required Diagram ที่ยังสร้างไม่ได้ไม่ promote generation (DEC-072).
 - Symbolic links อนุญาตเฉพาะ npm executable links ที่ ignored/untracked ภายใน legacy `publishing/diagram-runtime/node_modules/.bin/` และชี้ไป regular file ใน runtime เดียวกันตาม exact policy. ไม่อนุญาตทั่วไปสำหรับ Managed Payload, Context, Git หรือ Recovery.
-- V4 มี Actual Linux Migration ที่ตรวจรับแล้ว; V5 มี bounded fresh/clone Linux fixture acceptance. Windows/Browser, exhaustive crash/power-loss, cross-host, general upgrade/migration และ recovery apply ยังไม่ตรวจรับใน V5.
-- V5 รองรับ fresh existing root และ clean clone ใน scope ที่ทดสอบผ่าน independent Bootstrap Launcher. Existing instructions, incompatible Context, dirty Git, existing personal workspace, unsupported updates, pending recovery และ role collisions เป็น exceptions. Recovery inspection เท่านั้น; ไม่มี automatic rollback.
+- V4 มี Actual Linux Migration ที่ตรวจรับแล้ว; V5 มี bounded fresh/clone Linux fixture acceptance; V6 มี exact Manager-only upgrade/rollback และ fresh/clone Linux acceptance. Windows/Browser, exhaustive crash/power-loss, cross-host และ general upgrade/migration ยังไม่ตรวจรับ.
+- V6 รองรับ fresh existing root, clean clone และ exact V4/V5 Manager-only upgrade ใน scope ที่ทดสอบผ่าน independent Bootstrap Launcher. Upgrade ต้องมี verified backup/restore rehearsal และ exact digest. Unsupported routes, drift, invalid Context, pending recovery และ role collisions เป็น exceptions. Bounded reviewed recovery เท่านั้น; ไม่มี automatic rollback.
 - Publishing ไม่สร้าง Records หรือ Publish อัตโนมัติจาก Install; ต้องตรวจ Canonical Inputs และ Runtime พร้อม authorization แยก.
 
 ## Validation & Acceptance
@@ -150,7 +152,7 @@ INS-06/07 — documentation and controlled local release complete; remote public
 | [AGENTS.md](AGENTS.md) | เริ่ม/Resume Session เพื่อพัฒนา Repository นี้; อ่าน Source Rules และแยก Consuming Work |
 | [Project Context](project-context/README.md) / [Framework Profile](project-context/framework-profile.md) | Context และ Verified Operator Guidance ของ Internal Project |
 | [Bootstrap](bootstrap.md) / [Setup Prompts](core/context/prompts/SETUP.md) | Current Discovery Gate; historical source intent templates |
-| [Release Guide](releases/README.md) / [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) | Current V4 anchors; historical release evidence |
+| [Release Guide](releases/README.md) / [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) | Current V6 anchors; historical release evidence |
 | [Core](core/README.md) / [Manager](manager/README.md) | Source Rules, CLI, Compatibility และ Recovery |
 | [Publishing](publishing/README.md) / [Installed Publishing](publishing/INSTALLED.md) | Authoring, Runtime, Draft Publishing |
 | [External Pilot Guide](project-context/planning/EXTERNAL_PROJECT_PILOT.md) / [AI Prompts](project-context/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Historical UP-06.5/Manager 0.6.0 walkthrough; ใช้เฉพาะ Legacy Scope ที่อนุมัติ ไม่ใช่ Setup Instructions สำหรับ PC-05 |

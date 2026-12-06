@@ -103,11 +103,11 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## Manager Upgrade & Self-Update — MUP (DEC-073)
 
-[Manager-only upgrade contract](../architecture/MANAGER_UPGRADE_CONTRACT.md) defines Owner-approved V4/V5 → V6 (Manager 0.14.0) scope. MUP-01 analysis and MUP-02 contract recorded; MUP-03–05 source candidate, backup/recovery and acceptance in progress. MUP-06 documentation alignment, MUP-07 controlled V6 release, MUP-08 actual AISDF upgrade, MUP-09 preservation of personal setup and MUP-10 verified handoff remain gated. No generic update/migration or Stable/Production claim.
+[Manager-only upgrade contract](../architecture/MANAGER_UPGRADE_CONTRACT.md) defines Owner-approved V4/V5 → V6 (Manager 0.14.0) scope. MUP-01 analysis and MUP-02 contract recorded; MUP-03–05 bounded implementation, verified fixture backup/recovery and Linux focused acceptance complete (19 methods). MUP-06–07 [controlled local V6 release](MUP_CONTROLLED_RELEASE_0140_REVIEW.md) recorded; MUP-08 actual AISDF upgrade, MUP-09 preservation of personal setup and MUP-10 verified handoff remain gated. No generic update/migration or Stable/Production claim.
 
 ## Installation readiness and documentation alignment — INS
 
-[INS review](INSTALLATION_READINESS_REVIEW.md): INS-01–06 source implementation, focused regression and docs completed; INS-07 [controlled local V5 release](INS_CONTROLLED_RELEASE_0130_REVIEW.md), Manager 0.13.0, exact public CLI Linux acceptance 4/4 plus source regressions 8/8. Local distribution 11cc07a; remote and actual AISDF remain V4 until separately approved. Real external Project acceptance, general update/recovery, Windows and cross-host evidence remain gated; no blanket production acceptance.
+[INS review](INSTALLATION_READINESS_REVIEW.md): INS-01–06 source implementation, focused regression and docs completed; INS-07 [controlled local V5 release](INS_CONTROLLED_RELEASE_0130_REVIEW.md), Manager 0.13.0, exact public CLI Linux acceptance 4/4 plus source regressions 8/8. V5 distribution 11cc07a and tag were later verified on remote; actual AISDF V4 until separately verified adoption. Historical review records the original local-only gate. Real external Project acceptance, general update/recovery, Windows and cross-host evidence remain gated; no blanket production acceptance.
 
 ## Priorities
 

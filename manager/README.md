@@ -1,5 +1,7 @@
 # Framework Manager — 0.11.0 cross-platform Git-native development candidate
 
+**Current released Manager:** controlled Linux 0.14.0 V6, see [exact release and upgrade guide](../releases/mup-v6/README.md) and [MUP review](../project-context/planning/MUP_CONTROLLED_RELEASE_0140_REVIEW.md). This source guide retains historical 0.11.0 contracts; do not run historical mutating CLI as the installed V6 operator.
+
 PC-05/0.8.0 and Project-local 0.9.0 are historical releases. Clinic One 0.9 staging failed on denied hard-link creation. 0.10.0 is the retained Windows controlled pre-release. The 0.11.0 source candidate adds native Linux no-replace publication (libc renameat2 with RENAME_NOREPLACE) and exact historical registry lookup in Git distribution V2. Windows keeps native no-replace rename; no hard links, symbolic links, junctions or unsafe fallback. Source only until separately approved, frozen and verified; never substitute working-source Manager in a real pilot. See [Project-local architecture](../project-context/architecture/PROJECT_LOCAL_MANAGEMENT.md) in the source repository.
 
 Use a verified exact Project-local Manager package, including its declared helper inventory; place it at .framework-manager/bin/<exact-version>/. The new Context-required profile uses the byte-identical bundled validator and independent registry anchors. Human selects exact component/version, reviews plan and approves digest; AI operates within authorized scope. Python standard library only. Not a production CLI, remote trust verifier or arbitrary migration runner.
