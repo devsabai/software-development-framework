@@ -114,12 +114,12 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 |---|---|
 | DEC-071/072 | Actual AISDF Linux Migration verified; V4 pushed |
 | Shared Git Integrity | 113 managed files verified at V6 adoption (V4: 107) |
-| Source / Distribution baseline | MUP source a128fcb; V6 distribution fb4a20b; independently verify remote refs |
+| Source / Distribution baseline | MUP source a128fcb; V6 distribution fb4a20b; exact remote readback verified |
 | INS-01–05 | Fresh/Clone One Approval: 8/8 focused source regressions + 4/4 exact V5 CLI passes |
 | INS-06 | Documentation alignment completed |
 | INS-07 | Controlled V5 release; remote main/distribution/tag verified on 2026-12-06; historical baseline |
 | MUP-01–07 | DEC-073 Manager-only V6 controlled Linux release: 19 focused passes; local distribution/tag verified |
-| MUP-08–10 | Actual AISDF upgrade and shared commit f512c18 verified; personal setup preserved; remote readback recorded separately |
+| MUP-08–10 | Actual AISDF upgrade and shared commit f512c18 verified; personal setup preserved; remote main/distribution/tag and 444-file V6 readback verified |
 | UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
 | Stable / Production | Not yet accepted |
 

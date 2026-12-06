@@ -28,3 +28,16 @@ Protected external evidence root: /home/sarankon/serena/aisdf-mup-0140-20261206 
 Retain actual-backup, actual-rehearsal, actual-control (completed journal and retired payload), actual-plan.json, actual-backup.log, actual-apply.log, actual-status.json and actual-git-check.json. Never remove a recovery marker or discard evidence to bypass a gate. Backup is same-host, not physical-disk independent. No rollback needed for actual successful apply.
 
 [Exact release acceptance](MUP_CONTROLLED_RELEASE_0140_REVIEW.md): 19 focused Linux methods passed, plus invalid trust rejection; V4 and V5 exact paths tested, including one injected interruption/rollback boundary. This is not exhaustive crash/power-loss, hostile writer, Windows, browser, cross-host, generic component migration, Stable or Production acceptance. T06–08 historical broader migrations are not waived. No automatic personal activation, publishing, or generic self-update. The Git refs are independently read back after authorized push; this document records local adoption, not a pre-claimed remote result.
+
+## Verified remote publication
+
+Authorized atomic non-force push completed for main, distribution and annotated manager/v0.14.0 tag. Readback of the publication commit and refs returned:
+
+| Ref | Observed object |
+|---|---|
+| refs/heads/main | 115ec2127fb5d97fd731f4e2f6444462f478cb72 |
+| refs/heads/distribution | fb4a20b4546fce76c0308a20a076749e772a2d92 |
+| refs/tags/manager/v0.14.0 | f4506cd095b778d7e728ad2a073b27aab702a937 |
+| refs/tags/manager/v0.14.0^{} | a128fcbbf061026e51b4e39055fcae7146cc20af |
+
+A separate protected bare repository fetched the exact remote distribution and independently verified all 444 files and 25 component identities (git-distribution-v6). Evidence: remote-v6-refs.json and remote-v6-verification.json under the protected external root. The main ref above is the initial atomic publication commit; subsequent documentation-only readback evidence is committed separately. No GitHub Release asset or Stable/Production promotion is claimed.

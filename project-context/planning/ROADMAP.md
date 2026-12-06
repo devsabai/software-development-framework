@@ -103,7 +103,7 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## Manager Upgrade & Self-Update — MUP (DEC-073)
 
-[Manager-only upgrade contract](../architecture/MANAGER_UPGRADE_CONTRACT.md) defines Owner-approved V4/V5 → V6 (Manager 0.14.0) scope. MUP-01 analysis and MUP-02 contract recorded; MUP-03–05 bounded implementation, verified fixture backup/recovery and Linux focused acceptance complete (19 methods). MUP-06–07 [controlled local V6 release](MUP_CONTROLLED_RELEASE_0140_REVIEW.md) recorded; MUP-08–09 [actual AISDF upgrade and preservation of personal setup](MUP_ACTUAL_ADOPTION_REVIEW.md) verified and shared commit f512c18 recorded. MUP-10 handoff includes independent remote readback. No generic update/migration or Stable/Production claim.
+[Manager-only upgrade contract](../architecture/MANAGER_UPGRADE_CONTRACT.md) defines Owner-approved V4/V5 → V6 (Manager 0.14.0) scope. MUP-01 analysis and MUP-02 contract recorded; MUP-03–05 bounded implementation, verified fixture backup/recovery and Linux focused acceptance complete (19 methods). MUP-06–07 [controlled local V6 release](MUP_CONTROLLED_RELEASE_0140_REVIEW.md) recorded; MUP-08–09 [actual AISDF upgrade and preservation of personal setup](MUP_ACTUAL_ADOPTION_REVIEW.md) verified and shared commit f512c18 recorded. MUP-10 handoff complete: atomic main/distribution/tag push and independent remote V6 distribution readback (444 files, 25 identities) verified. No generic update/migration or Stable/Production claim.
 
 ## Installation readiness and documentation alignment — INS
 
