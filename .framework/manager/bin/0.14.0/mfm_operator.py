@@ -52,13 +52,14 @@ def _target(args):
         # The independent launcher must authenticate code before execution;
         # repeat the exact tracked/active operator inventory check here.
         from shared_installation import verify_operator
-        pilot.require(opts["approved"]["version"] == "0.12.1", "New release profile required")
+        pilot.require(opts["approved"]["version"] == "0.14.0", "New release profile required")
         operator = verify_operator(project, **opts)
-        payload = operator["payloads"]["manager", "0.12.1"]
+        payload = operator["payloads"]["manager", "0.14.0"]
         pilot.actual_tree(HERE, {n: hashlib.sha256(b).hexdigest() for n,b in payload.items()})
-        pilot.require(args.op in ("status", "git-check", "session", "personal-plan", "personal-apply",
-                                  "transition-plan", "transition-apply",
-                                  "transition-recover-plan", "transition-recover"),
+        from install_session import PENDING
+        pilot.safe_chain(project/PENDING)
+        pilot.require(not (project/PENDING).exists(), "Pending INS setup requires review")
+        pilot.require(args.op in ("status", "git-check", "session", "personal-plan", "personal-apply"),
                       "Production shared install/recovery still requires separately reviewed operator")
     return project, opts
 
@@ -115,6 +116,21 @@ def main(argv=None):
         return migration.recover(*roots, _json(a.plan, 32*1024*1024),
                                  approved=opts["approved"], approved_digest=a.approve)
     if a.op == "status":
+        if not (project/".framework/installed").exists():
+            from shared_installation import verify_operator
+            from layout_transaction import assert_idle, _git_policy
+            assert_idle(project)
+            _git_policy(project)
+            op=verify_operator(project,**opts)
+            validator=pilot.trusted_helper("context_validator")
+            operations=pilot.trusted_helper("context_operations")
+            api=pilot.trusted_helper("context_trust")
+            snapshot=operations.validate_local_minimum(validator,project)
+            origin=snapshot["contract"]["origin"]
+            api.verify_context(pilot,snapshot,op["trust"],origin["coreVersion"],origin["registrySha256"])
+            pilot.require(not (project/"AGENTS.md").exists(),"Unexpected Context-only instructions")
+            return {"mode":"context-only","context":"pass","managerVersion":"0.14.0",
+                    "recovery":"none-observed","components":{}}
         return workflow.readiness(project, **opts)
     if a.op == "git-check":
         return workflow.shared_git_check(project, **opts)
