@@ -155,11 +155,11 @@ def windows_profile(path):
         check(get_token(token,1,buf,size,c.byref(size)))
         current=sid(c.cast(buf,c.POINTER(ptr))[0])
     finally:close(token)
-    owner,dacl,sd=ptr(),ptr(),ptr()
-    code=get_sec(str(p),1,0x5,c.byref(owner),None,c.byref(dacl),None,c.byref(sd))
+    owner,group,dacl,sd=ptr(),ptr(),ptr(),ptr()
+    code=get_sec(str(p),1,0x7,c.byref(owner),c.byref(group),c.byref(dacl),None,c.byref(sd))
     if code:raise c.WinError(code)
     try:
-        require(bool(owner) and bool(dacl),"Null owner/DACL forbidden")
+        require(bool(owner) and bool(group) and bool(dacl),"Null owner/group/DACL forbidden")
         control=w.WORD();revision=w.DWORD()
         check(get_control(sd,c.byref(control),c.byref(revision)))
         info=(w.DWORD*3)()
@@ -172,8 +172,11 @@ def windows_profile(path):
             require(typ==0 and size>=16,"Unsupported ACL ACE")
             mask=int.from_bytes(c.string_at(a.value+4,4),"little")
             aces.append({"type":typ,"flags":fl,"mask":mask,"sid":sid(ptr(a.value+8))})
+        acl_size=int.from_bytes(c.string_at(dacl,4)[2:4],"little")
+        require(8<=acl_size<=65535,"Invalid ACL byte size")
         return {"filesystem":"NTFS","volumeSerial":serial.value,"owner":sid(owner),
-                "currentUser":current,"protected":bool(control.value & 0x1000),"aces":aces}
+                "group":sid(group),"currentUser":current,"protected":bool(control.value & 0x1000),
+                "aces":aces,"daclHex":c.string_at(dacl,acl_size).hex()}
     finally:local_free(sd)
 
 

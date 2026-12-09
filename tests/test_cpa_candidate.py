@@ -15,6 +15,8 @@ import platform_profile as plat
 import filter_admission as filt
 import adoption_review as adopt
 import lfs_evidence as lfs
+import safe_git_state as safe_git
+import shutil
 import hashlib
 
 
@@ -61,6 +63,30 @@ class PlatformTests(unittest.TestCase):
             subprocess.run([str(sysroot/"icacls.exe"),str(p),"/grant","*S-1-1-0:(OI)(CI)RX"],
                            check=True,capture_output=True)
             with self.assertRaises(plat.AdmissionError):plat.protected_role(p)
+
+    @unittest.skipUnless(os.name=="nt","Native Windows backup check")
+    def test_windows_backup_and_stream_gate(self):
+        import windows_backup as wb
+        sysroot=Path(os.environ["SystemRoot"])/"System32"
+        who=subprocess.check_output([str(sysroot/"whoami.exe"),"/user","/fo","csv","/nh"],text=True)
+        sid=next(csv.reader(who.splitlines()))[1]
+        with tempfile.TemporaryDirectory(prefix="cpa native backup ") as td:
+            root=Path(td)/"protected";root.mkdir()
+            subprocess.run([str(sysroot/"icacls.exe"),str(root),"/setowner","*"+sid],check=True,capture_output=True)
+            subprocess.run([str(sysroot/"icacls.exe"),str(root),"/inheritance:r","/grant:r","*"+sid+":(OI)(CI)F"],
+                           check=True,capture_output=True)
+            project=root/"Project ข้อมูล";project.mkdir()
+            f=project/"app.txt";f.write_bytes(b"actual bytes\r\n")
+            (project/".git").mkdir();(project/".git/index").write_bytes(b"fixture index")
+            before=wb.snapshot(project)
+            r=wb.backup_rehearse(project,root/"backup",root/"rehearsal")
+            self.assertTrue(r["verified"])
+            self.assertTrue(wb.equivalent(before,wb.snapshot(root/"rehearsal")))
+            self.assertTrue(wb.equivalent(before,wb.snapshot(project)))
+            stream=Path(str(f)+":fixture")
+            stream.write_bytes(b"alternate data")
+            with self.assertRaises(plat.AdmissionError):wb.snapshot(project)
+            stream.unlink()
 
     def test_no_replace_roles_and_hardlinks(self):
         with tempfile.TemporaryDirectory() as td:
@@ -141,6 +167,53 @@ class GitAdmissionTests(unittest.TestCase):
         self.assertEqual(lfs.inspect(self.project)["paths"]["asset.bin"]["classification"],"pointer-bytes")
         obj.write_bytes(b"corrupted")
         with self.assertRaises(plat.AdmissionError):lfs.inspect(self.project)
+
+    def test_filter_free_state_matches_ordinary_git_status(self):
+        (self.project/"app.txt").write_bytes(b"staged\n");self.git("add","--","app.txt")
+        (self.project/"app.txt").write_bytes(b"unstaged\n")
+        (self.project/"new.txt").write_bytes(b"new\n")
+        self.git("add","--","new.txt")
+        (self.project/".serena").mkdir()
+        (self.project/".serena/project.yml").write_bytes(b"name: fixture\n")
+        original=(self.project/".git/index").read_bytes()
+        observed=safe_git.observe(self.project)
+        raw=self.git("status","--porcelain=v1","-z","--no-renames","--untracked-files=all")
+        expected=sorted([[row[3:].decode("utf-8"),row[:2].decode("ascii")] for row in raw.split(b"\0") if row])
+        self.assertEqual(observed["status"],expected)
+        self.assertEqual((self.project/".git/index").read_bytes(),original)
+
+    def test_filter_free_state_active_pointer(self):
+        data=b"fixture actual LFS content\x00\xff"
+        oid=hashlib.sha256(data).hexdigest()
+        raw=("version https://git-lfs.github.com/spec/v1\noid sha256:"+oid+"\nsize "+str(len(data))+"\n").encode()
+        (self.project/"asset.bin").write_bytes(raw)
+        self.git("add","--","asset.bin");self.git("commit","-qm","pointer")
+        (self.project/".gitattributes").write_bytes(b"*.bin filter=lfs diff=lfs merge=lfs -text\n")
+        (self.project/"asset.bin").write_bytes(data)
+        index=(self.project/".git/index").read_bytes()
+        result=safe_git.observe(self.project)
+        self.assertEqual(result["status"],[[".gitattributes","??"]])
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+        self.assertFalse((self.project/".git/lfs").exists())
+        (self.project/"asset.bin").write_bytes(b"edited")
+        result=safe_git.observe(self.project)
+        self.assertIn(["asset.bin"," M"],result["status"])
+        # If a native Git LFS executable is available in this disposable test
+        # environment, compare with actual porcelain. Only the fixture may
+        # execute git-lfs and create local objects; candidate observe may not.
+        if shutil.which("git-lfs"):
+            raw_status=self.git("status","--porcelain=v1","-z","--no-renames","--untracked-files=all")
+            expected=sorted([[row[3:].decode("utf-8"),row[:2].decode("ascii")] for row in raw_status.split(b"\0") if row])
+            self.assertEqual(result["status"],expected)
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+
+    def test_filter_free_state_rejects_pending_and_intent_to_add(self):
+        (self.project/"new.txt").write_bytes(b"new\n")
+        self.git("add","-N","new.txt")
+        with self.assertRaises(plat.AdmissionError):safe_git.observe(self.project)
+        self.git("reset","--","new.txt")  # disposable fixture only
+        (self.project/".git/MERGE_HEAD").write_bytes(self.git("rev-parse","HEAD"))
+        with self.assertRaises(plat.AdmissionError):safe_git.observe(self.project)
 
     def test_lfs_pointer_negative(self):
         with self.assertRaises(plat.AdmissionError):lfs.pointer(b"not a pointer")

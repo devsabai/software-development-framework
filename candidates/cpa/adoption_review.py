@@ -72,10 +72,15 @@ def inventory(root):
     """Bounded, case/Unicode checked regular-only Context inventory."""
     root=safe_path(root)
     require(root.is_dir(),"Context root must be directory")
-    paths=[];result={}
-    for p in root.rglob("*"):
-        require(len(paths)<LIMIT,"Context inventory limit exceeded")
-        p=safe_path(p);name=p.relative_to(root).as_posix();paths.append(name)
+    paths=[];result={};nodes=[];pending=[root]
+    while pending:
+        folder=pending.pop()
+        for child in folder.iterdir():
+            child=safe_path(child);nodes.append(child)
+            require(len(nodes)<=LIMIT,"Context inventory limit exceeded")
+            if child.is_dir():pending.append(child)
+    for p in nodes:
+        name=p.relative_to(root).as_posix();paths.append(name)
         info=p.lstat()
         if stat.S_ISDIR(info.st_mode):result[name]={"type":"directory","mode":stat.S_IMODE(info.st_mode)}
         else:result[name]={"type":"file","mode":stat.S_IMODE(info.st_mode),"sha256":sha(read_regular(p))}
