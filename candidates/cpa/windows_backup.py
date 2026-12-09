@@ -119,12 +119,14 @@ def hash_file(path):
     return h.hexdigest(),size
 
 
-def snapshot(project):
+def snapshot(project,*,skip=()):
     project=safe_path(project);require(os.name=="nt" and project.is_dir(),"Native NTFS tree required")
+    require(set(skip)<= {".project-context-operation"},"Unsupported NTFS inventory exclusion")
     paths=[project];pending=[project]
     while pending:
         folder=pending.pop()
         for child in folder.iterdir():
+            if child.relative_to(project).as_posix() in skip:continue
             child=safe_path(child);paths.append(child)
             require(len(paths)<=LIMIT,"NTFS inventory limit exceeded")
             if child.is_dir():pending.append(child)
@@ -200,3 +202,36 @@ def backup_rehearse(project,backup,rehearsal):
             "NTFS backup/rehearsal/source drift")
     return {"scope":"native-ntfs-backup-primitive","filesAndDirectories":len(before),
             "bytes":total,"physicalDiskIndependence":False,"verified":True}
+
+def claim_created(root):
+    """Normalize only newly created, caller-owned candidate nodes.
+
+    Never use this on a pre-existing Project path. Current token's own SID
+    may be assigned on a new node under a trusted DACL without escalation.
+    """
+    if os.name!="nt":return
+    root=safe_path(root)
+    pending=[root]
+    while pending:
+        path=safe_path(pending.pop())
+        profile=windows_profile(path);directory=path.is_dir()
+        require(profile["owner"] in (profile["currentUser"],"S-1-5-32-544"),
+                "Unexpected owner of newly created node")
+        verify_acl(profile["currentUser"],profile["currentUser"],profile["aces"],
+                   profile["protected"],directory=directory,root=False)
+        if profile["owner"]!=profile["currentUser"]:
+            set_security(path,{**profile,"owner":profile["currentUser"]})
+        if directory:pending.extend(path.iterdir())
+
+
+def native_stamp(path):
+    """Exact local security/attribute evidence for recognized recovery."""
+    path=safe_path(path,exists=False)
+    if not path.exists():return None
+    if path.is_dir():
+        inv=snapshot(path)
+        return {n:{**r,"security":{k:v for k,v in r["security"].items() if k!="daclHex"}}
+                for n,r in inv.items()}
+    return {"attributes":path.stat().st_file_attributes,
+            "security":{k:v for k,v in security(path,directory=False).items() if k!="daclHex"},
+            "content":hash_file(path)}

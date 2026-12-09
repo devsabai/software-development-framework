@@ -218,3 +218,18 @@ def flush_staged_file(path):
     require((before.st_size,before.st_ino,before.st_dev,before.st_file_attributes)==
             (after.st_size,after.st_ino,after.st_dev,after.st_file_attributes),
             "Staged file metadata changed during flush")
+
+def windows_move(src,dst,*,replace=False):
+    """Same-volume Win32 move with write-through; no copy fallback."""
+    require(os.name=="nt","Native Windows only")
+    src,dst=safe_path(src),safe_path(dst,exists=False)
+    require(dst.parent.is_dir() and src.stat().st_dev==dst.parent.stat().st_dev,
+            "Same-volume move required")
+    import ctypes as c
+    from ctypes import wintypes as w
+    fn=c.WinDLL("kernel32",use_last_error=True).MoveFileExW
+    fn.argtypes=[w.LPCWSTR,w.LPCWSTR,w.DWORD];fn.restype=w.BOOL
+    if not fn(str(src),str(dst),8|(1 if replace else 0)):
+        err=c.get_last_error()
+        if err in (80,183):raise FileExistsError(str(dst))
+        raise c.WinError(err)

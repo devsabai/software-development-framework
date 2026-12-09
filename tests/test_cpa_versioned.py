@@ -14,6 +14,7 @@ import tempfile
 import types
 import unittest
 import csv
+import copy
 
 ROOT=Path(__file__).resolve().parents[1]
 ENV="AISDF_CPA_V8_FIXTURE"
@@ -43,6 +44,11 @@ class CpaExactTests(unittest.TestCase):
                                    cls.trust["registrySha256"],cls.trust["catalogSha256"])
         assert count==cls.result["distributionFiles"] and len(payloads)==27
         assert cat["manager"]["version"]=="0.16.0"
+        cls.payloads=payloads
+        temp=tempfile.TemporaryDirectory(prefix="cpa authenticated runtime ")
+        cls.addClassCleanup(temp.cleanup);cls.runtime=Path(temp.name)
+        for n,b in payloads["manager","0.16.0"].items():
+            path=cls.runtime/n;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)
 
     def win_acl(self,path,*,private=False,recursive=False):
         if os.name!="nt":return
@@ -197,3 +203,172 @@ class CpaExactTests(unittest.TestCase):
         self.assertEqual(discovered["classification"],"blocked")
         self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal),ok=False)
         self.assertFalse(self.backup.exists())
+
+    def old_release(self,version):
+        # Historical verifier inputs are independently pinned. V4 is the
+        # exact prefix of V5 plus its original entry point, verified by hash.
+        names={"0.13.0":"ins-v5","0.14.0":"mup-v6","0.15.0":"gsm-v7"}
+        anchors={"0.12.1":"d2d2121825125ee3b0ef424b11ab3271f81f0ab24a062c0a52ab889d38ae73f7",
+                 "0.13.0":"a8af3cd857d55abd9182c828d6656acc8363b2e1b8756f45553ca40b4277c21c",
+                 "0.14.0":"8b04b3215a1b7496b9951858ec9d9a0d239b6fec200ad24fb4493074c48fa25a",
+                 "0.15.0":"b171f154216356d28c3270001f8401d9ba3e1d2388705665ef66f434c57a7f59"}
+        if version=="0.12.1":
+            # Use the exact, public V4 trust profile, reconstructed from
+            # historical pins and checked against the independent SHA.
+            old={"version":"0.12.1","distributionCommit":"388c18644a4da94bd70c3051ac4e5f8b258d522f",
+                 "catalogSha256":"9bb5fd30f02428e50187cc5c6320b6b2b11ac308795ac34ac44104dd668b0f9e",
+                 "sourceCommit":"67b0b62676b834f442d8db34f1fee614b55a0ff1",
+                 "manifestSha256":"b6fb5ad36f22b0ed6beaf505d24ab54bd3f325c0476360839e9b650f1d0e3803",
+                 "payloadDigest":"95eb38129b8418dd42acb7f4f21c486259d35590ce5e21da30c6842aba811e41",
+                 "verifierSha256":"aede1b58dac9b6557d10bf508e0bb80ff5a085682265aabca193669924ec6afb",
+                 "registrySha256":self.trust["registrySha256"],
+                 "historicalRegistrySha256":self.trust["historicalRegistrySha256"]}
+            raw=(json.dumps(old,sort_keys=True,separators=(",",":"))+"\n").encode()
+            source=(ROOT/"releases/ins-v5/git_distribution.py").read_bytes()
+            prefix=source.split(b'"""V5 adds only the INS Manager to the exact V4 distribution."""')[0]
+            verifier=prefix[:-1]+b'if __name__ == "__main__":\n    try:\n        main_v4()\n    except (DistributionError, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:\n        print("Git distribution blocked: " + str(exc), file=sys.stderr)\n        sys.exit(1)\n'
+        else:
+            delivery=ROOT/"releases"/names[version]
+            raw=(delivery/"trust.json").read_bytes()
+            verifier=(delivery/"git_distribution.py").read_bytes()
+            old=json.loads(raw)
+        self.assertEqual(sha(raw),anchors[version])
+        self.assertEqual(sha(verifier),old["verifierSha256"])
+        path=self.base/"historical-trust.json";path.write_bytes(raw)
+        return old,verifier,path,anchors[version]
+
+    def seed_old_layout(self,version):
+        # This is a synthesized exact predecessor shared checkout, not
+        # historical native Windows installation. No V7 platform gate bypass.
+        self.baseline(lfs=True,dirty=False)
+        old,verifier,path,anchor=self.old_release(version)
+        self.old=old;self.old_path=path;self.old_anchor=anchor
+        fw=self.project/".framework";manager=fw/"manager"
+        store=manager/"releases/fixture";store.mkdir(parents=True)
+        self.old_store=store
+        shutil.copytree(self.release/"store/repository",store/"repository",symlinks=False)
+        (store/"git-pin.json").write_text(json.dumps({"commit":old["distributionCommit"]}),encoding="utf-8")
+        module=types.ModuleType("exact_historical_fixture")
+        exec(compile(verifier,"<historical-fixture>","exec"),module.__dict__)
+        cat,payloads,_=module.verify(store/"repository",old["distributionCommit"],
+                                    old["registrySha256"],old["catalogSha256"])
+        self.assertEqual(cat["manager"]["version"],version)
+        self.assertTrue(all(self.payloads[k]==b for k,b in payloads.items()))
+        for name,data in payloads["manager",version].items():
+            p=manager/"bin"/version/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+        vpath=manager/"bin/release-verifier"/version/"git_distribution.py"
+        vpath.parent.mkdir(parents=True);vpath.write_bytes(verifier)
+        # Use authenticated V8 helper to construct the identical shared
+        # component layout and personal selection in a disposable fixture.
+        script="""
+import sys,json
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import pilot,fresh_setup
+from layout_transaction import _admit,_stage
+from shared_workflow import personal_plan,apply_personal
+project,docs,store,trust_file=map(Path,sys.argv[2:])
+assert project.parent.name.startswith("cpa exact project ")
+approved=json.loads(trust_file.read_bytes())
+fw=project/".framework"
+verifier=fw/"manager/bin/release-verifier"/approved["version"]/"git_distribution.py"
+raw,payloads,count=fresh_setup._load_verified(verifier,approved,store)
+selection={cid:{"version":v,"registrySha256":approved["registrySha256"]} for cid,v in
+    {"core":"0.3.1","project-management":"0.1.3","requirement-engineering":"0.1.3","document-publishing":"0.12.0"}.items()}
+trust=[(store,h) for h in [approved["registrySha256"],*approved["historicalRegistrySha256"]]]
+comps=_admit({"trust":trust,"payloads":payloads},selection)
+_stage(fw/"installed",comps,payloads)
+config={"schemaVersion":"0.1.0","installationStrategy":"tracked","manager":approved,
+        "activationPolicy":{"scope":"workspace","defaultEnabled":False,"allowPersonalActivation":True}}
+(fw/"project-config.json").write_bytes(pilot.canonical(config))
+context=project/"project-context";context.mkdir()
+for n,b in fresh_setup._documents(docs).items():(context/n).write_bytes(b)
+(project/"AGENTS.md").write_bytes(fresh_setup.AGENT)
+(project/".gitignore").write_bytes((Path(sys.argv[1])/"shared_installation_gitignore.txt").read_bytes())
+policy=project/".gitattributes";old=policy.read_bytes()
+policy.write_bytes(old+b".framework/** -text !eol\r\n")
+pp=personal_plan(project,approved=approved,store=store,selected=["project-management"])
+apply_personal(project,pp,approved_digest=pp["planDigest"])
+print(json.dumps({"result":"fixture"}))
+"""
+        self.run_cmd([sys.executable,"-I","-B","-X","utf8","-c",script,str(self.runtime),
+                      str(self.project),str(self.docs),str(store),str(path)])
+        self.git("add","--",".framework/project-config.json",".framework/installed",
+                 ".framework/manager/bin","project-context","AGENTS.md",".gitignore",".gitattributes")
+        self.git("commit","-qm","Exact historical shared checkout fixture")
+        (self.project/"app.txt").write_bytes(b"staged version\n");self.git("add","--","app.txt")
+        (self.project/"app.txt").write_bytes(b"working version\n")
+        (self.project/".serena").mkdir();(self.project/".serena/project.yml").write_bytes(b"preserve")
+        self.win_acl(self.project,recursive=True)
+        # Verify old shared bytes/Context/activation using authenticated
+        # target runtime, which explicitly supports independent source pin.
+        script="""
+import sys,json
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from manager_upgrade import verify_old
+p,store,t=map(Path,sys.argv[2:])
+ready,index=verify_old(p,json.loads(t.read_bytes()),store)
+print(json.dumps({"ready":ready,"index":index},ensure_ascii=False))
+"""
+        checked=self.run_cmd([sys.executable,"-I","-B","-X","utf8","-c",script,str(self.runtime),
+                              str(self.project),str(store),str(path)])
+        self.assertEqual(checked["ready"]["managerVersion"],version)
+        self.assertEqual(checked["ready"]["activation"]["enabled"],["project-management"])
+        self.assertEqual(checked["index"]["result"],"shared-index-verified")
+        return checked["ready"]
+
+    def upgrade(self,op,*args,ok=True):
+        return self.boot(op,"--source-trust-file",str(self.old_path),"--source-trust-sha256",self.old_anchor,
+                         "--source-store",str(self.old_store),"--backup",str(self.backup),
+                         "--rehearsal",str(self.rehearsal),*args,ok=ok)
+
+    def upgrade_case(self,version,interrupt=False):
+        ready=self.seed_old_layout(version)
+        raw_index=(self.project/".git/index").read_bytes()
+        config=(self.project/".framework/project-config.json").read_bytes()
+        self.upgrade("upgrade-backup")
+        plan=self.upgrade("upgrade-plan")
+        self.planfile.write_text(json.dumps(plan),encoding="utf-8")
+        self.assertEqual(plan["personal"],"preserve")
+        if interrupt:
+            script="""
+import sys,json
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import manager_upgrade as u
+p=json.loads(Path(sys.argv[2]).read_bytes())
+assert Path(p["project"]).parent.name.startswith("cpa exact project ")
+original=u.move
+def move(src,dst):
+    original(src,dst)
+    if dst==Path(p["control"])/"retired/5":
+        raise OSError("injected CPA config retirement")
+u.move=move
+u.apply(p,approved_digest=p["planDigest"])
+"""
+            r=subprocess.run([sys.executable,"-I","-B","-X","utf8","-c",script,str(self.runtime),str(self.planfile)],
+                             capture_output=True,encoding="utf-8",timeout=420)
+            self.assertNotEqual(r.returncode,0);self.assertIn("injected CPA config retirement",r.stderr)
+            q=self.upgrade("upgrade-recover-plan","--plan",str(self.planfile))
+            recovery=self.base/"recovery.json";recovery.write_text(json.dumps(q),encoding="utf-8")
+            r=self.upgrade("upgrade-recover","--plan",str(self.planfile),"--recovery",str(recovery),
+                           "--approve",q["recoveryDigest"])
+            self.assertEqual(r["managerVersion"],version)
+            self.assertEqual((self.project/".framework/project-config.json").read_bytes(),config)
+        else:
+            r=self.upgrade("upgrade-apply","--plan",str(self.planfile),"--approve",plan["planDigest"])
+            self.assertEqual(r["managerVersion"],"0.16.0")
+            result=self.installed("status",store_name="upgrade-0.16.0")
+            self.assertEqual(result["lockSha256"],ready["lockSha256"])
+            self.assertEqual(result["activationSha256"],ready["activationSha256"])
+        self.assertEqual((self.project/".git/index").read_bytes(),raw_index)
+        self.assertEqual((self.project/"app.txt").read_bytes(),b"working version\n")
+        self.assertEqual((self.project/".serena/project.yml").read_bytes(),b"preserve")
+        self.assertTrue(self.old_store.exists())
+
+    def test_upgrade_v4(self):self.upgrade_case("0.12.1")
+    def test_upgrade_v5(self):self.upgrade_case("0.13.0")
+    def test_upgrade_v6(self):self.upgrade_case("0.14.0")
+    def test_upgrade_v7(self):self.upgrade_case("0.15.0")
+    def test_upgrade_v7_interrupted_rollback(self):self.upgrade_case("0.15.0",interrupt=True)

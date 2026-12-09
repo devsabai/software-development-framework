@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2022]
+        scenario: [setup, upgrade-v4, upgrade-v5, upgrade-v6, upgrade-v7, recovery]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
@@ -21,6 +22,7 @@ jobs:
       - name: Native environment
         run: python -X utf8 -c "import os,sys; print(sys.platform, os.name, sys.version)"
       - name: Primitive regression
+        if: matrix.scenario == 'setup'
         run: python -I -B -X utf8 -m unittest discover -s tests -p test_cpa_candidate.py -v
       - name: Compose exact disposable V8 from pinned V7
         shell: pwsh
@@ -31,5 +33,20 @@ jobs:
           $result = Get-Content (Join-Path $dest "fixture-result.json") -Raw | ConvertFrom-Json
           "AISDF_CPA_V8_FIXTURE=$dest" >> $env:GITHUB_ENV
           "AISDF_CPA_V8_TRUST_SHA256=$($result.trustSha256)" >> $env:GITHUB_ENV
-      - name: Authenticated exact setup and clone acceptance
-        run: python -I -B -X utf8 -m unittest discover -s tests -p test_cpa_versioned.py -v
+      - name: Authenticated exact scenario acceptance
+        shell: pwsh
+        env:
+          CPA_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          $args = @('-I','-B','-X','utf8','-m','unittest','discover','-s','tests','-p','test_cpa_versioned.py','-v')
+          switch ($env:CPA_SCENARIO) {
+            'setup' { $args += @('-k','test_mode','-k','test_conflicting') }
+            'upgrade-v4' { $args += @('-k','*test_upgrade_v4') }
+            'upgrade-v5' { $args += @('-k','*test_upgrade_v5') }
+            'upgrade-v6' { $args += @('-k','*test_upgrade_v6') }
+            'upgrade-v7' { $args += @('-k','*test_upgrade_v7') }
+            'recovery' { $args += @('-k','*test_upgrade_v7_interrupted_rollback') }
+            default { throw 'Unknown CPA scenario' }
+          }
+          python @args
+          exit $LASTEXITCODE

@@ -90,7 +90,7 @@ def verify(project,control,backup,rehearsal):
             "filesAndDirectories":len(before),"gitState":git,"physicalDiskIndependence":False}
 
 
-def check_policy_effect(rehearsal,policy,before,*,planned=(),staging=()):
+def check_policy_effect(rehearsal,policy,before,*,planned=(),staging=(),handoff=None):
     if before is None:return
     rehearsal=pilot.absolute(rehearsal);private(rehearsal.parent)
     with tempfile.TemporaryDirectory(prefix="cpa-policy-",dir=rehearsal.parent) as td:
@@ -110,11 +110,21 @@ def check_policy_effect(rehearsal,policy,before,*,planned=(),staging=()):
         if managed:pilot.check_git_attrs(shadow,managed)
         # Before any live mutation, also check the cached attrs that would
         # govern the explicitly selected staged shared paths.
-        if ".gitattributes" in staging:
-            pilot.git_bytes(shadow,"-c","core.hooksPath="+os.devnull,"add","--",".gitattributes")
-            if managed:pilot.check_git_attrs(shadow,managed,cached=True)
-        elif staging and managed:
-            pilot.check_git_attrs(shadow,managed,cached=True)
+        handoff=handoff or {}
+        selected=sorted(set(staging)&set(handoff))
+        for n in selected:
+            path=shadow/n;pilot.safe_chain(path)
+            path.parent.mkdir(parents=True,exist_ok=True)
+            if path.exists():need(path.read_bytes()==handoff[n],"Handoff rehearsal data differs")
+            else:path.write_bytes(handoff[n])
+        if selected:
+            pilot.git_bytes(shadow,"-c","core.hooksPath="+os.devnull,"add","--",*selected)
+            index=pilot.git_records(shadow)
+            for n in selected:
+                need(n in index and pilot.git_bytes(shadow,"cat-file","blob",index[n][1])==handoff[n],
+                     "Explicit handoff staging would normalize bytes: "+n)
+            git_state.verify(shadow,before,allowed=tuple(set(policy)|set(selected)),staged=True)
+        if staging and managed:pilot.check_git_attrs(shadow,managed,cached=True)
 
 
 def preserve_policy_security(original,replacement):
@@ -126,10 +136,9 @@ def preserve_policy_security(original,replacement):
 
 def verify_retained_security(project,backup,allowed=()):
     if os.name!="nt":return
-    import git_state
     baseline=windows_backup.snapshot(backup)
     for n,r in baseline.items():
-        if n!="." and git_state.overlaps(n,allowed):continue
+        if n!="." and any(n==a or n.startswith(a.rstrip("/")+"/") for a in allowed):continue
         p=project if n=="." else project/n
         sec=windows_backup.security(p,directory=r["type"]=="directory")
         need(all(sec[k]==r["security"][k] for k in ("owner","group","protected","aces")),
