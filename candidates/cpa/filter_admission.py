@@ -27,8 +27,8 @@ BLOCK_KEYS = {"core.fsmonitor","core.worktree","core.sparsecheckout",
 def git(project,*args,input_data=None,codes=(0,)):
     root=safe_path(project)
     env={k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")}
-    env.update(GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
-    r=subprocess.run(["git","--no-optional-locks","-C",str(root),*args],
+    env.update(GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0",GIT_NO_LAZY_FETCH="1")
+    r=subprocess.run(["git","--no-optional-locks","--no-replace-objects","--literal-pathspecs","-C",str(root),*args],
                      env=env,input=input_data,capture_output=True,timeout=30)
     require(r.returncode in codes,"Git read-only inspection failed")
     return r.stdout
@@ -49,7 +49,7 @@ def config_records(raw):
 
 def filter_config(records):
     filters={k:v for k,v in records.items() if k.startswith("filter.")}
-    unsupported=sorted(k for k in records if k in BLOCK_KEYS or k.startswith("extensions."))
+    unsupported=sorted(k for k in records if k in BLOCK_KEYS or k.startswith(("extensions.","include.","includeif.")) or k.endswith((".promisor",".partialclonefilter")))
     require(not unsupported,"Unsupported Git config: "+", ".join(unsupported))
     if not filters:return "none"
     require(set(filters)==set(STANDARD),"Unknown or incomplete Git filter configuration")

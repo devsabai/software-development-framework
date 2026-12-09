@@ -1,0 +1,35 @@
+name: CPA exact disposable acceptance (not release)
+on:
+  push:
+    branches:
+      - cpa/exact-verification
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native environment
+        run: python -X utf8 -c "import os,sys; print(sys.platform, os.name, sys.version)"
+      - name: Primitive regression
+        run: python -I -B -X utf8 -m unittest discover -s tests -p test_cpa_candidate.py -v
+      - name: Compose exact disposable V8 from pinned V7
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "cpa-v8-fixture"
+          python -I -B -X utf8 -c "import sys,runpy;sys.path.insert(0,'candidates/cpa');runpy.run_path('candidates/cpa/fixture_release.py',run_name='__main__')" --source-commit $env:GITHUB_SHA --destination $dest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $result = Get-Content (Join-Path $dest "fixture-result.json") -Raw | ConvertFrom-Json
+          "AISDF_CPA_V8_FIXTURE=$dest" >> $env:GITHUB_ENV
+          "AISDF_CPA_V8_TRUST_SHA256=$($result.trustSha256)" >> $env:GITHUB_ENV
+      - name: Authenticated exact setup and clone acceptance
+        run: python -I -B -X utf8 -m unittest discover -s tests -p test_cpa_versioned.py -v

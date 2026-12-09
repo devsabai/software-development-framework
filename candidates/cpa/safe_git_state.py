@@ -74,6 +74,22 @@ def observe(project,planned_paths=()):
     lfs=lfs_inspect(project,planned_paths)["paths"] if config["activeLfsPaths"] else {}
     attr=attributes(project,sorted(index))
     mode_check=file_mode(project)
+    # Batch built-in Git hashes for ordinary paths. Attribute audit above
+    # excludes all external filters on these paths. No -w, no object writes.
+    ordinary=[];stats={}
+    for n in sorted(index):
+        path=project/n;safe_path(path,exists=False)
+        if not path.exists():continue
+        info=path.lstat();require(stat.S_ISREG(info.st_mode),"Unsupported worktree node")
+        stats[n]=(info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_mode)
+        if attr[n]["filter"] in ("unspecified","unset"):ordinary.append(n)
+    hashes={}
+    if ordinary:
+        raw=git(project,"hash-object","--stdin-paths",input_data=("\n".join(ordinary)+"\n").encode("utf-8"))
+        values=raw.decode("ascii").splitlines()
+        require(len(values)==len(ordinary) and all(len(v)==40 and all(c in "0123456789abcdef" for c in v) for v in values),
+                "Unexpected batched Git hashes")
+        hashes=dict(zip(ordinary,values))
     rows=[]
     staged=set()
     for n in sorted(set(index)|set(base)):
@@ -98,11 +114,10 @@ def observe(project,planned_paths=()):
                     # Hash without writing; Git performs built-in text/EOL
                     # normalization. Attribute and config checks precede and
                     # follow the command. Quiescent Project required.
-                    blob=git(project,"hash-object","--path="+n,"--",n).decode("ascii").strip()
-                    clean=blob==new["blob"]
+                    clean=hashes[n]==new["blob"]
                 after=path.lstat()
                 require((info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_mode)==
-                        (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_mode),
+                        (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_mode)==stats[n],
                         "Working file changed during inspection")
                 if not clean or (mode_check and bool(info.st_mode & stat.S_IXUSR)!=(new["mode"]=="100755")):y="M"
         if x+y!="  ":rows.append([n,x+y])
