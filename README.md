@@ -122,7 +122,7 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 | MUP-08–10 | Historical V6 adoption f512c18 and remote readback verified |
 | GSM-01–09 | DEC-074 verified-safe Git state; 29 focused methods passed, local V7 release recorded |
 | GSM-10 | Actual AISDF V7 adoption 224e529, preserved personal configuration, remote main/distribution/tag and 476-file readback verified |
-| UP-07.06–.10 | Scoped PM/RE real use and feedback pending |
+| UP-07.06–.10 | [Proposed external dogfooding & feedback-driven continuation](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md); waiting for development approval (DEC-075) |
 | Stable / Production | Not yet accepted |
 
 ผล V4 Linux acceptance 17/17 focused tests และ actual migration รักษา Canonical Documents และ Node runtime ครบ. ไม่มี blanket waiver สำหรับ T06/T07/T08. Personal Activation ต้องตรวจตาม Workspace ของผู้ใช้ ไม่ถือว่าเปิด Module ทั้งหมดจากการติดตั้ง.
@@ -143,7 +143,7 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 
 ## Development Roadmap
 
-INS-06/07 — documentation and controlled local release complete; remote publication and target-specific real external pilot remain separately gated. Then scoped UP-07.06–.10 real-use, UP-08 migration acceptance, UP-09 regression and UP-10 release readiness. SA and other Domain expansion follows PM/RE feedback. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
+GSM V7 controlled Linux release and actual AISDF adoption verified. UP-07.06–.10: [external dogfooding and feedback-driven continuation](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) recorded, awaiting separate Owner development approval; [Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md) preserves reported cases and verification boundaries. Historical internal records are retained; no PM/RE activation required for AISDF development. External target use, UP-08 migration acceptance, UP-09 regression and UP-10 release readiness remain independently gated. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
 
 ## Documentation
 
@@ -187,6 +187,7 @@ INS-06/07 — documentation and controlled local release complete; remote public
 | [Git-first Backup Proposal](project-context/planning/GIT_FIRST_BACKUP_PROPOSAL.md) | UP-08 design review |
 | [PC-04](project-context/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) / [PC-05](project-context/planning/PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md) / [PC-06](project-context/planning/PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md) | Historical scoped acceptance chain |
 | [Internal Dogfooding](project-context/planning/INTERNAL_DOGFOODING_REVIEW.md) / [UP-07.05 Review](project-context/planning/INTERNAL_DOGFOODING_ADOPTION_REVIEW.md) | Historical baseline and actual draft adoption |
+| [UP-07 External Dogfooding Plan](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) / [Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md) | Proposed continuation; development approval pending |
 | [Tracked Installation Design](project-context/planning/TRACKED_INSTALLATION_DESIGN.md) / [Release Review](project-context/planning/TRACKED_INSTALLATION_RELEASE_REVIEW.md) / [Clone Review](project-context/planning/TRACKED_INSTALLATION_CLONE_REVIEW.md) | UP-07.4 portability evidence |
 | [Agent Entry Point](project-context/planning/PROJECT_AGENT_ENTRY_POINT_REVIEW.md) / [Agent Work Management](project-context/planning/AGENT_WORK_MANAGEMENT_REVIEW.md) | UP-06.4/06.5 historical candidate reviews |
 | [Repository Standardization](project-context/planning/REPOSITORY_STANDARDIZATION_REVIEW.md) / [Local Release](project-context/planning/LOCAL_RELEASE_REVIEW.md) | UP-06.3/06.2 historical reviews |
