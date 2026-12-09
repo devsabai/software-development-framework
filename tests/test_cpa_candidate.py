@@ -65,7 +65,7 @@ class PlatformTests(unittest.TestCase):
     def test_no_replace_roles_and_hardlinks(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);a=root/"a";a.mkdir();b=root/"b";b.mkdir()
-            self.assertEqual(plat.disjoint(a,b),[a,b])
+            self.assertEqual(plat.disjoint(a,b),[plat.safe_path(a),plat.safe_path(b)])
             with self.assertRaises(plat.AdmissionError):plat.disjoint(a,a/"child")
             p=a/"data";p.write_bytes(b"x")
             q=b/"link";os.link(p,q)
@@ -112,6 +112,10 @@ class GitAdmissionTests(unittest.TestCase):
         self.assertIn(".framework/managed.py",state["managedTransforms"])
         self.assertFalse(state["statusSafeForFilterScope"])
         self.assertFalse((self.project/".git/lfs").exists())
+
+    def test_subdirectory_not_exact_git_root(self):
+        child=self.project/"nested";child.mkdir()
+        with self.assertRaises(plat.AdmissionError):filt.audit(child)
 
     def test_unknown_config_rejected_before_status(self):
         self.git("config","--local","filter.lfs.clean","untrusted executable")

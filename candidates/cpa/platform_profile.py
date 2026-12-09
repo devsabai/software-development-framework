@@ -51,23 +51,34 @@ def safe_path(path, *, exists=True):
     require(os.path.isabs(raw), "Absolute path required")
     p = Path(raw)
     require(".." not in p.parts, "Traversal forbidden")
+    def check_chain(candidate):
+        if os.name == "nt":
+            require(len(candidate.drive) == 2 and candidate.drive[1] == ":" and
+                    not str(candidate).startswith(("\\\\", "//")), "Local drive path required")
+            for segment in candidate.parts[1:]:
+                portable_name(segment)
+        for item in reversed((candidate, *candidate.parents)):
+            try:
+                info = item.lstat()
+            except FileNotFoundError:
+                require(not exists, "Missing path: " + str(item))
+                continue
+            require(not stat.S_ISLNK(info.st_mode) and
+                    not getattr(info, "st_file_attributes", 0) & 0x400,
+                    "Reparse point/symlink forbidden: " + str(item))
+            require(stat.S_ISDIR(info.st_mode) or
+                    (stat.S_ISREG(info.st_mode) and info.st_nlink == 1),
+                    "Unsupported node: " + str(item))
+    # Inspect the lexical chain before canonicalizing; never normalize away
+    # a reparse point. Windows Git may report the long spelling of a DOS
+    # short-name path. Canonicalize both roles using native file identity.
+    check_chain(p)
     if os.name == "nt":
-        require(len(p.drive) == 2 and p.drive[1] == ":" and
-                not raw.startswith(("\\\\", "//")), "Local drive path required")
-        for s in p.parts[1:]:
-            portable_name(s)
-    for item in reversed((p, *p.parents)):
-        try:
-            info = item.lstat()
-        except FileNotFoundError:
-            require(not exists, "Missing path: " + str(item))
-            continue
-        require(not stat.S_ISLNK(info.st_mode) and
-                not getattr(info, "st_file_attributes", 0) & 0x400,
-                "Reparse point/symlink forbidden: " + str(item))
-        require(stat.S_ISDIR(info.st_mode) or
-                (stat.S_ISREG(info.st_mode) and info.st_nlink == 1),
-                "Unsupported node: " + str(item))
+        canonical = p.resolve(strict=exists)
+        check_chain(canonical)
+        if p.exists():
+            require(p.samefile(canonical), "Canonical path identity differs")
+        p = canonical
     return p
 
 

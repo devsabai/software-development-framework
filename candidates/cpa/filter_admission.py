@@ -102,8 +102,8 @@ def attributes(project,names,*,cached=False):
 def audit(project,planned_paths=()):
     """No git status, checkout, diff or add. Return classification, not config values."""
     project=safe_path(project)
-    require(Path(git(project,"rev-parse","--show-toplevel").decode("utf-8").strip())==project,
-            "Exact Git root required")
+    reported=safe_path(Path(git(project,"rev-parse","--show-toplevel").decode("utf-8").strip()))
+    require(reported.samefile(project), "Exact Git root identity required")
     require(safe_path(project/".git").is_dir(),"Standalone Git repository required")
     before=git(project,"config","--null","--list")
     mode=filter_config(config_records(before))
