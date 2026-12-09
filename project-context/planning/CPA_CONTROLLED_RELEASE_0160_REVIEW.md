@@ -48,3 +48,7 @@ Windows scope: local fixed NTFS, supported current-user-owned regular tree and D
 ## Publication
 
 Tag manager/v0.16.0 points to exact source e74748c; source main includes later test-only evidence and delivery documentation. Distribution must be pushed as a non-force fast-forward from exact V7 parent. Local review authorizes controlled promotion after observed gates; remote readback is recorded separately after atomic publication. No GitHub Release asset/object required; branch/tag and exact independent trust are the delivery.
+
+## Remote publication readback
+
+Atomic non-force publication succeeded: main 4f822119b9400b3f590378c32520c50d8a282faf, distribution 227117d96e62d41a3092bd676ccf96e53ca288c0, annotated tag manager/v0.16.0 object 1f6bb6545ef6d2fb42d0d49774840ca53cd22421 peeled to e74748c85f8626fb502317d0492165968476ee94. V7 tag unchanged. Independent bare fetch from GitHub verified the exact distribution tree, all 514 files / 27 identities and the four delivery anchors; all distribution blobs byte-identical to the tested local composition. The remote verification report is retained in protected remote-v8-readback/verification.json. This evidence-only follow-up does not alter source identity, distribution or tag. Controlled V8 now available for authorized eligible Native Windows and Linux consumer pilots; FB-002–004 actual external retest pending.
