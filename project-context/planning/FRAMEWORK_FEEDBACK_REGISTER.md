@@ -30,3 +30,54 @@ For every entry record: ID, source Project (or authorized alias), exact affected
 | Remaining limits | Controlled Linux, not Stable/Production; existing unsupported or conflicting Git states still block. Fresh/clone interrupted recovery inspection-only. |
 
 Future feedback may be added when supplied by Owner under authorized recording scope. Do not treat this register as a permission grant or automatically schedule development.
+
+## FB-002 — Native Windows installation unsupported
+
+| Field | Recorded value |
+|---|---|
+| Source | Owner-reported Windows Project (alias not provided) |
+| Affected release | V7 Manager 0.15.0 / 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d |
+| Component | Manager |
+| Actual | Authenticated git-discover blocked on Windows before approval; both modes affected |
+| Expected | Native Windows verified setup without WSL dependency |
+| Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
+| Classification / priority | Installation compatibility / P0 |
+| Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-01–03,07–10 |
+| Target | V8 0.16.0 conditional; no fixed release yet |
+| Technical verification | Pending |
+| External retest | Pending |
+| Disposition | Planned / Owner-approved development |
+
+## FB-003 — Git LFS configuration blocked
+
+| Field | Recorded value |
+|---|---|
+| Source | Owner-reported Windows Project (alias not provided) |
+| Affected release | V7 Manager 0.15.0 / 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d |
+| Component | Manager |
+| Actual | Reported filter.lfs.* flagged by V7 preflight; standard status not independently verified |
+| Expected | Conditionally admit independently verified standard LFS without arbitrary filters or managed-path transforms |
+| Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
+| Classification / priority | Installation compatibility / P0 |
+| Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-04,08 |
+| Target | V8 0.16.0 conditional; no fixed release yet |
+| Technical verification | Pending |
+| External retest | Pending |
+| Disposition | Planned / Owner-approved development |
+
+## FB-004 — Existing untracked policy and Context adoption
+
+| Field | Recorded value |
+|---|---|
+| Source | Owner-reported Windows Project (alias not provided) |
+| Affected release | V7 Manager 0.15.0 / 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d |
+| Component | Manager |
+| Actual | Reported untracked .gitignore, .gitattributes and project-context overlap V7 reserved scope |
+| Expected | Review exact compatible existing data, preserve and reuse or approve safe additions |
+| Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
+| Classification / priority | Installation compatibility / P0 |
+| Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-05–06,08 |
+| Target | V8 0.16.0 conditional; no fixed release yet |
+| Technical verification | Pending |
+| External retest | Pending |
+| Disposition | Planned / Owner-approved development |

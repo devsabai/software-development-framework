@@ -117,6 +117,10 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 [External Dogfooding Plan](UP07_EXTERNAL_DOGFOODING_PLAN.md) approved for continuation. UP-07.06 PM, UP-07.07 RE, UP-07.08 continuity and UP-07.09 publishing await actual authorized external evidence; UP-07.10 feedback intake active, FB-001 external retest pending. [External Usage & Evidence Guide](UP07_EXTERNAL_USAGE_GUIDE.md) and [Framework Feedback Register](FRAMEWORK_FEEDBACK_REGISTER.md) govern intake/verification. No automatic activation, historical canonical edits or external Project access. Technical acceptance and actual external retest remain distinct.
 
+## CPA — Cross-platform & Project Adoption (DEC-076)
+
+[CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; P0 installation blockers FB-002–004 under UP-07. CPA-01–10 planned; Manager 0.16.0 V8 conditional on native Windows and Linux acceptance. V7 remains current. No external retest yet.
+
 ## Priorities
 
 P0: Foundation, Framework Architecture, Module Contract/Common Standards, Core, Manager, AI Integration, Knowledge/Context, PM, RE.
