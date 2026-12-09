@@ -78,6 +78,9 @@ class PlatformTests(unittest.TestCase):
             project=root/"Project ข้อมูล";project.mkdir()
             f=project/"app.txt";f.write_bytes(b"actual bytes\r\n")
             (project/".git").mkdir();(project/".git/index").write_bytes(b"fixture index")
+            # The controlled source profile is user-owned; runner elevation
+            # can make newly created files default to Administrators owner.
+            subprocess.run([str(sysroot/"icacls.exe"),str(project),"/setowner","*"+sid,"/T"],check=True,capture_output=True)
             before=wb.snapshot(project)
             r=wb.backup_rehearse(project,root/"backup",root/"rehearsal")
             self.assertTrue(r["verified"])

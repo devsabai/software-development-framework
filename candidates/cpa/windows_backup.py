@@ -63,16 +63,34 @@ def set_security(path,profile):
     from ctypes import wintypes as w
     target=safe_path(path)
     current=windows_profile(target)
-    require(current["owner"]==profile["owner"]==current["currentUser"] and
+    require(profile["owner"]==current["currentUser"] and
+            current["owner"] in (current["currentUser"],"S-1-5-32-544") and
             current["group"]==profile["group"],"Owner/group cannot be reproduced")
+    # An elevated runner may create new nodes with Administrators as default
+    # owner. This is an external copy only. Set ownership solely to our own
+    # token SID, using existing WRITE_OWNER access; never acquire privileges.
+    verify_acl(current["currentUser"],current["currentUser"],current["aces"],
+               current["protected"],directory=target.is_dir(),root=False)
     verify_acl(profile["owner"],current["currentUser"],profile["aces"],profile["protected"],
                directory=target.is_dir(),root=False)
     raw=bytes.fromhex(profile["daclHex"])
     require(8<=len(raw)<=65535,"Invalid DACL bytes")
     acl=c.create_string_buffer(raw)
-    fn=c.WinDLL("advapi32",use_last_error=True).SetNamedSecurityInfoW
+    adv=c.WinDLL("advapi32",use_last_error=True)
+    fn=adv.SetNamedSecurityInfoW
     fn.argtypes=[w.LPWSTR,c.c_int,w.DWORD,c.c_void_p,c.c_void_p,c.c_void_p,c.c_void_p]
     fn.restype=w.DWORD
+    if current["owner"]!=profile["owner"]:
+        parse_sid=adv.ConvertStringSidToSidW
+        parse_sid.argtypes=[w.LPCWSTR,c.POINTER(c.c_void_p)];parse_sid.restype=w.BOOL
+        free=c.WinDLL("kernel32",use_last_error=True).LocalFree
+        free.argtypes=[c.c_void_p];free.restype=c.c_void_p
+        owner=c.c_void_p()
+        if not parse_sid(profile["owner"],c.byref(owner)):raise c.WinError(c.get_last_error())
+        try:
+            code=fn(str(target),1,0x1,owner,None,None,None)
+            if code:raise c.WinError(code)
+        finally:free(owner)
     info=0x4|(0x80000000 if profile["protected"] else 0x20000000)
     code=fn(str(target),1,info,None,None,c.cast(acl,c.c_void_p),None)
     if code:raise c.WinError(code)
