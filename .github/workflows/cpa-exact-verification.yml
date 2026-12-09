@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2022]
-        scenario: [setup, upgrade-v4, upgrade-v5, upgrade-v6, upgrade-v7, recovery]
+        scenario: [setup, adoption, upgrade-v4, upgrade-v5, upgrade-v6, upgrade-v7, recovery]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
@@ -41,6 +41,7 @@ jobs:
           $args = @('-I','-B','-X','utf8','-m','unittest','discover','-s','tests','-p','test_cpa_versioned.py','-v')
           switch ($env:CPA_SCENARIO) {
             'setup' { $args += @('-k','test_mode','-k','test_conflicting') }
+            'adoption' { $args += @('-k','test_adoption') }
             'upgrade-v4' { $args += @('-k','*test_upgrade_v4') }
             'upgrade-v5' { $args += @('-k','*test_upgrade_v5') }
             'upgrade-v6' { $args += @('-k','*test_upgrade_v6') }

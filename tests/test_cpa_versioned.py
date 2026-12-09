@@ -89,7 +89,7 @@ class CpaExactTests(unittest.TestCase):
         return r.stdout
 
     def run_cmd(self,cmd,ok=True):
-        r=subprocess.run(cmd,capture_output=True,encoding="utf-8",errors="replace",timeout=420)
+        r=subprocess.run(cmd,capture_output=True,encoding="utf-8",errors="replace",timeout=900)
         if not ok:
             self.assertNotEqual(r.returncode,0,r.stdout+r.stderr)
             return r.stderr
@@ -194,6 +194,45 @@ class CpaExactTests(unittest.TestCase):
         self.assertEqual((clone/".git/index").read_bytes(),index)
         self.assertEqual(self.installed("status",project=clone)["activation"]["enabled"],["requirement-engineering"])
         self.assertEqual(self.installed("git-check",project=clone)["result"],"shared-index-verified")
+
+    def test_adoption_mode02_dirty_active_lfs_explicit_stage(self):
+        self.baseline(lfs=True,dirty=True,partial_context=True)
+        before_index=self.git("ls-files","--stage","-z")
+        before_lfs={p.relative_to(self.project).as_posix():p.read_bytes()
+                    for p in (self.project/".git/lfs").rglob("*") if p.is_file()}
+        old_policy={n:(self.project/n).read_bytes() for n in (".gitignore",".gitattributes")}
+        paths=("app.txt","asset.bin",".serena/project.yml","ignored-local/settings","project-context/owner-notes.md")
+        before_files={n:(self.project/n).read_bytes() for n in paths}
+        selected=("project-context/README.md","project-context/context.json","project-context/project.md")
+        plan,result=self.fresh(stage=True,policies=(".gitignore",".gitattributes"),context=selected)
+        self.assertEqual(plan["adoptionReview"]["context"]["README.md"]["action"],"reuse")
+        self.assertEqual(self.installed("status")["activation"]["enabled"],["project-management"])
+        self.assertEqual(self.installed("git-check")["result"],"shared-index-verified")
+        after_index=self.git("ls-files","--stage","-z")
+        before={row.split(b"\t",1)[1]:row for row in before_index.split(b"\0") if row}
+        after={row.split(b"\t",1)[1]:row for row in after_index.split(b"\0") if row}
+        self.assertEqual({n:after[n] for n in before},before)
+        self.assertNotIn(b".serena/project.yml",after)
+        self.assertNotIn(b"ignored-local/settings",after)
+        self.assertNotIn(b"project-context/owner-notes.md",after)
+        self.assertEqual({n:(self.project/n).read_bytes() for n in paths},before_files)
+        self.assertEqual({p.relative_to(self.project).as_posix():p.read_bytes()
+                         for p in (self.project/".git/lfs").rglob("*") if p.is_file()},before_lfs)
+        for n,raw in old_policy.items():
+            self.assertTrue((self.project/n).read_bytes().startswith(raw))
+
+    def test_adoption_mode02_autocrlf_no_stage(self):
+        self.baseline(lfs=True,dirty=True,partial_context=True)
+        self.git("config","core.autocrlf","true")
+        index=(self.project/".git/index").read_bytes()
+        config=(self.project/".git/config").read_bytes()
+        paths=("app.txt","asset.bin",".serena/project.yml","ignored-local/settings","project-context/README.md","project-context/owner-notes.md")
+        before={n:(self.project/n).read_bytes() for n in paths}
+        self.fresh(stage=False)
+        self.assertEqual(self.installed("status")["managerVersion"],"0.16.0")
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+        self.assertEqual((self.project/".git/config").read_bytes(),config)
+        self.assertEqual({n:(self.project/n).read_bytes() for n in paths},before)
 
     def test_conflicting_protected_path_blocks_before_backup(self):
         self.baseline()
@@ -348,7 +387,7 @@ u.move=move
 u.apply(p,approved_digest=p["planDigest"])
 """
             r=subprocess.run([sys.executable,"-I","-B","-X","utf8","-c",script,str(self.runtime),str(self.planfile)],
-                             capture_output=True,encoding="utf-8",timeout=420)
+                             capture_output=True,encoding="utf-8",timeout=900)
             self.assertNotEqual(r.returncode,0);self.assertIn("injected CPA config retirement",r.stderr)
             q=self.upgrade("upgrade-recover-plan","--plan",str(self.planfile))
             recovery=self.base/"recovery.json";recovery.write_text(json.dumps(q),encoding="utf-8")

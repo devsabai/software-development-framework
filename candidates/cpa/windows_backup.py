@@ -217,8 +217,12 @@ def claim_created(root):
         profile=windows_profile(path);directory=path.is_dir()
         require(profile["owner"] in (profile["currentUser"],"S-1-5-32-544"),
                 "Unexpected owner of newly created node")
-        verify_acl(profile["currentUser"],profile["currentUser"],profile["aces"],
-                   profile["protected"],directory=directory,root=False)
+        try:
+            verify_acl(profile["currentUser"],profile["currentUser"],profile["aces"],
+                       profile["protected"],directory=directory,root=False)
+        except ValueError as exc:
+            # Relative diagnostic only; never print raw SID/ACL contents.
+            raise ValueError("New staging ACL rejected at "+str(path.relative_to(root))+": "+str(exc)) from exc
         if profile["owner"]!=profile["currentUser"]:
             set_security(path,{**profile,"owner":profile["currentUser"]})
         if directory:pending.extend(path.iterdir())

@@ -231,6 +231,14 @@ def compose(man,sources,old_trust):
          stat.S_IMODE(p.stat().st_mode) == 0o700, "Protected owner-only directory required")
     return p''',
          '''    return setup_backup.private(path)''')
+    # Python >=3.12.4 gives mkdir(mode=0700) a special OWNER RIGHTS
+    # DACL on Windows. These directories are strictly inside the already
+    # validated private control; inherit its explicit user-SID DACL instead.
+    edit(n,'root.mkdir(mode=0o700)','root.mkdir(mode=0o777 if os.name=="nt" else 0o700)')
+    edit(n,'d.mkdir(mode=0o700)','d.mkdir(mode=0o777 if os.name=="nt" else 0o700)')
+    edit(n,'(control/"stage").mkdir(mode=0o700)','(control/"stage").mkdir(mode=0o777 if os.name=="nt" else 0o700)')
+    edit(n,'(control/"retired").mkdir(mode=0o700)','(control/"retired").mkdir(mode=0o777 if os.name=="nt" else 0o700)')
+    edit(n,'discarded.mkdir(mode=0o700,exist_ok=True)','discarded.mkdir(mode=0o777 if os.name=="nt" else 0o700,exist_ok=True)')
     edit(n,'    need(sys.platform == "linux", "Controlled Linux only")',
          '    need(sys.platform in ("linux","win32"),"Controlled Linux/Windows only")')
     edit(n,'manager-only-v4-v5-v6-v7-to-v8-linux-candidate','manager-only-v4-v5-v6-v7-to-v8-candidate')
