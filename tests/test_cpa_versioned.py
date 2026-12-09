@@ -224,6 +224,10 @@ class CpaExactTests(unittest.TestCase):
     def test_adoption_mode02_autocrlf_no_stage(self):
         self.baseline(lfs=True,dirty=True,partial_context=True)
         self.git("config","core.autocrlf","true")
+        # Git rewrites the config atomically; the elevated disposable runner
+        # may assign Administrators as default owner. Reestablish the admitted
+        # fixture profile on this one newly written config, not a real target.
+        self.win_acl(self.project/".git/config")
         index=(self.project/".git/index").read_bytes()
         config=(self.project/".git/config").read_bytes()
         paths=("app.txt","asset.bin",".serena/project.yml","ignored-local/settings","project-context/README.md","project-context/owner-notes.md")

@@ -1,0 +1,35 @@
+name: CPA exact pinned adoption retest (not release)
+on:
+  push:
+    branches:
+      - cpa/adoption-retest
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Native environment
+        run: python -X utf8 -c "import os,sys; print(sys.platform, os.name, sys.version)"
+      - name: Compose exact disposable V8 from pinned V7
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "cpa-v8-fixture"
+          python -I -B -X utf8 -c "import sys,runpy;sys.path.insert(0,'candidates/cpa');runpy.run_path('candidates/cpa/fixture_release.py',run_name='__main__')" --source-commit e74748c85f8626fb502317d0492165968476ee94 --destination $dest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $result = Get-Content (Join-Path $dest "fixture-result.json") -Raw | ConvertFrom-Json
+          if ($result.commit -ne '227117d96e62d41a3092bd676ccf96e53ca288c0' -or $result.trustSha256 -ne 'ba04214a9e2b0600a8eab925e370da4650d5c1526b1b9ceae285823916b8ff77') { throw 'Pinned candidate identity differs' }
+          "AISDF_CPA_V8_FIXTURE=$dest" >> $env:GITHUB_ENV
+          "AISDF_CPA_V8_TRUST_SHA256=$($result.trustSha256)" >> $env:GITHUB_ENV
+      - name: Authenticated exact adoption retest
+        run: python -I -B -X utf8 -m unittest discover -s tests -p test_cpa_versioned.py -k test_adoption -v
