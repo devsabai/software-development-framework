@@ -119,7 +119,7 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## CPA — Cross-platform & Project Adoption (DEC-076)
 
-[CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; P0 installation blockers FB-002–004 under UP-07. CPA-01–10 planned; Manager 0.16.0 V8 conditional on native Windows and Linux acceptance. V7 remains current. No external retest yet.
+[CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; P0 installation blockers FB-002–004 under UP-07. CPA-01 audit complete; CPA-02–08 [source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) passed controlled native Windows/Linux tests, with exact installer/transaction integration and full release acceptance still pending. CPA-09 checkpoint evidence recorded; CPA-10 V8 release blocked by remaining gates. V7 remains current. No external retest yet.
 
 ## Priorities
 

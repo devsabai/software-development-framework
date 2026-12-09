@@ -44,9 +44,9 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-01–03,07–10 |
 | Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | Pending |
+| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
 | External retest | Pending |
-| Disposition | Planned / Owner-approved development |
+| Disposition | In progress — source primitive verification only; not resolved |
 
 ## FB-003 — Git LFS configuration blocked
 
@@ -61,9 +61,9 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-04,08 |
 | Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | Pending |
+| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
 | External retest | Pending |
-| Disposition | Planned / Owner-approved development |
+| Disposition | In progress — source primitive verification only; not resolved |
 
 ## FB-004 — Existing untracked policy and Context adoption
 
@@ -78,6 +78,6 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-05–06,08 |
 | Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | Pending |
+| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
 | External retest | Pending |
-| Disposition | Planned / Owner-approved development |
+| Disposition | In progress — source primitive verification only; not resolved |
