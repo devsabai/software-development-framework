@@ -1,6 +1,6 @@
 # Framework Profile - DEC-074 controlled Linux V7 adoption
 
-**Controlled Linux handoff.** Active after verified Owner-authorized exact V6-to-V7 Manager upgrade. Windows, browser rendering and Python drawing implementation remain deferred.
+**Controlled Linux handoff.** Active after verified Owner-authorized exact V6-to-V7 Manager upgrade. This is the actual local installed profile, not the consumer release selector. [Controlled V8 consumer release](../releases/cpa-v8/README.md) accepts bounded Native Windows/Linux use; local AISDF adoption of V8 is not performed. Browser rendering and Python drawing implementation remain deferred.
 
 ## Shared installation
 

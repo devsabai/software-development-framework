@@ -4,9 +4,9 @@ Status: Owner-authorized workstream preparation (DEC-075); no external target se
 
 ## 1. Start in the consuming Project
 
-Use [current V7 delivery](../../releases/gsm-v7/README.md), [Bootstrap](../../bootstrap.md) and the exact installed instructions, not historical source payload. Select the actual Project root and desired mode/components. Verify exact release, Context, Git preservation, backup/plan/apply and post-install state using the supported route. Obtain target-specific approval and personal activation explicitly. Domain Modules are optional and independent; Publishing is optional and separately authorized. No automatic installation, activation, migration, Git integration or publication.
+Use [current V8 delivery](../../releases/cpa-v8/README.md), [Bootstrap](../../bootstrap.md) and the exact installed instructions, not historical source payload. Select the actual Project root and desired mode/components. Verify exact release, Context, Git preservation, backup/plan/apply and post-install state using the supported route. Obtain target-specific approval and personal activation explicitly. Domain Modules are optional and independent; Publishing is optional and separately authorized. No automatic installation, activation, migration, Git integration or publication.
 
-At this start the verified source AISDF baseline is V7 Manager 0.15.0 (distribution 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d), Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. Record the consuming Project's actual exact version instead of assuming it matches this baseline. AISDF itself remains PM/RE-disabled.
+The current published consumer release is Controlled V8 Manager 0.16.0 (distribution 227117d96e62d41a3092bd676ccf96e53ca288c0). The actual installed source AISDF baseline remains V7 Manager 0.15.0 (distribution 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d), Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. Record the consuming Project's actual exact version; AISDF remains PM/RE-disabled. Native Windows and Linux CPA acceptance does not itself establish actual external retest.
 
 ## 2. Real-use evidence gates
 

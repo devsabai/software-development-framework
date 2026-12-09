@@ -1,6 +1,6 @@
 # CPA — Cross-platform & Project Adoption (DEC-076)
 
-Status: Owner-approved development, P0 under UP-07 feedback. Target proposed Manager 0.16.0 / V8, independent Manager-only if contracts permit. V7 remains the current immutable controlled Linux release until a separately verified successor passes all gates. User reported Windows setup blocked before authenticated discovery; Git LFS configuration and untracked root Git policy and project-context paths were also reported. No direct inspection or writes to the external project authorized.
+Status: DEC-076 controlled V8 technical release accepted; [exact review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md) records Manager 0.16.0 and CPA-01–10 evidence. Actual Windows Project retest remains pending; no direct access/writes authorized. Preserve historical V7 and actual AISDF installed state.
 
 ## Scope and gates
 

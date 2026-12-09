@@ -188,4 +188,6 @@ Publishing implementation proposal (DEC-045): independent Document Publishing lo
 
 **DEC-076 CPA / Cross-platform & Project Adoption (Owner-approved):** [CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) approved for P0 development and plan publication; address user-reported FB-002–004 with native Windows and Linux acceptance, verified standard LFS, existing Git policy and Context adoption. Target Manager 0.16.0 V8 conditional on all exact release gates; preserve V7/history, no external Project writes or blanket bypass. Native Windows actual execution required; Linux/mock tests are insufficient.
 
+**DEC-076 controlled V8 acceptance:** [Exact CPA release review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md) records Manager 0.16.0, native Windows/NTFS and Linux verified routes, LFS and adoption, exact predecessor/recognized recovery and retained historical identities. Source e74748c85f8626fb502317d0492165968476ee94; distribution 227117d96e62d41a3092bd676ccf96e53ca288c0. Scope is controlled, not Stable/Production or external real-use acceptance; actual AISDF remains V7, no target ACL/Git changes or generic migration. FB-002–004 require actual external retest.
+
 รายละเอียดใหม่ใน Architecture draft ไม่ถือว่าได้รับอนุมัติโดยอัตโนมัติ การเปลี่ยน Decision ให้บันทึกเหตุผล ผลกระทบ และการอนุมัติ; ไม่เปลี่ยน ID ที่มีการอ้างอิงแล้วโดยไม่จำเป็น

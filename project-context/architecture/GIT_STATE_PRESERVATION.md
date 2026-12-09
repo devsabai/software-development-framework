@@ -1,5 +1,7 @@
 # GSM — Verified Safe Git State (Owner-approved V7 direction)
 
+Historical GSM V7 contract; current CPA V8 extension is described in [DEC-076 delivery](../../releases/cpa-v8/README.md).
+
 Scope: Manager 0.15.0 only; exact V4/V5/V6 to V7; Linux controlled acceptance.
 Feedback: V5 fresh setup of Serena Tunnel was blocked by unrelated untracked
 .serena/.gitignore and .serena/project.yml. This is user-reported evidence,

@@ -43,10 +43,10 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-01–03,07–10 |
-| Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
+| Fixed release | Controlled V8 Manager 0.16.0 / 227117d96e62d41a3092bd676ccf96e53ca288c0 |
+| Technical verification | [Exact CPA release review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md) verified Native Windows/Linux disposable setup, adoption, exact upgrade/recovery; real target uninspected |
 | External retest | Pending |
-| Disposition | In progress — source primitive verification only; not resolved |
+| Disposition | Technical fix verified — awaiting actual external retest |
 
 ## FB-003 — Git LFS configuration blocked
 
@@ -60,10 +60,10 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-04,08 |
-| Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
+| Fixed release | Controlled V8 Manager 0.16.0 / 227117d96e62d41a3092bd676ccf96e53ca288c0 |
+| Technical verification | [Exact CPA release review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md) verified Native Windows/Linux disposable setup, adoption, exact upgrade/recovery; real target uninspected |
 | External retest | Pending |
-| Disposition | In progress — source primitive verification only; not resolved |
+| Disposition | Technical fix verified — awaiting actual external retest |
 
 ## FB-004 — Existing untracked policy and Context adoption
 
@@ -77,7 +77,7 @@ Future feedback may be added when supplied by Owner under authorized recording s
 | Evidence | Supplied AI response only; no direct target inspection; no reported installation or edits |
 | Classification / priority | Installation compatibility / P0 |
 | Resolution plan | [CPA](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) CPA-05–06,08 |
-| Target | V8 0.16.0 conditional; no fixed release yet |
-| Technical verification | [CPA source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) verified on native Windows/Linux; exact installer acceptance pending |
+| Fixed release | Controlled V8 Manager 0.16.0 / 227117d96e62d41a3092bd676ccf96e53ca288c0 |
+| Technical verification | [Exact CPA release review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md) verified Native Windows/Linux disposable setup, adoption, exact upgrade/recovery; real target uninspected |
 | External retest | Pending |
-| Disposition | In progress — source primitive verification only; not resolved |
+| Disposition | Technical fix verified — awaiting actual external retest |

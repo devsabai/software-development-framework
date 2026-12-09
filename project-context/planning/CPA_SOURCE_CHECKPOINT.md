@@ -1,4 +1,6 @@
-# CPA source checkpoint — DEC-076 (not a release)
+# CPA source checkpoint — DEC-076 (historical, not a release)
+
+This historical primitive checkpoint precedes the [controlled V8 exact acceptance review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md). Retained results below describe only the earlier checkpoint.
 
 Baseline: exact V7 Manager 0.15.0 (distribution 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d). Approved plan and reported FB-002–004 published in f4d355e42b96937af17fc9d297c6f511928abe92. No access to the reported Windows Project, and no change to installed V7 or historical release bytes.
 

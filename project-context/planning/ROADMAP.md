@@ -75,7 +75,7 @@ Owner-approved Context-first direction: exactly two setup modes (Project Context
 | PC-05 | [Release Readiness Plan (PC-PLN-002)](PROJECT_CONTEXT_RELEASE_READINESS_PLAN.md) | Completed: Owner accepted exact [PC-REV-013](PROJECT_CONTEXT_EXTRACTED_RELEASE_REVIEW.md), scoped PC-R01-09 and retained limitations; 13-version verified local candidate, independent backups and catalogue committed; frozen b41bc2c unchanged |
 | PC-06 | Internal Context adoption | Completed under Owner delegated execution; [PC-REV-014 actual adoption](PROJECT_CONTEXT_ACTUAL_ADOPTION_REVIEW.md): independent backup/restore, trusted Context, four exact component upgrades, 79 shared files, ready state, PC-T15 actual scoped PM/RE Context use passed; canonical records preserved; optional publishing priority gap remains |
 
-Execution sequence: UP-07.05 and PC-01–06 completed within accepted local scope. Owner approved the [external-use continuation](UP07_EXTERNAL_DOGFOODING_PLAN.md) (DEC-075); do not resume original internal tasks automatically. Current native planning authority governs external-use gates; original UP/TSK IDs, canonical PM/RE task states and historical evidence preserved. Current verified AISDF release V7 Manager 0.15.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0; PM/RE personal activation disabled. Target-specific real use, actual evidence, migration T06–08, full domain/customer acceptance and Stable/Production release remain independently gated. Prior null-priority Publishing gap remains historical evidence.
+Execution sequence: UP-07.05 and PC-01–06 completed within accepted local scope. Owner approved the [external-use continuation](UP07_EXTERNAL_DOGFOODING_PLAN.md) (DEC-075); do not resume original internal tasks automatically. Current native planning authority governs external-use gates; original UP/TSK IDs, canonical PM/RE task states and historical evidence preserved. Published consumer V8 Manager 0.16.0; actual AISDF installation V7 Manager 0.15.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0; PM/RE personal activation disabled. Target-specific real use, actual evidence, migration T06–08, full domain/customer acceptance and Stable/Production release remain independently gated. Prior null-priority Publishing gap remains historical evidence.
 
 ## Git-native Manager 0.10.0 (DEC-068)
 
@@ -119,7 +119,7 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 ## CPA — Cross-platform & Project Adoption (DEC-076)
 
-[CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; P0 installation blockers FB-002–004 under UP-07. CPA-01 audit complete; CPA-02–08 [source primitive checkpoint](CPA_SOURCE_CHECKPOINT.md) passed controlled native Windows/Linux tests, with exact installer/transaction integration and full release acceptance still pending. CPA-09 checkpoint evidence recorded; CPA-10 V8 release blocked by remaining gates. V7 remains current. No external retest yet.
+[CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; CPA-01–10 controlled V8 technical release acceptance completed under DEC-076, see [exact review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md). Native Windows/Linux and recognized upgrade recovery verified; FB-002–004 technical fix verified, actual external retest pending. AISDF installed V7 remains unchanged. No Stable/Production acceptance.
 
 ## Priorities
 

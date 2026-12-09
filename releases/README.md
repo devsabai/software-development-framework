@@ -1,8 +1,8 @@
-# Current release and installation gate — GSM / DEC-074
+# Current release and installation gate — CPA / DEC-076
 
-Controlled V7 distribution: `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`, Manager 0.15.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. See [V7 exact review](../project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md) and [V7 setup/upgrade guide](gsm-v7/README.md). 29 focused Linux methods passed. Verified-safe unrelated Git changes admitted for fresh/clone and exact V4/V5/V6 upgrade; recognized upgrade rollback. Full protected backup/rehearsal required; no general migration or production claim.
+Controlled V8 distribution: `227117d96e62d41a3092bd676ccf96e53ca288c0`, Manager 0.16.0, Core 0.3.1, PM/RE 0.1.3, Publishing 0.12.0. [V8 exact review](../project-context/planning/CPA_CONTROLLED_RELEASE_0160_REVIEW.md) and [V8 setup/upgrade guide](cpa-v8/README.md). Native Windows (NTFS) and Linux exact fresh/clone, standard LFS and compatible policy/Context adoption, exact V4–V7 Manager upgrade and recognized rollback. Protected backup/rehearsal, exact digest and independent trust mandatory; no production or general migration claim.
 
-[Actual AISDF V7 adoption](../project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) verified; independently confirm remote delivery. Preserve historical identities, personal state and unrelated Git changes. The following older guides are historical, not a new-install fallback.
+[Actual AISDF V7 adoption](../project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) remains installed; released V8 is not automatic internal adoption. Independently verify remote delivery. Preserve historical identities, personal state and unrelated Git changes. Older guides below are historical, not new-install fallbacks.
 
 ---
 

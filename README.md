@@ -2,7 +2,7 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled V7 — Manager 0.15.0 ผ่าน Verified Safe Git State Linux Acceptance และ Actual AISDF Adoption และ Remote Readback; ยังไม่ใช่ Stable/Production Release**
+**สถานะ: Controlled V8 — Manager 0.16.0 รองรับ Native Windows (NTFS) และ Linux ตาม CPA / DEC-076 ที่ตรวจรับ; Actual AISDF ยังติดตั้ง V7; ไม่ใช่ Stable/Production Release**
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -34,36 +34,38 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 
 ## Available Components
 
-**Controlled V7 — exact V4/V5/V6 Manager-only upgrade, fresh and clone with unrelated Git changes verified in Linux fixtures; actual AISDF V6-to-V7 adoption verified.**
+**Controlled V8 — Native Windows/Linux fresh Mode 01/02, clone, standard LFS and existing policy/Context adoption, exact V4/V5/V6/V7 Manager-only upgrade and recognized recovery.**
 
 | Component | Exact released version | บทบาท |
 |---|---|---|
-| [Manager](manager/README.md) | 0.15.0 | Verified safe Git state, V4/V5/V6 → V7 upgrade, fresh/clone, personal activation |
+| [Manager](manager/README.md) | 0.16.0 | Cross-platform CPA, verified Git/LFS, existing data adoption, exact V4–V7 → V8 upgrade |
 | [Core](core/README.md) | 0.3.1 | Required in Mode 02 |
 | [Project Management](modules/project-management/README.md) | 0.1.3 | Optional Domain |
 | [Requirement Engineering](modules/requirement-engineering/README.md) | 0.1.3 | Optional Domain |
 | [Document Publishing](publishing/README.md) | 0.12.0 | Optional Infrastructure |
 
-Exact V7 Distribution: `750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d`. See [GSM controlled release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md) and [verified delivery files](releases/gsm-v7/README.md). [Actual AISDF adoption](project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) verified; independently verify remote availability. Do not infer authority from a version table or install an unreviewed latest. Historical component source READMEs are not current release entry points.
+Exact V8 Distribution: `227117d96e62d41a3092bd676ccf96e53ca288c0`. See [CPA exact review](project-context/planning/CPA_CONTROLLED_RELEASE_0160_REVIEW.md) and [V8 delivery](releases/cpa-v8/README.md). Historical [actual AISDF V7 adoption](project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) remains installed; no automatic adoption. Authenticate exact release; never use working source or historical CLI to bypass gates.
 
 ## Quick Start
 
-ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Manager 0.15.0 V7 รองรับ Verified Safe Git State บน Linux ตาม scope ที่ตรวจรับ** รวม Git Exception ใน Discovery ก่อนขออนุมัติ ห้าม auto-ignore/stage ไฟล์ที่ไม่เกี่ยวข้อง หาก Exact Release หรือ Route ไม่รองรับให้หยุด ดู [V7 Setup & Upgrade Guide](releases/gsm-v7/README.md).
+ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Controlled V8 รองรับ Native Windows (NTFS) และ Linux ภายในขอบเขต CPA ที่ตรวจรับ** รวม Standard Git LFS, Existing Git Policy และ Compatible Context Adoption. ตรวจ Platform, ACL, Git และ Conflict ก่อนขออนุมัติ; ไม่แก้ Git/ACL เพื่อบังคับผ่าน. ดู [V8 Setup & Upgrade Guide](releases/cpa-v8/README.md).
 
 คัดลอก Prompt นี้ไปยัง AI Session ของ Project เป้าหมาย:
 
 ```text
 ต้องการใช้ AI-Assisted Software Development Framework กับ Project ปัจจุบัน
 Repository: https://github.com/devsabai/software-development-framework
-Target: Controlled V7, Manager 0.15.0
-Exact Distribution: 750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d
-อ่าน README.md, bootstrap.md และ releases/gsm-v7/README.md
+Target: Controlled V8, Manager 0.16.0
+Exact Distribution: 227117d96e62d41a3092bd676ccf96e53ca288c0
+อ่าน README.md, bootstrap.md และ releases/cpa-v8/README.md
 ตรวจ Project แบบ Read-only และยืนยัน Exact Release จาก independent trust anchors
 จำแนก Fresh Setup, Context Reuse, Clone, Existing Installation หรือ Exception
-ใช้ authenticated git-discover ก่อนขออนุมัติ ตรวจ Git State และ Path Collision
+ใช้ authenticated git-discover ก่อนขออนุมัติ ตรวจ Platform, NTFS ACL, Git/LFS, Path Collision
+ตรวจ Existing Policy/Context แบบ read-only; ห้ามเปลี่ยน ACL/Git config เพื่อหลบ Gate
 รักษา unrelated staged, unstaged, untracked และ ignored files
 เสนอ Target, Mode 01/02, Shared Components, Personal Modules, Version,
-Runtime, Git Exceptions, Backup/Recovery Scope และ Git staging choice ในคำถามเดียว
+Runtime, Git Exceptions, Backup/Recovery Scope, Git staging choice,
+และ stagePolicies/stageContext ที่อนุญาตอย่างเจาะจง ในคำถามเดียว
 เมื่อได้รับอนุมัติ ให้ตรวจ Protected Backup/Restore Rehearsal และ Exact Plan Digest
 ดำเนินการเฉพาะ Capability ของ Exact Released Operator
 และภายในขอบเขตที่เลือกโดยไม่ถามอนุมัติซ้ำสำหรับงาน Routine
@@ -76,11 +78,11 @@ Runtime, Git Exceptions, Backup/Recovery Scope และ Git staging choice ใ�
 
 การส่ง Prompt เป็น Discovery ไม่ใช่การอนุมัติให้เขียนไฟล์. One Approval ครอบคลุม Mode, Shared Selection, Personal Selection และการ Execute/Verify ที่ระบุไว้ในแผนเดียว. แผนย่อย Shared และ Personal ยังคงตรวจ exact digest. Clone เลือก Personal Modules เท่านั้นหาก Shared Baseline ผ่าน. กรณี Scope เปลี่ยน, Drift, Recovery, Runtime provisioning หรือ Migration ต้องอนุมัติแยก.
 
-อ่าน [Setup Workflow](project-context/architecture/SETUP_WORKFLOW.md) และ [V7 exact release review](project-context/planning/GSM_CONTROLLED_RELEASE_0150_REVIEW.md) สำหรับสถานะและ Acceptance Scope ปัจจุบัน; [INS readiness review](project-context/planning/INSTALLATION_READINESS_REVIEW.md) เป็นหลักฐานย้อนหลัง ไม่ใช่ Release Selection Guide.
+อ่าน [Setup Workflow](project-context/architecture/SETUP_WORKFLOW.md) และ [V8 exact release review](project-context/planning/CPA_CONTROLLED_RELEASE_0160_REVIEW.md) สำหรับ Acceptance Scope ปัจจุบัน; [INS readiness review](project-context/planning/INSTALLATION_READINESS_REVIEW.md) เป็นหลักฐานย้อนหลัง ไม่ใช่ Release Selection Guide.
 
 ### External Project Usage & Feedback (UP-07)
 
-สามารถเริ่ม Discovery และติดตั้ง Controlled V7 ใน Project อื่นบน Linux ตาม Route และขอบเขตที่ตรวจรับ โดยขออนุมัติของ Project นั้นก่อน Apply. เลือกเฉพาะ Component และ Personal Module ที่ต้องการ; PM/RE v0.1.3 ยังเป็น Documentation-first Draft Pilot. ไม่จำเป็นต้องรอ UP-07 Real-use Acceptance ให้เสร็จก่อนทดลองใช้ แต่ไม่ถือเป็น Stable/Production acceptance. หลังใช้งานจริง ส่งเฉพาะ Feedback และหลักฐานที่ได้รับอนุญาตและตัดข้อมูลลับแล้ว ตาม [External Usage & Evidence Guide](project-context/planning/UP07_EXTERNAL_USAGE_GUIDE.md) เพื่อบันทึกใน [Framework Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md). ไม่มีการส่งข้อมูลอัตโนมัติ.
+สามารถเริ่ม Discovery และติดตั้ง Controlled V8 ใน Project อื่นบน Native Windows (NTFS) หรือ Linux ตาม Route และขอบเขตที่ตรวจรับ โดยขออนุมัติของ Project นั้นก่อน Apply. เลือกเฉพาะ Component และ Personal Module ที่ต้องการ; PM/RE v0.1.3 ยังเป็น Documentation-first Draft Pilot. UP-07 Real-use Acceptance ยังรอหลักฐาน ไม่ใช่เงื่อนไขก่อนเริ่มทดลองใช้. ส่งเฉพาะ Feedback และหลักฐานที่ได้รับอนุญาตและตัดข้อมูลลับแล้ว ตาม [External Usage & Evidence Guide](project-context/planning/UP07_EXTERNAL_USAGE_GUIDE.md) เพื่อบันทึกใน [Framework Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md). ไม่มีการส่งข้อมูลอัตโนมัติ.
 
 ## Repository & Project Structure
 
@@ -131,6 +133,7 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 | MUP-08–10 | Historical V6 adoption f512c18 and remote readback verified |
 | GSM-01–09 | DEC-074 verified-safe Git state; 29 focused methods passed, local V7 release recorded |
 | GSM-10 | Actual AISDF V7 adoption 224e529, preserved personal configuration, remote main/distribution/tag and 476-file readback verified |
+| CPA-01–10 | DEC-076 controlled V8 release; native Windows/Linux exact acceptance and historical identities verified; external retest pending |
 | UP-07.06–.10 | [External dogfooding & feedback-driven continuation](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) — active (DEC-075); awaiting actual external evidence |
 | Stable / Production | Not yet accepted |
 
@@ -140,19 +143,20 @@ Track Shared Config, Installed Payload, Manager/Verifier, Context และ Cano
 
 - Python เป็น Default Diagram Renderer เสมอ; Node.js เป็น Explicit Optional Backend; ไม่มี automatic fallback. Python drawing engine จะพัฒนาตาม real-use. Required Diagram ที่ยังสร้างไม่ได้ไม่ promote generation (DEC-072).
 - Symbolic links อนุญาตเฉพาะ npm executable links ที่ ignored/untracked ภายใน legacy `publishing/diagram-runtime/node_modules/.bin/` และชี้ไป regular file ใน runtime เดียวกันตาม exact policy. ไม่อนุญาตทั่วไปสำหรับ Managed Payload, Context, Git หรือ Recovery.
-- V4 มี Actual Linux Migration ที่ตรวจรับแล้ว; V5 มี bounded fresh/clone Linux fixture acceptance; V6 มี exact Manager-only upgrade/rollback และ fresh/clone Linux acceptance. Windows/Browser, exhaustive crash/power-loss, cross-host และ general upgrade/migration ยังไม่ตรวจรับ.
-- V7 รองรับ unrelated staged, unstaged, partially staged and untracked changes ใน fresh/clone/exact V4/V5/V6 Manager upgrade ตาม [Git preservation contract](project-context/architecture/GIT_STATE_PRESERVATION.md). Full backup/restore rehearsal, exact digest และ preservation check บังคับ; overlapping paths, unsupported index/config, pending operations และ unknown state block. Recovery apply เฉพาะ recognized upgrade; fresh/clone inspect-only.
+- V4/V5/V6/V7 acceptance และ Actual AISDF V7 adoption เป็น historical evidence; Controlled V8 เพิ่ม Native Windows NTFS และ Linux ใน scope CPA. ไม่ได้ยืนยัน Browser, arbitrary ACL/SACL/ADS, exhaustive power-loss, cross-host หรือ general migration.
+- V8 รองรับ unrelated staged/unstaged/partially staged/untracked/ignored preservation, standard local LFS pointer evidence (ไม่เรียก external filters), exact compatible Context reuse และ approved append-only Git policy/partial Context additions. ตรวจ protected backup/rehearsal, exact plan digest และ explicit staging lists. Unsafe ACL, reparse points, managed transformations, overlapping staged policy, incompatible Context, unknown/pending state block. Recovery apply เฉพาะ recognized upgrade; fresh/clone inspect-only. ดู [CPA guide](releases/cpa-v8/README.md).
 - Publishing ไม่สร้าง Records หรือ Publish อัตโนมัติจาก Install; ต้องตรวจ Canonical Inputs และ Runtime พร้อม authorization แยก.
 
 ## Validation & Acceptance
 
+- [DEC-076 Controlled V8 Review](project-context/planning/CPA_CONTROLLED_RELEASE_0160_REVIEW.md): exact source, distribution, native Windows/Linux tests and retained historical identities.
 - [DEC-072 Controlled V4 Review](project-context/planning/DRE_CONTROLLED_RELEASE_0121_REVIEW.md): 387 files, 23 release identities, 17 focused passes.
 - [Installation Readiness Review](project-context/planning/INSTALLATION_READINESS_REVIEW.md) และ [INS V5 Release Review](project-context/planning/INS_CONTROLLED_RELEASE_0130_REVIEW.md): 8 source + 4 exact CLI passes, 414 distribution files / 24 identities.
 - [Historical Context Acceptance](project-context/planning/PROJECT_CONTEXT_FINAL_ACCEPTANCE.md) และ [Upgrade Remediation](project-context/planning/UPGRADE_REMEDIATION_REVIEW.md): scoped historical evidence, not current release approval.
 
 ## Development Roadmap
 
-GSM V7 controlled Linux release and actual AISDF adoption verified. UP-07.06–.10: Owner-approved [external dogfooding and feedback-driven continuation](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) active; [usage/evidence guide](project-context/planning/UP07_EXTERNAL_USAGE_GUIDE.md) and [Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md) separate technical from actual external-use evidence. Historical internal records retained; no PM/RE activation required for AISDF development. Target-specific access, UP-08 migration acceptance, UP-09 regression and UP-10 release readiness remain independently gated. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
+CPA V8 controlled Windows/Linux release under DEC-076; actual AISDF V7 adoption remains historical installed baseline. UP-07.06–.10: Owner-approved [external dogfooding and feedback-driven continuation](project-context/planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) active; [usage/evidence guide](project-context/planning/UP07_EXTERNAL_USAGE_GUIDE.md) and [Feedback Register](project-context/planning/FRAMEWORK_FEEDBACK_REGISTER.md) separate technical fixes from actual external-use evidence. Historical records retained; PM/RE not required for AISDF development. External target-specific access, UP-08 migration, UP-09 regression and UP-10 Stable/Production remain independently gated. See [Roadmap](project-context/planning/ROADMAP.md) and [Decision Register](project-context/planning/DECISIONS.md).
 
 ## Documentation
 
@@ -163,7 +167,7 @@ GSM V7 controlled Linux release and actual AISDF adoption verified. UP-07.06–.
 | [AGENTS.md](AGENTS.md) | เริ่ม/Resume Session เพื่อพัฒนา Repository นี้; อ่าน Source Rules และแยก Consuming Work |
 | [Project Context](project-context/README.md) / [Framework Profile](project-context/framework-profile.md) | Context และ Verified Operator Guidance ของ Internal Project |
 | [Bootstrap](bootstrap.md) / [Setup Prompts](core/context/prompts/SETUP.md) | Current Discovery Gate; historical source intent templates |
-| [Release Guide](releases/README.md) / [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) | Current V7 anchors; historical release evidence |
+| [Release Guide](releases/README.md) / [PC-05 Registry](releases/LOCAL_PILOT_PC05_REGISTRY.json) | Current V8 anchors; historical release evidence |
 | [Core](core/README.md) / [Manager](manager/README.md) | Source Rules, CLI, Compatibility และ Recovery |
 | [Publishing](publishing/README.md) / [Installed Publishing](publishing/INSTALLED.md) | Authoring, Runtime, Draft Publishing |
 | [External Pilot Guide](project-context/planning/EXTERNAL_PROJECT_PILOT.md) / [AI Prompts](project-context/planning/EXTERNAL_PILOT_AI_PROMPTS.md) | Historical UP-06.5/Manager 0.6.0 walkthrough; ใช้เฉพาะ Legacy Scope ที่อนุมัติ ไม่ใช่ Setup Instructions สำหรับ PC-05 |
