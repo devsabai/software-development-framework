@@ -195,3 +195,26 @@ def protected_role(path, *, root=True):
         # SID and ACE contents stay local, not a discovery report.
         return {"platform":"windows","device":profile["volumeSerial"]}
     raise AdmissionError("Unsupported platform")
+
+def flush_staged_file(path):
+    """Flush a newly created private staging file; never use on live input.
+
+    Windows CRT _commit requires a writable handle. A staged copy may
+    inherit the read-only flag; restore the exact original flag afterwards.
+    """
+    p=safe_path(path)
+    require(p.is_file(),"Staged regular file required")
+    before=p.stat()
+    if os.name!="nt":
+        with p.open("rb") as stream:os.fsync(stream.fileno())
+        return
+    readonly=bool(before.st_file_attributes & 1)
+    try:
+        if readonly:os.chmod(p,stat.S_IWRITE|stat.S_IREAD)
+        with p.open("r+b") as stream:os.fsync(stream.fileno())
+    finally:
+        if readonly:os.chmod(p,stat.S_IREAD)
+    after=p.stat()
+    require((before.st_size,before.st_ino,before.st_dev,before.st_file_attributes)==
+            (after.st_size,after.st_ino,after.st_dev,after.st_file_attributes),
+            "Staged file metadata changed during flush")

@@ -29,6 +29,11 @@ def compose(man,sources,old_trust):
     man["git_state.py"]=sources["git_state_adapter.py"]
     man["setup_backup.py"]=sources["setup_backup_adapter.py"]
     n="install_session.py"
+    edit(n,"import setup_backup\n","import setup_backup\nfrom platform_profile import flush_staged_file\n")
+    edit(n,'            with f.open("rb") as s:os.fsync(s.fileno())',
+         '            flush_staged_file(f)')
+    edit(n,'            with replacement.open("rb") as f:os.fsync(f.fileno())',
+         '            flush_staged_file(replacement)')
     edit(n,"import setup_backup\n","import setup_backup\nimport adoption_review\n")
     edit(n,"        git_state.inspect(project)","        git_state.inspect(project,adoption=True)")
     edit(n,"enabled, approved, store, verifier):","enabled, approved, store, verifier, stage_policies=(), stage_context=()):")
@@ -99,10 +104,10 @@ def compose(man,sources,old_trust):
     for n,b in policy.items():
         old=regular(project/n)
         expected=p["before"].get(n)''')
-    edit(n,'''            with replacement.open("rb") as f:os.fsync(f.fileno())
+    edit(n,'''            flush_staged_file(replacement)
             pilot.require(regular(project/n)==old,"Git policy drift")''',
          '''            setup_backup.preserve_policy_security(project/n,replacement)
-            with replacement.open("rb") as f:os.fsync(f.fileno())
+            flush_staged_file(replacement)
             pilot.require(regular(project/n)==old,"Git policy drift")''')
     edit(n,'''    if not existing:allowed.add("project-context/")''',
          '''    if not existing:allowed.add("project-context/")
@@ -144,6 +149,9 @@ def compose(man,sources,old_trust):
     pin={k:v for k,v in old_trust.items() if k not in ("version","registrySha256","historicalRegistrySha256")}
     edit(n,'}\nREGISTRY = ', '    "0.15.0": '+repr(pin)+',\n}\nREGISTRY = ')
     n="manager_upgrade.py"
+    edit(n,"import git_state\n","import git_state\nfrom platform_profile import flush_staged_file\n")
+    edit(n,'                with p.open("rb") as f:\n                    os.fsync(f.fileno())',
+         '                flush_staged_file(p)')
     edit(n,'upgrade-0.15.0','upgrade-0.16.0')
     edit(n,'manager-only-v4-v5-v6-to-v7-linux','manager-only-v4-v5-v6-v7-to-v8-linux-candidate')
     # Keep the existing Linux upgrade gate until the full NTFS transaction

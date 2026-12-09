@@ -91,6 +91,19 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaises(plat.AdmissionError):wb.snapshot(project)
             stream.unlink()
 
+    def test_staged_file_flush(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"staged";path.write_bytes(b"private staging")
+            plat.flush_staged_file(path)
+            self.assertEqual(path.read_bytes(),b"private staging")
+            if os.name=="nt":
+                path.chmod(stat.S_IREAD)
+                try:
+                    flags=path.stat().st_file_attributes
+                    plat.flush_staged_file(path)
+                    self.assertEqual(path.stat().st_file_attributes,flags)
+                finally:path.chmod(stat.S_IWRITE|stat.S_IREAD)
+
     def test_no_replace_roles_and_hardlinks(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);a=root/"a";a.mkdir();b=root/"b";b.mkdir()
