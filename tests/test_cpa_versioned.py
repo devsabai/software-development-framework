@@ -260,7 +260,7 @@ class CpaExactTests(unittest.TestCase):
         vpath.parent.mkdir(parents=True);vpath.write_bytes(verifier)
         # Use authenticated V8 helper to construct the identical shared
         # component layout and personal selection in a disposable fixture.
-        script="""
+        script=r"""
 import sys,json
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
