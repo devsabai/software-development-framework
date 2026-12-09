@@ -247,6 +247,85 @@ class CpaExactTests(unittest.TestCase):
         self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal),ok=False)
         self.assertFalse(self.backup.exists())
 
+    def safety_grant(self,mode="framework"):
+        self.grant.write_text(json.dumps({"mode":mode,
+            "shared":["core"] if mode=="framework" else [],"personal":[],
+            "stageShared":False,"stagePolicies":[],"stageContext":[]}),encoding="utf-8")
+
+    def test_safety_reparse_or_symlink_blocks_backup(self):
+        self.baseline()
+        outside=self.base/"outside";outside.mkdir()
+        (outside/"keep").write_bytes(b"external must not be traversed")
+        link=self.project/"linked"
+        if os.name=="nt":
+            # Junction creation does not require the symlink privilege.
+            cmd=Path(os.environ["SystemRoot"])/"System32/cmd.exe"
+            subprocess.run([str(cmd),"/d","/c","mklink","/J",str(link),str(outside)],
+                           capture_output=True,check=True)
+        else:link.symlink_to(outside,target_is_directory=True)
+        try:
+            self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal),ok=False)
+            self.assertFalse(self.backup.exists())
+            self.assertFalse((self.project/".framework").exists())
+            self.assertEqual((outside/"keep").read_bytes(),b"external must not be traversed")
+        finally:
+            if os.name=="nt":link.rmdir()
+            else:link.unlink()
+
+    def test_safety_managed_lfs_filter_blocks_plan(self):
+        self.baseline(lfs=True)
+        p=self.project/".gitattributes";p.write_bytes(p.read_bytes()+b"*.py filter=lfs\r\n")
+        self.safety_grant()
+        index=(self.project/".git/index").read_bytes()
+        self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal))
+        error=self.boot("fresh-plan","--grant",str(self.grant),"--docs",str(self.docs),
+                        "--backup",str(self.backup),"--rehearsal",str(self.rehearsal),ok=False)
+        self.assertIn("transformation",error.lower())
+        self.assertFalse((self.project/".framework").exists())
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+
+    def test_safety_stale_plan_blocks_before_live_write(self):
+        self.baseline()
+        self.safety_grant()
+        self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal))
+        plan=self.boot("fresh-plan","--grant",str(self.grant),"--docs",str(self.docs),
+                       "--backup",str(self.backup),"--rehearsal",str(self.rehearsal))
+        self.planfile.write_text(json.dumps(plan),encoding="utf-8")
+        index=(self.project/".git/index").read_bytes()
+        (self.project/"app.txt").write_bytes(b"changed after approval")
+        self.boot("fresh-apply","--plan",str(self.planfile),"--approve",plan["planDigest"],ok=False)
+        self.assertFalse((self.project/".framework").exists())
+        self.assertEqual((self.project/"app.txt").read_bytes(),b"changed after approval")
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+
+    def test_safety_unknown_filter_blocks_discovery(self):
+        self.baseline()
+        self.git("config","filter.custom.clean","untrusted-cpa-fixture-command")
+        self.win_acl(self.project/".git/config")
+        index=(self.project/".git/index").read_bytes()
+        self.boot("git-discover",ok=False)
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+        self.assertFalse((self.project/".framework").exists())
+
+    def test_safety_staged_policy_not_adopted(self):
+        self.baseline()
+        (self.project/".gitignore").write_bytes(b"unapproved staged policy\n")
+        self.git("add","--",".gitignore")
+        self.win_acl(self.project,recursive=True)
+        index=(self.project/".git/index").read_bytes()
+        self.assertEqual(self.boot("git-discover")["classification"],"blocked")
+        self.boot("setup-backup","--backup",str(self.backup),"--rehearsal",str(self.rehearsal),ok=False)
+        self.assertFalse(self.backup.exists())
+        self.assertEqual((self.project/".git/index").read_bytes(),index)
+
+    def test_safety_non_git_context_only_preserves_application(self):
+        (self.project/"app.txt").write_bytes(b"original non-git application")
+        self.win_acl(self.project,recursive=True)
+        self.fresh(mode="context-only")
+        self.assertEqual(self.installed("status")["context"],"pass")
+        self.assertFalse((self.project/".git").exists())
+        self.assertEqual((self.project/"app.txt").read_bytes(),b"original non-git application")
+
     def old_release(self,version):
         # Historical verifier inputs are independently pinned. V4 is the
         # exact prefix of V5 plus its original entry point, verified by hash.
