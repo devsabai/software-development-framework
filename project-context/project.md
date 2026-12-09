@@ -5,11 +5,11 @@
   "projectId": "software-development-framework",
   "name": "AI-Assisted Software Development Framework",
   "purpose": {
-    "value": "Develop the AI-Assisted Software Development Framework and consume its verified installation for internal dogfooding.",
+    "value": "Develop the AI-Assisted Software Development Framework and improve it from authorized real-world use and feedback in consuming Projects; retain verified internal installation and historical evidence.",
     "gap": null
   },
   "scope": {
-    "value": "Controlled local pilot: independently versioned components, Project-owned canonical PM/RE records, exact authorized installation and recovery; internal management scope UP-07.05-10. External customer validation, production release and unapproved migrations are outside scope.",
+    "value": "Controlled Framework development and external dogfooding direction (DEC-075): independently versioned components, exact authorized setup/recovery, historical Project-owned PM/RE records, native external-use planning and sanitized evidence intake. External target access, customer validation, production release and migrations require separate authority.",
     "gap": null
   }
 }
@@ -17,7 +17,7 @@
 
 ## Project operating context
 
-This repository develops the AI-Assisted Software Development Framework and consumes its own verified installed Framework for internal dogfooding. The initial management scope is UP-07.05–.10; UP-07.01–.04 and UP-07.4 remain historical evidence. External pilot, migration, release acceptance and subsequent phases require separate authority.
+This repository develops the AI-Assisted Software Development Framework. Its verified installed Framework and UP-07.01–.05 / UP-07.4 internal adoption remain historical evidence. Under DEC-075, UP-07.06–.10 proceeds through actual authorized consuming-Project usage and sanitized feedback; no requirement to enable PM/RE in AISDF. External target access, migration, release acceptance and subsequent phases require separate authority.
 
 ## Authority and roles
 
@@ -26,7 +26,7 @@ The Framework Owner decides scope, consequential commitments and acceptance. The
 ## Source of truth
 
 - [Foundation](foundation/FOUNDATION.md), [Architecture](architecture/ARCHITECTURE.md) and [Decisions](planning/DECISIONS.md) govern product design and approved direction; development source and actual tests establish implementation.
-- [Roadmap](planning/ROADMAP.md) governs phase sequence and gates; [Dogfooding review](planning/INTERNAL_DOGFOODING_REVIEW.md) retains historical evidence. After validated adoption, PM owns detailed task status for the selected scope; no duplicate live register.
+- [Roadmap](planning/ROADMAP.md) governs phase sequence and gates; [Dogfooding review](planning/INTERNAL_DOGFOODING_REVIEW.md) retains historical evidence. The original PM plan and task records own their historical internal task status; they do not govern the new external continuation. [UP-07 plan](planning/UP07_EXTERNAL_DOGFOODING_PLAN.md) and [Feedback Register](planning/FRAMEWORK_FEEDBACK_REGISTER.md) govern current external-use gates and feedback dispositions alongside the Roadmap and Decisions; no duplicate live PM task register.
 - RE working drafts trace selected approved design decisions without replacing their authority or claiming customer validation. PM and RE operate independently.
 - [Framework profile](framework-profile.md) describes the installed verification workflow. Managed metadata and payload are not Project records.
 - Canonical records are Project-owned Markdown; generated outputs are derived only, not independent truth. No publication is authorized by adoption.

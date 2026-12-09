@@ -72,18 +72,18 @@
     {
       "id": "pm-plan",
       "category": "planning",
-      "title": "Canonical internal dogfooding plan",
+      "title": "Historical canonical internal dogfooding plan",
       "mode": "referenced",
       "source": {
         "kind": "artifact-id",
         "artifactId": "PLN-001"
       },
-      "loading": "on-demand",
-      "lifecycle": "current",
+      "loading": "explicit",
+      "lifecycle": "archived",
       "verification": {
         "state": "unverified",
         "reviewedAt": null,
-        "note": "Reference only; review authorized source when loaded, not a new approval."
+        "note": "DEC-075 preserves original PM task/record state as historical evidence; native Roadmap and UP-07 plan govern active external continuation. No change to artifact bytes."
       }
     },
     {

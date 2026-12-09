@@ -1,6 +1,6 @@
 # Framework Feedback Register
 
-Independent source-Project planning record; no dependency on PM, RE, Publishing or personal module activation. Created as requested documentation only, not a running feedback service or approval to implement UP-07. See [UP-07 external dogfooding proposal](UP07_EXTERNAL_DOGFOODING_PLAN.md).
+Independent source-Project planning record; no dependency on PM, RE, Publishing or personal module activation. Originally recorded as planning documentation; following DEC-075 continuation approval, intake is active. Not a running feedback service or an automatic authorization to fix/release. See [UP-07 external dogfooding plan](UP07_EXTERNAL_DOGFOODING_PLAN.md) and [Usage & Evidence Guide](UP07_EXTERNAL_USAGE_GUIDE.md).
 
 ## Register convention
 

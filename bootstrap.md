@@ -2,7 +2,7 @@
 
 Repository: https://github.com/devsabai/software-development-framework
 
-Read [README](README.md), [Release Guide](releases/README.md), [Setup Workflow](project-context/architecture/SETUP_WORKFLOW.md) and [Installation Readiness](project-context/planning/INSTALLATION_READINESS_REVIEW.md).
+Read [README](README.md), [current V7 setup and upgrade guide](releases/gsm-v7/README.md), [Release Guide](releases/README.md), and [Setup Workflow](project-context/architecture/SETUP_WORKFLOW.md). [INS Installation Readiness](project-context/planning/INSTALLATION_READINESS_REVIEW.md) is historical evidence, not a current release selector.
 
 ## Release selection gate
 
@@ -31,5 +31,9 @@ Use `inspect-interruption` for read-only journal inspection; preserve pending ma
 ## 5. Installed use and verification
 
 Use a separately verified exact launcher with independent trust and the target-local store. Verify shared state, Context, recovery, and personal activation before Domain work. Load only relevant enabled Domain instructions via session gate. Publishing and canonical writes require their own authorized work scope. Installed state does not imply personal setup or release publication.
+
+## 6. Optional external usage feedback (UP-07 / DEC-075)
+
+Controlled V7 is available for authorized real-project pilots within verified Linux scope; UP-07 real-use acceptance remains pending, not a prerequisite to starting an eligible pilot. PM/RE are optional documentation-first draft pilots. After actual use, offer the Owner a sanitized evidence handoff using the [External Usage & Evidence Guide](project-context/planning/UP07_EXTERNAL_USAGE_GUIDE.md). No automatic transfer, external Project access or approval inference.
 
 Historical bootstrap instructions are retained in Git at d8f71bc6167ecf78059c934d698506f5eb321e91:bootstrap.md, not a fallback for new installations.
