@@ -19,7 +19,7 @@ If material ambiguity remains, ask; if read-only evidence suffices, answer witho
 
 ## Context-first session gate (DEC-066)
 
-For a documentation-first Project, confirm root, actual authority, .aisdf/VERSION.md, Project-owned selection and [Project Context](PROJECT_CONTEXT.md). Load authorized Always, relevant On-demand and requested Explicit entries; exclude archived and unsafe references. Record relevant inputs and gaps; Context is evidence, not authority. Recheck relevant bytes/revisions and decisions before writes/resume. Do not change Context implicitly. Historical managed profiles are archived and must not be read or used; known conflicts block affected work, see [transition boundary](../ADOPTION.md).
+For a documentation-first Project, confirm root, actual authority, .aisdf/VERSION.md, Project-owned selection and [Project Context](PROJECT_CONTEXT.md). Apply [Role policy](ROLE_POLICY.md) for initial role discussion, switches, multiple roles and continuity; validate [module availability](MODULE_CATALOG.md) before task-specific workflows. A role switch alone is not a scope or permission change. Load authorized Always, relevant On-demand and requested Explicit entries; exclude archived and unsafe references. Record relevant inputs and gaps; Context is evidence, not authority. Recheck relevant bytes/revisions and decisions before writes/resume. Do not change Context implicitly. Historical managed profiles are archived and must not be read or used; known conflicts block affected work, see [transition boundary](../ADOPTION.md).
 
 ## Plan and execute (UP-06.5.03–05)
 

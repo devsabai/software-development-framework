@@ -1,6 +1,6 @@
 # Windows Quick Start — AISDF Documentation-First Preview
 
-**DFS-DRAFT-01 / DEC-077 — experimental preview, not Stable or Production.** Owner-approved for bounded real-project pilot use on Windows (or a disposable Project). Verify target-specific authority and preserve existing data. Do not infer Stable readiness. Linux static/disposable tests and a same-session PM/RE authoring pilot are recorded in [local pilot evidence](PILOT_LOCAL_REVIEW.md); native Windows and independent AI/Human acceptance remain pending. This route does not use V8 Manager, Bootstrap, WSL, Python or Git installation.
+**DFS-DRAFT-01 / DEC-079 — Role-based Documentation-First Preview, Owner-approved for bounded real-project pilots.** Not Stable or Production; independent role behavior and native Windows acceptance remain pending. Owner-approved for bounded real-project pilot use on Windows (or a disposable Project). Verify target-specific authority and preserve existing data. Do not infer Stable readiness. Linux static/disposable tests and a same-session PM/RE authoring pilot are recorded in [local pilot evidence](PILOT_LOCAL_REVIEW.md); native Windows and independent AI/Human acceptance remain pending. This route does not use V8 Manager, Bootstrap, WSL, Python or Git installation.
 
 ## 1. Obtain the reviewed knowledge
 
@@ -8,7 +8,7 @@ Open https://github.com/devsabai/software-development-framework and select the r
 
 ## 2. Ask your AI to adopt AISDF
 
-Open your authorized Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and choose Core plus PM, RE, both or neither. These are example selections, not automatic permissions.
+Open your authorized Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and ask AI to discuss your Human role(s), AI Primary/Supporting Roles and mode, then suggest Core plus available PM/RE as appropriate. Role choices are not automatic permissions.
 
 Copy this prompt and substitute the two paths and your selection:
 
@@ -16,7 +16,8 @@ Copy this prompt and substitute the two paths and your selection:
 นำ AISDF Documentation-First Preview (DFS-DRAFT-01) มาใช้ใน Project ปัจจุบัน
 Project: <actual Windows Project folder>
 Knowledge: <extracted repository folder>\candidates\dfs\knowledge
-Modules: Core + PM + RE (เลือกเฉพาะที่ต้องการ)
+Human role / AI role: ให้ถามและยกตัวอย่างจาก Role catalog
+Modules: ให้ AI แนะนำเฉพาะ available Module ตามบทบาทและงาน
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge ก่อน
 ตรวจ Project Context และคำสั่ง AI เดิมแบบ read-only
@@ -24,7 +25,8 @@ Modules: Core + PM + RE (เลือกเฉพาะที่ต้องก�
 ขออนุมัติเฉพาะขอบเขตที่จำเป็นก่อนแก้ไข
 รักษา Application, ข้อมูลเดิม, Git และคำสั่งเดิมทั้งหมด
 ไม่ใช้ Manager, Bootstrap, Python, WSL หรือ Git เป็นเงื่อนไขการใช้งาน
-เมื่อได้รับอนุมัติ ให้คัดลอกเฉพาะ Core และ Module ที่เลือก
+เมื่อได้รับอนุมัติ ให้คัดลอก Core, roles/ และเฉพาะ available Module ที่เลือก
+ถ้า Module ยังไม่ Implement ให้แจ้งข้อจำกัด ไม่คัดลอก draft
 แล้วอ่าน Core และ Project Context เพื่อเริ่มทำงานตาม Framework
 ห้ามติดตั้ง dependency, เปลี่ยน Git/ACL, commit/push หรือเผยแพร่โดยอัตโนมัติ
 ```
@@ -35,7 +37,7 @@ If your AI cannot access either folder, use File Explorer to copy the reviewed f
 
 The AI proposes the destination, existing files to reuse or minimally merge, and actual selected modules. Once approved, use regular file operations (File Explorer or editor is sufficient):
 
-- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, and only selected directories from modules/. Do not copy filled records, tests, or runtime.
+- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, roles/, and only selected available-pilot directories from modules/. Exclude planned module and tooling drafts. Do not copy filled records, tests, or runtime.
 - Project-owned `AGENTS.md`: if absent use the Core template; if present preserve it and add only a reviewed entry-point section. Read any more-specific instructions. If your host does not auto-read AGENTS.md, explicitly ask it to read that file at the start of a session.
 - Project-owned `project-context/`: use reviewed compatible existing data; create only missing approved files from core/templates/ (context-readme.md becomes README.md). Fill the actual identity and selection in aisdf-selection.md. No automatic conversion of legacy Context.
 - Confirm copied files match their reviewed source and selected local links resolve. No .framework/, new Git repository, .workspace/ or documents/ records are necessary simply to adopt. Existing folders and data remain untouched.

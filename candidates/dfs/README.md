@@ -4,9 +4,13 @@ DEC-078: sole active Framework approach. Historical managed systems are archived
 
 Owner-authorized preview publication on main under DEC-077; not a Stable/Production or fully accepted release. Owner authorizes real-project pilot use under target-specific approval; independent pilot acceptance and Stable release remain pending. Prefer a reversible, bounded first adoption; preserve existing data. The source agent does not access consumer Projects. Start with [Windows Quick Start](WINDOWS_QUICK_START.md). Record the reviewed full commit ID; the knowledge bytes retain their DFS-DRAFT-01 candidate identity. The existing V8 managed release and historical V7 installation are not changed. Read [decision and plan](../../project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
 
+## Role-based extension (DEC-079, real-project preview)
+
+Twelve [role definitions](knowledge/roles/README.md), [role policy](knowledge/core/ROLE_POLICY.md), [module availability](knowledge/core/MODULE_CATALOG.md), [work products](knowledge/core/WORK_PRODUCTS.md) and [optional tooling](knowledge/core/TOOLING.md) extend the preview. Only PM and RE are available-pilot. Ten planned Module README placeholders and five tooling design drafts are authoring scope only. Do not adopt them or claim implementation. Owner approved publication and bounded real-project pilot use. Independent role behavior and native Windows acceptance remain pending.
+
 ## What a consuming Project needs
 
-Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the two root files (VERSION.md and ADOPTION.md), core/ and only selected modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
+Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the two root files (VERSION.md and ADOPTION.md), core/, roles/ and only selected available-pilot modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
 
 - [Core](knowledge/core/README.md): Human/AI authority, Context, artifact conventions and work continuity.
 - [PM](knowledge/modules/project-management/README.md): independent draft planning/management knowledge, 14 templates.
@@ -24,7 +28,7 @@ Baseline source HEAD 9a998bba4f9d189764b077c486c97e6236e7e322 and remote main ma
 
 | Local check | Result |
 |---|---|
-| Knowledge inventory / source map | Current consumer: 52 files (51 Markdown, 1 JSON), no executable file; 31 inherited files unchanged, 21 adapted/new mapped files. The earlier checkpoint included one additional authoring map, now outside knowledge/. |
+| Knowledge inventory / source map | Previous published consumer: 52 files. Current Role-based Preview: 69 files with both available modules, plus 10 planned module scope drafts excluded from consumer copies. 31 inherited files unchanged; no executable dependency. |
 | Domain contracts / templates | Both artifact/process specifications and all 22 templates byte-identical; validation V-02–06 unchanged, V-01 terminology aligned |
 | Selected-module subsets | Core-only, Core+PM, Core+RE, Core+PM+RE; all selected local links resolved in non-Git disposable fixtures |
 | Existing data | Legacy Context/managed placeholder, instructions and record bytes unchanged by copy |

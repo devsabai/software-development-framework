@@ -48,11 +48,13 @@ def links(root):
 def copy_fixture_knowledge(project, selected):
     # Simulates the documented manual copy step in a disposable test only.
     # Does not inspect or mutate any actual consumer.
+    assert set(selected) <= set(DOMAINS), "Only available pilot modules can be copied"
     dest = project / ".aisdf"
     dest.mkdir()
     for name in ("VERSION.md", "ADOPTION.md"):
         shutil.copyfile(KNOWLEDGE / name, dest / name)
     shutil.copytree(KNOWLEDGE / "core", dest / "core")
+    shutil.copytree(KNOWLEDGE / "roles", dest / "roles")
     for domain in selected:
         shutil.copytree(KNOWLEDGE / "modules" / domain, dest / "modules" / domain)
 
@@ -77,7 +79,7 @@ def fresh_fixture_context(project, selected):
 class DfsSourceTests(unittest.TestCase):
     def test_static_inventory_and_provenance(self):
         candidate = files(KNOWLEDGE)
-        self.assertEqual(len(candidate), 52)
+        self.assertEqual(len(candidate), 79)
         self.assertEqual(set(candidate), set(MAP["files"]))
         self.assertNotIn("SOURCE_MAP.json", candidate)
         self.assertTrue(all(Path(n).suffix in (".md", ".json") for n in candidate))
@@ -88,6 +90,31 @@ class DfsSourceTests(unittest.TestCase):
                 self.assertEqual(entry["sourceSha256"], INHERITED[n], n)
                 self.assertEqual(sha(candidate[n]), INHERITED[n], n)
         self.assertEqual({n for n, r in MAP["files"].items() if r["disposition"] == "retained"}, set(INHERITED))
+
+    def test_role_catalog_and_planned_module_boundaries(self):
+        roles = sorted((KNOWLEDGE / "roles").glob("*.md"))
+        self.assertEqual(len(roles), 13)
+        catalog = (KNOWLEDGE / "core/MODULE_CATALOG.md").read_text()
+        planned = sorted(p for p in (KNOWLEDGE / "modules").iterdir() if p.name not in DOMAINS)
+        self.assertEqual(len(planned), 10)
+        for p in planned:
+            self.assertEqual({f.name for f in p.iterdir()}, {"README.md"})
+            self.assertIn("planned-not-implemented", (p / "README.md").read_text())
+            self.assertIn(p.name, catalog)
+        policy = (KNOWLEDGE / "core/ROLE_POLICY.md").read_text()
+        for phrase in ("Primary Role", "Supporting Roles", "Advisor + Executor", "without reinstalling", "does not", "independence"):
+            self.assertIn(phrase, policy)
+        self.assertIn("planned-not-implemented", catalog)
+        self.assertIn("Notify Human", catalog)
+        self.assertIn("Do not copy", (KNOWLEDGE / "ADOPTION.md").read_text())
+        with tempfile.TemporaryDirectory(prefix="dfs invalid module ") as td:
+            with self.assertRaises(AssertionError):
+                copy_fixture_knowledge(Path(td), ("software-design",))
+            self.assertFalse((Path(td) / ".aisdf").exists())
+        tooling = KNOWLEDGE.parent / "tooling-drafts"
+        self.assertEqual(len(list(tooling.glob("*.md"))), 6)
+        for f in tooling.glob("*.md"):
+            self.assertIn("planned-not-implemented", f.read_text())
 
     def test_preserve_domain_contracts_and_templates(self):
         for domain, count in zip(DOMAINS, (14, 8)):
@@ -127,6 +154,12 @@ class DfsSourceTests(unittest.TestCase):
                     self.assertTrue(target.is_relative_to(p / ".aisdf"), (f, target))
                 for f, target in links(p / "project-context"):
                     self.assertTrue(target.exists(), (f, target))
+                self.assertEqual(len(list((p / ".aisdf/roles").glob("*.md"))), 13)
+                if selected == DOMAINS:
+                    self.assertEqual(len(files(p / ".aisdf")), 69)
+                for planned in (KNOWLEDGE / "modules").iterdir():
+                    if planned.name not in DOMAINS:
+                        self.assertFalse((p / ".aisdf/modules" / planned.name).exists())
                 for domain in DOMAINS:
                     self.assertEqual((p / ".aisdf/modules" / domain).exists(), domain in selected)
                     if domain in selected:
@@ -175,7 +208,7 @@ class DfsSourceTests(unittest.TestCase):
             self.assertEqual(set(files(p)), set(before))
             self.assertEqual({n: b for n, b in files(p).items() if n != rel}, {n: b for n, b in before.items() if n != rel})
             self.assertEqual(legacy_map.read_bytes(), before[".aisdf/SOURCE_MAP.json"])
-            self.assertIn("leave it untouched unless Human explicitly approves", (p / ".aisdf/ADOPTION.md").read_text())
+            self.assertIn("Unrelated extra files remain untouched unless Human explicitly approves", (p / ".aisdf/ADOPTION.md").read_text())
             # Another writer changed a reviewed subject: do not overwrite.
             path.write_bytes(reviewed + b"local customization\n")
             self.assertNotEqual(path.read_bytes(), reviewed)

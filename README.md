@@ -2,7 +2,7 @@
 
 AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentation-First** สำหรับให้ AI วิเคราะห์ วางแผน ลงมือทำ ตรวจสอบ และบันทึกงานตามกระบวนการและ Template โดย Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
 
-**Current profile: Documentation-First Preview — DFS-DRAFT-01 (Real-project Pilot)**. ใช้ได้กับ Project จริงตามสิทธิ์ที่ได้รับอนุมัติ ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
+**Current profile: Role-based Documentation-First Preview — DFS-DRAFT-01 / DEC-079 (Real-project Pilot).** Owner อนุมัติให้นำไปทดลองใช้งานจริงใน Project ที่ได้รับอนุญาตแล้ว ใช้ได้กับ Project จริงตามสิทธิ์ที่ได้รับอนุมัติ ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
 
 [Adopt AISDF](#adopt-aisdf) · [Update AISDF](#update-aisdf) · [Components](#components) · [Project Structure](#project-structure) · [Feedback](#feedback)
 
@@ -18,22 +18,26 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 7fdb5ea8246fa8ea1bb3fab0d6d0ed304a59ea4c
+Knowledge revision: resolve and record the full reviewed commit containing this DEC-079 knowledge before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
 ใช้ Documentation-First เท่านั้น ไม่ค้นหา อ่าน หรือใช้งาน Archive หรือ Managed V8 เดิม
 ตรวจ Project และคำสั่ง AI/Project Context เดิมแบบ read-only
-เสนอ Core (required) และ PM/RE (optional) ให้ผมเลือกตามความต้องการ
+ถามบทบาท Human ของผม โดยยกตัวอย่าง PO, PM, BA, SA, ARCH, UX/UI, DEV, QA, OPS, SEC, DATA, MAINT
+ถามบทบาท AI ที่ต้องการ (Primary และ Supporting ได้หลายบทบาท) และ Advisor/Executor
+แนะนำ Core (required), Role guidance และ PM/RE ที่เหมาะกับงาน
+ตรวจ Module catalog; หาก Module ยัง planned-not-implemented ให้แจ้งข้อจำกัด ไม่ติดตั้งหรืออ้างว่าใช้งานได้
 สรุปขอบเขตและขออนุมัติการนำ Framework มาใช้ในครั้งเดียว
-เมื่อได้รับอนุมัติ คัดลอกเฉพาะชุดเอกสารที่เลือกเข้า .aisdf/
+เมื่อได้รับอนุมัติ คัดลอก VERSION.md, ADOPTION.md, core/, roles/ และเฉพาะ Module ที่เลือกและ available เข้า .aisdf/
 เชื่อม AGENTS.md และ Project Context โดยรักษาข้อมูลและคำสั่งเดิม
 บันทึก Knowledge revision ที่ใช้และ Module ที่ได้รับอนุมัติใน aisdf-selection.md
 ไม่ใช้ Manager, Bootstrap, Python, Git หรือ WSL เป็นเงื่อนไขการ Adoption
 ห้ามเปลี่ยน Application, Git state, Git/ACL config หรือข้อมูลเดิมโดยไม่ได้รับอนุมัติ
 ถ้ามีระบบ Managed เดิม ให้รักษาไว้โดยไม่อ่านหรือรัน Runtime เดิม
 หากมีความขัดแย้งหรือ Pending Recovery ให้หยุดเฉพาะงานที่ได้รับผลกระทบและแจ้ง Human
-หลัง Adoption ตรวจไฟล์ที่คัดลอก แล้วเริ่มทำงานตาม Core และ Module ที่เลือก
+หลัง Adoption ตรวจไฟล์ที่คัดลอก แล้วเริ่มทำงานตาม Core, Role และ Module ที่เลือก
+ผมสามารถขอเปลี่ยนหรือควบหลายบทบาทระหว่าง Session ได้ ไม่ต้องติดตั้งใหม่
 
 AI เป็นผู้ดำเนินงานหลัก วิเคราะห์ เสนอทางเลือก ลงมือทำ ตรวจสอบ และรายงาน
 Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
@@ -41,9 +45,15 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/7fdb5ea8246fa8ea1bb3fab0d6d0ed304a59ea4c.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ดาวน์โหลด ZIP จาก commit ที่ตรวจทานแล้วของ Repository แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
+
+### Role-based collaboration
+
+อ่าน [Role catalog](candidates/dfs/knowledge/roles/README.md) และ [Role policy](candidates/dfs/knowledge/core/ROLE_POLICY.md). Human เลือกบทบาทได้หลายบทบาท; AI มี Primary และ Supporting Roles เปลี่ยนได้ระหว่าง Session. Role ไม่เท่ากับสิทธิ์หรือ Module. [Module catalog](candidates/dfs/knowledge/core/MODULE_CATALOG.md) แยก PM/RE (available-pilot) จาก 10 Module ที่ planned-not-implemented. AI ต้องแจ้งเมื่อยังไม่รองรับ workflow ที่ร้องขอ. ตัวอย่างคำสั่งระหว่าง Session: "ตอนนี้ผมเป็น PM ให้คุณเป็นที่ปรึกษา PM และช่วยจัดทำแผน"; "เปลี่ยน AI เป็น SA และช่วยวิเคราะห์ระบบ"; "ให้ BA เป็น Supporting Role ด้วย". การเปลี่ยนบทบาทไม่เพิ่มสิทธิ์ ไม่ต้องติดตั้งใหม่ และไม่ทำให้ Module ที่ยังไม่ Implement พร้อมใช้งาน.
+
+[Work products](candidates/dfs/knowledge/core/WORK_PRODUCTS.md) กำหนดให้ Module เป็นเจ้าของข้อมูลและเอกสาร; Plan, Task, Progress, Review, SRS และ Deliverables สร้างจากข้อมูลจริงโดยไม่ทำสำเนาข้อมูลหลัก. [Optional tools](candidates/dfs/knowledge/core/TOOLING.md) เป็นเครื่องมือช่วยแสดงผล ตรวจสอบ และจัดทำเอกสาร ไม่ใช่ dependency.
 
 | Component | หน้าที่ |
 |---|---|
@@ -63,6 +73,7 @@ PM และ RE ใช้งานเป็นอิสระต่อกัน 
     VERSION.md
     ADOPTION.md
     core/
+    roles/
     modules/                  # selected only
   project-context/           # Project-owned
     README.md
@@ -86,12 +97,14 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 7fdb5ea8246fa8ea1bb3fab0d6d0ed304a59ea4c
+Knowledge revision: resolve and record the full reviewed commit containing this DEC-079 knowledge before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
 ตรวจ .aisdf/ และ project-context/aisdf-selection.md ปัจจุบันแบบ read-only
-รักษา Core และ Module ที่เลือกไว้ ไม่เพิ่มหรือลบ Module โดยอัตโนมัติ
+รักษา Core, Role defaults ที่มีอยู่ และ Module ที่เลือกไว้ ไม่เพิ่มหรือลบ Module โดยอัตโนมัติ
+ถ้ายังไม่มี Role guidance ให้เสนอเพิ่ม core guidance และ roles/ ตามขอบเขต Update; ถามบทบาทเมื่อจำเป็น
+แจ้งเมื่อ Module ที่ต้องใช้ยังไม่ Implement และไม่คัดลอก Module draft
 เปรียบเทียบ Version, revision ที่บันทึกไว้ และไฟล์จริงกับ Knowledge ที่ระบุ
 หากไม่พบ revision เดิม ให้รายงานว่าไม่ทราบและเปรียบเทียบไฟล์จริง ไม่เดาข้อมูล
 ถ้าไม่มีการเปลี่ยนแปลง ให้รายงานว่าเป็นปัจจุบันโดยไม่แก้ไฟล์
@@ -105,7 +118,7 @@ Knowledge directory: candidates/dfs/knowledge/
 ไม่ใช้ Manager, Bootstrap, Python, Git หรือ WSL เป็นเงื่อนไขการ Update
 ห้ามอ่านหรือใช้ Archive และห้าม stage, commit, push หรือเปลี่ยน Git/ACL โดยอัตโนมัติ
 ตรวจไฟล์หลัง Update, local links, Module selection และการรักษาข้อมูลเดิม
-อ่าน Core และ Module ฉบับใหม่ แล้วทบทวนงานที่ค้างก่อนทำงานต่อ
+อ่าน Core, Role และ Module ฉบับใหม่ แล้วทบทวนงานที่ค้างก่อนทำงานต่อ
 รายงาน revision ก่อน/หลัง ไฟล์ที่เปลี่ยน ผลตรวจสอบ และข้อจำกัด
 ```
 

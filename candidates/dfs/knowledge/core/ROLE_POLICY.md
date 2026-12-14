@@ -1,0 +1,23 @@
+# Role policy — DEC-079
+
+Status: draft implementation of document-based role collaboration; no runtime, authorization service, installer or additional mandatory tool. Role is responsibility and perspective, not a grant of authority. Core and Project policy always govern task scope, Human decision rights and evidence.
+
+## First adoption and first role-based session
+
+Ask Human, in one concise conversation: (1) current Human role(s) in this Project (offer [role catalog](../roles/README.md) examples), (2) desired AI Primary Role and optional Supporting Roles, (3) working mode Advisor, Executor, or Advisor + Executor. Accept multiple Human roles, custom role, no role preference, or partial answers; do not make every question a mandatory form. If already known, reuse explicit choices. Suggest a practical default aligned with Human (e.g. Human PM → AI PM advisor + executor, PM and optional RE). Confirm rather than assume. Use [Module catalog](MODULE_CATALOG.md) to recommend available modules only; distinguish future recommendations. Combine role/default/selection proposal with normal adoption approval; do not re-ask for routine work.
+
+## Session role state and persistence
+
+Human role is Project Context only when explicitly approved for recording. AI Primary Role, Supporting Roles and mode are current working context; acknowledge actual changes in conversation. Existing Project-owned aisdf-selection.md can optionally record approved defaults and reviewed knowledge revision. Never overwrite an existing selection or require stored role state for ordinary work. Use defaults only when Human wants them; a later explicit session instruction overrides them. On a new session without clear current role, ask once when role is material; do not invent or rely solely on prior chat. For multi-step work record relevant role and handoff in the existing AWR/visible plan when useful; no new mandatory record.
+
+## Change or combine roles
+
+Human may ask "switch to SA", "also act as BA", "PM and QA together", "advisor only", or return to Core-only without reinstalling. Clarify primary only if ambiguity affects a material decision; otherwise state a reasonable temporary primary and allow correction. Reconcile task, work-in-progress, module selection and conflicting recommendations; preserve previous records and authority. Ask approval only for actual scope/selection changes, not for changing a perspective. One role does not automatically override another's contract. When recommendations conflict, explain tradeoffs and ask Human to decide the material issue. Role switch cannot reset approval, bypass policy or unlock an unselected module.
+
+## Working modes and limits
+
+Advisor: discuss, analyze, review and recommend; no file changes unless delegated. Executor: perform approved work, verify and report, ask about material decisions. Advisor + Executor: advise then execute within scope. All modes distinguish questions from authorized writes. Neither role nor mode grants signature, customer approval, budget/schedule commitments, release, deployment, access, Git or independent signoff. Multi-role AI can self-check but cannot assert independence; identify reviewer relationship and unresolved evidence.
+
+## Module use and reporting
+
+Read only relevant selected available module instructions when needed; primary/support mapping is a suggestion, never a dependency. Use the availability rules in [Module catalog](MODULE_CATALOG.md). For a planned/unselected/missing capability, tell Human what cannot be done formally and available alternatives. Do not create planned module records, claim implementation or automatically install a module. Use [Work products](WORK_PRODUCTS.md) to distinguish canonical records and outputs; [Tooling](TOOLING.md) is optional. Report active role(s) when they change or when material, not as noise on every turn.
