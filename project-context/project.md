@@ -9,7 +9,7 @@
     "gap": null
   },
   "scope": {
-    "value": "Controlled Framework development and external dogfooding direction (DEC-075): independently versioned components, exact authorized setup/recovery, historical Project-owned PM/RE records, native external-use planning and sanitized evidence intake. External target access, customer validation, production release and migrations require separate authority.",
+    "value": "Documentation-First development and authorized real-project pilots (DEC-077/078): portable Core/PM/RE knowledge, independent domains, Project-owned records and sanitized feedback. Managed V8 is archived and excluded; external target access, customer validation, production release and migration require separate authority.",
     "gap": null
   }
 }
@@ -17,7 +17,7 @@
 
 ## Project operating context
 
-This repository develops the AI-Assisted Software Development Framework. Its verified installed Framework and UP-07.01–.05 / UP-07.4 internal adoption remain historical evidence. Under DEC-075, UP-07.06–.10 proceeds through actual authorized consuming-Project usage and sanitized feedback; no requirement to enable PM/RE in AISDF. External target access, migration, release acceptance and subsequent phases require separate authority.
+This repository develops the AI-Assisted Software Development Framework using Documentation-First only (DEC-077/078). Existing installed data and earlier evidence remain historical and are not active instructions. Real-project usage and sanitized feedback guide development; no mandatory Manager or personal activation. External target access, migration and Stable release acceptance require separate authority.
 
 ## Authority and roles
 

@@ -44,3 +44,7 @@ Owner explicitly approved commit/push of DFS-DRAFT-01 and DFS-01–06 evidence (
 ## Real-project pilot authorization
 
 Owner explicitly authorized Git publication for use in actual Projects. DFS-DRAFT-01 is a published real-use Preview, not Stable/Production. Target-specific authority and data preservation remain required; no source-agent access or writes to external Projects. The disposable-only restriction on preview consumption is superseded, not the independent Windows/AI-Human acceptance gate. This revision changes guidance/status only; prior pilot evidence at 149aa3e970959b7a6f6c9b3c680e1437f8b746e5 remains historical. Record full reviewed commit for actual feedback. DFS-06 remains open, DFS-07 preview published, DFS-08 real-use feedback intake may begin.
+
+## DEC-078 — archive boundary (current)
+
+Owner directs Documentation-First exclusively. Managed V8/CPA is archived, not an alternative installation/update route. AI must not read, search, fetch or execute archived managed sources, historical runtime or distribution. The exact pre-archive source snapshot is retained remotely; V8-specific source/delivery/CI is removed from active main. Existing Project-owned data and installed legacy payload remain preserved and inactive. Current source guides, Context discovery and focused DFS tests use current documentation only. See [Archive policy](../../ARCHIVE.md). DFS-06/07 acceptance remains open; DFS-08 real-use feedback is active.

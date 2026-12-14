@@ -1,5 +1,7 @@
 # Framework Development Roadmap
 
+**Current workstream: DFS only (DEC-077/078).** Owner directs real-project Documentation-First pilot and feedback. Managed V8 is archived; do not read or resume legacy phases, release work or prior managed approvals. See [Archive policy](../../ARCHIVE.md), [DFS plan](DOCUMENTATION_FIRST_PLAN.md) and [current preview](../../candidates/dfs/README.md). The historical roadmap below is retained for record custody; only the current DFS workstream is active. Native Windows/independent AI-Human results and Stable acceptance remain pending.
+
 Agreed direction: Think Together, Build Incrementally. ลำดับด้านล่างเป็นแนวทาง ไม่ใช่ Waterfall; สามารถทบทวน Core และ Contract จากผลการทดลองได้
 
 | Phase | Work | Deliverable | Status |

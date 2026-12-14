@@ -1,5 +1,7 @@
 # DFS-DRAFT-01 — Documentation-First Preview
 
+DEC-078: sole active Framework approach. Historical managed systems are archived; do not read or use them. [Archive policy](../../ARCHIVE.md) applies.
+
 Owner-authorized preview publication on main under DEC-077; not a Stable/Production or fully accepted release. Owner authorizes real-project pilot use under target-specific approval; independent pilot acceptance and Stable release remain pending. Prefer a reversible, bounded first adoption; preserve existing data. The source agent does not access consumer Projects. Start with [Windows Quick Start](WINDOWS_QUICK_START.md). Record the reviewed full commit ID; the knowledge bytes retain their DFS-DRAFT-01 candidate identity. The existing V8 managed release and historical V7 installation are not changed. Read [decision and plan](../../project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
 
 ## What a consuming Project needs

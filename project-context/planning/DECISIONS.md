@@ -1,5 +1,7 @@
 # Framework Decision Register
 
+**DEC-078 — Owner-approved archive boundary (active):** Documentation-First is the only active approach. Managed V8/CPA is archived at the exact pre-archive Git snapshot; AI must not read, search or use archive, historical managed runtime, installation, distribution or release routes. Preserve existing Project data and immutable historical identities. No implicit migration, deletion, Stable release or external target access. [Archive policy](../../ARCHIVE.md) governs. DEC-077 remains active within this boundary. Earlier decisions below are historical and are not authority to reintroduce managed operations.
+
 Status: Confirmed = แนวทางที่ Owner ยอมรับ; Accepted (delegated) = AI เลือก working baseline ภายใต้ขอบเขตที่ Owner มอบหมาย (DEC-036), ไม่ใช่ Owner review รายข้อ; Proposed = ยังไม่อนุมัติ; Deferred = พิจารณาภายหลัง; Rejected = ไม่เลือกใช้
 
 ## Decisions ที่ตกลงร่วมกัน

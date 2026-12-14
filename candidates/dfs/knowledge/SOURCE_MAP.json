@@ -8,12 +8,12 @@
     "re": "0.1.3",
     "distribution": "750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d"
   },
-  "note": "Authoring provenance; not required runtime gate. Map excludes itself. Unselected optional module entries may be absent in a consumer.",
+  "note": "Authoring provenance only; historical paths are archive metadata and must not be followed. Map excludes itself. Unselected optional module entries may be absent in a consumer.",
   "files": {
     "core/AGENT_WORKFLOW.md": {
       "source": ".framework/installed/core/AGENT_WORKFLOW.md",
       "sourceSha256": "337f678e1e5507a4ccf654913a4b050cff824a4eb0ff2bfd1fc66ceb975841c4",
-      "candidateSha256": "7e12d47d98816ad458254916d0216d09777912e13aaf06534405bf08bc237a20",
+      "candidateSha256": "84d14b0699d459d49af7f77924d763e6af92f12efe00b0c4570638314d2c67bf",
       "disposition": "adapted",
       "reason": "Adapt session, workspace and Git prerequisites; retain evidence and approval safeguards"
     },
@@ -307,21 +307,21 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "d2ce10e85c9edd77cc7a182d163e02c5275d2070ac7c5e9258c5e2e629ab895a",
+      "candidateSha256": "e216d6670758fd61238bbcb4efb784c2c39320b6ccc59e761864362ff942b312",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "ADOPTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "2d0807075eb122f308b9cb24c9503385cddd43f075568fea2ec07d048254d4cb",
+      "candidateSha256": "449d5ac82cac5c6fa89383613f4f7817b5457387e2d69bdb3907c86f62417815",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "core/README.md": {
       "source": ".framework/installed/core/README.md",
       "sourceSha256": "0e16f045ac7fef72b76b480989dddfb282b40bf30613672d57cb3fec983cefdf",
-      "candidateSha256": "009980646542ce127e9a574898d02233814d55b23db4dd9f1de1758dcad4595e",
+      "candidateSha256": "a8dd07d0bfe0586f861b532d389662cb7bf3b4dfcf215aa81696c7f3d9841dfc",
       "disposition": "adapted",
       "reason": "New document-only profile; legacy contract preserved"
     },
@@ -342,7 +342,7 @@
     "core/templates/AGENTS.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "df8adf79a53e962e4f47ab3c3b543b55fa4dbc53d78554c3045224ea089d0106",
+      "candidateSha256": "4e420229dea66814946e8a6ca7fc78c93c4925b2da83c283814371f9a6a39642",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },

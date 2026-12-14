@@ -40,7 +40,7 @@ The AI proposes the destination, existing files to reuse or minimally merge, and
 - Project-owned `project-context/`: use reviewed compatible existing data; create only missing approved files from core/templates/ (context-readme.md becomes README.md). Fill the actual identity and selection in aisdf-selection.md. No automatic conversion of legacy Context.
 - Confirm copied files match their reviewed source and selected local links resolve. No .framework/, new Git repository, .workspace/ or documents/ records are necessary simply to adopt. Existing folders and data remain untouched.
 
-Existing V4–V8 managed installations are not automatically converted. Keep .framework/, stores, Context, personal config and records; unresolved recovery, conflicting instructions or ambiguous ownership require a separate transition decision per ADOPTION.md. Do not delete them or run two operational profiles at once.
+Existing managed installations are archived/inactive (DEC-078). Keep existing files and Project-owned Context/records intact; do not read or run the legacy runtime, fetch historical releases or use old instructions. If known pending recovery, conflicting profile or ambiguous ownership blocks safe adoption, report to Human and stop affected writes. No automatic deletion, conversion or two operational profiles.
 
 ## 4. Start working and collect evidence
 
