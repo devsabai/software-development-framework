@@ -18,7 +18,7 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: resolve and record the full reviewed commit containing this DEC-079 knowledge before copying
+Knowledge revision: 9199123b3d0ed12ea75013c1dcde3212e5fedb0c
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -45,7 +45,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ดาวน์โหลด ZIP จาก commit ที่ตรวจทานแล้วของ Repository แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้[ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/9199123b3d0ed12ea75013c1dcde3212e5fedb0c.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -97,7 +97,7 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: resolve and record the full reviewed commit containing this DEC-079 knowledge before copying
+Knowledge revision: 9199123b3d0ed12ea75013c1dcde3212e5fedb0c
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
