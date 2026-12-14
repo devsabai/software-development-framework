@@ -255,3 +255,96 @@ class DfsSourceTests(unittest.TestCase):
             shutil.rmtree(p / ".workspace")  # Test fixture only.
             self.assertEqual(files(p), before)
             self.assertIn("visible scoped plan", (p / ".aisdf/core/AGENT_WORKFLOW.md").read_text())
+
+    def test_plan_first_and_evidence_based_advisory_policy(self):
+        workflow = (KNOWLEDGE / "core/AGENT_WORKFLOW.md").read_text()
+        core = (KNOWLEDGE / "core/README.md").read_text()
+        workspace = (KNOWLEDGE / "core/AGENT_WORKSPACE.md").read_text()
+        role = (KNOWLEDGE / "core/ROLE_POLICY.md").read_text()
+        adoption = (KNOWLEDGE / "ADOPTION.md").read_text()
+        for phrase in (
+            "Every execution starts with a plan",
+            "single reversible step",
+            "Read-only inquiry",
+            "Persist in-progress step",
+            "Save checkpoint immediately after step and before the next one",
+            "verify actual side effects",
+            "never blindly repeat it",
+            "cross-session recovery is not guaranteed",
+            "stop affected",
+        ):
+            self.assertIn(phrase.lower(), workflow.lower())
+        for phrase in (
+            "Separate observed facts",
+            "assumptions and uncertainty",
+            "tradeoffs and recommendation",
+            "say so respectfully",
+            "Human chooses the direction",
+            "does not make an unsupported factual claim true",
+        ):
+            self.assertIn(phrase, workflow)
+        self.assertIn("For every execution, plan before substantive work", core)
+        self.assertIn("every execution when available", workspace)
+        self.assertIn("evidence-based recommendations and respectful disagreement", role)
+        self.assertIn("Adoption is execution", adoption)
+        self.assertIn("same plan-first/checkpoint workflow", adoption)
+        self.assertNotIn("Small reversible tasks need no AWR", workflow)
+
+    def test_simulated_interrupted_step_reconciles_before_retry(self):
+        # Disposable manual checkpoint scenario, not an actual independent AI session.
+        with tempfile.TemporaryDirectory(prefix="dfs checkpoint ") as td:
+            p = Path(td)
+            work = p / ".workspace/work"
+            work.mkdir(parents=True)
+            subject = p / "feature.txt"
+            subject.write_bytes(b"original\n")
+            original = subject.read_bytes()
+            intended = original + b"reviewed change\n"
+            record = work / "AWR-001.md"
+            sample = (KNOWLEDGE / "core/AGENT_WORK_RECORD.md").read_text()
+            plan = json.loads(sample.split("```json\n", 1)[1].split("\n```", 1)[0])
+            meta = plan["metadata"]
+            meta["status"] = "in-progress"
+            meta["inputs"] = [{"path": "feature.txt", "sha256": sha(original)}]
+            meta["steps"] = [
+                {"id": "S1", "title": "Edit fixture", "status": "in-progress",
+                 "acceptanceCriteria": ["fixture matches intended bytes"],
+                 "result": None, "evidence": [], "changedPaths": []},
+                {"id": "S2", "title": "Verify result", "status": "pending",
+                 "acceptanceCriteria": ["record actual verification"],
+                 "result": None, "evidence": [], "changedPaths": []},
+            ]
+            meta["nextAction"] = "Edit fixture"
+            def encode(data):
+                return ("# Fixture work\n\n```json\n" + json.dumps(data, indent=2)
+                        + "\n```\n").encode("utf-8")
+            record.write_bytes(encode(plan))
+            checkpoint = record.read_bytes()
+            # Simulate action succeeded but the result checkpoint was not written.
+            subject.write_bytes(intended)
+            self.assertEqual(record.read_bytes(), checkpoint)
+            # Re-open from disk without trusting the old plan object or status.
+            resumed = json.loads(record.read_text().split("```json\n", 1)[1].split("\n```", 1)[0])
+            state = resumed["metadata"]
+            self.assertEqual(state["steps"][0]["status"], "in-progress")
+            self.assertNotEqual(sha(subject.read_bytes()), state["inputs"][0]["sha256"])
+            self.assertEqual(subject.read_bytes(), intended)
+            state["steps"][0].update(status="completed", result="Verified actual fixture bytes; no repeat",
+                                     evidence=[sha(intended)], changedPaths=["feature.txt"])
+            state["reconciliation"] = {"status": "current", "reason": "Actual side effect verified",
+                                       "evidence": [sha(intended)]}
+            state["nextAction"] = "Verify result"
+            resumed["revision"] += 1
+            resumed["updatedAt"] = "2026-12-14T09:00:01Z"  # Synthetic fixture time.
+            self.assertEqual(record.read_bytes(), checkpoint)
+            temporary = work / "checkpoint.tmp"
+            temporary.write_bytes(encode(resumed))
+            os.replace(temporary, record)
+            saved = json.loads(record.read_text().split("```json\n", 1)[1].split("\n```", 1)[0])
+            self.assertEqual(saved["metadata"]["nextAction"], "Verify result")
+            self.assertEqual(saved["metadata"]["steps"][0]["status"], "completed")
+            self.assertEqual(subject.read_bytes(), intended)
+            # Subsequent drift invalidates previously recorded evidence.
+            subject.write_bytes(intended + b"unreviewed change\n")
+            self.assertNotEqual(sha(subject.read_bytes()), saved["metadata"]["steps"][0]["evidence"][0])
+            self.assertEqual(saved["metadata"]["steps"][1]["status"], "pending")

@@ -2,7 +2,7 @@
 
 AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentation-First** สำหรับให้ AI วิเคราะห์ วางแผน ลงมือทำ ตรวจสอบ และบันทึกงานตามกระบวนการและ Template โดย Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
 
-**Current profile: Role-based Documentation-First Preview — DFS-DRAFT-01 / DEC-079 (Real-project Pilot).** Owner อนุมัติให้นำไปทดลองใช้งานจริงใน Project ที่ได้รับอนุญาตแล้ว ใช้ได้กับ Project จริงตามสิทธิ์ที่ได้รับอนุมัติ ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
+**Current profile: Plan-first Role-based Documentation-First Preview — DFS-DRAFT-01 / DEC-080 (Real-project Pilot).** Owner อนุมัติให้นำไปทดลองใช้งานใน Project ที่ได้รับอนุญาตแล้ว ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
 
 [Adopt AISDF](#adopt-aisdf) · [Update AISDF](#update-aisdf) · [Components](#components) · [Project Structure](#project-structure) · [Feedback](#feedback)
 
@@ -18,7 +18,7 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 9199123b3d0ed12ea75013c1dcde3212e5fedb0c
+Knowledge revision: resolve and record the full reviewed commit containing this DEC-080 knowledge before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -41,11 +41,15 @@ Knowledge directory: candidates/dfs/knowledge/
 
 AI เป็นผู้ดำเนินงานหลัก วิเคราะห์ เสนอทางเลือก ลงมือทำ ตรวจสอบ และรายงาน
 Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
+เสนอคำแนะนำตามข้อเท็จจริง หลักฐาน ความเสี่ยง และทางเลือก ไม่ต้องเห็นด้วยกับผมทุกอย่าง; ผมตัดสินใจเรื่องสำคัญ
+ทุกงานที่ลงมือทำให้วางแผนก่อน บันทึกสถานะก่อนและหลังแต่ละขั้นใน Work Record ที่ได้รับอนุญาต
+เมื่อ Session เปลี่ยน ให้ตรวจแผนเดิม ไฟล์จริง หลักฐาน และขั้นที่ค้างก่อนทำต่อ ไม่ทำซ้ำโดยเดา
+ถ้าบันทึกถาวรไม่ได้ ให้แจ้งข้อจำกัดและใช้แผนที่มองเห็นได้ตาม Core; ไม่สร้าง Workspace สำหรับคำถามทั่วไป
 ดำเนินงาน Routine ภายในขอบเขตที่อนุมัติได้โดยไม่ต้องถามซ้ำ
 รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้[ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/9199123b3d0ed12ea75013c1dcde3212e5fedb0c.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ดาวน์โหลด ZIP จาก commit ที่ตรวจทานแล้วของ Repository แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -63,6 +67,10 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 | [Version](candidates/dfs/knowledge/VERSION.md) | ระบุชุดความรู้ที่เลือกและขอบเขตการใช้งาน |
 
 PM และ RE ใช้งานเป็นอิสระต่อกัน ไม่มี Runtime Activation. เลือกเฉพาะ Module ที่ต้องการ. Publishing หรือเครื่องมืออื่นเป็น Optional Tooling เมื่อจำเป็น ไม่ใช่ Dependency ของ Framework; ยังไม่เปิดเส้นทาง Managed เดิม.
+
+## Working workflow
+
+ทุกงานที่ลงมือทำเริ่มด้วยแผนตาม [Agent Workflow](candidates/dfs/knowledge/core/AGENT_WORKFLOW.md): Plan → Checkpoint → Execute → Verify → Update plan → Continue / Handoff. ใช้ [Agent Work Record](candidates/dfs/knowledge/core/AGENT_WORK_RECORD.md) ในพื้นที่ส่วนตัวที่ได้รับอนุญาตเมื่อทำได้; งานเล็กใช้แผนขั้นเดียวได้ ไม่สร้างเอกสารสำหรับคำถามทั่วไป. หาก Session หลุด ให้ตรวจสถานะจริงก่อนทำต่อ; หากบันทึกถาวรไม่ได้ต้องแจ้งข้อจำกัด ไม่รับประกันการกู้คืน. AI แนะนำตามหลักฐานและเสนอความเห็นต่างอย่างมีเหตุผล ส่วน Human ตัดสินใจเรื่องสำคัญภายในขอบเขตที่อนุญาต.
 
 ## Project Structure
 
@@ -97,7 +105,7 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 9199123b3d0ed12ea75013c1dcde3212e5fedb0c
+Knowledge revision: resolve and record the full reviewed commit containing this DEC-080 knowledge before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -119,6 +127,7 @@ Knowledge directory: candidates/dfs/knowledge/
 ห้ามอ่านหรือใช้ Archive และห้าม stage, commit, push หรือเปลี่ยน Git/ACL โดยอัตโนมัติ
 ตรวจไฟล์หลัง Update, local links, Module selection และการรักษาข้อมูลเดิม
 อ่าน Core, Role และ Module ฉบับใหม่ แล้วทบทวนงานที่ค้างก่อนทำงานต่อ
+วางแผนก่อนเริ่ม Update บันทึกสถานะก่อนและหลังแต่ละขั้น และตรวจสอบงานที่ค้างก่อนทำต่อเมื่อ Session เปลี่ยน
 รายงาน revision ก่อน/หลัง ไฟล์ที่เปลี่ยน ผลตรวจสอบ และข้อจำกัด
 ```
 

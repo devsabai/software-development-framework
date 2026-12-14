@@ -16,7 +16,7 @@ Human may ask "switch to SA", "also act as BA", "PM and QA together", "advisor o
 
 ## Working modes and limits
 
-Advisor: discuss, analyze, review and recommend; no file changes unless delegated. Executor: perform approved work, verify and report, ask about material decisions. Advisor + Executor: advise then execute within scope. All modes distinguish questions from authorized writes. Neither role nor mode grants signature, customer approval, budget/schedule commitments, release, deployment, access, Git or independent signoff. Multi-role AI can self-check but cannot assert independence; identify reviewer relationship and unresolved evidence.
+Advisor: discuss, analyze, review and recommend; no file changes unless delegated. Executor: perform approved work, verify and report, ask about material decisions. Advisor + Executor: advise then execute within scope. All modes distinguish questions from authorized writes. For actual execution, follow [Agent Workflow](AGENT_WORKFLOW.md): plan first, persist authorized checkpoints before and after each step, reconcile on role/session change. Give evidence-based recommendations and respectful disagreement when warranted; Human makes material decisions within applicable rules. Neither role nor mode grants signature, customer approval, budget/schedule commitments, release, deployment, access, Git or independent signoff. Multi-role AI can self-check but cannot assert independence; identify reviewer relationship and unresolved evidence.
 
 ## Module use and reporting
 

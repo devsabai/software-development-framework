@@ -13,14 +13,14 @@
     "core/AGENT_WORKFLOW.md": {
       "source": ".framework/installed/core/AGENT_WORKFLOW.md",
       "sourceSha256": "337f678e1e5507a4ccf654913a4b050cff824a4eb0ff2bfd1fc66ceb975841c4",
-      "candidateSha256": "869440060b04c0c8c6be097ee9790f5de8ffbe6b701ad00cfd6d0684c4ace941",
+      "candidateSha256": "949f85edc91309efc0208186e27f24ac03552e0f8dc53cb01817eb628834da83",
       "disposition": "adapted",
       "reason": "Adapt session, workspace and Git prerequisites; retain evidence and approval safeguards"
     },
     "core/AGENT_WORKSPACE.md": {
       "source": ".framework/installed/core/AGENT_WORKSPACE.md",
       "sourceSha256": "c2334767a839bc7cc3f38ea423ba4d647d5acd60733bd10b3500d5c8bfdb35d2",
-      "candidateSha256": "ab23f4cf5ac3aedd53c8a65e70a17e48c20778eb257fd0e645c41d3d1e9ec615",
+      "candidateSha256": "b4500231891a38d8fa00debe91cc1c19b387958f9c9fb61f68be6e3d5343ee3f",
       "disposition": "adapted",
       "reason": "Retain local privacy and continuity without Manager dependency"
     },
@@ -307,21 +307,21 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "05d25dfd04155b970f267dd97c1bf64aa743e0e30e3a41cd0bcc2f9828f3de87",
+      "candidateSha256": "818ea9ab74ee6cf6a346326364aabacceeddc2b61121e04e2216a77efb738da4",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "ADOPTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "3d26709eace6a824fb8094f894a00641e1c2b1b024ef6c68bebf2efca0a03604",
+      "candidateSha256": "227ca5b2dbe4a3bf3bb5436aac78666314c572f409a6e68d51b7d59e348e82f3",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "core/README.md": {
       "source": ".framework/installed/core/README.md",
       "sourceSha256": "0e16f045ac7fef72b76b480989dddfb282b40bf30613672d57cb3fec983cefdf",
-      "candidateSha256": "a20d431f3f267abdeb3408a5f5c226e019efb10db73c03110a3e0d9f23e3a3ed",
+      "candidateSha256": "9260d72c4c44369fb8bc67ca5a7a333a0a1f2d2d71e90347c03d097b65f5e76f",
       "disposition": "adapted",
       "reason": "New document-only profile; legacy contract preserved"
     },
@@ -342,7 +342,7 @@
     "core/templates/AGENTS.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "3a4c8c3610c6ce39488dda7e5363b9e0259b13386ef4df4207879c3d53c1c29b",
+      "candidateSha256": "bc7c6a621d5cade042e8c510d9b00d9c4679cc5420f3fa045626da929c0614b5",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
@@ -384,7 +384,7 @@
     "core/ROLE_POLICY.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "0f4be661a9133425c99a72326ac0473708cb251870fffd86e1162fadc9fdede5",
+      "candidateSha256": "a01c53789ebd2f052ff14f28ee0817832daf4dd451aa60a9070ff13fb87713ed",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
