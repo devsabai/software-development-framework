@@ -41,7 +41,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/7fdb5ea8246fa8ea1bb3fab0d6d0ed304a59ea4c.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด; SOURCE_MAP.json เป็นข้อมูลสำหรับผู้พัฒนา Framework เท่านั้น ไม่ต้องคัดลอกเข้า Project. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/7fdb5ea8246fa8ea1bb3fab0d6d0ed304a59ea4c.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -101,7 +101,6 @@ Knowledge directory: candidates/dfs/knowledge/
 อัปเดตเฉพาะ Framework-owned files ที่ได้รับอนุมัติ ไม่เขียนทับทั้งโฟลเดอร์
 รักษา Application, AGENTS.md, Project Context, Canonical Records และ .workspace/
 บันทึก Knowledge revision ใหม่ใน aisdf-selection.md เฉพาะส่วนที่ได้รับอนุมัติ
-หากมี .aisdf/SOURCE_MAP.json เดิม ไม่ต้องอ่านหรืออัปเดต ให้ลบได้เฉพาะเมื่ออนุมัติชัดเจน
 หากต้องเปลี่ยน schema, migration หรือแก้ความขัดแย้ง ให้เสนอแยก ไม่ดำเนินการอัตโนมัติ
 ไม่ใช้ Manager, Bootstrap, Python, Git หรือ WSL เป็นเงื่อนไขการ Update
 ห้ามอ่านหรือใช้ Archive และห้าม stage, commit, push หรือเปลี่ยน Git/ACL โดยอัตโนมัติ
