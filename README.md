@@ -6,7 +6,7 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
-**Documentation-First Preview — DEC-077 / DFS-DRAFT-01:** ทดลองใช้ชุดเอกสาร Core/PM/RE โดยไม่ต้องใช้ Manager, Bootstrap, Python, Git หรือ WSL. เริ่มที่ [Windows Quick Start (Preview)](candidates/dfs/WINDOWS_QUICK_START.md) และ [Candidate & evidence](candidates/dfs/README.md). ใช้กับ Disposable Project ก่อน; ยังไม่ใช่ Stable/Production Release และยังรอ Native Windows/Independent AI-Human pilot. Controlled V8 ด้านล่างยังเป็นเส้นทาง Managed Release เดิม ไม่ได้ถูกแทนที่.
+**Documentation-First Preview — DEC-077 / DFS-DRAFT-01:** ทดลองใช้ชุดเอกสาร Core/PM/RE โดยไม่ต้องใช้ Manager, Bootstrap, Python, Git หรือ WSL. เริ่มที่ [Windows Quick Start (Preview)](candidates/dfs/WINDOWS_QUICK_START.md) และ [Candidate & evidence](candidates/dfs/README.md). Owner อนุมัติให้นำไปทดลองกับ Project จริงได้ตามขอบเขตที่ Project นั้นอนุญาต; ยังไม่ใช่ Stable/Production Release และยังรอ Native Windows/Independent AI-Human pilot. Controlled V8 ด้านล่างยังเป็นเส้นทาง Managed Release เดิม ไม่ได้ถูกแทนที่.
 
 ## Framework Overview
 
@@ -50,7 +50,7 @@ Exact V8 Distribution: `227117d96e62d41a3092bd676ccf96e53ca288c0`. See [CPA exac
 
 ## Quick Start
 
-**ทดลองแนวทาง Documentation-First (ไม่ใช้ Manager):** อ่าน [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) — ดาวน์โหลดชุดเอกสารจาก commit ที่ตรวจแล้ว เลือก Core/PM/RE ให้ AI ตรวจ Project และขออนุมัติการคัดลอกเฉพาะไฟล์ที่จำเป็น จากนั้นเริ่มทำงานตาม Core. Preview สำหรับ Disposable Project; ไม่ต้องรันคำสั่ง Managed V8 ด้านล่าง.
+**ทดลองแนวทาง Documentation-First (ไม่ใช้ Manager):** อ่าน [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) — ดาวน์โหลดชุดเอกสารจาก commit ที่ตรวจแล้ว เลือก Core/PM/RE ให้ AI ตรวจ Project และขออนุมัติการคัดลอกเฉพาะไฟล์ที่จำเป็น จากนั้นเริ่มทำงานตาม Core. Preview สำหรับ Real-project Pilot; ไม่ต้องรันคำสั่ง Managed V8 ด้านล่าง.
 
 ### Controlled V8 — historical managed route
 

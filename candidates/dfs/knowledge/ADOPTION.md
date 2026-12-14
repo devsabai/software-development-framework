@@ -1,6 +1,6 @@
 # Adopt or update AISDF documentation
 
-This guide governs the DFS-DRAFT-01 candidate only. Test in disposable projects until an authorized release is published. It requires only a capable Human/AI with authorized file access. No Manager, Python, Git, release store, package installation or OS-specific command is required.
+This guide governs the DFS-DRAFT-01 candidate only. Owner-approved for bounded real-project pilots as well as disposable tests; each target requires its own authorization. Prefer reversible document changes and preserve existing Project-owned data. Not Stable or Production acceptance. It requires only a capable Human/AI with authorized file access. No Manager, Python, Git, release store, package installation or OS-specific command is required.
 
 ## Discover and agree
 

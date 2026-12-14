@@ -1,6 +1,6 @@
 # Windows Quick Start — AISDF Documentation-First Preview
 
-**DFS-DRAFT-01 / DEC-077 — experimental preview, not Stable or Production.** Use a disposable Windows Project first. Linux static/disposable tests and a same-session PM/RE authoring pilot are recorded in [local pilot evidence](PILOT_LOCAL_REVIEW.md); native Windows and independent AI/Human acceptance remain pending. This route does not use V8 Manager, Bootstrap, WSL, Python or Git installation.
+**DFS-DRAFT-01 / DEC-077 — experimental preview, not Stable or Production.** Owner-approved for bounded real-project pilot use on Windows (or a disposable Project). Verify target-specific authority and preserve existing data. Do not infer Stable readiness. Linux static/disposable tests and a same-session PM/RE authoring pilot are recorded in [local pilot evidence](PILOT_LOCAL_REVIEW.md); native Windows and independent AI/Human acceptance remain pending. This route does not use V8 Manager, Bootstrap, WSL, Python or Git installation.
 
 ## 1. Obtain the reviewed knowledge
 
@@ -8,12 +8,12 @@ Open https://github.com/devsabai/software-development-framework and select the r
 
 ## 2. Ask your AI to adopt AISDF
 
-Open a disposable Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and choose Core plus PM, RE, both or neither. These are example selections, not automatic permissions.
+Open your authorized Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and choose Core plus PM, RE, both or neither. These are example selections, not automatic permissions.
 
 Copy this prompt and substitute the two paths and your selection:
 
 ```text
-นำ AISDF Documentation-First Preview (DFS-DRAFT-01) มาใช้ใน Project จำลองนี้
+นำ AISDF Documentation-First Preview (DFS-DRAFT-01) มาใช้ใน Project ปัจจุบัน
 Project: <actual Windows Project folder>
 Knowledge: <extracted repository folder>\candidates\dfs\knowledge
 Modules: Core + PM + RE (เลือกเฉพาะที่ต้องการ)

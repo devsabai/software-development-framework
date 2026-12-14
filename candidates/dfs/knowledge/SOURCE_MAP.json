@@ -307,14 +307,14 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "d8f9859c85211498f92612857e59cc6f60be74a889a2d49f855ad832ce350f28",
+      "candidateSha256": "d2ce10e85c9edd77cc7a182d163e02c5275d2070ac7c5e9258c5e2e629ab895a",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "ADOPTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "9717ead3cfbc4543c7f736b530bf92dc970bd72182a96b8009d259570e81891e",
+      "candidateSha256": "2d0807075eb122f308b9cb24c9503385cddd43f075568fea2ec07d048254d4cb",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },

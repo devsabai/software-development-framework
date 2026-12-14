@@ -1,6 +1,6 @@
 # DFS-DRAFT-01 — Documentation-First Preview
 
-Owner-authorized preview publication on main under DEC-077; not a Stable/Production or fully accepted release. Use only in disposable test Projects until independent pilot acceptance and further release approval. Start with [Windows Quick Start](WINDOWS_QUICK_START.md). Record the reviewed full commit ID; the knowledge bytes retain their DFS-DRAFT-01 candidate identity. The existing V8 managed release and historical V7 installation are not changed. Read [decision and plan](../../project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
+Owner-authorized preview publication on main under DEC-077; not a Stable/Production or fully accepted release. Owner authorizes real-project pilot use under target-specific approval; independent pilot acceptance and Stable release remain pending. Prefer a reversible, bounded first adoption; preserve existing data. The source agent does not access consumer Projects. Start with [Windows Quick Start](WINDOWS_QUICK_START.md). Record the reviewed full commit ID; the knowledge bytes retain their DFS-DRAFT-01 candidate identity. The existing V8 managed release and historical V7 installation are not changed. Read [decision and plan](../../project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
 
 ## What a consuming Project needs
 
@@ -12,9 +12,9 @@ Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOP
 - Optional compatible publishing/validation tools remain separate, not automatically installed.
 - [Version](knowledge/VERSION.md) and [source map](knowledge/SOURCE_MAP.json): authoring provenance; no runtime verification dependency.
 
-Example prompt for a **disposable test Project** (published preview, not a Stable release):
+Example prompt for a **real or disposable pilot Project** (published preview, not a Stable release):
 
-> Review the current Project and adopt AISDF DFS-DRAFT-01 from the reviewed local knowledge directory. Use Core, and ask me only about material decisions and the PM/RE selection if not stated. Read ADOPTION.md first, preserve existing data and instructions, propose a concise bounded adoption, then perform only the authorized file changes. Start work by reading Core and selected Module rules. No Manager, dependency installation, Git configuration change, automatic commit/push or publication.
+> Review the current authorized Project and adopt AISDF DFS-DRAFT-01 from the reviewed local knowledge directory. Use Core, and ask me only about material decisions and the PM/RE selection if not stated. Read ADOPTION.md first, preserve existing data and instructions, propose a concise bounded adoption, then perform only the authorized file changes. Start work by reading Core and selected Module rules. No Manager, dependency installation, Git configuration change, automatic commit/push or publication.
 
 ## Observed source evidence
 
@@ -34,4 +34,4 @@ Focused authoring test: `python3 -I -B -m unittest discover -s tests -p test_dfs
 
 ## Next gates
 
-[Pilot protocol](PILOT.md) is prepared for DFS-06. [Local authoring pilot review](PILOT_LOCAL_REVIEW.md) records two separate Linux domain fixtures (9 records and draft revision checks) and a same-session reconciliation probe. Independent AI/Human and native Windows gates remain open. DFS-06: run on native Windows and Linux disposable Projects, use independent AI sessions with only selected local knowledge. Assess Human decision points, PM task/plan and RE need/requirement workflows, canonical revisions and continuity, conflict handling, and preservation. Gather evidence against retained PM-V01–10 / RE-V01–10, marking not-run honestly. Use no actual consumer without explicit authorization. DFS-07: preview publication and Windows entry point authorized; stable/default release acceptance remains pending actual independent pilot and separate decision. DFS-08: real-use feedback via UP-07. Do not introduce new mandatory installer infrastructure to satisfy tests.
+[Pilot protocol](PILOT.md) is prepared for DFS-06. [Local authoring pilot review](PILOT_LOCAL_REVIEW.md) records two separate Linux domain fixtures (9 records and draft revision checks) and a same-session reconciliation probe. Independent AI/Human and native Windows gates remain open. DFS-06: run on native Windows and Linux disposable Projects, use independent AI sessions with only selected local knowledge. Assess Human decision points, PM task/plan and RE need/requirement workflows, canonical revisions and continuity, conflict handling, and preservation. Gather evidence against retained PM-V01–10 / RE-V01–10, marking not-run honestly. Use actual consumer Projects only with target-specific authorization; collect actual feedback without automatic transfer. DFS-07: preview publication and Windows entry point authorized; stable/default release acceptance remains pending actual independent pilot and separate decision. DFS-08: real-use feedback via UP-07. Do not introduce new mandatory installer infrastructure to satisfy tests.

@@ -194,4 +194,6 @@ Publishing implementation proposal (DEC-045): independent Document Publishing lo
 
 **DEC-077 Preview publication (Owner-approved):** Commit and push the DFS-DRAFT-01 knowledge candidate, DFS-01–05 verified source evidence, partial DFS-06 local authoring evidence and [Windows Quick Start](../../candidates/dfs/WINDOWS_QUICK_START.md) to main for disposable trial. No Manager required. Do not declare Stable/Production or native Windows/independent AI acceptance; preserve V8 distribution/tag, historical installed V7 and Project-owned data. Further release depends on real pilot evidence and separate decision.
 
+**DEC-077 Real-project Preview authorization:** Owner authorizes publication for actual Project use under target-specific approval. Retain DFS-DRAFT-01 and record reviewed commit; no Stable/Production claim, historical release replacement, external Project access by source agent or implicit migration. Independent native Windows/AI-Human acceptance remains open. Real-use feedback may begin.
+
 รายละเอียดใหม่ใน Architecture draft ไม่ถือว่าได้รับอนุมัติโดยอัตโนมัติ การเปลี่ยน Decision ให้บันทึกเหตุผล ผลกระทบ และการอนุมัติ; ไม่เปลี่ยน ID ที่มีการอ้างอิงแล้วโดยไม่จำเป็น

@@ -40,3 +40,7 @@ DFS-01–05 completed within local authoring and disposable test scope. See [can
 ## Owner-approved Preview publication
 
 Owner explicitly approved commit/push of DFS-DRAFT-01 and DFS-01–06 evidence (DFS-06 partial), with [Windows Quick Start](../../candidates/dfs/WINDOWS_QUICK_START.md) for disposable pilot use without Manager. Publish on main as Documentation-First Preview; no Stable Release, release tag, distribution replacement, actual consumer adoption or legacy migration. The earlier local-only authorization is superseded only for this bounded publication. DFS-06 independent native Windows/AI-Human evidence remains pending; DFS-07 preview publication is a partial milestone, not final release acceptance; DFS-08 real-use feedback pending.
+
+## Real-project pilot authorization
+
+Owner explicitly authorized Git publication for use in actual Projects. DFS-DRAFT-01 is a published real-use Preview, not Stable/Production. Target-specific authority and data preservation remain required; no source-agent access or writes to external Projects. The disposable-only restriction on preview consumption is superseded, not the independent Windows/AI-Human acceptance gate. This revision changes guidance/status only; prior pilot evidence at 149aa3e970959b7a6f6c9b3c680e1437f8b746e5 remains historical. Record full reviewed commit for actual feedback. DFS-06 remains open, DFS-07 preview published, DFS-08 real-use feedback intake may begin.
