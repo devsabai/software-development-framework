@@ -2,7 +2,9 @@
 
 Framework สำหรับกำหนดกฎ มาตรฐาน กระบวนการ และข้อมูลของ Software Project เพื่อให้ Human และ AI ทำงานร่วมกันอย่างต่อเนื่อง โดยใช้บริบทและหลักฐานของ Project จริง เลือก Component ได้อย่างอิสระ และให้ Human ควบคุมการตัดสินใจที่สำคัญ
 
-**สถานะ: Controlled V8 — Manager 0.16.0 รองรับ Native Windows (NTFS) และ Linux ตาม CPA / DEC-076 ที่ตรวจรับ; Actual AISDF ยังติดตั้ง V7; ไม่ใช่ Stable/Production Release**
+**สถานะปัจจุบัน: Documentation-First Preview (DFS-DRAFT-01) — Owner-approved Real-project Pilot; ไม่ต้องใช้ Manager. [คัดลอก Prompt เริ่มใช้งาน](#quick-start)**
+
+Controlled V8 — Manager 0.16.0 ยังเป็นเส้นทาง Managed เดิมที่ตรวจรับตาม CPA / DEC-076; Actual AISDF ยังติดตั้ง V7. ทั้งสองเส้นทางไม่ใช่ Stable/Production Release.
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
@@ -23,6 +25,8 @@ AISDF เป็น Framework สำหรับ Human และ AI ทำงา�
 ข้อมูล Project เป็นของ Project; Derived Outputs ไม่แทน Canonical Records. AI ไม่อนุมานสิทธิ์จาก Context หรือเอกสาร และไม่สร้าง Requirement, Estimate, Approval หรือ Test Evidence ขึ้นเอง. PM/RE เป็น Domain ที่เป็นอิสระต่อกัน. การอ้างอิง ISO/IEC 29110-5-1-2:2025 เป็น selective mapping ไม่ใช่ Certification.
 
 ## Setup Modes
+
+Documentation-First ใช้ Core เป็นชุดความรู้หลักและเลือก PM/RE ได้อิสระ ไม่ต้องเลือก Mode หรือ Activation. ตารางนี้ใช้เฉพาะ Managed V8.
 
 | | Mode 01 — Context Only | Mode 02 — Framework + Context |
 |---|---|---|
@@ -50,9 +54,41 @@ Exact V8 Distribution: `227117d96e62d41a3092bd676ccf96e53ca288c0`. See [CPA exac
 
 ## Quick Start
 
-**ทดลองแนวทาง Documentation-First (ไม่ใช้ Manager):** อ่าน [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) — ดาวน์โหลดชุดเอกสารจาก commit ที่ตรวจแล้ว เลือก Core/PM/RE ให้ AI ตรวจ Project และขออนุมัติการคัดลอกเฉพาะไฟล์ที่จำเป็น จากนั้นเริ่มทำงานตาม Core. Preview สำหรับ Real-project Pilot; ไม่ต้องรันคำสั่ง Managed V8 ด้านล่าง.
+### Documentation-First — เริ่มใช้งาน (แนะนำสำหรับ Project ใหม่และ Real-project Pilot)
+
+คัดลอก Prompt ด้านล่างไปยัง AI Session ที่เข้าถึง Project เป้าหมายได้เลย โดยไม่ต้องติดตั้ง Manager, Python, Git หรือ WSL
+
+```text
+ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
+
+Repository: https://github.com/devsabai/software-development-framework
+Knowledge revision: 36c8e465808cb726988e7b25796ed47902c44aa6
+Knowledge directory: candidates/dfs/knowledge/
+
+อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
+ตรวจ Project ปัจจุบันและคำสั่ง AI/Project Context เดิมแบบ read-only
+เสนอ Core (required) และ PM/RE (optional) ให้ผมเลือกตามความต้องการ
+สรุปขอบเขตการนำ Framework มาใช้และขออนุมัติในครั้งเดียว
+เมื่อได้รับอนุมัติ ให้คัดลอกเฉพาะชุดเอกสารที่เลือกเข้า .aisdf/
+เชื่อม AGENTS.md และ Project Context โดยรักษาข้อมูลและคำสั่งเดิม
+ไม่ใช้ Manager, Bootstrap หรือระบบติดตั้ง/Activation แบบเดิม
+ห้ามเปลี่ยน Application, Git state, Git/ACL config หรือข้อมูลเดิมโดยไม่ได้รับอนุมัติ
+หากมี Managed AISDF เดิม ให้เสนอ Transition แยกก่อน ไม่ลบหรือ Upgrade อัตโนมัติ
+หลัง Adoption ให้ตรวจไฟล์ที่คัดลอก แล้วเริ่มทำงานตาม Core และ Module ที่เลือก
+
+AI เป็นผู้ดำเนินงานหลัก วิเคราะห์ เสนอทางเลือก ลงมือทำ ตรวจสอบ และรายงาน
+Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
+ดำเนินงาน Routine ภายในขอบเขตที่อนุมัติได้โดยไม่ต้องถามซ้ำ
+รายงานข้อจำกัดและ Feedback จากการใช้งานจริงโดยไม่ส่งข้อมูลออกอัตโนมัติ
+```
+
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/36c8e465808cb726988e7b25796ed47902c44aa6.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI แทน ไม่ต้องคัดลอก Repository ทั้งหมดหรือรัน Script ใด ๆ
+
+อ่าน [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) สำหรับรายละเอียดเพิ่มเติม. ชุดนี้เป็น Real-project Preview ที่ Owner อนุมัติให้ทดลองใช้งานจริงตามสิทธิ์ของ Project นั้น; ยังไม่ใช่ Stable/Production Release และยังรอผล Native Windows/Independent AI-Human pilot. หากเลือก Documentation-First ให้ใช้ Prompt นี้เท่านั้น ไม่ต้องทำขั้นตอน V8 ด้านล่าง.
 
 ### Controlled V8 — historical managed route
+
+**เฉพาะกรณีเลือกใช้ Managed V8 โดยชัดเจนเท่านั้น — ไม่ใช่ขั้นตอนของ Documentation-First.**
 
 ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Controlled V8 รองรับ Native Windows (NTFS) และ Linux ภายในขอบเขต CPA ที่ตรวจรับ** รวม Standard Git LFS, Existing Git Policy และ Compatible Context Adoption. ตรวจ Platform, ACL, Git และ Conflict ก่อนขออนุมัติ; ไม่แก้ Git/ACL เพื่อบังคับผ่าน. ดู [V8 Setup & Upgrade Guide](releases/cpa-v8/README.md).
 
