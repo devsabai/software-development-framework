@@ -1,0 +1,37 @@
+# DFS-DRAFT-01 — Documentation-First Preview
+
+Owner-authorized preview publication on main under DEC-077; not a Stable/Production or fully accepted release. Use only in disposable test Projects until independent pilot acceptance and further release approval. Start with [Windows Quick Start](WINDOWS_QUICK_START.md). Record the reviewed full commit ID; the knowledge bytes retain their DFS-DRAFT-01 candidate identity. The existing V8 managed release and historical V7 installation are not changed. Read [decision and plan](../../project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
+
+## What a consuming Project needs
+
+Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the three root files, core/ and only selected modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
+
+- [Core](knowledge/core/README.md): Human/AI authority, Context, artifact conventions and work continuity.
+- [PM](knowledge/modules/project-management/README.md): independent draft planning/management knowledge, 14 templates.
+- [RE](knowledge/modules/requirement-engineering/README.md): independent draft requirements knowledge, 8 templates.
+- Optional compatible publishing/validation tools remain separate, not automatically installed.
+- [Version](knowledge/VERSION.md) and [source map](knowledge/SOURCE_MAP.json): authoring provenance; no runtime verification dependency.
+
+Example prompt for a **disposable test Project** (published preview, not a Stable release):
+
+> Review the current Project and adopt AISDF DFS-DRAFT-01 from the reviewed local knowledge directory. Use Core, and ask me only about material decisions and the PM/RE selection if not stated. Read ADOPTION.md first, preserve existing data and instructions, propose a concise bounded adoption, then perform only the authorized file changes. Start work by reading Core and selected Module rules. No Manager, dependency installation, Git configuration change, automatic commit/push or publication.
+
+## Observed source evidence
+
+Baseline source HEAD 9a998bba4f9d189764b077c486c97e6236e7e322 and remote main matched before work. Read-only independently pinned V7 launcher status and git-check: Core 0.3.1, PM/RE 0.1.3, Manager 0.15.0, Context pass, exact managed bytes, recovery none-observed, 115 shared Git files, PM/RE disabled/setup-required. The earlier external V7 evidence path was absent in this session. Reused the exact published launcher and trust bytes after independently checking the recorded hashes, via an external temporary directory. No managed payload or release changed.
+
+| Local check | Result |
+|---|---|
+| Knowledge inventory / source map | 53 files (51 Markdown, 2 JSON), no executable file; 31 inherited files unchanged, 21 adapted/new mapped files plus source map |
+| Domain contracts / templates | Both artifact/process specifications and all 22 templates byte-identical; validation V-02–06 unchanged, V-01 terminology aligned |
+| Selected-module subsets | Core-only, Core+PM, Core+RE, Core+PM+RE; all selected local links resolved in non-Git disposable fixtures |
+| Existing data | Legacy Context/managed placeholder, instructions and record bytes unchanged by copy |
+| Scoped update | Synthetic approved single-file change; all other files preserved; drift detected in fixture |
+| Dirty Git | Original index and all prior file bytes preserved, including staged/unstaged app, CRLF policy, LFS attribute rule, ignored/untracked content |
+| Continuity | AWR contract unchanged; disposable workspace removal leaves Project-owned record bytes and knowledge intact |
+
+Focused authoring test: `python3 -I -B -m unittest discover -s tests -p test_dfs_candidate.py -v` — 7/7 passed on Linux. Python and Git are authoring/test tools here, not consumer dependencies. Test helpers simulate ordinary file-copy and update, not an installer. The LFS fixture tests a policy rule only, not materialized LFS behavior; the candidate does not touch unrelated LFS paths. No actual domain process completion or approval is inferred. No independent AI session, native Windows run, actual legacy transition, real consumer install, production readiness, full regression or publishing acceptance performed.
+
+## Next gates
+
+[Pilot protocol](PILOT.md) is prepared for DFS-06. [Local authoring pilot review](PILOT_LOCAL_REVIEW.md) records two separate Linux domain fixtures (9 records and draft revision checks) and a same-session reconciliation probe. Independent AI/Human and native Windows gates remain open. DFS-06: run on native Windows and Linux disposable Projects, use independent AI sessions with only selected local knowledge. Assess Human decision points, PM task/plan and RE need/requirement workflows, canonical revisions and continuity, conflict handling, and preservation. Gather evidence against retained PM-V01–10 / RE-V01–10, marking not-run honestly. Use no actual consumer without explicit authorization. DFS-07: preview publication and Windows entry point authorized; stable/default release acceptance remains pending actual independent pilot and separate decision. DFS-08: real-use feedback via UP-07. Do not introduce new mandatory installer infrastructure to satisfy tests.

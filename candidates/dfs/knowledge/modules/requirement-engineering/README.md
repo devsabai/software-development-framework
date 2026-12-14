@@ -1,0 +1,9 @@
+# Requirement Engineering — DFS-DRAFT-01 (inherited 0.1.3 draft pilot)
+
+Independent documentation-first Domain knowledge. Requires [Core](../../core/README.md) and explicit Project selection; no Manager, activation runtime, other Domain or Publishing required. Inherited artifact contract/templates remain unchanged. Draft-only candidate, no production or conformity claim.
+
+Read [AI.md](AI.md), [RULES.md](RULES.md), [ARTIFACT_SPECIFICATION.md](ARTIFACT_SPECIFICATION.md) (approved design snapshot v0.4.0), [PROCESS_SPECIFICATION.md](PROCESS_SPECIFICATION.md) (draft process snapshot v0.1.0), [VALIDATION.md](VALIDATION.md), [templates/README.md](templates/README.md) and [CHANGELOG.md](CHANGELOG.md).
+
+Default Project data root: documents/markdown/requirement-engineering/records/. Adoption creates no records. Filled templates are Project-owned. No implicit data adoption, migration, publication or other Domain writes. Use reviewed local knowledge, not mixed upstream versions.
+
+Optional compatible Publishing tooling can produce selected draft recipes only with separate authorization and compatibility review. Formal approval/issued publication, full schemas, executable domain validation, Project policy mapping and migration remain pending. Process defaults are proposals for Human review. Historical CHANGELOG.md records the inherited managed Module history, not a new runtime prerequisite. ISO-informed, no conformity claim.

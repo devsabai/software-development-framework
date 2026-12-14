@@ -1,0 +1,378 @@
+{
+  "candidate": "DFS-DRAFT-01",
+  "sourceCommit": "9a998bba4f9d189764b077c486c97e6236e7e322",
+  "verifiedBaseline": {
+    "manager": "0.15.0",
+    "core": "0.3.1",
+    "pm": "0.1.3",
+    "re": "0.1.3",
+    "distribution": "750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d"
+  },
+  "note": "Authoring provenance; not required runtime gate. Map excludes itself. Unselected optional module entries may be absent in a consumer.",
+  "files": {
+    "core/AGENT_WORKFLOW.md": {
+      "source": ".framework/installed/core/AGENT_WORKFLOW.md",
+      "sourceSha256": "337f678e1e5507a4ccf654913a4b050cff824a4eb0ff2bfd1fc66ceb975841c4",
+      "candidateSha256": "7e12d47d98816ad458254916d0216d09777912e13aaf06534405bf08bc237a20",
+      "disposition": "adapted",
+      "reason": "Adapt session, workspace and Git prerequisites; retain evidence and approval safeguards"
+    },
+    "core/AGENT_WORKSPACE.md": {
+      "source": ".framework/installed/core/AGENT_WORKSPACE.md",
+      "sourceSha256": "c2334767a839bc7cc3f38ea423ba4d647d5acd60733bd10b3500d5c8bfdb35d2",
+      "candidateSha256": "ab23f4cf5ac3aedd53c8a65e70a17e48c20778eb257fd0e645c41d3d1e9ec615",
+      "disposition": "adapted",
+      "reason": "Retain local privacy and continuity without Manager dependency"
+    },
+    "core/AGENT_WORK_RECORD.md": {
+      "source": ".framework/installed/core/AGENT_WORK_RECORD.md",
+      "sourceSha256": "49cc822a2080fea4ba01e7aaf946b65f70ec86cbece9a4ba8959c59a9247252a",
+      "candidateSha256": "49cc822a2080fea4ba01e7aaf946b65f70ec86cbece9a4ba8959c59a9247252a",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "core/ARTIFACTS.md": {
+      "source": ".framework/installed/core/ARTIFACTS.md",
+      "sourceSha256": "1affb1ca10e13d1a982184b929f5650153fd085dd3feeff971c9bcf92ac1a6a7",
+      "candidateSha256": "102926a7567a65765353b8cd8fc7ae2400eaa25314c439aace679934fc7394f8",
+      "disposition": "adapted",
+      "reason": "Align terminology and identity check with document-only profile; preserve artifact and validation rules"
+    },
+    "modules/project-management/ARTIFACT_SPECIFICATION.md": {
+      "source": ".framework/installed/modules/project-management/ARTIFACT_SPECIFICATION.md",
+      "sourceSha256": "2a03084225582518a5bb3c767a2c8f6db395a32e8dee9c332f795994c1b1ac75",
+      "candidateSha256": "2a03084225582518a5bb3c767a2c8f6db395a32e8dee9c332f795994c1b1ac75",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/CHANGELOG.md": {
+      "source": ".framework/installed/modules/project-management/CHANGELOG.md",
+      "sourceSha256": "2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83",
+      "candidateSha256": "2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/PROCESS_SPECIFICATION.md": {
+      "source": ".framework/installed/modules/project-management/PROCESS_SPECIFICATION.md",
+      "sourceSha256": "df73d18265342b99e1ed590a0f657ce30109fb79f107aa2510e414c3729b5187",
+      "candidateSha256": "df73d18265342b99e1ed590a0f657ce30109fb79f107aa2510e414c3729b5187",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/VALIDATION.md": {
+      "source": ".framework/installed/modules/project-management/VALIDATION.md",
+      "sourceSha256": "a80d6dad6888dcbc2b9a0161f7b56f6fa5a540eb8344c04d195d98f046eaf300",
+      "candidateSha256": "de3e387c912fa4d7bd0db341361ddd407164ab07ebb1a16e91ae1f225379d140",
+      "disposition": "adapted",
+      "reason": "Align terminology and identity check with document-only profile; preserve artifact and validation rules"
+    },
+    "modules/project-management/templates/README.md": {
+      "source": ".framework/installed/modules/project-management/templates/README.md",
+      "sourceSha256": "7446617bc02814b29dbafc94622aed30b2eef840027482365fa03b06aa333bd9",
+      "candidateSha256": "7446617bc02814b29dbafc94622aed30b2eef840027482365fa03b06aa333bd9",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/acceptance.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/acceptance.template.md",
+      "sourceSha256": "9a34692b5c18e3e33d5b8a41077fd850dfabbf6bf1b2e03fbc562023639959d4",
+      "candidateSha256": "9a34692b5c18e3e33d5b8a41077fd850dfabbf6bf1b2e03fbc562023639959d4",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/agreement.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/agreement.template.md",
+      "sourceSha256": "ec059526b85419717e414cac1746b531ea98640483f9429b4170a88a2606c965",
+      "candidateSha256": "ec059526b85419717e414cac1746b531ea98640483f9429b4170a88a2606c965",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/baseline.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/baseline.template.md",
+      "sourceSha256": "c364bca31f242c69f8780547a384680f061e15488e075ef4d16db7b51218f4bc",
+      "candidateSha256": "c364bca31f242c69f8780547a384680f061e15488e075ef4d16db7b51218f4bc",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/change.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/change.template.md",
+      "sourceSha256": "fc5573628a01ef06944eacc0a4dbe2e79e09c6a5f4fc99cba81a8ca60fe7d449",
+      "candidateSha256": "fc5573628a01ef06944eacc0a4dbe2e79e09c6a5f4fc99cba81a8ca60fe7d449",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/decision.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/decision.template.md",
+      "sourceSha256": "55d34c05a10eee9d74b21de1d983c07b1addafd5d89d0e96e7be89490c76dda3",
+      "candidateSha256": "55d34c05a10eee9d74b21de1d983c07b1addafd5d89d0e96e7be89490c76dda3",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/issue.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/issue.template.md",
+      "sourceSha256": "ca466717448e25f1293aca6a6d17c2aee9fe1cd5e3d2f778c12733573b32c321",
+      "candidateSha256": "ca466717448e25f1293aca6a6d17c2aee9fe1cd5e3d2f778c12733573b32c321",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/meeting.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/meeting.template.md",
+      "sourceSha256": "8c74d9d524002948f813aed6d095805667d4d18172b8cf8215d95550feaf885b",
+      "candidateSha256": "8c74d9d524002948f813aed6d095805667d4d18172b8cf8215d95550feaf885b",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/milestone.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/milestone.template.md",
+      "sourceSha256": "2c273f1ea07e2a1d7838561623dd23273e9e3b71123e4ff42e02d8cf4ca67a20",
+      "candidateSha256": "2c273f1ea07e2a1d7838561623dd23273e9e3b71123e4ff42e02d8cf4ca67a20",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/objective.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/objective.template.md",
+      "sourceSha256": "ce7a990487c4485b2a4f97e3f0c3dbb303dac3144a93cc89f68a725af84bc113",
+      "candidateSha256": "ce7a990487c4485b2a4f97e3f0c3dbb303dac3144a93cc89f68a725af84bc113",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/plan.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/plan.template.md",
+      "sourceSha256": "11bec71b5f9c1a0621654695ae66e958c4be9e5d7aac3cc98d1f4e452fe4f76d",
+      "candidateSha256": "11bec71b5f9c1a0621654695ae66e958c4be9e5d7aac3cc98d1f4e452fe4f76d",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/progress.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/progress.template.md",
+      "sourceSha256": "fe8867d343772ad38d255fc24c5c7fb06b0909d6f2919296eb31eb5f4d6efedf",
+      "candidateSha256": "fe8867d343772ad38d255fc24c5c7fb06b0909d6f2919296eb31eb5f4d6efedf",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/review.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/review.template.md",
+      "sourceSha256": "9cb7695f675ae805ec3d7e756e64aaff475ebb5c3a46b55ae242a2113e7657e1",
+      "candidateSha256": "9cb7695f675ae805ec3d7e756e64aaff475ebb5c3a46b55ae242a2113e7657e1",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/risk.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/risk.template.md",
+      "sourceSha256": "9f033daecd90fece534110030ae0ea011726c43e29fc752829f7124d8499427d",
+      "candidateSha256": "9f033daecd90fece534110030ae0ea011726c43e29fc752829f7124d8499427d",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/templates/task.template.md": {
+      "source": ".framework/installed/modules/project-management/templates/task.template.md",
+      "sourceSha256": "b664b6ffc4bfb991cdfaa8967876332fd46e43df534636e5cc02db921ac2948f",
+      "candidateSha256": "b664b6ffc4bfb991cdfaa8967876332fd46e43df534636e5cc02db921ac2948f",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/project-management/AI.md": {
+      "source": ".framework/installed/modules/project-management/AI.md",
+      "sourceSha256": "9d590bbbefe5984b63db36128e44380f957c413e87c0d6677708c0a576f5d917",
+      "candidateSha256": "6cc6d7db53ea31b39704398cece29ba71261bff4dd0102d786dc53b97a991284",
+      "disposition": "adapted",
+      "reason": "Replace Manager readiness/activation with Context and explicit task scope; retain routing"
+    },
+    "modules/project-management/README.md": {
+      "source": ".framework/installed/modules/project-management/README.md",
+      "sourceSha256": "a876ae133218e5da66d77a514817ba965865cbc30b960295d554e26afcd773a3",
+      "candidateSha256": "caf99de1378a3ca5ddf2b45af275e2946fd8bfa34bbfeef793ae6e1090f5f02f",
+      "disposition": "adapted",
+      "reason": "Document-only entry point and unchanged draft limitation"
+    },
+    "modules/project-management/RULES.md": {
+      "source": ".framework/installed/modules/project-management/RULES.md",
+      "sourceSha256": "8513761f499d25241ddd331e9658f08cc0cd06f68a4349d17fbc6d66b66ec6ae",
+      "candidateSha256": "888fdd11b62fb184495e459871f320360e7595b724abf17a55d9d30625d4f59b",
+      "disposition": "adapted",
+      "reason": "Replace managed update gate; preserve domain decision and record rules"
+    },
+    "modules/requirement-engineering/ARTIFACT_SPECIFICATION.md": {
+      "source": ".framework/installed/modules/requirement-engineering/ARTIFACT_SPECIFICATION.md",
+      "sourceSha256": "93080a30f274c7cf99d4a56cf20159787a7154cefd6ea9b5428ec9bef52c5774",
+      "candidateSha256": "93080a30f274c7cf99d4a56cf20159787a7154cefd6ea9b5428ec9bef52c5774",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/CHANGELOG.md": {
+      "source": ".framework/installed/modules/requirement-engineering/CHANGELOG.md",
+      "sourceSha256": "2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83",
+      "candidateSha256": "2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/PROCESS_SPECIFICATION.md": {
+      "source": ".framework/installed/modules/requirement-engineering/PROCESS_SPECIFICATION.md",
+      "sourceSha256": "4d92640aba45f9cdef31d700a0697fe41fa13fdc3ed5f6cacd3df79494b2aed5",
+      "candidateSha256": "4d92640aba45f9cdef31d700a0697fe41fa13fdc3ed5f6cacd3df79494b2aed5",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/VALIDATION.md": {
+      "source": ".framework/installed/modules/requirement-engineering/VALIDATION.md",
+      "sourceSha256": "7a1c411d94ce381bc26ca4273f4d5beb74d09b6057ff9c4aeadff5fd9825f34c",
+      "candidateSha256": "88e1565cc6c2c1c5fd56f8c0b788997d7d988df0517a409f8f8b697bb5d4188a",
+      "disposition": "adapted",
+      "reason": "Align terminology and identity check with document-only profile; preserve artifact and validation rules"
+    },
+    "modules/requirement-engineering/templates/README.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/README.md",
+      "sourceSha256": "fed10b111513da513874ab0fe219b435e3a9a34f0f656ca071122c90bccdaada",
+      "candidateSha256": "fed10b111513da513874ab0fe219b435e3a9a34f0f656ca071122c90bccdaada",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/baseline.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/baseline.template.md",
+      "sourceSha256": "153866eb3624fac02515a4ff7f12b71d55c01c381c74588f7c027cbbcf02eab6",
+      "candidateSha256": "153866eb3624fac02515a4ff7f12b71d55c01c381c74588f7c027cbbcf02eab6",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/business-rule.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/business-rule.template.md",
+      "sourceSha256": "e83bac4b3f97cc6528e8df48828123569957f36c76a1867d7f070468af5ecf05",
+      "candidateSha256": "e83bac4b3f97cc6528e8df48828123569957f36c76a1867d7f070468af5ecf05",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/change.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/change.template.md",
+      "sourceSha256": "4389b50713bc7eadd038fce1fa0540031eb52411b9b777fabb8c489d4fab12fd",
+      "candidateSha256": "4389b50713bc7eadd038fce1fa0540031eb52411b9b777fabb8c489d4fab12fd",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/need.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/need.template.md",
+      "sourceSha256": "f1c8d154495adcc3dea6bf3bab73208b7d393c5e6b477e7c30fadaa42924d408",
+      "candidateSha256": "f1c8d154495adcc3dea6bf3bab73208b7d393c5e6b477e7c30fadaa42924d408",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/product-context.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/product-context.template.md",
+      "sourceSha256": "e2f40a18c51b0055d465493aab7ecaa8eb43345f2efa80adda4c677810f2bedb",
+      "candidateSha256": "e2f40a18c51b0055d465493aab7ecaa8eb43345f2efa80adda4c677810f2bedb",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/requirement.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/requirement.template.md",
+      "sourceSha256": "528c887fbb3e4d9e67a7ac253b30540e14b9f16ca1231c340b4057ea7845b5a2",
+      "candidateSha256": "528c887fbb3e4d9e67a7ac253b30540e14b9f16ca1231c340b4057ea7845b5a2",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/review.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/review.template.md",
+      "sourceSha256": "0da5898ffd1a29706e9762d46cb0f799a28e80a8d16066007c738fa31e753130",
+      "candidateSha256": "0da5898ffd1a29706e9762d46cb0f799a28e80a8d16066007c738fa31e753130",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/templates/specification.template.md": {
+      "source": ".framework/installed/modules/requirement-engineering/templates/specification.template.md",
+      "sourceSha256": "c35cf894dd31896c63466154fdcb701bc1353009af76392569258169604a3577",
+      "candidateSha256": "c35cf894dd31896c63466154fdcb701bc1353009af76392569258169604a3577",
+      "disposition": "retained",
+      "reason": "Retain inherited document contract"
+    },
+    "modules/requirement-engineering/AI.md": {
+      "source": ".framework/installed/modules/requirement-engineering/AI.md",
+      "sourceSha256": "9644112157a7be7717feeb423438aad9e8fc861257f9255e697b5e6b8ba09132",
+      "candidateSha256": "e8e7c5d3802d33c3175c3c8e342284943f27f1420fc62e775b7680bc48a9d95e",
+      "disposition": "adapted",
+      "reason": "Replace Manager readiness/activation with Context and explicit task scope; retain routing"
+    },
+    "modules/requirement-engineering/README.md": {
+      "source": ".framework/installed/modules/requirement-engineering/README.md",
+      "sourceSha256": "4fcc8c30fc7e017dbc0b7bdff0fc0cee7a1d955921e1b08360ebee484d0f7230",
+      "candidateSha256": "1be03d4384f543c1215a032271019382bb41140ef494d136f2e022a703567f9b",
+      "disposition": "adapted",
+      "reason": "Document-only entry point and unchanged draft limitation"
+    },
+    "modules/requirement-engineering/RULES.md": {
+      "source": ".framework/installed/modules/requirement-engineering/RULES.md",
+      "sourceSha256": "c304f5c96818ab6d74f4201dabc1662a1f0767004df82bdc6950e243dafea0ae",
+      "candidateSha256": "8ee8e220cbaaa168b3f18cb632ddddb3e19c877633cb6dad4f533674c710fac8",
+      "disposition": "adapted",
+      "reason": "Replace managed update gate; preserve domain decision and record rules"
+    },
+    "VERSION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "d8f9859c85211498f92612857e59cc6f60be74a889a2d49f855ad832ce350f28",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "ADOPTION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "9717ead3cfbc4543c7f736b530bf92dc970bd72182a96b8009d259570e81891e",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/README.md": {
+      "source": ".framework/installed/core/README.md",
+      "sourceSha256": "0e16f045ac7fef72b76b480989dddfb282b40bf30613672d57cb3fec983cefdf",
+      "candidateSha256": "009980646542ce127e9a574898d02233814d55b23db4dd9f1de1758dcad4595e",
+      "disposition": "adapted",
+      "reason": "New document-only profile; legacy contract preserved"
+    },
+    "core/PROJECT_CONTEXT.md": {
+      "source": ".framework/installed/core/PROJECT_CONTEXT.md",
+      "sourceSha256": "c3386ba3d434f2775d8ff57f495adee76dc2ac1191e7562ebad0ba8a4329c366",
+      "candidateSha256": "0abf4e1f1f6f35ac90d82925f8f816479d08fffa6224bce8f1e24e3c1f8e78de",
+      "disposition": "adapted",
+      "reason": "New document-only profile; legacy contract preserved"
+    },
+    "core/templates/README.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "436810fe199189178811a0638f6f6c3623b551ee31c517c37938633275212f4e",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/templates/AGENTS.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "df8adf79a53e962e4f47ab3c3b543b55fa4dbc53d78554c3045224ea089d0106",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/templates/context-readme.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "6cfeae1c6dc17b49fd4dbb816fe114638ae8f00abded57ab2b57d55872f33877",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/templates/context.json": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "9ef86d212bc7db8e9fbd20452dace232c110fc22309cffc8a181f224e541baa3",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/templates/project.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "5cdfd9f05418e2890df03af29f6be0d09eb0e5b11f1d3a087213fd5350daecc7",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    },
+    "core/templates/aisdf-selection.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "a186edd8d0150ed20c3eb55c55c0e896f7408c479412cb85bf6d849da755579d",
+      "disposition": "new",
+      "reason": "DEC-077 candidate guidance/template"
+    }
+  }
+}

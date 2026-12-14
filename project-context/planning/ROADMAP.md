@@ -121,6 +121,10 @@ Owner approved the direction; [MFM design and workstream](../architecture/SHARED
 
 [CPA plan](CPA_CROSS_PLATFORM_ADOPTION_PLAN.md) Owner-approved; CPA-01–10 controlled V8 technical release acceptance completed under DEC-076, see [exact review](CPA_CONTROLLED_RELEASE_0160_REVIEW.md). Native Windows/Linux and recognized upgrade recovery verified; FB-002–004 technical fix verified, actual external retest pending. AISDF installed V7 remains unchanged. No Stable/Production acceptance.
 
+## DFS — Documentation-First Simplification (DEC-077)
+
+[DFS plan](DOCUMENTATION_FIRST_PLAN.md) Owner-approved direction. DFS-01–05 completed in source/disposable local verification scope: [DFS-DRAFT-01](../../candidates/dfs/README.md), 53 Markdown/JSON knowledge files, 22 unchanged Domain templates, 7 focused local tests. DFS-06 [local domain pilot partial evidence](../../candidates/dfs/PILOT_LOCAL_REVIEW.md) recorded; native Windows and independent AI/Human pilot acceptance pending; DFS-07 Owner-authorized Documentation-First Preview publication and [Windows Quick Start](../../candidates/dfs/WINDOWS_QUICK_START.md); Stable release remains gated by independent pilot evidence and separate decision. DFS-08 external feedback pending. Prioritize knowledge over mandatory installer expansion. Controlled V8 remains published legacy-compatible route; actual AISDF V7 unchanged.
+
 ## Priorities
 
 P0: Foundation, Framework Architecture, Module Contract/Common Standards, Core, Manager, AI Integration, Knowledge/Context, PM, RE.

@@ -1,0 +1,42 @@
+# DFS — Documentation-First Simplification (DEC-077)
+
+Status: Owner-approved direction and source development. Candidate only; not a released Framework or permission to adopt into a real consumer. V8 (Manager 0.16.0) and all historical releases remain immutable and supported within their recorded scope. Actual AISDF installation remains V7. Freeze new Manager infrastructure expansion unless a separate need is demonstrated.
+
+## Objective
+
+AI performs the operational work, Human determines direction and decisions. The Framework supplies portable knowledge, processes, document templates, validation and continuity. Routine adoption/use/update must not require Manager, Python, Git, a specific OS, activation runtime, package store or recovery engine. Optional tools, including Publishing and any executable validators, are invoked only for explicitly selected tasks and are not prerequisites. Preserve evidence, approval boundaries and artifact quality; no automatic publication, commit, push or migration.
+
+## Ownership and initial design
+
+- Framework-owned knowledge: a dedicated .aisdf/ folder in consumers; select Core and optional independent PM/RE. A simple VERSION.md and source map identify the candidate and inherited contracts. This new path deliberately avoids collisions with existing .framework/ managed payload. No in-place rewrite of any release.
+- Project-owned: root AGENTS.md (existing instructions take precedence within authorized policy), project-context/, documents/, source and project selection (project-context/aisdf-selection.md). Preserve existing data. Select individual modules with Human authority, not a runtime allowlist.
+- Local work: optional .workspace/ with existing AWR contract; protect private local work from shared Git, no mandatory workspace creation or configuration for small tasks. If ignore protection is unavailable use an authorized private workspace or visible plan; no automatic Git changes.
+- Fresh Context: a separate draft documentation-first index profile, with no fabricated Manager origin/registry hashes. Existing compatible 0.1.0 Context remains Project-owned and can be read using its original meanings; preserve provenance without claiming cryptographic validation. Migration between profiles is separately approved, never implicit.
+- Existing managed installations: inventory/read-only first. Unresolved recovery, conflicting instructions, modified managed files or overlapping roots are exceptions. Explicitly approve a transition/entry-point change; preserve old release, store, activation config and records. Do not run old and new operational instruction sets simultaneously or remove managed payload. Cleanup/migration only under a separately scoped decision.
+
+## Work items and gates
+
+| ID | Deliverable |
+|---|---|
+| DFS-01 | Inventory actual Core, PM, RE, Manager and Publishing; identify knowledge/runtime coupling. |
+| DFS-02 | Define documentation-first ownership, entry point, approval, context and module selection. |
+| DFS-03 | Source-only portable knowledge candidate preserving artifact specifications/templates; adapt operational gates. |
+| DFS-04 | Adoption/update and existing-install transition instructions; simple version/source map, no execution dependency. |
+| DFS-05 | Verify candidate links, source mappings, unchanged contracts, no runtime dependency; disposable local scenarios (no-Git, selected modules, existing files, update, continuity). |
+| DFS-06 | Native Windows/Linux and independent AI session pilot acceptance, including real PM/RE workflow evidence. |
+| DFS-07 | Review/publish separately authorized documentation release and consumer entry points; no Manager version bump implied. |
+| DFS-08 | UP-07 real external use/feedback; evolve Core and Domains rather than installer. |
+
+Candidate identity DFS-DRAFT-01 is not a new released Component version and does not redefine existing Core/PM/RE version identities. Draft only. Tests distinguish static checks, simulated file-copy scenarios and real AI/Human operation. No automatic claim of Windows, process acceptance or ISO conformity. No commit/push/tag/release or external Project changes authorized by this direction approval alone.
+
+## Source checkpoint — DFS-DRAFT-01
+
+DFS-01–05 completed within local authoring and disposable test scope. See [candidate and review](../../candidates/dfs/README.md) for inventory, adoption/update and evidence. Source is not published; DFS-06 native Windows and independent AI/Human domain/session acceptance, DFS-07 release, and DFS-08 real external feedback remain open. No actual Project adoption or legacy cleanup authorized.
+
+## Local domain pilot — partial DFS-06
+
+[Local authoring pilot review](../../candidates/dfs/PILOT_LOCAL_REVIEW.md): two non-Git Linux fixtures, PM-only five records, RE-only four records, PLN-001 and REQ-001 draft revision 2, same-session stale-input reconciliation blocked further requirement writes. No real stakeholder decision, independent AI session, native Windows execution or release claim. DFS-06 stays open; use the prepared independent [pilot protocol](../../candidates/dfs/PILOT.md).
+
+## Owner-approved Preview publication
+
+Owner explicitly approved commit/push of DFS-DRAFT-01 and DFS-01–06 evidence (DFS-06 partial), with [Windows Quick Start](../../candidates/dfs/WINDOWS_QUICK_START.md) for disposable pilot use without Manager. Publish on main as Documentation-First Preview; no Stable Release, release tag, distribution replacement, actual consumer adoption or legacy migration. The earlier local-only authorization is superseded only for this bounded publication. DFS-06 independent native Windows/AI-Human evidence remains pending; DFS-07 preview publication is a partial milestone, not final release acceptance; DFS-08 real-use feedback pending.

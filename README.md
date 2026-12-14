@@ -6,6 +6,8 @@ Framework สำหรับกำหนดกฎ มาตรฐาน กร�
 
 [Quick Start](#quick-start) · [Components](#available-components) · [Project Structure](#repository--project-structure) · [Current Status](#current-status) · [Roadmap](#development-roadmap) · [Documentation](#documentation)
 
+**Documentation-First Preview — DEC-077 / DFS-DRAFT-01:** ทดลองใช้ชุดเอกสาร Core/PM/RE โดยไม่ต้องใช้ Manager, Bootstrap, Python, Git หรือ WSL. เริ่มที่ [Windows Quick Start (Preview)](candidates/dfs/WINDOWS_QUICK_START.md) และ [Candidate & evidence](candidates/dfs/README.md). ใช้กับ Disposable Project ก่อน; ยังไม่ใช่ Stable/Production Release และยังรอ Native Windows/Independent AI-Human pilot. Controlled V8 ด้านล่างยังเป็นเส้นทาง Managed Release เดิม ไม่ได้ถูกแทนที่.
+
 ## Framework Overview
 
 AISDF เป็น Framework สำหรับ Human และ AI ทำงานร่วมกันบน Project Context, กฎร่วม, Domain Workflows และ Canonical Records โดยไม่ผูกกับ AI Provider, IDE, Model หรือเครื่องมือเฉพาะ
@@ -47,6 +49,10 @@ Mode 01 อาจมี Manager Resources สำหรับตรวจ Context
 Exact V8 Distribution: `227117d96e62d41a3092bd676ccf96e53ca288c0`. See [CPA exact review](project-context/planning/CPA_CONTROLLED_RELEASE_0160_REVIEW.md) and [V8 delivery](releases/cpa-v8/README.md). Historical [actual AISDF V7 adoption](project-context/planning/GSM_ACTUAL_ADOPTION_REVIEW.md) remains installed; no automatic adoption. Authenticate exact release; never use working source or historical CLI to bypass gates.
 
 ## Quick Start
+
+**ทดลองแนวทาง Documentation-First (ไม่ใช้ Manager):** อ่าน [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) — ดาวน์โหลดชุดเอกสารจาก commit ที่ตรวจแล้ว เลือก Core/PM/RE ให้ AI ตรวจ Project และขออนุมัติการคัดลอกเฉพาะไฟล์ที่จำเป็น จากนั้นเริ่มทำงานตาม Core. Preview สำหรับ Disposable Project; ไม่ต้องรันคำสั่ง Managed V8 ด้านล่าง.
+
+### Controlled V8 — historical managed route
 
 ใช้ [Bootstrap](bootstrap.md) เป็น Entry Point สำหรับ Discovery. **Controlled V8 รองรับ Native Windows (NTFS) และ Linux ภายในขอบเขต CPA ที่ตรวจรับ** รวม Standard Git LFS, Existing Git Policy และ Compatible Context Adoption. ตรวจ Platform, ACL, Git และ Conflict ก่อนขออนุมัติ; ไม่แก้ Git/ACL เพื่อบังคับผ่าน. ดู [V8 Setup & Upgrade Guide](releases/cpa-v8/README.md).
 

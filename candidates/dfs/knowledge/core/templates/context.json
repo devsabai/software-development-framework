@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "documentation-first-v1",
+  "entryPoint": "README.md",
+  "contexts": [
+    {
+      "id": "project-identity",
+      "category": "identity",
+      "title": "Project identity",
+      "mode": "native",
+      "path": "project.md",
+      "loading": "always",
+      "lifecycle": "draft",
+      "verification": {
+        "state": "unverified",
+        "reviewedAt": null,
+        "note": "Initial draft; review actual evidence and gaps."
+      }
+    }
+  ]
+}

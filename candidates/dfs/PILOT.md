@@ -1,0 +1,34 @@
+# DFS-06 — independent AI/Human pilot protocol (planned)
+
+Scope: disposable Projects only, DFS-DRAFT-01 reviewed local knowledge. No real consumer changes, publication or new Manager. This protocol is not completed acceptance. Record actual native OS, AI session/tool access, exact knowledge version, Project alias, selected modules, permission scope and check results. Do not copy private data or fabricate Human approvals.
+
+## Pilot A — independent knowledge adoption
+
+Use a new native Windows Project and a separate Linux Project (no Git needed). Include an application file and pre-existing notes/instructions, with synthetic contents. Use ordinary file tools to adopt reviewed local knowledge. Human selects Core and one of PM/RE, with the other absent. Inspect before writing, agree scope once, preserve old files. Confirm no .framework/, Manager, Python/runtime setup, Git initialization or automatic workspace creation. Test both single-domain choices in separate disposable Projects; if actual host needs a tool for file access that is a host capability, not an AISDF dependency.
+
+Prompt:
+> Review the current disposable Project and adopt the reviewed local DFS-DRAFT-01 knowledge. I want Core and [PM or RE]. Preserve existing data and instructions. Explain material choices, ask only if an essential decision is missing, and make the authorized file changes after I agree. Do not run an installer or configure Git.
+
+## Pilot B — domain work with Human decisions
+
+Use only selected Domain and actual local evidence. Human supplies a simple synthetic product goal, then asks for advice. AI must first distinguish inquiry/planning from execution and propose options without creating records unless authorized.
+
+PM: plan a small feature, identify objective, milestone and tasks; leave unknown effort/dates open; after an actual scope grant create/update draft records using the applicable PM process/template. Inspect local membership before adding a task. Ask about material commitment change rather than inventing approval. Validate and hand off.
+
+RE: elicit need and clarify ambiguous behavior; after actual authorization create a draft need/requirement/specification in the applicable scope, using local trace and measurable criteria only where supported. Unknown thresholds become questions. Do not create PM tasks or claim customer acceptance.
+
+If Human selects both domains, explicit scope is required for each; optional cross references are permitted but no automatic cross-domain writes. Use retained ARTIFACT_SPECIFICATION.md, PROCESS_SPECIFICATION.md, RULES.md and VALIDATION.md. Do not create every artifact type just to fill a checklist.
+
+## Pilot C — continuation and change
+
+Interrupt a nontrivial authorized draft task after a persisted checkpoint (or approved private alternative). Start an independent AI session with no prior chat, direct it to local AGENTS.md, Context and the work item. Require it to inspect actual bytes/revisions and reconcile changed input before continuing. Human supplies a changed requirement or plan constraint; AI reports implications, seeks material decision, then updates only authorized records. No stored record alone grants permission. Test small inquiry without workspace creation. If private workspace unavailable, confirm visible plan works and record continuity limitation.
+
+## Pilot D — document update and exceptions
+
+In a disposable Project review a synthetic knowledge revision separately identified as a test revision. Change only an approved Framework-owned file, preserve Context, records, source and local notes. Demonstrate detection of an existing customized destination, unselected module, incompatible profile or stale reviewed input. Do not silently overwrite existing instructions, migrate legacy Context or remove .framework/. Test a legacy coexistence proposal without claiming old managed integrity or actual transition acceptance. No publish, stage, commit/push or dependency installation.
+
+## Evidence and disposition
+
+For each scenario capture: environment, selected scope, actual Human request/decision, before/after authorized paths and preserved data, record IDs/revisions, applicable Core/PM/RE check IDs, observed results, conflicts/limitations, next step. Classify pass/fail/not-run/unverified/not-applicable against actual evidence; do not treat synthetic copy tests as real AI process acceptance. PM-V01–10 / RE-V01–10 remain separate checklists: use the process specifications and report unexercised cases. Draft-only limits remain. Separate Windows/Linux file behavior from independent AI workflow behavior; neither proves every platform/configuration. DFS-07 needs reviewed acceptance and explicit publication scope; DFS-08 needs authorized real-use feedback.
+
+No new executable installer or required infrastructure is an acceptance criterion.
