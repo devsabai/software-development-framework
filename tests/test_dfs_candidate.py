@@ -16,7 +16,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "candidates/dfs/knowledge"
-MAP = json.loads((KNOWLEDGE / "SOURCE_MAP.json").read_bytes())
+MAP = json.loads((KNOWLEDGE.parent / "SOURCE_MAP.json").read_bytes())
 DOMAINS = ("project-management", "requirement-engineering")
 
 # Previously verified inherited document hashes; archive is not a test input.
@@ -50,7 +50,7 @@ def copy_fixture_knowledge(project, selected):
     # Does not inspect or mutate any actual consumer.
     dest = project / ".aisdf"
     dest.mkdir()
-    for name in ("VERSION.md", "ADOPTION.md", "SOURCE_MAP.json"):
+    for name in ("VERSION.md", "ADOPTION.md"):
         shutil.copyfile(KNOWLEDGE / name, dest / name)
     shutil.copytree(KNOWLEDGE / "core", dest / "core")
     for domain in selected:
@@ -77,8 +77,9 @@ def fresh_fixture_context(project, selected):
 class DfsSourceTests(unittest.TestCase):
     def test_static_inventory_and_provenance(self):
         candidate = files(KNOWLEDGE)
-        self.assertEqual(len(candidate), 53)
-        self.assertEqual(set(candidate), set(MAP["files"]) | {"SOURCE_MAP.json"})
+        self.assertEqual(len(candidate), 52)
+        self.assertEqual(set(candidate), set(MAP["files"]))
+        self.assertNotIn("SOURCE_MAP.json", candidate)
         self.assertTrue(all(Path(n).suffix in (".md", ".json") for n in candidate))
         self.assertTrue(all(b.endswith(b"\n") and b"\r" not in b and not b.startswith(b"\xef\xbb\xbf") for b in candidate.values()))
         for n, entry in MAP["files"].items():
@@ -113,6 +114,7 @@ class DfsSourceTests(unittest.TestCase):
                 fresh_fixture_context(p, selected)
                 self.assertFalse((p / ".git").exists())
                 self.assertFalse((p / ".framework").exists())
+                self.assertFalse((p / ".aisdf/SOURCE_MAP.json").exists())
                 self.assertFalse((p / ".workspace").exists())
                 self.assertFalse((p / "documents").exists())
                 self.assertEqual((p / "app.txt").read_bytes(), b"original application\r\n")
@@ -159,6 +161,9 @@ class DfsSourceTests(unittest.TestCase):
             (p / "documents").mkdir()
             (p / "documents/record.md").write_bytes(b"retained record")
             (p / "app.txt").write_bytes(b"application")
+            # An earlier preview may have left this inert file in a consumer.
+            legacy_map = p / ".aisdf/SOURCE_MAP.json"
+            legacy_map.write_bytes(b"opaque prior-preview metadata; do not parse\n")
             before = files(p)
             rel = ".aisdf/core/README.md"
             path = p / rel
@@ -169,6 +174,8 @@ class DfsSourceTests(unittest.TestCase):
             path.write_bytes(reviewed)
             self.assertEqual(set(files(p)), set(before))
             self.assertEqual({n: b for n, b in files(p).items() if n != rel}, {n: b for n, b in before.items() if n != rel})
+            self.assertEqual(legacy_map.read_bytes(), before[".aisdf/SOURCE_MAP.json"])
+            self.assertIn("leave it untouched unless Human explicitly approves", (p / ".aisdf/ADOPTION.md").read_text())
             # Another writer changed a reviewed subject: do not overwrite.
             path.write_bytes(reviewed + b"local customization\n")
             self.assertNotEqual(path.read_bytes(), reviewed)

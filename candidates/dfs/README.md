@@ -6,13 +6,13 @@ Owner-authorized preview publication on main under DEC-077; not a Stable/Product
 
 ## What a consuming Project needs
 
-Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the three root files, core/ and only selected modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
+Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the two root files (VERSION.md and ADOPTION.md), core/ and only selected modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
 
 - [Core](knowledge/core/README.md): Human/AI authority, Context, artifact conventions and work continuity.
 - [PM](knowledge/modules/project-management/README.md): independent draft planning/management knowledge, 14 templates.
 - [RE](knowledge/modules/requirement-engineering/README.md): independent draft requirements knowledge, 8 templates.
 - Optional compatible publishing/validation tools remain separate, not automatically installed.
-- [Version](knowledge/VERSION.md) and [source map](knowledge/SOURCE_MAP.json): authoring provenance; no runtime verification dependency.
+- [Version](knowledge/VERSION.md): consumer version. The separate SOURCE_MAP.json in this authoring directory is development provenance only; exclude it from consumer copies and routine AI use.
 
 Example prompt for a **real or disposable pilot Project** (published preview, not a Stable release):
 
@@ -24,7 +24,7 @@ Baseline source HEAD 9a998bba4f9d189764b077c486c97e6236e7e322 and remote main ma
 
 | Local check | Result |
 |---|---|
-| Knowledge inventory / source map | 53 files (51 Markdown, 2 JSON), no executable file; 31 inherited files unchanged, 21 adapted/new mapped files plus source map |
+| Knowledge inventory / source map | Current consumer: 52 files (51 Markdown, 1 JSON), no executable file; 31 inherited files unchanged, 21 adapted/new mapped files. The earlier checkpoint included one additional authoring map, now outside knowledge/. |
 | Domain contracts / templates | Both artifact/process specifications and all 22 templates byte-identical; validation V-02–06 unchanged, V-01 terminology aligned |
 | Selected-module subsets | Core-only, Core+PM, Core+RE, Core+PM+RE; all selected local links resolved in non-Git disposable fixtures |
 | Existing data | Legacy Context/managed placeholder, instructions and record bytes unchanged by copy |

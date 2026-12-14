@@ -14,7 +14,7 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 11bd3f9a148f6cf31dc17047d6fa5d1f25a605af
+Knowledge revision: resolve and record the full commit containing the reviewed README and knowledge/ before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -36,7 +36,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/11bd3f9a148f6cf31dc17047d6fa5d1f25a605af.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ดาวน์โหลด ZIP จาก commit ที่ตรวจทานแล้วของ Repository แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด; SOURCE_MAP.json เป็นข้อมูลสำหรับผู้พัฒนา Framework เท่านั้น ไม่ต้องคัดลอกเข้า Project. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -57,7 +57,6 @@ PM และ RE ใช้งานเป็นอิสระต่อกัน 
   .aisdf/
     VERSION.md
     ADOPTION.md
-    SOURCE_MAP.json
     core/
     modules/                  # selected only
   project-context/           # Project-owned

@@ -4,7 +4,7 @@
 
 ## 1. Obtain the reviewed knowledge
 
-Open https://github.com/devsabai/software-development-framework and select the reviewed commit of this preview (record its full commit ID for the pilot, not a moving main). Use GitHub's Code > Download ZIP at that commit and extract it into a new folder outside your Project. Alternatively use an already authorized source checkout. No Git executable is necessary. The source directory is `candidates/dfs/knowledge/`; only its selected documents are used. Read [VERSION.md](knowledge/VERSION.md) and [ADOPTION.md](knowledge/ADOPTION.md). Do not execute scripts from the downloaded repository or copy the whole repository into the Project. The source map is authoring provenance, not a required runtime gate.
+Open https://github.com/devsabai/software-development-framework and select the reviewed commit of this preview (record its full commit ID for the pilot, not a moving main). Use GitHub's Code > Download ZIP at that commit and extract it into a new folder outside your Project. Alternatively use an already authorized source checkout. No Git executable is necessary. The source directory is `candidates/dfs/knowledge/`; only its selected documents are used. Read [VERSION.md](knowledge/VERSION.md) and [ADOPTION.md](knowledge/ADOPTION.md). Do not execute scripts from the downloaded repository or copy the whole repository into the Project. The separate authoring provenance file is outside knowledge/ and is not a consumer file or runtime gate.
 
 ## 2. Ask your AI to adopt AISDF
 
@@ -35,7 +35,7 @@ If your AI cannot access either folder, use File Explorer to copy the reviewed f
 
 The AI proposes the destination, existing files to reuse or minimally merge, and actual selected modules. Once approved, use regular file operations (File Explorer or editor is sufficient):
 
-- New `.aisdf/`: copy VERSION.md, ADOPTION.md, SOURCE_MAP.json, core/, and only selected directories from modules/. Do not copy filled records, tests, or runtime.
+- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, and only selected directories from modules/. Do not copy filled records, tests, or runtime.
 - Project-owned `AGENTS.md`: if absent use the Core template; if present preserve it and add only a reviewed entry-point section. Read any more-specific instructions. If your host does not auto-read AGENTS.md, explicitly ask it to read that file at the start of a session.
 - Project-owned `project-context/`: use reviewed compatible existing data; create only missing approved files from core/templates/ (context-readme.md becomes README.md). Fill the actual identity and selection in aisdf-selection.md. No automatic conversion of legacy Context.
 - Confirm copied files match their reviewed source and selected local links resolve. No .framework/, new Git repository, .workspace/ or documents/ records are necessary simply to adopt. Existing folders and data remain untouched.

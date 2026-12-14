@@ -8,7 +8,7 @@ AI performs the operational work, Human determines direction and decisions. The 
 
 ## Ownership and initial design
 
-- Framework-owned knowledge: a dedicated .aisdf/ folder in consumers; select Core and optional independent PM/RE. A simple VERSION.md and source map identify the candidate and inherited contracts. This new path deliberately avoids collisions with existing .framework/ managed payload. No in-place rewrite of any release.
+- Framework-owned knowledge: a dedicated .aisdf/ folder in consumers; select Core and optional independent PM/RE. A simple VERSION.md identifies the consumer knowledge. The source map is authoring-only provenance outside the consumer knowledge directory (DFS-08 feedback). This new path deliberately avoids collisions with existing .framework/ managed payload. No in-place rewrite of any release.
 - Project-owned: root AGENTS.md (existing instructions take precedence within authorized policy), project-context/, documents/, source and project selection (project-context/aisdf-selection.md). Preserve existing data. Select individual modules with Human authority, not a runtime allowlist.
 - Local work: optional .workspace/ with existing AWR contract; protect private local work from shared Git, no mandatory workspace creation or configuration for small tasks. If ignore protection is unavailable use an authorized private workspace or visible plan; no automatic Git changes.
 - Fresh Context: a separate draft documentation-first index profile, with no fabricated Manager origin/registry hashes. Existing compatible 0.1.0 Context remains Project-owned and can be read using its original meanings; preserve provenance without claiming cryptographic validation. Migration between profiles is separately approved, never implicit.
@@ -21,7 +21,7 @@ AI performs the operational work, Human determines direction and decisions. The 
 | DFS-01 | Inventory actual Core, PM, RE, Manager and Publishing; identify knowledge/runtime coupling. |
 | DFS-02 | Define documentation-first ownership, entry point, approval, context and module selection. |
 | DFS-03 | Source-only portable knowledge candidate preserving artifact specifications/templates; adapt operational gates. |
-| DFS-04 | Adoption/update and existing-install transition instructions; simple version/source map, no execution dependency. |
+| DFS-04 | Adoption/update and existing-install transition instructions; simple consumer version, separate authoring provenance, no execution dependency. |
 | DFS-05 | Verify candidate links, source mappings, unchanged contracts, no runtime dependency; disposable local scenarios (no-Git, selected modules, existing files, update, continuity). |
 | DFS-06 | Native Windows/Linux and independent AI session pilot acceptance, including real PM/RE workflow evidence. |
 | DFS-07 | Review/publish separately authorized documentation release and consumer entry points; no Manager version bump implied. |
@@ -48,3 +48,7 @@ Owner explicitly authorized Git publication for use in actual Projects. DFS-DRAF
 ## DEC-078 — archive boundary (current)
 
 Owner directs Documentation-First exclusively. Managed V8/CPA is archived, not an alternative installation/update route. AI must not read, search, fetch or execute archived managed sources, historical runtime or distribution. The exact pre-archive source snapshot is retained remotely; V8-specific source/delivery/CI is removed from active main. Existing Project-owned data and installed legacy payload remain preserved and inactive. Current source guides, Context discovery and focused DFS tests use current documentation only. See [Archive policy](../../ARCHIVE.md). DFS-06/07 acceptance remains open; DFS-08 real-use feedback is active.
+
+## DFS-08 — consumer provenance simplification
+
+Actual user reported SOURCE_MAP.json after adopting Documentation-First and asked what it does. Owner approved excluding it from consumer knowledge. Move it to candidates/dfs/SOURCE_MAP.json for authoring evidence only; consumer .aisdf/ contains VERSION.md, ADOPTION.md, core/ and selected modules/. Existing copies are inert metadata and may be removed only with target-specific approval; never follow historical paths. No actual external Project was accessed. This observation is real-use feedback, not full Windows/independent AI-Human acceptance.

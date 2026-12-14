@@ -8,7 +8,7 @@
     "re": "0.1.3",
     "distribution": "750ca9a9ff49124fe1a8dbf0d143eee15e95ba9d"
   },
-  "note": "Authoring provenance only; historical paths are archive metadata and must not be followed. Map excludes itself. Unselected optional module entries may be absent in a consumer.",
+  "note": "Authoring-only provenance, outside knowledge/. Keys are relative to knowledge/. Historical source paths are metadata only and must not be followed. Never copy to consuming Project or load for routine work.",
   "files": {
     "core/AGENT_WORKFLOW.md": {
       "source": ".framework/installed/core/AGENT_WORKFLOW.md",
@@ -307,14 +307,14 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "e216d6670758fd61238bbcb4efb784c2c39320b6ccc59e761864362ff942b312",
+      "candidateSha256": "650cda26975db7e3d9a42f0a978ea5b2fa7824d436a3bd32e92d8113671b049d",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "ADOPTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "449d5ac82cac5c6fa89383613f4f7817b5457387e2d69bdb3907c86f62417815",
+      "candidateSha256": "4f2ad47146c460133f78d253b97992ad1c204590a6617947bf27e647395764e8",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
