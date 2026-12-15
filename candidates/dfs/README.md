@@ -6,7 +6,7 @@ Owner-authorized preview publication on main under DEC-077; not a Stable/Product
 
 ## Role-based extension (DEC-079, real-project preview)
 
-Twelve [role definitions](knowledge/roles/README.md), [role policy](knowledge/core/ROLE_POLICY.md), [module availability](knowledge/core/MODULE_CATALOG.md), [work products](knowledge/core/WORK_PRODUCTS.md) and [optional tooling](knowledge/core/TOOLING.md) extend the preview. Only PM and RE are available-pilot. Ten planned Module README placeholders and five tooling design drafts are authoring scope only. Do not adopt them or claim implementation. Owner approved publication and bounded real-project pilot use. Independent role behavior and native Windows acceptance remain pending.
+Twelve [role definitions](knowledge/roles/README.md), [role policy](knowledge/core/ROLE_POLICY.md), [module availability](knowledge/core/MODULE_CATALOG.md), [work products](knowledge/core/WORK_PRODUCTS.md) and [optional tooling](knowledge/core/TOOLING.md) extend the preview. Only PM and RE are available-pilot. SD/UX have full documentary candidate contracts, implemented-pending-pilot. Eight planned Module README placeholders and five tooling design drafts remain authoring-only. Do not adopt non-available modules or claim operational support. Owner approved publication and bounded real-project pilot use. Independent role behavior and native Windows acceptance remain pending.
 
 ## What a consuming Project needs
 
@@ -28,7 +28,7 @@ Baseline source HEAD 9a998bba4f9d189764b077c486c97e6236e7e322 and remote main ma
 
 | Local check | Result |
 |---|---|
-| Knowledge inventory / source map | Previous published consumer: 52 files. Current Role-based Preview: 69 files with both available modules, plus 10 planned module scope drafts excluded from consumer copies. 31 inherited files unchanged; no executable dependency. |
+| Knowledge inventory / source map | Previous published consumer: 52 files. Current Role-based Preview: 71 files with both available modules, plus 31 SD/UX candidate files and 8 planned module scope drafts excluded from consumer copies. 31 inherited files unchanged; no executable dependency. |
 | Domain contracts / templates | Both artifact/process specifications and all 22 templates byte-identical; validation V-02–06 unchanged, V-01 terminology aligned |
 | Selected-module subsets | Core-only, Core+PM, Core+RE, Core+PM+RE; all selected local links resolved in non-Git disposable fixtures |
 | Existing data | Legacy Context/managed placeholder, instructions and record bytes unchanged by copy |
@@ -45,3 +45,9 @@ Focused authoring test: `python3 -I -B -m unittest discover -s tests -p test_dfs
 ## DEC-080 plan-first extension (real-project preview)
 
 [Agent Workflow](knowledge/core/AGENT_WORKFLOW.md) now requires a proportional plan for every execution and verified step checkpoints using existing AWR v1. Role-based advice is evidence-first; Human decides within approved boundaries. No new runtime or PM task duplication. Owner approved publication and bounded real-project pilot use; independent continuity pilot remains pending.
+
+## DEC-081 implementation candidate (Owner-approved publication)
+
+BA/SA, full SD (8 templates), full UX (7 templates) and [Customer Confirmation Package](knowledge/core/CUSTOMER_CONFIRMATION.md) documented. [ISO alignment](DEC081_ISO_ALIGNMENT.md) identifies open evidence and test-design gaps. Actual independent pilot and Owner readiness approval required before enabling SD/UX. No other role revision or PM/RE contract change.
+
+DEC-081 optional tooling guidance: [guide](knowledge/core/tooling/README.md) covers on-demand host detection, optional platform-specific Mermaid preparation, offline preparation, diagnosis and fallback. Included as Core documents only; no executable adapter or package installation. Existing authoring integration drafts remain planned. CLI installation examples are not tested across target platforms; prior isolated bundle render remains distinct evidence.

@@ -26,9 +26,13 @@ Status: DEC-079 draft cross-domain guidance. Selected module artifact and proces
 
 Consult the selected module's ARTIFACT_SPECIFICATION.md, PROCESS_SPECIFICATION.md, VALIDATION.md and templates for the exact fields and scope. These are draft pilots; compositions are documented, not evidence that a renderer exists. A review of a Project plan or requirement is not a software-wide independent test. Proposed formats MD/HTML/XLSX/DOCX and optional PDF are delivery choices, not a required runtime.
 
+## Implemented-pending-pilot domains (not available to ordinary consumers)
+
+SD (architecture, components, interfaces, flows, decisions, design reviews, changes, baselines) and UX (research context, journey, screen specification, prototype, screen flow, review, handoff) have published-candidate documentary contracts. These are not selectable until the actual pilot and readiness gate. See [Module catalog](MODULE_CATALOG.md) for status; no implicit dependency. [Customer Confirmation Package](CUSTOMER_CONFIRMATION.md) combines actual authorized sources in a derived view, not a second canonical record. In ordinary Projects, use selected available PM/RE and clearly labeled informal design/UX or approved existing Project sources until SD/UX availability changes.
+
 ## Future domains (not implemented)
 
-Product vision and prioritization (PD); system/architecture design (SD); UX/wireframe (UX); code change and review evidence (IMP); test strategy/cases/results/defect/test summary (VV); configuration records (CM); release notes/deployment/rollback (RM); threat model/security review (SEC); data model/dictionary (DM); support/incident/runbook/maintenance (OM). See [Module catalog](MODULE_CATALOG.md). These are proposed work-product categories only; do not use as canonical templates, invent prefixes or mark them compliant. If requested, notify Human and offer a clearly labeled informal working draft or ordinary task under Core within scope.
+Product vision and prioritization (PD); code change and review evidence (IMP); test strategy/cases/results/defect/test summary (VV); configuration records (CM); release notes/deployment/rollback (RM); threat model/security review (SEC); data model/dictionary (DM); support/incident/runbook/maintenance (OM). See [Module catalog](MODULE_CATALOG.md). These are proposed work-product categories only; do not use as canonical templates, invent prefixes or mark them compliant. If requested, notify Human and offer a clearly labeled informal working draft or ordinary task under Core within scope.
 
 ## Customer delivery and review
 

@@ -307,21 +307,21 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "818ea9ab74ee6cf6a346326364aabacceeddc2b61121e04e2216a77efb738da4",
+      "candidateSha256": "6dff51ff4bb46a7ed3bf11565a1d2a0261c6cee4656ee98aeeec0fd5ba2a4a48",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "ADOPTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "227ca5b2dbe4a3bf3bb5436aac78666314c572f409a6e68d51b7d59e348e82f3",
+      "candidateSha256": "2c14c83dd647af809dd0f2e781cf18a4d82adf272c545dbeca1ec0b0e91f6535",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
     "core/README.md": {
       "source": ".framework/installed/core/README.md",
       "sourceSha256": "0e16f045ac7fef72b76b480989dddfb282b40bf30613672d57cb3fec983cefdf",
-      "candidateSha256": "9260d72c4c44369fb8bc67ca5a7a333a0a1f2d2d71e90347c03d097b65f5e76f",
+      "candidateSha256": "ca8770c8721e7123adfd5b9988e690cd7394501142a0a5d7fd78bc394ee1beaa",
       "disposition": "adapted",
       "reason": "New document-only profile; legacy contract preserved"
     },
@@ -335,7 +335,7 @@
     "core/templates/README.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "436810fe199189178811a0638f6f6c3623b551ee31c517c37938633275212f4e",
+      "candidateSha256": "60bb6795002fd0e131c1a47b449dddf580a49035eaa519c966b62a848644ba1e",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
@@ -377,28 +377,28 @@
     "core/MODULE_CATALOG.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "a64c3b78f07e16bb8757026dadff790be6fd895e70be9746213883049bcc699c",
+      "candidateSha256": "5b8fa73fcddc78fc80db5ef5be8e8192cc1082c9aee2cd55c4012f83ffa52b77",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
     "core/ROLE_POLICY.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "a01c53789ebd2f052ff14f28ee0817832daf4dd451aa60a9070ff13fb87713ed",
+      "candidateSha256": "d38057098a14f786fccbdd676906d1e72c84d4c809b3ac8a36d16a58903e3f0e",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
     "core/TOOLING.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "c29209a5068844fb14abf3fcd6e29366a96c9fa3480d0d30730c18d7ddc1f6f6",
+      "candidateSha256": "18ab3f5cc13ae401bcb4590281bcc0fbcc7970c9446e65c2a85bce359d38204f",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
     "core/WORK_PRODUCTS.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "2dd81d018aaf41a420a0de9b9b4dda879e30f6e11b6f2d53ffeb2d4aa83a00ba",
+      "candidateSha256": "bd006e46af49b94c95176a7d978f6d74b73123e8705a587fa3958329da8d68d1",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
@@ -454,14 +454,14 @@
     "modules/software-design/README.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "e1f73fc40c1a5d6817f612f5e59baa40c5fa68b70fbf8f8cd0151dffda33dd75",
+      "candidateSha256": "cdc254ced26b0ba44226214aadf0c96d9fe5e1ac0770457bb69111cae61482a5",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
     "modules/user-experience/README.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "1f0dc1e933aff46045ba56e7413c97589722a5dea02206b12c6b4433bfe29e54",
+      "candidateSha256": "ac6a96c59745c8a3865794eac8d447f77dddec18681495da6d5cb933d7ce7aab",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
@@ -475,14 +475,14 @@
     "roles/README.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "adfe90d3386c93987bb73117c3ea81596dcd6d0918ac5d2a82629583dd936b2c",
+      "candidateSha256": "1865d770dd5345fb5454d627846e0a31a5e08fb8b2734309aa2accfd2f1ca12c",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
     "roles/business-analyst.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "49514db39f5935cd737b19c02022221d572493dd67bcc4d4d59f11497d4452d8",
+      "candidateSha256": "77941b0867aa4035f529e5f3550671d9903eddd297fa81dcaf504d3144a5c92e",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
@@ -552,7 +552,7 @@
     "roles/system-analyst.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "1862574fceacc2ef2abf32ef96605718d112c9af9b961322f3fefce695500ad6",
+      "candidateSha256": "a17cdd9e390d4568f4edadfd34db085d8c7bb301156803e6f1041c0cbf39aef6",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
@@ -562,6 +562,272 @@
       "candidateSha256": "af435113590fb98c3dabe16554037107cd3502debbdca6a365418b8f603ac108",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
+    },
+    "core/CUSTOMER_CONFIRMATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "3df9df82d56b687e50b9df6f9a6dff92954511054412a42d05732fa77a12f610",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "core/templates/customer-confirmation-package.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "d65786cf1d4e77c07d303c61a6100a9c47b0055f1f41b14320912c2ad41b6480",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/AI.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "5bac3d083f6c47e9c774422c739ed756e3eb57d6bf857d9b181ad95c2e759e49",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/ARTIFACT_SPECIFICATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "b0f29119a69898ee9b5312f9cf8a0879e90bfad5f6874c819b7c2f80166016e3",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/CHANGELOG.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "33454ff7ee936d4c60c2a1c09ac92ce2bb203a785c9cfd5dbb01fd0355e80c7a",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/PROCESS_SPECIFICATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "885129e834c8b946eb98d909921268db781a9233ca69f6df79429424a50759a5",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/RULES.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "9d0d793ad1da1f91c5e2e0f2d271b8d4b2ec80750342bd0f4bd8e8d1e28e3dc0",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/VALIDATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "4dfb67cac1a15af14c2b61b0376f7754b495e4ab6eaf44e96451919c5d52d25f",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/README.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "0a13a2ac484e073c78ea390ddf525eccc3ef37a296a0b63554ca953dbe04497d",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/baseline.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "81d1f5a835c257057355a625c100173728a5b8563961a37c8a165da4052552c4",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/change.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "050e2043e8320d9d5786d7c04ea136f0f8ae10d542466eca12eff10c2f30108d",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/component.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "fecc19326e12eb77b2ca7f9fc1af8622f42c5de458a18176ccf16bbb9028e906",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/design-decision.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "4233a045d26bd5144599520ba2063272d42daf414e4da0ea3766d0bc323b3524",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/design-specification.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "d9430bfe95b4f732b8cfa3d30ca58e6f80a8ddc8288987a083bdf7fce2a190c6",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/interface.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "060bbc1fa0356dadbda57de620875993191f7ab3e228b90f5993cf93c5de3aba",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/review.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "cffc0b430d8fca7d913a2b2789164543e43be2ae8bb4fc1981805ef8c47dd8e8",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/software-design/templates/system-flow.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "fe9a701baa3e43e2a9a4e73faf05cd29052d93f2f189920b3a611355938f0078",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/AI.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "bcf2d6f403196accbce28a1a5dacc186fafe936b014a904c2100463f355b4bf3",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/ARTIFACT_SPECIFICATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "4f134bdb4ec6669b2b540c31d68492954222ed335209f87c2b7e5576bff21d8a",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/CHANGELOG.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "e3ee07ef8c8f88b675fe29454efec1161397284b6bf620a772f3abcc3bcde92d",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/PROCESS_SPECIFICATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "291b0db9864d63d7242502c32316cf7100938baff3474912f2958ee5a093b5f6",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/RULES.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "e7b5f9bdf9d29daf1996caa1c3d5bbfdc1a5ddafd9743614cfe4f961ac38ae3e",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/VALIDATION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "90e41559bb8b6113c61e0905876342df47b86ba66318761b5762f0125cf3785c",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/README.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "e749ce4d1212e4f7da8b41ed8c6e3417fd29ceafeafe270f1825e22e7d16a0cc",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/design-handoff.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "21afa4e8762c339c9cae50a218a320d09d599c0bc28084df3cf9e2abb2fe8860",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/research-context.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "0755406155937bdf94f7afc613806dfeddc9b887f5a35d57488ce9926f2254db",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/screen-flow.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "5bca6b1b8f0a873ed73a8b00fa0debeae1e0c87ac87bb2ec6ea7ab9293f45619",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/screen-specification.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "5fb42eb8dbe925aecdf2adbaf2b219f5dc4d2c1b780c25f186dc77d361b30087",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/usability-review.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "2697f3d7b90a3b663d3f5927f975644b4e4ddc1adde3917801f0ab2bf65741f2",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/user-journey.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "af3665ae03cc7e150da906adeed5187b6c66f99b64f7301c5c0f9ab37411e09d",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "modules/user-experience/templates/wireframe.template.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "c34d142b192595beab98c405f11fad589f033a680db7b8621cc2b619111bdd49",
+      "disposition": "new",
+      "reason": "DEC-081 implemented-pending-pilot SD/UX or combined confirmation guidance"
+    },
+    "core/tooling/README.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "0b361ae8e9265f4f0b2911c2a068bf4230f27165efb3a94ee74a2a74561e45e7",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/CAPABILITY_DETECTION.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "c4de3ee678ff52b0ce920ae2597ef19aba30ae2d264139165fa4dcc770a8830c",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/FALLBACK.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "e7bd481abf9df3c9ed69292810c4abaf62034ea924578b9464b5b05bf0a22c4c",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/diagram-rendering/README.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "2fbbfe5a968d5c60a02a83e00919507117e52eceaf6336a2fc908d683160ef2f",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/diagram-rendering/MERMAID.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "9c2cba9ec738b0c660202fdcfb18085b833242b4e7efd0e9bb4126e0da2912e3",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/diagram-rendering/OFFLINE.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "cc9ceff0836abf4d0840b95633f01e96a1b9f999f49d14fcc15e15cd03b65794",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
+    },
+    "core/tooling/diagram-rendering/TROUBLESHOOTING.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "37af352b3ccfee8d4e66fa3e90cb5f84699ba5d6676da3174ef934b5034de289",
+      "disposition": "new",
+      "reason": "DEC-081 optional tooling documentary guidance"
     }
   }
 }

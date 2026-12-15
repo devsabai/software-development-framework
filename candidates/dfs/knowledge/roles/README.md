@@ -19,4 +19,4 @@ Ask Human which role(s) they currently perform and what AI role(s) they want. Of
 | DATA | [Data Engineer / DBA](data-engineer.md) | DM | RE, SD, IMP, SEC, VV, OM |
 | MAINT | [Maintenance & Support](maintenance-support.md) | OM | PM, RE, IMP, VV, RM, SEC |
 
-PM and RE are the only currently available pilot modules. Other module IDs in this table are roadmap suggestions, not installed or implemented capabilities. Do not load a planned module or promise a formal work product. If no applicable role exists, agree a custom role in the session (responsibility, boundaries, relevant available modules); a reusable new role definition is a separate Framework change.
+PM and RE are the only currently available pilot modules. SD and UX are implemented-pending-pilot, not selectable in ordinary consuming Projects. Other module IDs remain planned-not-implemented. Do not load a non-available module or promise a formal work product. If no applicable role exists, agree a custom role in the session (responsibility, boundaries, relevant available modules); a reusable new role definition is a separate Framework change.

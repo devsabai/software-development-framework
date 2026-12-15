@@ -76,10 +76,64 @@ def fresh_fixture_context(project, selected):
     shutil.copyfile(t / "AGENTS.md", project / "AGENTS.md")
 
 
+def flow_errors(metadata):
+    """Authoring-only structural checks; not a consumer validator or semantic approval."""
+    errors = []
+    nodes = metadata.get("nodes", [])
+    edges = metadata.get("edges", [])
+    entries = metadata.get("entryNodes", [])
+    terminals = metadata.get("endStates", [])
+    keys = [n.get("key") for n in nodes]
+    def nonblank(v):
+        return isinstance(v, str) and bool(v.strip())
+    if not keys or not all(nonblank(x) for x in keys) or len(keys) != len(set(keys)):
+        return ["invalid-node-keys"]
+    actors = {n["key"]: n.get("actor") for n in nodes}
+    if not all(nonblank(a) for a in actors.values()):
+        errors.append("missing-actor")
+    starts = [e.get("key") for e in entries]
+    ends = [e.get("key") for e in terminals]
+    if not starts or len(starts) != len(set(starts)) or not set(starts) <= set(keys) or not all(nonblank(e.get("trigger")) for e in entries):
+        errors.append("invalid-entry")
+    if not ends or len(ends) != len(set(ends)) or not set(ends) <= set(keys) or not all(nonblank(e.get("outcome")) for e in terminals):
+        errors.append("invalid-terminal")
+    for edge in edges:
+        u, v = edge.get("from"), edge.get("to")
+        if u not in actors or v not in actors:
+            errors.append("unknown-endpoint")
+            continue
+        if edge.get("kind") not in ("normal", "alternate", "error") or not nonblank(edge.get("condition")):
+            errors.append("invalid-edge")
+        if "handoff" not in edge:
+            errors.append("missing-handoff-field")
+        h = edge.get("handoff")
+        if actors[u] != actors[v]:
+            if not isinstance(h, dict) or h.get("fromActor") != actors[u] or h.get("toActor") != actors[v] or not nonblank(h.get("trigger")) or not nonblank(h.get("authorization")):
+                errors.append("invalid-actor-handoff")
+        elif h is not None:
+            errors.append("unexpected-handoff")
+    if any(x in errors for x in ("invalid-entry", "invalid-terminal", "unknown-endpoint")):
+        return errors
+    reachable = set(starts)
+    can_end = set(ends)
+    for _ in keys:
+        reachable.update(e["to"] for e in edges if e["from"] in reachable)
+        can_end.update(e["from"] for e in edges if e["to"] in can_end)
+    if set(keys) - reachable:
+        errors.append("unreachable-node")
+    if set(keys) - can_end:
+        errors.append("no-terminal-path")
+    if any(e["from"] in ends for e in edges):
+        errors.append("terminal-outgoing")
+    if any(n not in ends and not any(e["from"] == n for e in edges) for n in keys):
+        errors.append("nonterminal-dead-end")
+    return errors
+
+
 class DfsSourceTests(unittest.TestCase):
     def test_static_inventory_and_provenance(self):
         candidate = files(KNOWLEDGE)
-        self.assertEqual(len(candidate), 79)
+        self.assertEqual(len(candidate), 117)
         self.assertEqual(set(candidate), set(MAP["files"]))
         self.assertNotIn("SOURCE_MAP.json", candidate)
         self.assertTrue(all(Path(n).suffix in (".md", ".json") for n in candidate))
@@ -95,8 +149,8 @@ class DfsSourceTests(unittest.TestCase):
         roles = sorted((KNOWLEDGE / "roles").glob("*.md"))
         self.assertEqual(len(roles), 13)
         catalog = (KNOWLEDGE / "core/MODULE_CATALOG.md").read_text()
-        planned = sorted(p for p in (KNOWLEDGE / "modules").iterdir() if p.name not in DOMAINS)
-        self.assertEqual(len(planned), 10)
+        planned = sorted(p for p in (KNOWLEDGE / "modules").iterdir() if p.name not in DOMAINS and p.name not in ("software-design", "user-experience"))
+        self.assertEqual(len(planned), 8)
         for p in planned:
             self.assertEqual({f.name for f in p.iterdir()}, {"README.md"})
             self.assertIn("planned-not-implemented", (p / "README.md").read_text())
@@ -156,7 +210,7 @@ class DfsSourceTests(unittest.TestCase):
                     self.assertTrue(target.exists(), (f, target))
                 self.assertEqual(len(list((p / ".aisdf/roles").glob("*.md"))), 13)
                 if selected == DOMAINS:
-                    self.assertEqual(len(files(p / ".aisdf")), 69)
+                    self.assertEqual(len(files(p / ".aisdf")), 78)
                 for planned in (KNOWLEDGE / "modules").iterdir():
                     if planned.name not in DOMAINS:
                         self.assertFalse((p / ".aisdf/modules" / planned.name).exists())
@@ -348,3 +402,207 @@ class DfsSourceTests(unittest.TestCase):
             subject.write_bytes(intended + b"unreviewed change\n")
             self.assertNotEqual(sha(subject.read_bytes()), saved["metadata"]["steps"][0]["evidence"][0])
             self.assertEqual(saved["metadata"]["steps"][1]["status"], "pending")
+
+    def test_sd_ux_contract_template_identity_and_gates(self):
+        expected = {"software-design": {"SDS", "SDC", "SDI", "SDF", "SDD", "SDV", "SDX", "SDB"},
+                    "user-experience": {"UXR", "UXJ", "UXS", "UXW", "UXF", "UXV", "UXH"}}
+        used = set()
+        for p in (KNOWLEDGE / "modules").glob("*/templates/*.template.md"):
+            rec = json_block(p.read_bytes())
+            prefix = rec["id"].split("-")[0]
+            self.assertNotIn(prefix, used, p)
+            used.add(prefix)
+        for domain, prefixes in expected.items():
+            with self.subTest(domain=domain):
+                root = KNOWLEDGE / "modules" / domain
+                for name in ("README.md", "AI.md", "RULES.md", "ARTIFACT_SPECIFICATION.md",
+                             "PROCESS_SPECIFICATION.md", "VALIDATION.md", "CHANGELOG.md", "templates/README.md"):
+                    self.assertTrue((root / name).is_file())
+                self.assertIn("implemented-pending-pilot", (root / "README.md").read_text())
+                contract = (root / "ARTIFACT_SPECIFICATION.md").read_text()
+                templates = list((root / "templates").glob("*.template.md"))
+                self.assertEqual(len(templates), len(prefixes))
+                actual = set()
+                for p in templates:
+                    rec = json_block(p.read_bytes())
+                    prefix = rec["id"].split("-")[0]
+                    actual.add(prefix)
+                    self.assertIn("| " + prefix + " | " + rec["type"] + " |", contract)
+                    self.assertEqual(rec["revision"], 1)
+                    self.assertEqual(rec["metadata"]["status"], "draft")
+                    self.assertEqual(rec["metadata"]["approvals"], [])
+                    for field in rec["metadata"]:
+                        self.assertIn(field, contract)
+                self.assertEqual(actual, prefixes)
+                with tempfile.TemporaryDirectory(prefix="dfs candidate blocked ") as td:
+                    with self.assertRaises(AssertionError):
+                        copy_fixture_knowledge(Path(td), (domain,))
+                    self.assertFalse((Path(td) / ".aisdf").exists())
+
+    def test_combined_customer_package_and_candidate_trace_fixture(self):
+        # Synthetic, authoring-only example. Never assert real customer approval.
+        outline = (KNOWLEDGE / "core/templates/customer-confirmation-package.md").read_text()
+        guide = (KNOWLEDGE / "core/CUSTOMER_CONFIRMATION.md").read_text()
+        for number, title in enumerate(("Project Plan", "Requirement Overview", "Functional Design Overview",
+                                         "Business & System Flow", "Screen Design & Screen Flow",
+                                         "Traceability summary", "Review & Confirmation Record"), 1):
+            self.assertIn("## " + str(number) + ". " + title, outline)
+        self.assertIn("not yet received unless actual evidence", outline)
+        self.assertIn("VV is planned-not-implemented", guide)
+        self.assertIn("not a canonical artifact type", guide)
+        def record(domain, template, identity):
+            p = KNOWLEDGE / "modules" / domain / "templates" / (template + ".template.md")
+            r = json_block(p.read_bytes())
+            r.update(id=identity, title="Synthetic " + identity, createdAt="2026-12-14T00:00:00Z",
+                     updatedAt="2026-12-14T00:00:00Z")
+            return r
+        req = record("requirement-engineering", "requirement", "REQ-001")
+        req["metadata"]["statement"] = "Synthetic order input must reject invalid value."
+        def ref(r, relation):
+            return {"subject": r["id"], "revision": r["revision"], "evidence": "fixture:" + r["id"],
+                    "relation": relation, "state": "resolved"}
+        component = record("software-design", "component", "SDC-001")
+        component["metadata"].update(requirementRefs=[ref(req, "satisfies")], responsibility="Validate order",
+                                     behavior="Accept valid input; reject invalid", designLevel="detailed")
+        flow = record("software-design", "system-flow", "SDF-001")
+        flow["metadata"].update(requirementRefs=[ref(req, "satisfies")], designRefs=[ref(component, "uses")],
+            entryNodes=[{"key":"start","trigger":"submit"}],
+            nodes=[{"key":"start","actor":"system","action":"validate"}, {"key":"ok","actor":"system","action":"save"},
+                   {"key":"error","actor":"system","action":"reject"}],
+            edges=[{"from":"start","to":"ok","condition":"valid","kind":"normal","handoff":None},
+                   {"from":"start","to":"error","condition":"invalid","kind":"error","handoff":None}],
+            endStates=[{"key":"ok","outcome":"saved"},{"key":"error","outcome":"rejected"}])
+        screen = record("user-experience", "screen-specification", "UXS-001")
+        screen["metadata"].update(requirementRefs=[ref(req,"satisfies")],designRefs=[ref(flow,"reflects")],
+                                 purpose="Order form",states=["empty","error","success"])
+        spec = record("software-design", "design-specification", "SDS-001")
+        spec["metadata"].update(requirementRefs=[ref(req,"satisfies")],componentIds=[component["id"]],
+                                flowIds=[flow["id"]], gaps=[{"item":"test design","reason":"Not produced",
+                                "impact":"construction gate open","owner":"Human","nextAction":"agree test mapping"}])
+        records = {r["id"]:r for r in (req, component, flow, screen, spec)}
+        def resolves(x):
+            return x["subject"] in records and records[x["subject"]]["revision"] == x["revision"]
+        for r in (component, flow, screen, spec):
+            for field in ("requirementRefs","designRefs"):
+                self.assertTrue(all(resolves(x) for x in r["metadata"].get(field, [])))
+        self.assertFalse(resolves(dict(ref(req,"satisfies"), revision=2)))
+        keys = {n["key"] for n in flow["metadata"]["nodes"]}
+        self.assertTrue(all(e["from"] in keys and e["to"] in keys for e in flow["metadata"]["edges"]))
+        self.assertEqual(flow_errors(flow["metadata"]), [])
+        reachable = {"start"}
+        for _ in keys:
+            reachable.update(e["to"] for e in flow["metadata"]["edges"] if e["from"] in reachable)
+        self.assertTrue(all(e["key"] in reachable for e in flow["metadata"]["endStates"]))
+        self.assertEqual(spec["metadata"]["testDesignRefs"], [])
+        self.assertEqual(spec["metadata"]["approvals"], [])
+        self.assertEqual(spec["metadata"]["status"], "draft")
+        # Disposable authoring fixture only, separate from ordinary adoption.
+        with tempfile.TemporaryDirectory(prefix="dfs sd ux sample ") as td:
+            p = Path(td)
+            for rec in records.values():
+                f = p / (rec["id"] + ".md")
+                f.write_text("# "+rec["title"]+"\n\n```json\n"+json.dumps(rec,indent=2)+"\n```\n")
+                self.assertEqual(json_block(f.read_bytes()), rec)
+            self.assertEqual(len(list(p.glob("*.md"))), 5)
+
+    def test_flow_contract_refinement(self):
+        import copy
+        graph = {"entryNodes":[{"key":"start","trigger":"submit"},{"key":"manager","trigger":"assigned work"}],
+                 "nodes":[{"key":"start","actor":"requester"},{"key":"check","actor":"service"},
+                          {"key":"manager","actor":"manager"},{"key":"end","actor":"service"}],
+                 "edges":[{"from":"start","to":"check","condition":"submit","kind":"normal",
+                           "handoff":{"fromActor":"requester","toActor":"service","trigger":"request","authorization":"authenticated requester"}},
+                          {"from":"check","to":"check","condition":"retry","kind":"alternate","handoff":None},
+                          {"from":"check","to":"end","condition":"valid","kind":"normal","handoff":None},
+                          {"from":"manager","to":"end","condition":"decision","kind":"normal",
+                           "handoff":{"fromActor":"manager","toActor":"service","trigger":"decision","authorization":"assigned manager"}}],
+                 "endStates":[{"key":"end","outcome":"done"}]}
+        self.assertEqual(flow_errors(graph), [])
+        cases = [
+            ("invalid-entry", lambda g:g.update(entryNodes=[])),
+            ("invalid-entry", lambda g:g["entryNodes"][0].update(key="missing")),
+            ("missing-actor", lambda g:g["nodes"][0].pop("actor")),
+            ("unknown-endpoint", lambda g:g["edges"][0].update(to="missing")),
+            ("missing-handoff-field", lambda g:g["edges"][0].pop("handoff")),
+            ("invalid-actor-handoff", lambda g:g["edges"][0].update(handoff=None)),
+            ("invalid-actor-handoff", lambda g:g["edges"][0]["handoff"].update(toActor="manager")),
+            ("invalid-actor-handoff", lambda g:g["edges"][0]["handoff"].update(authorization="")),
+            ("unexpected-handoff", lambda g:g["edges"][1].update(handoff={"trigger":"retry"})),
+            ("invalid-terminal", lambda g:g.update(endStates=[])),
+            ("terminal-outgoing", lambda g:g["edges"].append({"from":"end","to":"check","condition":"again","kind":"alternate","handoff":None})),
+            ("unreachable-node", lambda g:g["entryNodes"].pop()),
+            ("no-terminal-path", lambda g:g["edges"].pop(2)),
+            ("nonterminal-dead-end", lambda g:g["edges"].pop()),
+            ("invalid-edge", lambda g:g["edges"][0].update(kind="unknown")),
+        ]
+        for expected, mutate in cases:
+            with self.subTest(expected=expected):
+                bad = copy.deepcopy(graph)
+                mutate(bad)
+                self.assertIn(expected, flow_errors(bad))
+        contracts = []
+        for domain, template in (("software-design","system-flow"),("user-experience","screen-flow")):
+            folder = KNOWLEDGE / "modules" / domain
+            rec = json_block((folder/"templates"/(template+".template.md")).read_bytes())
+            self.assertEqual(rec["metadata"]["entryNodes"], [])
+            contract = (folder/"ARTIFACT_SPECIFICATION.md").read_text()
+            contracts.append(contract.split("## Flow graph and actor boundaries",1)[1].split("\n## ",1)[0])
+            self.assertIn("handoff", contract)
+            self.assertIn("terminal", (folder/"VALIDATION.md").read_text())
+        self.assertEqual(contracts[0], contracts[1])
+
+    def test_mermaid_mm_alias_convention(self):
+        def valid(keys, aliases):
+            return (len(keys) == len(set(keys)) and set(aliases) == set(keys)
+                    and len(set(aliases.values())) == len(aliases)
+                    and all(isinstance(a, str) and re.fullmatch(r"mm_[0-9]{3,}", a)
+                            and int(a[3:]) > 0 for a in aliases.values()))
+        keys = ["start", "end", "o", "x", "customer"]
+        mapping = dict(zip(keys, ["mm_001", "mm_002", "mm_003", "mm_004", "mm_1000"]))
+        self.assertTrue(valid(keys, mapping))
+        for invalid in ("n_001", "mm_01", "mm_000", "MM_001", "mm_００１", "mm_001 ", "mm_-001", "end"):
+            with self.subTest(alias=invalid):
+                self.assertFalse(valid(keys, dict(mapping, start=invalid)))
+        self.assertFalse(valid(keys, dict(mapping, start="mm_002")))
+        self.assertFalse(valid(keys, {k:v for k,v in mapping.items() if k != "end"}))
+        self.assertFalse(valid(keys, dict(mapping, extra="mm_006")))
+        self.assertFalse(valid(keys + ["start"], mapping))
+        for domain in ("software-design", "user-experience"):
+            folder = KNOWLEDGE / "modules" / domain
+            contract = (folder / "ARTIFACT_SPECIFICATION.md").read_text()
+            validation = (folder / "VALIDATION.md").read_text()
+            self.assertIn("mm_001", contract)
+            self.assertIn("^mm_[0-9]{3,}$", contract)
+            self.assertIn("^mm_[0-9]{3,}$", validation)
+            self.assertIn("one-to-one mapping", validation)
+            self.assertNotIn("e.g. n_001", contract)
+
+    def test_optional_tooling_guides_are_documentation_only(self):
+        folder = KNOWLEDGE / "core/tooling"
+        required = {"README.md", "CAPABILITY_DETECTION.md", "FALLBACK.md",
+                    "diagram-rendering/README.md", "diagram-rendering/MERMAID.md",
+                    "diagram-rendering/OFFLINE.md", "diagram-rendering/TROUBLESHOOTING.md"}
+        self.assertEqual(set(files(folder)), required)
+        guide = (folder / "CAPABILITY_DETECTION.md").read_text()
+        for state in ("available", "not-installed", "unverified", "failed", "not-required"):
+            self.assertIn("| " + state + " |", guide)
+        self.assertIn("explicit approval", guide)
+        self.assertIn("actual execution host", guide)
+        install = (folder / "diagram-rendering/MERMAID.md").read_text()
+        for phrase in ("Windows", "Linux", "macOS", "REVIEWED_VERSION", "mm_001",
+                       "not a fresh Mermaid CLI installation"):
+            self.assertIn(phrase, install)
+        self.assertIn("npm ci --offline", (folder / "diagram-rendering/OFFLINE.md").read_text())
+        self.assertIn("No automatic installation", (KNOWLEDGE / "core/TOOLING.md").read_text())
+        self.assertIn("Do not install or require Node.js", (KNOWLEDGE / "ADOPTION.md").read_text())
+        with tempfile.TemporaryDirectory(prefix="dfs tooling guide ") as td:
+            p = Path(td)
+            copy_fixture_knowledge(p, DOMAINS)
+            self.assertEqual(set(files(p / ".aisdf/core/tooling")), required)
+            self.assertFalse((p / "node_modules").exists())
+            self.assertFalse((p / ".aisdf/node_modules").exists())
+            self.assertFalse((p / "package.json").exists())
+            self.assertFalse((p / ".aisdf/modules/software-design").exists())
+            self.assertFalse((p / ".aisdf/modules/user-experience").exists())
+            for source, target in links(p / ".aisdf/core/tooling"):
+                self.assertTrue(target.exists(), (source, target))

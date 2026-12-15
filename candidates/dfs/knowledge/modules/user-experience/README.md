@@ -1,19 +1,5 @@
-# UX — User Experience
+# UX — User Experience (DEC-081 candidate 0.1.0)
 
-**Status: planned-not-implemented. Authoring draft only.** This folder is not a selectable Module, has no active AI workflow, artifact contract, process specification, validation or templates, and must not be copied into consuming Projects. The catalog in Core is the consumer availability guide.
+Status: **implemented-pending-pilot**. Documentation-first artifact/process/rule/template/validation contracts are implemented in this publication candidate. Not selectable for ordinary consumer adoption until actual independent Human/AI pilot evidence and Owner readiness approval. Authoring/disposable pilot only; no Stable, production or ISO conformity claim. Do not copy into consuming Projects while gated.
 
-## Proposed scope
-
-User research, interaction design, accessibility and usability.
-
-## Proposed work products (not formal contracts)
-
-User journey; wireframe; UI specification; usability review; design handoff.
-
-## Boundaries
-
-RE owns requirements; VV owns verification evidence when implemented.
-
-## Implementation backlog
-
-Confirm ownership, purpose and dependencies; approve artifact catalog/identity, metadata and lifecycle; define process, AI instructions, rules, template set, review/validation and delivery compositions; verify preservation, links and focused cases; run independent Human/AI pilot and review readiness before updating availability. Do not reserve IDs or claim coverage from this placeholder. When requested before implementation, report the missing capability and offer clearly labeled informal advice or available selected modules under Core.
+Requires Core only; RE/PM/SD/UX inputs may be referenced when available and authorized or mapped to approved existing Project evidence. No implicit dependency install, cross-domain write or tool runtime. Read [AI](AI.md), [Rules](RULES.md), [Artifact specification](ARTIFACT_SPECIFICATION.md), [Process](PROCESS_SPECIFICATION.md), [Validation](VALIDATION.md), [Templates](templates/README.md), [Changelog](CHANGELOG.md). Canonical root documents/markdown/user-experience/records/ or explicit approved mapping. Filled records are Project-owned.

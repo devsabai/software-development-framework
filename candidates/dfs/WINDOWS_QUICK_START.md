@@ -37,7 +37,7 @@ If your AI cannot access either folder, use File Explorer to copy the reviewed f
 
 The AI proposes the destination, existing files to reuse or minimally merge, and actual selected modules. Once approved, use regular file operations (File Explorer or editor is sufficient):
 
-- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, roles/, and only selected available-pilot directories from modules/. Exclude planned module and tooling drafts. Do not copy filled records, tests, or runtime.
+- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, roles/, and only selected available-pilot directories from modules/. Exclude implemented-pending-pilot modules and planned module/tooling drafts. Do not copy filled records, tests, or runtime.
 - Project-owned `AGENTS.md`: if absent use the Core template; if present preserve it and add only a reviewed entry-point section. Read any more-specific instructions. If your host does not auto-read AGENTS.md, explicitly ask it to read that file at the start of a session.
 - Project-owned `project-context/`: use reviewed compatible existing data; create only missing approved files from core/templates/ (context-readme.md becomes README.md). Fill the actual identity and selection in aisdf-selection.md. No automatic conversion of legacy Context.
 - Confirm copied files match their reviewed source and selected local links resolve. No .framework/, new Git repository, .workspace/ or documents/ records are necessary simply to adopt. Existing folders and data remain untouched.
@@ -51,3 +51,5 @@ Example PM request: “ช่วยวางแผนเพิ่มระบบ
 For the next session, ask the AI to read AGENTS.md, active knowledge, Project Context and relevant actual records/checkpoint. Ask a real question, decide the material scope, and observe whether AI performs routine work without repeated unnecessary approval. Try a scope change and verify it preserves old data and asks about material decisions. Use [PILOT.md](PILOT.md) for the full disposable protocol. Capture actual Windows version, AI host, reviewed commit, selected modules, outcome, friction and sanitized evidence. No automatic feedback transfer. Keep draft status and report failed/not-run checks honestly.
 
 Updating the knowledge is a reviewed document change under ADOPTION.md, not a Manager upgrade. No stable release claim is made by this preview.
+
+Optional after adoption: no Node.js/npm/browser/Mermaid required. If actual export is requested, use the [optional tooling guide](knowledge/core/tooling/README.md) and [Windows Mermaid setup](knowledge/core/tooling/diagram-rendering/MERMAID.md) on the actual execution host. Request separate approval before installation, and verify with synthetic smoke output; do not change application dependencies or security policies.

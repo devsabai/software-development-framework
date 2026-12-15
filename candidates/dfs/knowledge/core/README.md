@@ -12,3 +12,5 @@ Read this for each new task after root instructions. Inherited Core 0.3.1 common
 8. Report outcome, changed paths/IDs, validation and material limitations, decisions required and next action. No automatic Git or publishing operation.
 
 Use [Adoption and update](../ADOPTION.md) only for approved changes to Framework knowledge or profile. Core document tasks need no executable validator or runtime. PM and RE remain draft pilots; optional Publishing is independent.
+
+DEC-081 implementation candidate: [Customer Confirmation Package](CUSTOMER_CONFIRMATION.md) is a derived combined view; SD and UX are implemented-pending-pilot, not selectable for ordinary Projects. Only PM/RE are available-pilot.
