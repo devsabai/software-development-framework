@@ -82,3 +82,7 @@ Workspace assignment is local coordination, not team truth. Coordinate shared wo
 ## Completion and handoff
 
 Persist actual results, remaining gaps, next action and status after every step. Retain required decisions/test evidence in authoritative Project records under approved scope, not links into workspace. Verify Project can function without workspace. A new session must re-evaluate current Human instruction and evidence; do not blindly execute stored commands. If workspace is removed, do not recreate it for questions or claim prior progress. See [workspace policy](AGENT_WORKSPACE.md).
+
+## DEC-083 outcome and delivery
+
+For delegated Project execution use [Project execution](PROJECT_EXECUTION.md) E01–E09 proportionally; identify expected audience, actual sources, formats, roles, handoffs, decisions and completion checks in the plan. [Delivery](DELIVERY.md) defines canonical-to-readable-to-deliverable workflow and actual output evidence. A canonical record alone does not complete a requested document. When format capability is unavailable report partial/blocked and remaining action; preserve previous output. On continuation reconcile actual exports, source manifest and issue evidence before retry. All existing authority, private checkpoints and recovery gates remain.

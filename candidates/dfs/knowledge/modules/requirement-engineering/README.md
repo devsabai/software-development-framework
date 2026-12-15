@@ -7,3 +7,5 @@ Read [AI.md](AI.md), [RULES.md](RULES.md), [ARTIFACT_SPECIFICATION.md](ARTIFACT_
 Default Project data root: documents/markdown/requirement-engineering/records/. Adoption creates no records. Filled templates are Project-owned. No implicit data adoption, migration, publication or other Domain writes. Use reviewed local knowledge, not mixed upstream versions.
 
 Optional compatible Publishing tooling can produce selected draft recipes only with separate authorization and compatibility review. Formal approval/issued publication, full schemas, executable domain validation, Project policy mapping and migration remain pending. Process defaults are proposals for Human review. Historical CHANGELOG.md records the inherited managed Module history, not a new runtime prerequisite. ISO-informed, no conformity claim.
+
+DEC-083: read [Project execution](../../core/PROJECT_EXECUTION.md) and [Delivery](../../core/DELIVERY.md) for coordinated execution and full readable output; unchanged module maturity and templates.

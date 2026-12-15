@@ -15,3 +15,5 @@ These categories describe future optional integration, not availability of a hos
 ## On-demand capability and preparation
 
 [Optional tooling guide](tooling/README.md) is documentation, not an implemented adapter or runtime. Check only capabilities needed for the requested outcome using [capability detection](tooling/CAPABILITY_DETECTION.md); source-only work is not blocked by missing renderers. Use [diagram rendering](tooling/diagram-rendering/README.md) and [fallback](tooling/FALLBACK.md) as needed. No automatic installation during Adopt or Update; verify the actual execution host, ask separately before package/browser/system changes or network access, and do not weaken security controls. Preserve actual render evidence and exact source revisions. SD/UX availability and independent review gates are unchanged.
+
+DEC-083 [document export](tooling/document-export.md) is guidance for actual authorized host capabilities, not implemented adapter/runtime. A document request defaults to readable MD + DOCX when supported, composed from same canonical data. Verify actual output and layout where possible, no implicit installation.

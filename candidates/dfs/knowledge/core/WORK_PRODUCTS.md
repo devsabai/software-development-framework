@@ -37,3 +37,7 @@ Product vision and prioritization (PD); code change and review evidence (IMP); t
 ## Customer delivery and review
 
 Determine audience, purpose, agreed deliverable, source revisions/IDs, required format, confidentiality and acceptance criteria. Draft from actual evidence; expose missing fields and unresolved findings, never invent approvals, estimates, test results or customer signatures. Verify content and references using selected module contracts. Mark working/draft versus approved/baseline versus issued; preserve exact issued copy and provenance if authorized, do not silently regenerate a historical issue. Customer-facing report/export/transmission is distinct from drafting; require applicable Human approval before publication or external delivery. Redact secrets/private content and avoid unnecessary internal fields. Do not claim format conversion, tool execution, customer acceptance or independent review that did not occur.
+
+## DEC-083 completion standard
+
+[Delivery](DELIVERY.md) defines three project levels within the four existing layers: canonical source, full human-readable Markdown, deliverable DOCX when verified host capability supports it. Default for delegated document work, unless Human requests a different format/scope. Compose from one actual source selection; no mandatory Publisher. Missing requested format is partial/blocked, not done. [Project execution](PROJECT_EXECUTION.md) integrates role ownership, useful drafts, decision and monitoring, change/staleness and exact issue evidence. Keep existing record contracts and authority.

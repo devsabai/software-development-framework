@@ -8,3 +8,5 @@
 6. RE owns requirements, SD owns architecture/system behavior and interfaces, UX owns user interaction, DM specialized data, VV formal test evidence. Integration test design must be coordinated; an approved interim Project mapping may supply actual test cases/procedures and reviews, not invented VV records.
 
 7. Flow records must follow explicit entryNodes, actor/handoff, terminal and derived diagram constraints in ARTIFACT_SPECIFICATION.md. A valid graph is not semantic or authorization proof; rendering is optional and evidence-based.
+
+DEC-083: apply [Project execution](../../core/PROJECT_EXECUTION.md) and [Delivery](../../core/DELIVERY.md) for authorized outcomes, handoffs, actual decisions, useful draft gaps, document composition and stale/revision checks. Preserve existing artifact/process fields, status, owner and approval gates.

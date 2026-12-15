@@ -40,3 +40,7 @@ Human/customer determines business rules, scope/priorities and approval. AI BA c
 ## Review acceptance criteria
 
 Trace from source need to verifiable requirement and criteria, explicit gaps/assumptions, no duplicate requirements; handoff enough for design without inventing approval. Demonstrate role boundary, module availability disclosure, actual evidence and appropriate handoff; future independent behavior pilot required. Role guidance alone is not module availability or independent acceptance.
+
+## DEC-083 execution and deliverables
+
+Own readable full SRS and requirement overview in addition to canonical RE records: expand every selected statement/criterion, context, rules, gaps and trace. Hand off exact source versions, unresolved questions and review state to SA/UX/PM. Do not stop at an SRS reference list. Route actual customer feedback and revalidate affected views. Follow [Project execution](../core/PROJECT_EXECUTION.md) and [Delivery](../core/DELIVERY.md); use approved scope, disclose maturity, default readable Markdown + DOCX when supported, no independent self-review or automatic issue.

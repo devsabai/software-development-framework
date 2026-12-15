@@ -136,7 +136,7 @@ def flow_errors(metadata):
 class DfsSourceTests(unittest.TestCase):
     def test_static_inventory_and_provenance(self):
         candidate = files(KNOWLEDGE)
-        self.assertEqual(len(candidate), 117)
+        self.assertEqual(len(candidate), 122)
         self.assertEqual(set(candidate), set(MAP["files"]))
         self.assertNotIn("SOURCE_MAP.json", candidate)
         self.assertTrue(all(Path(n).suffix in (".md", ".json") for n in candidate))
@@ -213,9 +213,9 @@ class DfsSourceTests(unittest.TestCase):
                     self.assertTrue(target.exists(), (f, target))
                 self.assertEqual(len(list((p / ".aisdf/roles").glob("*.md"))), 13)
                 if selected == DOMAINS:
-                    self.assertEqual(len(files(p / ".aisdf")), 78)
+                    self.assertEqual(len(files(p / ".aisdf")), 83)
                 if selected == SELECTABLE:
-                    self.assertEqual(len(files(p / ".aisdf")), 109)
+                    self.assertEqual(len(files(p / ".aisdf")), 114)
                 for planned in (KNOWLEDGE / "modules").iterdir():
                     if planned.name not in SELECTABLE:
                         self.assertFalse((p / ".aisdf/modules" / planned.name).exists())
@@ -560,31 +560,31 @@ class DfsSourceTests(unittest.TestCase):
         def valid(keys, aliases):
             return (len(keys) == len(set(keys)) and set(aliases) == set(keys)
                     and len(set(aliases.values())) == len(aliases)
-                    and all(isinstance(a, str) and re.fullmatch(r"mm_[0-9]{3,}", a)
+                    and all(isinstance(a, str) and re.fullmatch(r"MM-[0-9]{3,}", a)
                             and int(a[3:]) > 0 for a in aliases.values()))
         keys = ["start", "end", "o", "x", "customer"]
-        mapping = dict(zip(keys, ["mm_001", "mm_002", "mm_003", "mm_004", "mm_1000"]))
+        mapping = dict(zip(keys, ["MM-001", "MM-002", "MM-003", "MM-004", "MM-1000"]))
         self.assertTrue(valid(keys, mapping))
-        for invalid in ("n_001", "mm_01", "mm_000", "MM_001", "mm_００１", "mm_001 ", "mm_-001", "end"):
+        for invalid in ("mm_001", "MM-01", "MM-000", "MM_001", "MM-００１", "MM-001 ", "MM--001", "end"):
             with self.subTest(alias=invalid):
                 self.assertFalse(valid(keys, dict(mapping, start=invalid)))
-        self.assertFalse(valid(keys, dict(mapping, start="mm_002")))
+        self.assertFalse(valid(keys, dict(mapping, start="MM-002")))
         self.assertFalse(valid(keys, {k:v for k,v in mapping.items() if k != "end"}))
-        self.assertFalse(valid(keys, dict(mapping, extra="mm_006")))
+        self.assertFalse(valid(keys, dict(mapping, extra="MM-006")))
         self.assertFalse(valid(keys + ["start"], mapping))
         for domain in ("software-design", "user-experience"):
             folder = KNOWLEDGE / "modules" / domain
             contract = (folder / "ARTIFACT_SPECIFICATION.md").read_text()
             validation = (folder / "VALIDATION.md").read_text()
-            self.assertIn("mm_001", contract)
-            self.assertIn("^mm_[0-9]{3,}$", contract)
-            self.assertIn("^mm_[0-9]{3,}$", validation)
+            self.assertIn("MM-001", contract)
+            self.assertIn("^MM-[0-9]{3,}$", contract)
+            self.assertIn("^MM-[0-9]{3,}$", validation)
             self.assertIn("one-to-one mapping", validation)
             self.assertNotIn("e.g. n_001", contract)
 
     def test_optional_tooling_guides_are_documentation_only(self):
         folder = KNOWLEDGE / "core/tooling"
-        required = {"README.md", "CAPABILITY_DETECTION.md", "FALLBACK.md",
+        required = {"README.md", "CAPABILITY_DETECTION.md", "FALLBACK.md", "document-export.md",
                     "diagram-rendering/README.md", "diagram-rendering/MERMAID.md",
                     "diagram-rendering/OFFLINE.md", "diagram-rendering/TROUBLESHOOTING.md"}
         self.assertEqual(set(files(folder)), required)
@@ -594,7 +594,7 @@ class DfsSourceTests(unittest.TestCase):
         self.assertIn("explicit approval", guide)
         self.assertIn("actual execution host", guide)
         install = (folder / "diagram-rendering/MERMAID.md").read_text()
-        for phrase in ("Windows", "Linux", "macOS", "REVIEWED_VERSION", "mm_001",
+        for phrase in ("Windows", "Linux", "macOS", "REVIEWED_VERSION", "MM-001",
                        "not a fresh Mermaid CLI installation"):
             self.assertIn(phrase, install)
         self.assertIn("npm ci --offline", (folder / "diagram-rendering/OFFLINE.md").read_text())
@@ -659,8 +659,115 @@ class DfsSourceTests(unittest.TestCase):
             for name, value in before.items():
                 if name != "project-context/aisdf-selection.md":
                     self.assertEqual((p / name).read_bytes(), value)
-            self.assertEqual(len(files(p / ".aisdf")), 109)
+            self.assertEqual(len(files(p / ".aisdf")), 114)
             self.assertFalse((p / ".aisdf/modules/verification-validation").exists())
         readme = (ROOT / "README.md").read_text()
         self.assertEqual(readme.count("Knowledge revision:"), 2)
         self.assertNotIn("### SD/UX Controlled Pilot", readme)
+
+
+    def test_dec083_outcome_delivery_policy(self):
+        execution = (KNOWLEDGE / "core/PROJECT_EXECUTION.md").read_text()
+        delivery = (KNOWLEDGE / "core/DELIVERY.md").read_text()
+        for i in range(1, 10):
+            self.assertIn(f"E{i:02}", execution)
+        for phrase in ("No new role ID", "No repeated question", "Self-check is not independent", "Do not make an isolated missing input"):
+            self.assertIn(phrase, execution)
+        for phrase in ("full SRS", "same L2 content", "partial/blocked", "No separate truth", "old approval cannot transfer"):
+            self.assertIn(phrase.lower(), delivery.lower())
+        for d in SELECTABLE:
+            self.assertIn("DEC-083", (KNOWLEDGE / "modules" / d / "AI.md").read_text())
+        with tempfile.TemporaryDirectory(prefix="dfs dec083 copy ") as td:
+            p = Path(td)
+            copy_fixture_knowledge(p, DOMAINS)
+            self.assertTrue((p / ".aisdf/core/DELIVERY.md").is_file())
+            self.assertFalse((p / ".aisdf/modules/software-design").exists())
+            self.assertFalse((p / "node_modules").exists())
+            self.assertFalse((p / "package.json").exists())
+
+    def test_dec083_draft_plan_and_readable_source_fixture(self):
+        # Synthetic fixture only: actual contracts provide fields, not an executable consumer validator.
+        def draft(domain, template, title, changes):
+            x = json_block((KNOWLEDGE / "modules" / domain / "templates" / (template + ".template.md")).read_bytes())
+            x["title"] = title
+            x["id"] = x["id"].split("-")[0] + "-001"
+            x["createdAt"] = x["updatedAt"] = "2026-12-01T00:00:00Z"
+            x["metadata"].update(changes)
+            return x
+        obj = draft(DOMAINS[0], "objective", "Proposed objective", {"statement": "Review visit scope", "status": "draft"})
+        mls = draft(DOMAINS[0], "milestone", "Proposed review", {"planId": "PLN-001", "objectiveIds": [obj["id"]], "completionCriteria": ["Review scoped requirements"], "status": None, "gaps": [{"field": "targetDate", "reason": "not agreed"}, {"field": "owner", "reason": "not assigned"}]})
+        self.assertIsNone(mls["metadata"]["targetDate"])
+        self.assertIsNone(mls["metadata"]["owner"])
+        self.assertTrue(mls["metadata"]["completionCriteria"])
+        req = draft(DOMAINS[1], "requirement", "Synthetic search", {"statement": "Search by authorized identifier", "status": "draft", "acceptanceCriteria": [{"key": "AC01", "condition": "Synthetic input", "method": "test", "expected": "Matching result"}]})
+        srs = draft(DOMAINS[1], "specification", "Synthetic SRS", {"requirementIds": [req["id"]]})
+        source = {req["id"]: req}
+        rows = []
+        for rid in srs["metadata"]["requirementIds"]:
+            r = source[rid]
+            rows.append(rid + " " + r["metadata"]["statement"])
+            rows.extend(c["key"] + " " + c["condition"] + " " + c["expected"] for c in r["metadata"]["acceptanceCriteria"])
+        md = "\n".join(rows)
+        self.assertIn(req["metadata"]["statement"], md)
+        self.assertIn("AC01 Synthetic input Matching result", md)
+        self.assertEqual(req["metadata"]["approvals"], [])
+        self.assertIsNone(req["metadata"]["priority"])
+        task = draft(DOMAINS[0], "task", "Prepare review", {"milestoneId": mls["id"], "completionCriteria": ["Review packet composed"], "gaps": [{"field": "owner", "reason": "not assigned"}, {"field": "plannedStart", "reason": "not agreed"}, {"field": "estimateHours", "reason": "not estimated"}]})
+        risk = draft(DOMAINS[0], "risk", "Unresolved scope", {"response": "Clarify before commitment", "gaps": [{"field": "probability", "reason": "not assessed"}, {"field": "owner", "reason": "not assigned"}]})
+        plan = draft(DOMAINS[0], "plan", "Synthetic plan", {"objectiveIds": [obj["id"]], "milestoneIds": [mls["id"]], "taskIds": [task["id"]], "riskIds": [risk["id"]]})
+        # Persist template-shaped examples and verify envelope and membership.
+        # These deliberately incomplete proposals do not claim all domain checks pass.
+        records = [obj, mls, task, risk, plan, req, srs]
+        with tempfile.TemporaryDirectory(prefix="dfs dec083 record examples ") as td:
+            p = Path(td)
+            for r in records:
+                f = p / (r["id"] + ".md")
+                f.write_text("# " + r["title"] + "\n\n```json\n" + json.dumps(r, indent=2) + "\n```\n")
+                self.assertEqual(json_block(f.read_bytes()), r)
+                self.assertRegex(r["id"], r"^[A-Z]{3}-[0-9]{3,}$")
+            self.assertEqual(len(set(r["id"] for r in records)), len(records))
+            self.assertEqual(mls["metadata"]["planId"], plan["id"])
+            self.assertEqual(task["metadata"]["milestoneId"], mls["id"])
+            self.assertEqual(plan["metadata"]["taskIds"], [task["id"]])
+            self.assertIsNone(task["metadata"]["estimateHours"])
+            self.assertIsNone(risk["metadata"]["probability"])
+
+    def test_dec083_stale_delivery_and_resume_fixture(self):
+        # Model the proposed lifecycle with actual bytes. Not a consumer generator or independent session.
+        with tempfile.TemporaryDirectory(prefix="dfs dec083 provenance ") as td:
+            p = Path(td)
+            source = p / "REQ-001.md"
+            source.write_bytes(b"r1 draft")
+            md = p / "srs.md"
+            md.write_bytes(b"r1 readable draft")
+            issued = p / "issued.md"
+            issued.write_bytes(b"historical reviewed example")
+            old = issued.read_bytes()
+            manifest = {"revision": 1, "sourceSha256": sha(source.read_bytes()), "outputSha256": sha(md.read_bytes()), "approval": None}
+            self.assertEqual(manifest["outputSha256"], sha(md.read_bytes()))
+            source.write_bytes(b"r2 changed")
+            self.assertNotEqual(manifest["sourceSha256"], sha(source.read_bytes()))
+            self.assertIsNone(manifest["approval"])
+            # Reconcile actual side effect before retry, regenerate only working output.
+            md.write_bytes(b"r2 readable draft")
+            new = {"revision": 2, "sourceSha256": sha(source.read_bytes()), "outputSha256": sha(md.read_bytes()), "approval": None}
+            self.assertNotEqual(new["outputSha256"], manifest["outputSha256"])
+            self.assertEqual(issued.read_bytes(), old)
+            self.assertIsNone(new["approval"])
+
+
+    def test_dec083_document_presentation(self):
+        convention = (KNOWLEDGE / "core/DOCUMENT_CONVENTIONS.md").read_text()
+        style = (KNOWLEDGE / "core/DOCUMENT_STYLE.md").read_text()
+        for token in ("(Rev.1)", "FL-001", "MM-001", "AC01 (TEST)", "Flow Source:", "Q01"):
+            self.assertIn(token, convention)
+        for token in ("Sarabun", "A4 portrait", "2.54 cm", "1.15", "6 pt", "no silent fallback"):
+            self.assertIn(token, style)
+        def valid_flow(alias):
+            return bool(re.fullmatch(r"FL-[0-9]{3,}", alias)) and int(alias[3:]) > 0
+        for alias in ("FL-001", "FL-1000"):
+            self.assertTrue(valid_flow(alias))
+        for alias in ("FL-000", "FL-01", "F1", "Flow-001", "fl-001", "FL-００１"):
+            self.assertFalse(valid_flow(alias))
+        self.assertIn("DOCUMENT_STYLE.md", (KNOWLEDGE / "core/DELIVERY.md").read_text())
+        self.assertIn("DOCUMENT_CONVENTIONS.md", (KNOWLEDGE / "core/DELIVERY.md").read_text())

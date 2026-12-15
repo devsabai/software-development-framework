@@ -13,3 +13,5 @@ Status: documented guidance, not an installed integration or executable dependen
 | Missing capability or failed render | Source or text/table view with explicit status | [Fallback](FALLBACK.md) |
 
 No npm, Node.js, Python, Git, WSL, Docker, browser or Mermaid installation is needed to adopt/update AISDF. The application itself may have its own prerequisites. A host may provide rendering/export without any of those tools. Other optional document export, planning, validation and engineering integrations remain planned; the actual authorized host tools can assist without an AISDF integration claim. Do not install packages, start browsers, connect accounts or export data just because this guide exists. Choose the least invasive capability that meets the actual output requirement.
+
+DEC-083: [Optional document export](document-export.md) describes actual host DOCX capability, shared composition and verification without required software. Missing output format must be reported as partial/blocked; source-only work continues.

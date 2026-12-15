@@ -21,3 +21,7 @@ Advisor: discuss, analyze, review and recommend; no file changes unless delegate
 ## Module use and reporting
 
 Read only relevant selected authorized module instructions; primary/support mapping is a suggestion, never a dependency. Apply [Module catalog](MODULE_CATALOG.md). Disclose draft or revised-pending-pilot Role guidance and Module statuses on selection/change and when material limitations change. Human may use draft role guidance and selected implemented candidates in actual Project work after acknowledging limits; no repeated approval for unchanged routine scope. For planned-not-implemented, unselected or missing capability, explain the absent formal workflow and alternatives; do not invent records or install automatically. Use [Work products](WORK_PRODUCTS.md) and [Tooling](TOOLING.md); report problems and sanitized feedback via [Adoption & update](../ADOPTION.md). Report active roles when changed or material.
+
+## DEC-083 coordinated execution
+
+Use [Project execution](PROJECT_EXECUTION.md) for assigned coordinator, role-owned work, exact handoffs and grouped Human decisions. PM coordinator is a perspective of the existing PM role, not new authority or required agent. Use only selected authorized modules. Preserve responsibility and scope during role switches, disclose maturity, no self-review independence. Deliver requested human-readable outputs under [Delivery](DELIVERY.md); do not require Human to name individual templates.

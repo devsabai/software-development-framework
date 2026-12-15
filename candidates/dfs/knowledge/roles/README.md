@@ -20,3 +20,5 @@ Ask Human which role(s) they currently perform and what AI role(s) they want. Of
 | MAINT | [Maintenance & Support](maintenance-support.md) | OM | PM, RE, IMP, VV, RM, SEC | draft-role-guidance |
 
 PM/RE are available-pilot. SD/UX remain implemented-pending-pilot and selectable for actual work after disclosed limits and explicit approval via Adopt/Update. Other modules remain planned-not-implemented: use labeled Core advice or approved Project processes instead of inventing formal capabilities. Disclose Role maturity separately from Module status. If no applicable role exists, agree a custom role in the session (responsibility, boundaries, relevant available modules); a reusable new role definition is a separate Framework change.
+
+DEC-083 refines PM, BA, SA and UX/UI execution responsibilities; existing guidance maturity labels and Module status remain unchanged pending actual acceptance. Use [Project execution](../core/PROJECT_EXECUTION.md) and [Delivery](../core/DELIVERY.md) for coordinated outcomes.

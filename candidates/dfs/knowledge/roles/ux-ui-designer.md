@@ -21,3 +21,7 @@ Use [Work products](../core/WORK_PRODUCTS.md) for ownership and delivery boundar
 Do not claim user research, accessibility compliance or design acceptance without evidence.
 
 Follow [Role policy](../core/ROLE_POLICY.md) and Core for switching, multi-role work, approval and validation. Ask Human about material decisions. Preserve Project-owned records and identify unverified evidence.
+
+## DEC-083 execution and deliverables
+
+Deliver readable screen/journey/interaction view and scoped wireframes when assigned and relevant; use actual selected UX records and trace to RE/SD, actual evidence vs hypotheses, normal/empty/loading/error/accessibility states. Coordinate service behavior with SA; no access-control claim from hidden UI. Hand off exact assets/revisions and unresolved decisions. Follow [Project execution](../core/PROJECT_EXECUTION.md) and [Delivery](../core/DELIVERY.md); use approved scope, disclose maturity, default readable Markdown + DOCX when supported, no independent self-review or automatic issue.

@@ -2,7 +2,7 @@
 
 AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentation-First** สำหรับให้ AI วิเคราะห์ วางแผน ลงมือทำ ตรวจสอบ และบันทึกงานตามกระบวนการและ Template โดย Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
 
-**Current profile: DEC-082 — Real-use Feedback via Adopt/Update (Implementation Candidate).** Owner อนุมัติเผยแพร่ฉบับ Candidate. แนวทางใหม่ให้ PM/RE และ SD/UX ที่ Implement แล้วเลือกใช้กับ Project จริงได้เมื่อแจ้งสถานะ/ข้อจำกัดและได้รับอนุมัติ; SD/UX ยังคง implemented-pending-pilot. ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
+**Current profile: DEC-083 — Role-driven Project Execution & Work Product Delivery (Implementation Candidate).** Owner approved publication. Module statuses unchanged, PM/RE available-pilot and SD/UX implemented-pending-pilot selectable with disclosed limitations. No runtime added; no Stable/Production claim.
 
 [Adopt AISDF](#adopt-aisdf) · [Update AISDF](#update-aisdf) · [Components](#components) · [Project Structure](#project-structure) · [Feedback](#feedback)
 
@@ -18,7 +18,8 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: df83c0046bedd1c853772a27a5bf9ec9b8ae732c
+Knowledge revision: resolve and record the full reviewed DEC-083 implementation commit before copying
+เมื่อเริ่มงานจริงให้อ่าน core/PROJECT_EXECUTION.md และ core/DELIVERY.md; default งานเอกสารคือ canonical + Markdown ฉบับอ่านได้ + DOCX เมื่อเครื่องมือรองรับ ไม่สร้างเอกสารหรือ export อัตโนมัติระหว่าง setup
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -50,7 +51,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 ทำงานจริงตามขอบเขตที่อนุมัติ ไม่ต้องแยก Pilot Prompt หรือสร้าง Project จำลอง; รายงานปัญหา ผลกระทบ วิธีทำต่อ และ Feedback ที่ตัดข้อมูลลับให้ Human ตรวจ ไม่ส่งออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้[ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/df83c0046bedd1c853772a27a5bf9ec9b8ae732c.zip) แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ใช้ Knowledge จาก ZIP ของ DEC-083 implementation commit ที่ตรวจทานแล้ว (pin in the next README-only commit) แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -113,7 +114,8 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: df83c0046bedd1c853772a27a5bf9ec9b8ae732c
+Knowledge revision: resolve and record the full reviewed DEC-083 implementation commit before copying
+เมื่อเริ่มงานจริงให้อ่าน core/PROJECT_EXECUTION.md และ core/DELIVERY.md; default งานเอกสารคือ canonical + Markdown ฉบับอ่านได้ + DOCX เมื่อเครื่องมือรองรับ ไม่สร้างเอกสารหรือ export อัตโนมัติระหว่าง setup
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -148,3 +150,9 @@ Knowledge directory: candidates/dfs/knowledge/
 ## Repository policy
 
 Documentation-First เป็นเส้นทางเดียวสำหรับการพัฒนาและใช้งานใหม่ (DEC-078). Managed V8 ถูกเก็บเป็น Archive เพื่อรักษาประวัติเท่านั้น. AI ห้ามเปิดอ่าน ใช้งาน หรือเสนอเป็นทางเลือก. ดู [Archive policy](ARCHIVE.md) สำหรับข้อห้าม ไม่ใช่คู่มือระบบเดิม. การเปลี่ยนไปใช้แนวทางใหม่ไม่ลบข้อมูล Project หรือ Managed installation เดิมที่ยังมีอยู่. ไม่มีการประกาศ Stable Release จนกว่าจะมีผลการใช้งานจริงและการตัดสินใจของ Owner.
+
+## Project execution and work product delivery
+
+DEC-083: เมื่อมอบหมายงานจัดทำเอกสาร ให้ AI วิเคราะห์โจทย์ วางแผน ประสาน Role ที่เลือก จัดทำ Canonical Records ที่จำเป็นและเอกสาร Markdown ฉบับอ่านได้เต็มเนื้อหา พร้อม DOCX เมื่อเครื่องมือรองรับตามค่าเริ่มต้น (ผู้ใช้กำหนดรูปแบบอื่นได้). ไม่ต้องสั่ง Template ทีละไฟล์ ไม่สร้างข้อมูลอนุมัติขึ้นเอง. แจ้งประเด็นตัดสินใจพร้อมข้อเสนอ อัปเดตเฉพาะผลกระทบ และเก็บฉบับที่เคยส่งไว้. หากทำ DOCX ไม่ได้แจ้ง partial/blocked และเสนอทางเลือก ไม่ติดตั้งอัตโนมัติ. อ่าน [Project execution](candidates/dfs/knowledge/core/PROJECT_EXECUTION.md) และ [Delivery](candidates/dfs/knowledge/core/DELIVERY.md). ใช้ Adopt/Update เท่านั้น; ไม่สร้างเอกสาร Project อัตโนมัติระหว่าง setup.
+
+เอกสารที่สร้างใหม่ใช้ [Document conventions](candidates/dfs/knowledge/core/DOCUMENT_CONVENTIONS.md) และ [Document style](candidates/dfs/knowledge/core/DOCUMENT_STYLE.md): Sarabun, (Rev.1), FL-001, MM-001, Flow Source, Render Diagram จริงเมื่อรองรับ; กำหนด Style เฉพาะ Project ได้ตามอนุมัติ ไม่ติดตั้ง Font อัตโนมัติหรือแก้ Canonical ID เดิม.

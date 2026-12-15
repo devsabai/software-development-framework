@@ -33,8 +33,8 @@ Create smoke.mmd in a disposable authorized folder (examples below assume that f
 
 ```mermaid
 flowchart TD
-    mm_001["เริ่มต้น / Start"] --> mm_002["ตรวจสอบ / Check"]
-    mm_002 --> mm_003["สิ้นสุด / End"]
+    MM-001["เริ่มต้น / Start"] --> MM-002["ตรวจสอบ / Check"]
+    MM-002 --> MM-003["สิ้นสุด / End"]
 ```
 
 Use the local launcher with an approved output path.
@@ -58,3 +58,5 @@ Repeat with the actual requested format (PNG/PDF if supported) and version-speci
 Use approved local or trusted host tools, synthetic smoke input, strict Mermaid security settings (or equivalent), safe aliases and escaped labels. Never load untrusted directives, executable HTML, links or remote assets; inspect incoming diagram source. A valid mm_ ID is not an input sanitizer. Do not disable browser sandbox, TLS verification or OS security controls as default troubleshooting; stop and seek an approved safe environment. No automatic network access or disclosure. Use [fallback](../FALLBACK.md) when necessary.
 
 Prior DEC-081 authoring tests used a cached Mermaid 11.16.0 bundle and Chromium via Playwright, not a fresh Mermaid CLI installation on every OS. Those results do not certify the CLI installation examples, target machine, or production rendering. See [troubleshooting](TROUBLESHOOTING.md).
+
+DEC-083 default style: Sarabun 12 pt, white background, TD unless layout needs another direction; verify actual font resolution and glyphs, not just configured family. [Document style](../../DOCUMENT_STYLE.md) and [Document conventions](../../DOCUMENT_CONVENTIONS.md) govern MM- alias and FL display mapping, Flow Source caption, render evidence and fallback. Do not auto-install fonts.

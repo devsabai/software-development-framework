@@ -40,3 +40,7 @@ Human and actual technical authority approve material design decisions; customer
 ## Review acceptance criteria
 
 Traceability, design level appropriate to stage, normal/exception paths, consistent interfaces, integration-test handoff and explicit missing evidence; identify overview confirmation separately from design approval. Demonstrate role boundary, module availability disclosure, actual evidence and appropriate handoff; future independent behavior pilot required. Role guidance alone is not module availability or independent acceptance.
+
+## DEC-083 execution and deliverables
+
+Deliver scoped readable Functional Design and System Flow from actual reviewed source versions and selected SD records. Include behavior, interfaces, state, normal/alternate/error paths and trace; distinguish overview from construction detail and actual test-design handoff. Route requirement changes to BA and project impact to PM. No fabricated design/test approval. Follow [Project execution](../core/PROJECT_EXECUTION.md) and [Delivery](../core/DELIVERY.md); use approved scope, disclose maturity, default readable Markdown + DOCX when supported, no independent self-review or automatic issue.

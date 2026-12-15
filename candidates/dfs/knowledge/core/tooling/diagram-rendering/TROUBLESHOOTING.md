@@ -9,7 +9,7 @@ Diagnose only the affected optional capability; record sanitized error and exact
 | Browser not found | Check version-compatible browser provisioning/cache and allowed executable; a successful npm install does not establish browser availability. |
 | Browser sandbox or launch failure | Check platform support, dependencies, user permissions and official sandbox setup. Ask for a supported environment; do not disable security controls or run as root as a routine fix. |
 | Windows command blocked | Use the local approved .cmd launcher if appropriate; follow organization policy, do not weaken execution policy. |
-| Diagram parse or ID failure | Check canonical mapping, mm_ aliases, escaped labels, syntax and actual renderer version. Preserve canonical record; correct derived source only when appropriate. |
+| Diagram parse or ID failure | Check canonical mapping, MM- aliases, escaped labels, syntax and actual renderer version. Preserve canonical record; correct derived source only when appropriate. |
 | Thai characters missing or boxes | Check approved installed font coverage and rendering configuration on actual host; verify rendered glyphs. |
 | Blank output, clipping, overly wide diagram | Check exit status, file content, page errors, dimensions, font and actual output; split by scenario or adjust approved layout and re-render. |
 | Network/proxy or certificate error | Use approved registry/proxy/certificates or offline route; no TLS bypass. |
