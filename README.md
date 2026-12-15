@@ -18,7 +18,7 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: resolve and record the full reviewed DEC-083 implementation commit before copying
+Knowledge revision: 5b2a187e8499635008d2a348cfe9462831d8af68
 เมื่อเริ่มงานจริงให้อ่าน core/PROJECT_EXECUTION.md และ core/DELIVERY.md; default งานเอกสารคือ canonical + Markdown ฉบับอ่านได้ + DOCX เมื่อเครื่องมือรองรับ ไม่สร้างเอกสารหรือ export อัตโนมัติระหว่าง setup
 Knowledge directory: candidates/dfs/knowledge/
 
@@ -51,7 +51,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 ทำงานจริงตามขอบเขตที่อนุมัติ ไม่ต้องแยก Pilot Prompt หรือสร้าง Project จำลอง; รายงานปัญหา ผลกระทบ วิธีทำต่อ และ Feedback ที่ตัดข้อมูลลับให้ Human ตรวจ ไม่ส่งออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ใช้ Knowledge จาก ZIP ของ DEC-083 implementation commit ที่ตรวจทานแล้ว (pin in the next README-only commit) แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้[ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/5b2a187e8499635008d2a348cfe9462831d8af68.zip) แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
@@ -114,7 +114,7 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: resolve and record the full reviewed DEC-083 implementation commit before copying
+Knowledge revision: 5b2a187e8499635008d2a348cfe9462831d8af68
 เมื่อเริ่มงานจริงให้อ่าน core/PROJECT_EXECUTION.md และ core/DELIVERY.md; default งานเอกสารคือ canonical + Markdown ฉบับอ่านได้ + DOCX เมื่อเครื่องมือรองรับ ไม่สร้างเอกสารหรือ export อัตโนมัติระหว่าง setup
 Knowledge directory: candidates/dfs/knowledge/
 
