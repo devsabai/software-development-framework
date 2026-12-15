@@ -6,11 +6,11 @@ Owner-authorized preview publication on main under DEC-077; not a Stable/Product
 
 ## Role-based extension (DEC-079, real-project preview)
 
-Twelve [role definitions](knowledge/roles/README.md), [role policy](knowledge/core/ROLE_POLICY.md), [module availability](knowledge/core/MODULE_CATALOG.md), [work products](knowledge/core/WORK_PRODUCTS.md) and [optional tooling](knowledge/core/TOOLING.md) extend the preview. Only PM and RE are available-pilot. SD/UX have full documentary candidate contracts, implemented-pending-pilot. Eight planned Module README placeholders and five tooling design drafts remain authoring-only. Do not adopt non-available modules or claim operational support. Owner approved publication and bounded real-project pilot use. Independent role behavior and native Windows acceptance remain pending.
+Twelve [role definitions](knowledge/roles/README.md), [role policy](knowledge/core/ROLE_POLICY.md), [module availability](knowledge/core/MODULE_CATALOG.md), [work products](knowledge/core/WORK_PRODUCTS.md) and [optional tooling](knowledge/core/TOOLING.md) extend the preview. Only PM and RE are available-pilot. SD/UX have full documentary candidate contracts, implemented-pending-pilot. Eight planned Module README placeholders and five tooling design drafts remain authoring-only. DEC-082 permits explicitly selected implemented-pending-pilot SD/UX in actual Projects with acknowledged limits; planned modules remain excluded. No independent acceptance claim. Owner approved publication and bounded real-project pilot use. Independent role behavior and native Windows acceptance remain pending.
 
 ## What a consuming Project needs
 
-Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the two root files (VERSION.md and ADOPTION.md), core/, roles/ and only selected available-pilot modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
+Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOPTION.md](knowledge/ADOPTION.md): the two root files (VERSION.md and ADOPTION.md), core/, roles/ and only selected authorized available-pilot or implemented-pending-pilot modules/. A file-capable AI can do this with normal file tools. Review existing Project instructions/Context, then agree the bounded adoption. Preserve existing application, Git, canonical records and local workspace. Use Core templates only for approved missing Project-owned files. No Python, Git, Manager, package store, activation runtime or platform-specific installer required. Do not copy this authoring README or tests into .aisdf/.
 
 - [Core](knowledge/core/README.md): Human/AI authority, Context, artifact conventions and work continuity.
 - [PM](knowledge/modules/project-management/README.md): independent draft planning/management knowledge, 14 templates.
@@ -18,9 +18,7 @@ Copy the contents of [knowledge/](knowledge/) into .aisdf/ as described in [ADOP
 - Optional compatible publishing/validation tools remain separate, not automatically installed.
 - [Version](knowledge/VERSION.md): consumer version. The separate SOURCE_MAP.json in this authoring directory is development provenance only; exclude it from consumer copies and routine AI use.
 
-Example prompt for a **real or disposable pilot Project** (published preview, not a Stable release):
-
-> Review the current authorized Project and adopt AISDF DFS-DRAFT-01 from the reviewed local knowledge directory. Use Core, and ask me only about material decisions and the PM/RE selection if not stated. Read ADOPTION.md first, preserve existing data and instructions, propose a concise bounded adoption, then perform only the authorized file changes. Start work by reading Core and selected Module rules. No Manager, dependency installation, Git configuration change, automatic commit/push or publication.
+Use [Adopt AISDF](../../README.md#adopt-aisdf) or [Update AISDF](../../README.md#update-aisdf) only. Disclose maturity and acknowledged limitations; collect real-use feedback.
 
 ## Observed source evidence
 
@@ -48,6 +46,8 @@ Focused authoring test: `python3 -I -B -m unittest discover -s tests -p test_dfs
 
 ## DEC-081 implementation candidate (Owner-approved publication)
 
-BA/SA, full SD (8 templates), full UX (7 templates) and [Customer Confirmation Package](knowledge/core/CUSTOMER_CONFIRMATION.md) documented. [ISO alignment](DEC081_ISO_ALIGNMENT.md) identifies open evidence and test-design gaps. Actual independent pilot and Owner readiness approval required before enabling SD/UX. No other role revision or PM/RE contract change.
+BA/SA, full SD (8 templates), full UX (7 templates) and [Customer Confirmation Package](knowledge/core/CUSTOMER_CONFIRMATION.md) documented. [ISO alignment](DEC081_ISO_ALIGNMENT.md) identifies open evidence and test-design gaps. Actual independent pilot and Owner readiness approval required before promoting SD/UX; DEC-082 permits real-use selection while status remains implemented-pending-pilot. No other role revision or PM/RE contract change.
 
 DEC-081 optional tooling guidance: [guide](knowledge/core/tooling/README.md) covers on-demand host detection, optional platform-specific Mermaid preparation, offline preparation, diagnosis and fallback. Included as Core documents only; no executable adapter or package installation. Existing authoring integration drafts remain planned. CLI installation examples are not tested across target platforms; prior isolated bundle render remains distinct evidence.
+
+DEC-082 implementation candidate (Owner-approved publication): ordinary Adopt/Update includes maturity disclosure, explicitly approved implemented candidates and sanitized real-use feedback. Knowledge inventory 117 files; maximum selected consumer copy 109 (PM/RE/SD/UX), eight planned placeholders excluded. PM/RE-only copy remains 78. Historical fixture counts above describe earlier revisions.

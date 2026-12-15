@@ -5,6 +5,8 @@ Knowledge version: DFS-DRAFT-01
 Core: selected (required)
 Project Management: not selected
 Requirement Engineering: not selected
+Software Design: not selected
+User Experience: not selected
 
 Human authorization: <actual selection decision and scope; do not invent approval>
 
@@ -19,3 +21,7 @@ Record only actual approved values; leave unspecified fields blank or omit this 
 - AI Primary Role: <actual approved role or unspecified>
 - AI Supporting Roles: <actual approved roles or none>
 - AI working mode: <Advisor / Executor / Advisor + Executor / unspecified>
+
+## Selected capability maturity and limits (DEC-082)
+
+Record actual selected Module status, reviewed revision, scope and acknowledged limitations, including candidate validation gaps. Record selected Role guidance maturity from the role catalog and material limitations. Blank fields are not approval. Existing selection files need only approved minimal additions, not replacement. No separate pilot setup or automatic promotion.

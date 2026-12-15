@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "candidates/dfs/knowledge"
 MAP = json.loads((KNOWLEDGE.parent / "SOURCE_MAP.json").read_bytes())
 DOMAINS = ("project-management", "requirement-engineering")
+CANDIDATES = ("software-design", "user-experience")
+SELECTABLE = DOMAINS + CANDIDATES
 
 # Previously verified inherited document hashes; archive is not a test input.
 INHERITED = {'core/AGENT_WORK_RECORD.md': '49cc822a2080fea4ba01e7aaf946b65f70ec86cbece9a4ba8959c59a9247252a', 'modules/project-management/ARTIFACT_SPECIFICATION.md': '2a03084225582518a5bb3c767a2c8f6db395a32e8dee9c332f795994c1b1ac75', 'modules/project-management/CHANGELOG.md': '2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83', 'modules/project-management/PROCESS_SPECIFICATION.md': 'df73d18265342b99e1ed590a0f657ce30109fb79f107aa2510e414c3729b5187', 'modules/project-management/templates/README.md': '7446617bc02814b29dbafc94622aed30b2eef840027482365fa03b06aa333bd9', 'modules/project-management/templates/acceptance.template.md': '9a34692b5c18e3e33d5b8a41077fd850dfabbf6bf1b2e03fbc562023639959d4', 'modules/project-management/templates/agreement.template.md': 'ec059526b85419717e414cac1746b531ea98640483f9429b4170a88a2606c965', 'modules/project-management/templates/baseline.template.md': 'c364bca31f242c69f8780547a384680f061e15488e075ef4d16db7b51218f4bc', 'modules/project-management/templates/change.template.md': 'fc5573628a01ef06944eacc0a4dbe2e79e09c6a5f4fc99cba81a8ca60fe7d449', 'modules/project-management/templates/decision.template.md': '55d34c05a10eee9d74b21de1d983c07b1addafd5d89d0e96e7be89490c76dda3', 'modules/project-management/templates/issue.template.md': 'ca466717448e25f1293aca6a6d17c2aee9fe1cd5e3d2f778c12733573b32c321', 'modules/project-management/templates/meeting.template.md': '8c74d9d524002948f813aed6d095805667d4d18172b8cf8215d95550feaf885b', 'modules/project-management/templates/milestone.template.md': '2c273f1ea07e2a1d7838561623dd23273e9e3b71123e4ff42e02d8cf4ca67a20', 'modules/project-management/templates/objective.template.md': 'ce7a990487c4485b2a4f97e3f0c3dbb303dac3144a93cc89f68a725af84bc113', 'modules/project-management/templates/plan.template.md': '11bec71b5f9c1a0621654695ae66e958c4be9e5d7aac3cc98d1f4e452fe4f76d', 'modules/project-management/templates/progress.template.md': 'fe8867d343772ad38d255fc24c5c7fb06b0909d6f2919296eb31eb5f4d6efedf', 'modules/project-management/templates/review.template.md': '9cb7695f675ae805ec3d7e756e64aaff475ebb5c3a46b55ae242a2113e7657e1', 'modules/project-management/templates/risk.template.md': '9f033daecd90fece534110030ae0ea011726c43e29fc752829f7124d8499427d', 'modules/project-management/templates/task.template.md': 'b664b6ffc4bfb991cdfaa8967876332fd46e43df534636e5cc02db921ac2948f', 'modules/requirement-engineering/ARTIFACT_SPECIFICATION.md': '93080a30f274c7cf99d4a56cf20159787a7154cefd6ea9b5428ec9bef52c5774', 'modules/requirement-engineering/CHANGELOG.md': '2d42bde3bfa6a5baaa26df507010d813f343354ce0018cd876e53e6dd007ba83', 'modules/requirement-engineering/PROCESS_SPECIFICATION.md': '4d92640aba45f9cdef31d700a0697fe41fa13fdc3ed5f6cacd3df79494b2aed5', 'modules/requirement-engineering/templates/README.md': 'fed10b111513da513874ab0fe219b435e3a9a34f0f656ca071122c90bccdaada', 'modules/requirement-engineering/templates/baseline.template.md': '153866eb3624fac02515a4ff7f12b71d55c01c381c74588f7c027cbbcf02eab6', 'modules/requirement-engineering/templates/business-rule.template.md': 'e83bac4b3f97cc6528e8df48828123569957f36c76a1867d7f070468af5ecf05', 'modules/requirement-engineering/templates/change.template.md': '4389b50713bc7eadd038fce1fa0540031eb52411b9b777fabb8c489d4fab12fd', 'modules/requirement-engineering/templates/need.template.md': 'f1c8d154495adcc3dea6bf3bab73208b7d393c5e6b477e7c30fadaa42924d408', 'modules/requirement-engineering/templates/product-context.template.md': 'e2f40a18c51b0055d465493aab7ecaa8eb43345f2efa80adda4c677810f2bedb', 'modules/requirement-engineering/templates/requirement.template.md': '528c887fbb3e4d9e67a7ac253b30540e14b9f16ca1231c340b4057ea7845b5a2', 'modules/requirement-engineering/templates/review.template.md': '0da5898ffd1a29706e9762d46cb0f799a28e80a8d16066007c738fa31e753130', 'modules/requirement-engineering/templates/specification.template.md': 'c35cf894dd31896c63466154fdcb701bc1353009af76392569258169604a3577'}
@@ -45,10 +47,11 @@ def links(root):
             yield p, (p.parent / href.split("#")[0]).resolve()
 
 
-def copy_fixture_knowledge(project, selected):
+def copy_fixture_knowledge(project, selected, acknowledged_candidates=()):
     # Simulates the documented manual copy step in a disposable test only.
     # Does not inspect or mutate any actual consumer.
-    assert set(selected) <= set(DOMAINS), "Only available pilot modules can be copied"
+    assert set(selected) <= set(SELECTABLE), "Only implemented modules can be copied"
+    assert (set(selected) & set(CANDIDATES)) <= set(acknowledged_candidates), "Candidate selection requires acknowledgment"
     dest = project / ".aisdf"
     dest.mkdir()
     for name in ("VERSION.md", "ADOPTION.md"):
@@ -68,7 +71,7 @@ def fresh_fixture_context(project, selected):
     identity = (t / "project.md").read_text().replace("<approved Project name>", "Disposable Example").replace("<approved-project-id>", "disposable-example")
     (ctx / "project.md").write_text(identity.split("\n\nReplace identity placeholders")[0] + "\n", encoding="utf-8")
     selection = (t / "aisdf-selection.md").read_text()
-    for name, domain in zip(("Project Management", "Requirement Engineering"), DOMAINS):
+    for name, domain in zip(("Project Management", "Requirement Engineering", "Software Design", "User Experience"), SELECTABLE):
         if domain in selected:
             selection = selection.replace(name + ": not selected", name + ": selected")
     selection = selection.replace("<actual selection decision and scope; do not invent approval>", "Synthetic fixture selection; no actual Project authority.")
@@ -163,7 +166,7 @@ class DfsSourceTests(unittest.TestCase):
         self.assertIn("Do not copy", (KNOWLEDGE / "ADOPTION.md").read_text())
         with tempfile.TemporaryDirectory(prefix="dfs invalid module ") as td:
             with self.assertRaises(AssertionError):
-                copy_fixture_knowledge(Path(td), ("software-design",))
+                copy_fixture_knowledge(Path(td), ("verification-validation",))
             self.assertFalse((Path(td) / ".aisdf").exists())
         tooling = KNOWLEDGE.parent / "tooling-drafts"
         self.assertEqual(len(list(tooling.glob("*.md"))), 6)
@@ -187,11 +190,11 @@ class DfsSourceTests(unittest.TestCase):
             self.assertEqual(sha(new[new.index("V-02 "):].encode()), VALIDATION_SUFFIX[domain])
 
     def test_selected_subsets_and_links_non_git(self):
-        for selected in ((), (DOMAINS[0],), (DOMAINS[1],), DOMAINS):
+        for selected in ((), (DOMAINS[0],), (DOMAINS[1],), DOMAINS, (CANDIDATES[0],), (CANDIDATES[1],), SELECTABLE):
             with self.subTest(selected=selected), tempfile.TemporaryDirectory(prefix="dfs fixture ") as td:
                 p = Path(td)
                 (p / "app.txt").write_bytes(b"original application\r\n")
-                copy_fixture_knowledge(p, selected)
+                copy_fixture_knowledge(p, selected, acknowledged_candidates=CANDIDATES)
                 fresh_fixture_context(p, selected)
                 self.assertFalse((p / ".git").exists())
                 self.assertFalse((p / ".framework").exists())
@@ -211,12 +214,14 @@ class DfsSourceTests(unittest.TestCase):
                 self.assertEqual(len(list((p / ".aisdf/roles").glob("*.md"))), 13)
                 if selected == DOMAINS:
                     self.assertEqual(len(files(p / ".aisdf")), 78)
+                if selected == SELECTABLE:
+                    self.assertEqual(len(files(p / ".aisdf")), 109)
                 for planned in (KNOWLEDGE / "modules").iterdir():
-                    if planned.name not in DOMAINS:
+                    if planned.name not in SELECTABLE:
                         self.assertFalse((p / ".aisdf/modules" / planned.name).exists())
-                for domain in DOMAINS:
+                for domain in SELECTABLE:
                     self.assertEqual((p / ".aisdf/modules" / domain).exists(), domain in selected)
-                    if domain in selected:
+                    if domain in selected and domain in DOMAINS:
                         self.assertIn("No Manager/runtime activation is required.", (p / ".aisdf/modules" / domain / "AI.md").read_text())
 
     def test_existing_context_and_legacy_files_preserved(self):
@@ -606,3 +611,56 @@ class DfsSourceTests(unittest.TestCase):
             self.assertFalse((p / ".aisdf/modules/user-experience").exists())
             for source, target in links(p / ".aisdf/core/tooling"):
                 self.assertTrue(target.exists(), (source, target))
+
+
+    def test_real_use_candidate_selection_and_feedback(self):
+        catalog = (KNOWLEDGE / "core/MODULE_CATALOG.md").read_text()
+        adoption = (KNOWLEDGE / "ADOPTION.md").read_text()
+        role = (KNOWLEDGE / "roles/README.md").read_text()
+        self.assertIn("selectable in actual Projects", catalog)
+        self.assertIn("Real-use feedback (DEC-082)", adoption)
+        self.assertIn("never send automatically", adoption)
+        self.assertIn("draft-role-guidance", role)
+        self.assertIn("revised-pending-pilot", role)
+        for domain in CANDIDATES:
+            with tempfile.TemporaryDirectory(prefix="dfs acknowledged candidate ") as td:
+                p = Path(td)
+                copy_fixture_knowledge(p, (domain,), acknowledged_candidates=(domain,))
+                fresh_fixture_context(p, (domain,))
+                self.assertTrue((p / ".aisdf/modules" / domain / "AI.md").is_file())
+                self.assertFalse((p / ".aisdf/modules/verification-validation").exists())
+                self.assertIn("implemented-pending-pilot", (p / ".aisdf/modules" / domain / "README.md").read_text())
+        with tempfile.TemporaryDirectory(prefix="dfs planned blocked ") as td:
+            with self.assertRaises(AssertionError):
+                copy_fixture_knowledge(Path(td), ("verification-validation",), acknowledged_candidates=("verification-validation",))
+            self.assertFalse((Path(td) / ".aisdf").exists())
+        # Simulate an explicitly acknowledged scoped Update that adds SD/UX,
+        # without overwriting existing PM/RE, application or record bytes.
+        with tempfile.TemporaryDirectory(prefix="dfs candidate update ") as td:
+            p = Path(td)
+            copy_fixture_knowledge(p, DOMAINS)
+            fresh_fixture_context(p, DOMAINS)
+            (p / "documents").mkdir()
+            (p / "documents/existing.md").write_bytes(b"retained requirement")
+            (p / "app.txt").write_bytes(b"application")
+            before = files(p)
+            selected = DOMAINS + CANDIDATES
+            acknowledged = set(CANDIDATES)
+            for domain in selected:
+                if domain in acknowledged:
+                    dst = p / ".aisdf/modules" / domain
+                    self.assertFalse(dst.exists())
+                    shutil.copytree(KNOWLEDGE / "modules" / domain, dst)
+            selection = p / "project-context/aisdf-selection.md"
+            st = selection.read_text()
+            for name in ("Software Design", "User Experience"):
+                st = st.replace(name + ": not selected", name + ": selected")
+            selection.write_text(st + "\nSynthetic acknowledgment: SD/UX implemented-pending-pilot; no actual approval.\n")
+            for name, value in before.items():
+                if name != "project-context/aisdf-selection.md":
+                    self.assertEqual((p / name).read_bytes(), value)
+            self.assertEqual(len(files(p / ".aisdf")), 109)
+            self.assertFalse((p / ".aisdf/modules/verification-validation").exists())
+        readme = (ROOT / "README.md").read_text()
+        self.assertEqual(readme.count("Knowledge revision:"), 2)
+        self.assertNotIn("### SD/UX Controlled Pilot", readme)

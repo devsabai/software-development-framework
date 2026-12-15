@@ -11,3 +11,7 @@ Explicit entryNodes, actor handoff, reachability and terminal rules; safe Mermai
 ### Mermaid node alias convention
 
 Use mm_001, mm_002, ... with ASCII pattern `^mm_[0-9]{3,}$`, positive numbers and a unique mapping per diagram. Canonical keys and prior representations unchanged; actual render evidence required for render claims. No consumer runtime dependency.
+
+### DEC-082 real-use feedback policy
+
+Selectable for actual authorized Project work via Adopt/Update after disclosure and acknowledgment of implemented-pending-pilot limitations. No template/schema change or readiness promotion. Return sanitized observed feedback via Human.

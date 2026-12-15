@@ -1,6 +1,6 @@
 # Capability detection workflow
 
-Use on demand when a requested output depends on a tool; not a setup gate. Read [policy](../TOOLING.md) and [fallback](FALLBACK.md). Capability status and Module availability are separate. An available renderer does not authorize use of a non-available module, production access, external transmission or publication.
+Use on demand when a requested output depends on a tool; not a setup gate. Read [policy](../TOOLING.md) and [fallback](FALLBACK.md). Capability status and Module availability are separate. An available renderer does not authorize use of an unselected, unauthorized or unimplemented module, production access, external transmission or publication.
 
 1. Determine actual requirement: source only, preview, rendered file, export or check; identify acceptable alternatives and audience. If a tool is unnecessary, mark not-required and continue.
 2. Identify the actual execution host (local desktop, remote agent, cloud/sandbox or approved host service), OS/architecture, file access, output location and restrictions. A tool installed on the user's desktop is not necessarily accessible on the AI host. Do not probe unrelated hosts or sensitive environment variables.

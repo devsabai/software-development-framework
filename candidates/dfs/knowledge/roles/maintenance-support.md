@@ -8,7 +8,7 @@ Handle support, incidents, maintenance and service improvement.
 
 ## Module suggestions
 
-Primary: OM. Supporting: PM, RE, IMP, VV, RM, SEC. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected available modules when relevant. Planned modules must be reported as not implemented, never treated as active workflows.
+Primary: OM. Supporting: PM, RE, IMP, VV, RM, SEC. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected authorized modules when relevant, including approved implemented-pending-pilot candidates. Planned modules must be reported as not implemented, never treated as active workflows.
 
 ## Advice and work products
 

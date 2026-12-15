@@ -26,9 +26,9 @@ Status: DEC-079 draft cross-domain guidance. Selected module artifact and proces
 
 Consult the selected module's ARTIFACT_SPECIFICATION.md, PROCESS_SPECIFICATION.md, VALIDATION.md and templates for the exact fields and scope. These are draft pilots; compositions are documented, not evidence that a renderer exists. A review of a Project plan or requirement is not a software-wide independent test. Proposed formats MD/HTML/XLSX/DOCX and optional PDF are delivery choices, not a required runtime.
 
-## Implemented-pending-pilot domains (not available to ordinary consumers)
+## Implemented-pending-pilot domains (selectable with acknowledged limits)
 
-SD (architecture, components, interfaces, flows, decisions, design reviews, changes, baselines) and UX (research context, journey, screen specification, prototype, screen flow, review, handoff) have published-candidate documentary contracts. These are not selectable until the actual pilot and readiness gate. See [Module catalog](MODULE_CATALOG.md) for status; no implicit dependency. [Customer Confirmation Package](CUSTOMER_CONFIRMATION.md) combines actual authorized sources in a derived view, not a second canonical record. In ordinary Projects, use selected available PM/RE and clearly labeled informal design/UX or approved existing Project sources until SD/UX availability changes.
+SD (architecture, components, interfaces, flows, decisions, design reviews, changes, baselines) and UX (research context, journey, screen specification, prototype, screen flow, review, handoff) have published-candidate documentary contracts. These are selectable in actual Projects via Adopt/Update after disclosed limits and explicit approval; promotion still requires actual evidence and Owner readiness approval. See [Module catalog](MODULE_CATALOG.md) for status; no implicit dependency. [Customer Confirmation Package](CUSTOMER_CONFIRMATION.md) combines actual authorized sources in a derived view, not a second canonical record. Use selected authorized PM/RE and SD/UX contracts in actual work; if SD/UX are unselected or missing, use clearly labeled informal design/UX or approved existing Project sources.
 
 ## Future domains (not implemented)
 

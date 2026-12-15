@@ -1,6 +1,6 @@
 # Rules — UX
 
-1. Candidate gate: until approved after actual pilot, use only in explicitly authorized authoring/disposable fixtures. No ordinary consumer copy. Core and Project authorization always apply.
+1. Candidate gate: use in actual Projects when explicitly selected via Adopt/Update after disclosure and acknowledgment of limits. Core and Project authorization, actual review/baseline and promotion gates always apply. Report observed issues; do not claim independent acceptance.
 2. Use Core artifact envelope and declared fields. Inspect existing active IDs and Project reserved/retired IDs before allocation; never reuse. Use actual revision/time. Authoring prefix declaration is not a Project ID allocation. Keep one authoritative record; no duplicate business requirement, plan or implementation record.
 3. Reference foreign records only when selected/authorized or through explicitly reviewed existing Project mapping. Exact source revision/evidence must be recorded for review/baseline, not guessed. Never auto-edit, install or synchronize another module. Route changes to owner.
 4. Unknown draft values stay null/empty with explicit gap and impact. Do not assert verified, approved or baselined with unresolved required evidence. Record actual verification separately from Human decisions; partial customer confirmation does not establish technical readiness. No fabricated reviews, signatures, test results, research or tool output.

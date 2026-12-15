@@ -8,7 +8,7 @@ Open https://github.com/devsabai/software-development-framework and select the r
 
 ## 2. Ask your AI to adopt AISDF
 
-Open your authorized Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and ask AI to discuss your Human role(s), AI Primary/Supporting Roles and mode, then suggest Core plus available PM/RE as appropriate. Role choices are not automatic permissions.
+Open your authorized Windows Project in your usual AI-enabled editor or session with file access. Give it the actual Project path and the extracted knowledge path, and ask AI to discuss your Human role(s), AI Primary/Supporting Roles and mode, then suggest Core plus appropriate selectable PM/RE/SD/UX, disclose actual Role/Module maturity and obtain approval for selected candidates. Role choices are not automatic permissions.
 
 Copy this prompt and substitute the two paths and your selection:
 
@@ -37,7 +37,7 @@ If your AI cannot access either folder, use File Explorer to copy the reviewed f
 
 The AI proposes the destination, existing files to reuse or minimally merge, and actual selected modules. Once approved, use regular file operations (File Explorer or editor is sufficient):
 
-- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, roles/, and only selected available-pilot directories from modules/. Exclude implemented-pending-pilot modules and planned module/tooling drafts. Do not copy filled records, tests, or runtime.
+- New `.aisdf/`: copy VERSION.md, ADOPTION.md, core/, roles/, and only selected authorized available-pilot or implemented-pending-pilot directories from modules/. Disclose status and limits, obtain approval for selection, and exclude planned module/tooling drafts. Do not copy filled records, tests, or runtime.
 - Project-owned `AGENTS.md`: if absent use the Core template; if present preserve it and add only a reviewed entry-point section. Read any more-specific instructions. If your host does not auto-read AGENTS.md, explicitly ask it to read that file at the start of a session.
 - Project-owned `project-context/`: use reviewed compatible existing data; create only missing approved files from core/templates/ (context-readme.md becomes README.md). Fill the actual identity and selection in aisdf-selection.md. No automatic conversion of legacy Context.
 - Confirm copied files match their reviewed source and selected local links resolve. No .framework/, new Git repository, .workspace/ or documents/ records are necessary simply to adopt. Existing folders and data remain untouched.

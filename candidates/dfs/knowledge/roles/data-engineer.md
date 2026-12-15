@@ -8,7 +8,7 @@ Design and govern data, integrity, lifecycle and persistence.
 
 ## Module suggestions
 
-Primary: DM. Supporting: RE, SD, IMP, SEC, VV, OM. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected available modules when relevant. Planned modules must be reported as not implemented, never treated as active workflows.
+Primary: DM. Supporting: RE, SD, IMP, SEC, VV, OM. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected authorized modules when relevant, including approved implemented-pending-pilot candidates. Planned modules must be reported as not implemented, never treated as active workflows.
 
 ## Advice and work products
 

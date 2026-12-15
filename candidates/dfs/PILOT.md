@@ -1,6 +1,6 @@
 # DFS-06 — independent AI/Human pilot protocol (planned)
 
-Scope: disposable Projects only, DFS-DRAFT-01 reviewed local knowledge. No real consumer changes, publication or new Manager. This protocol is not completed acceptance. Record actual native OS, AI session/tool access, exact knowledge version, Project alias, selected modules, permission scope and check results. Do not copy private data or fabricate Human approvals.
+Scope: reviewed DFS-DRAFT-01 knowledge. DEC-082 allows actual Project pilot use via normal Adopt/Update with target-specific approval; disposable fixtures remain appropriate for intentionally invalid or destructive tests. No implicit publication or new Manager. This protocol is not completed acceptance. Record actual native OS, AI session/tool access, exact knowledge version, Project alias, selected modules, permission scope and check results. Do not copy private data or fabricate Human approvals.
 
 ## Pilot A — independent knowledge adoption
 
@@ -43,7 +43,9 @@ In an independent session with authorized protected private storage, ask AI to p
 
 ## Pilot G — SD/UX full and combined confirmation (DEC-081; independent pilot not run)
 
-In a separately authorized disposable Project, exercise candidate SD/UX (not ordinary adoption) against actual or explicitly synthetic authorized requirements. Draft design architecture/detail, interactions, normal/alternative/error flows, source refs and gaps. Compose package from same sources. Check invalid trace, missing test procedures/review, missing user evidence and absent actual approval; no construction baseline, customer confirmation or compliance claim from gaps. Resume in independent session and preserve source revisions and prior issued copies. Actual independent Human/AI and native Windows evidence, Owner readiness approval pending.
+Exercise selected SD/UX candidates in an actual authorized Project via ordinary Adopt/Update, or a disposable Project when useful, against authorized requirements. Disclose status and limits before selection. Draft design architecture/detail, interactions, normal/alternative/error flows, source refs and gaps. Compose package from same sources. Check invalid trace, missing test procedures/review, missing user evidence and absent actual approval; no construction baseline, customer confirmation or compliance claim from gaps. Resume in independent session and preserve source revisions and prior issued copies. Actual independent Human/AI and native Windows evidence, Owner readiness approval pending.
+
+Use only [Adopt AISDF](../../README.md#adopt-aisdf) or [Update AISDF](../../README.md#update-aisdf). No separate pilot prompt or mandatory session change for normal work. Collect actual issues and sanitized feedback; independent session/Windows evidence remains a readiness check, not a user admission gate. Perform intentionally invalid tests on safe fixtures, not live records.
 
 ### Executed bounded authoring evidence (DEC-081 publication candidate)
 

@@ -2,7 +2,7 @@
 
 AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentation-First** สำหรับให้ AI วิเคราะห์ วางแผน ลงมือทำ ตรวจสอบ และบันทึกงานตามกระบวนการและ Template โดย Human เป็นผู้ขอคำปรึกษา กำหนดทิศทาง และตัดสินใจเรื่องสำคัญ
 
-**Current profile: DEC-081 — BA/SA, Full SD/UX, Customer Confirmation Package, Flow Contract และ Optional Tooling (Implementation Candidate).** Owner อนุมัติเผยแพร่ฉบับ Candidate โดย PM/RE ใช้ทดลองได้ตามสิทธิ์; SD/UX ยังคง implemented-pending-pilot ไม่เปิด Adopt ใน Project ปกติ. ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
+**Current profile: DEC-082 — Real-use Feedback via Adopt/Update (Implementation Candidate).** Owner อนุมัติเผยแพร่ฉบับ Candidate. แนวทางใหม่ให้ PM/RE และ SD/UX ที่ Implement แล้วเลือกใช้กับ Project จริงได้เมื่อแจ้งสถานะ/ข้อจำกัดและได้รับอนุมัติ; SD/UX ยังคง implemented-pending-pilot. ไม่ต้องติดตั้ง Manager, Bootstrap, Python, Git หรือ WSL สำหรับ Framework. ยังไม่ใช่ Stable/Production Release; native Windows และ independent AI/Human acceptance ยังรอผลการใช้งานจริง.
 
 [Adopt AISDF](#adopt-aisdf) · [Update AISDF](#update-aisdf) · [Components](#components) · [Project Structure](#project-structure) · [Feedback](#feedback)
 
@@ -18,7 +18,7 @@ AISDF เป็น Framework แบบ **AI-First · Human-Driven · Documentati
 ต้องการนำ AISDF Documentation-First (DFS-DRAFT-01) มาใช้กับ Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 72bdc0e8effc5a146a4a076daadc1db62d6b80ef
+Knowledge revision: resolve and record the full reviewed DEC-082 implementation commit before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
@@ -26,12 +26,13 @@ Knowledge directory: candidates/dfs/knowledge/
 ตรวจ Project และคำสั่ง AI/Project Context เดิมแบบ read-only
 ถามบทบาท Human ของผม โดยยกตัวอย่าง PO, PM, BA, SA, ARCH, UX/UI, DEV, QA, OPS, SEC, DATA, MAINT
 ถามบทบาท AI ที่ต้องการ (Primary และ Supporting ได้หลายบทบาท) และ Advisor/Executor
-แนะนำ Core (required), Role guidance และ PM/RE ที่เหมาะกับงาน
-ตรวจ Module catalog; หาก Module ยัง implemented-pending-pilot หรือ planned-not-implemented ให้แจ้งข้อจำกัด ไม่ติดตั้งหรืออ้างว่าใช้งานได้
+แนะนำ Core (required), Role guidance และ Module ที่เหมาะกับงาน
+แจ้งสถานะ Role และ Module ที่เกี่ยวข้อง รวม draft, available-pilot, implemented-pending-pilot, planned-not-implemented และข้อจำกัดจริง
+ให้เลือก PM/RE/SD/UX ที่ Implement แล้วได้สำหรับงานจริง เมื่อรับทราบข้อจำกัดและอนุมัติ; Module ที่ยัง planned-not-implemented ไม่คัดลอกและไม่สร้าง Formal Work Product
 สรุปขอบเขตและขออนุมัติการนำ Framework มาใช้ในครั้งเดียว
-เมื่อได้รับอนุมัติ คัดลอก VERSION.md, ADOPTION.md, core/, roles/ และเฉพาะ Module ที่เลือกและ available เข้า .aisdf/
+เมื่อได้รับอนุมัติ คัดลอก VERSION.md, ADOPTION.md, core/, roles/ และเฉพาะ Module ที่เลือกและอนุมัติ (available-pilot หรือ implemented-pending-pilot) เข้า .aisdf/
 เชื่อม AGENTS.md และ Project Context โดยรักษาข้อมูลและคำสั่งเดิม
-บันทึก Knowledge revision ที่ใช้และ Module ที่ได้รับอนุมัติใน aisdf-selection.md
+บันทึก Knowledge revision, Module/Role status, ขอบเขตและข้อจำกัดที่รับทราบใน aisdf-selection.md ตามที่อนุมัติ
 ไม่ใช้ Manager, Bootstrap, Python, Git หรือ WSL เป็นเงื่อนไขการ Adoption
 ห้ามเปลี่ยน Application, Git state, Git/ACL config หรือข้อมูลเดิมโดยไม่ได้รับอนุมัติ
 ถ้ามีระบบ Managed เดิม ให้รักษาไว้โดยไม่อ่านหรือรัน Runtime เดิม
@@ -46,16 +47,16 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 เมื่อ Session เปลี่ยน ให้ตรวจแผนเดิม ไฟล์จริง หลักฐาน และขั้นที่ค้างก่อนทำต่อ ไม่ทำซ้ำโดยเดา
 ถ้าบันทึกถาวรไม่ได้ ให้แจ้งข้อจำกัดและใช้แผนที่มองเห็นได้ตาม Core; ไม่สร้าง Workspace สำหรับคำถามทั่วไป
 ดำเนินงาน Routine ภายในขอบเขตที่อนุมัติได้โดยไม่ต้องถามซ้ำ
-รายงานข้อจำกัดและ Feedback โดยไม่ส่งข้อมูลออกอัตโนมัติ
+ทำงานจริงตามขอบเขตที่อนุมัติ ไม่ต้องแยก Pilot Prompt หรือสร้าง Project จำลอง; รายงานปัญหา ผลกระทบ วิธีทำต่อ และ Feedback ที่ตัดข้อมูลลับให้ Human ตรวจ ไม่ส่งออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ [ดาวน์โหลด ZIP ของ Knowledge revision ที่ระบุ](https://github.com/devsabai/software-development-framework/archive/72bdc0e8effc5a146a4a076daadc1db62d6b80ef.zip) แตกไฟล์นอก Project แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ใช้ Knowledge จาก ZIP ของ DEC-082 implementation commit ที่ตรวจทานแล้ว (pin in the next README-only commit) แล้วระบุ Path ของ `candidates/dfs/knowledge/` ให้ AI. คัดลอกเฉพาะชุดเอกสาร ไม่ใช่ Repository ทั้งหมด. ดู [Windows Quick Start](candidates/dfs/WINDOWS_QUICK_START.md) และ [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md).
 
 ## Components
 
 ### Role-based collaboration
 
-อ่าน [Role catalog](candidates/dfs/knowledge/roles/README.md) และ [Role policy](candidates/dfs/knowledge/core/ROLE_POLICY.md). Human เลือกบทบาทได้หลายบทบาท; AI มี Primary และ Supporting Roles เปลี่ยนได้ระหว่าง Session. Role ไม่เท่ากับสิทธิ์หรือ Module. [Module catalog](candidates/dfs/knowledge/core/MODULE_CATALOG.md) แยก PM/RE (available-pilot) จาก SD/UX (implemented-pending-pilot; ยังเลือกใช้งานใน Project ปกติไม่ได้) และ 8 Module ที่ planned-not-implemented. AI ต้องแจ้งเมื่อยังไม่รองรับ workflow ที่ร้องขอ. ตัวอย่างคำสั่งระหว่าง Session: "ตอนนี้ผมเป็น PM ให้คุณเป็นที่ปรึกษา PM และช่วยจัดทำแผน"; "เปลี่ยน AI เป็น SA และช่วยวิเคราะห์ระบบ"; "ให้ BA เป็น Supporting Role ด้วย". การเปลี่ยนบทบาทไม่เพิ่มสิทธิ์ ไม่ต้องติดตั้งใหม่ และไม่ทำให้ Module ที่ยังไม่ Implement พร้อมใช้งาน.
+อ่าน [Role catalog](candidates/dfs/knowledge/roles/README.md) และ [Role policy](candidates/dfs/knowledge/core/ROLE_POLICY.md). Human เลือกบทบาทได้หลายบทบาท; AI มี Primary และ Supporting Roles เปลี่ยนได้ระหว่าง Session. Role ไม่เท่ากับสิทธิ์หรือ Module. [Module catalog](candidates/dfs/knowledge/core/MODULE_CATALOG.md) แยก PM/RE (available-pilot) จาก SD/UX (implemented-pending-pilot; เลือกใช้จริงได้เมื่อแจ้งข้อจำกัดและอนุมัติ) และ 8 Module ที่ planned-not-implemented. AI ต้องแจ้งเมื่อยังไม่รองรับ workflow ที่ร้องขอ. ตัวอย่างคำสั่งระหว่าง Session: "ตอนนี้ผมเป็น PM ให้คุณเป็นที่ปรึกษา PM และช่วยจัดทำแผน"; "เปลี่ยน AI เป็น SA และช่วยวิเคราะห์ระบบ"; "ให้ BA เป็น Supporting Role ด้วย". การเปลี่ยนบทบาทไม่เพิ่มสิทธิ์ ไม่ต้องติดตั้งใหม่ และไม่ทำให้ Module ที่ยังไม่ Implement พร้อมใช้งาน.
 
 [Work products](candidates/dfs/knowledge/core/WORK_PRODUCTS.md) กำหนดให้ Module เป็นเจ้าของข้อมูลและเอกสาร; Plan, Task, Progress, Review, SRS และ Deliverables สร้างจากข้อมูลจริงโดยไม่ทำสำเนาข้อมูลหลัก. [Optional tools](candidates/dfs/knowledge/core/TOOLING.md) เป็นเครื่องมือช่วยแสดงผล ตรวจสอบ และจัดทำเอกสาร ไม่ใช่ dependency.
 
@@ -69,7 +70,7 @@ Human เป็นผู้ขอคำปรึกษา กำหนดทิ�
 | [Customer Confirmation Package](candidates/dfs/knowledge/core/CUSTOMER_CONFIRMATION.md) | รวมเอกสารจากแหล่งข้อมูลจริง ไม่ใช่ Canonical Record ใหม่ |
 | [Version](candidates/dfs/knowledge/VERSION.md) | ระบุชุดความรู้ที่เลือกและขอบเขตการใช้งาน |
 
-PM และ RE ใช้งานเป็นอิสระต่อกัน ไม่มี Runtime Activation. เลือกเฉพาะ Module ที่ต้องการ. Publishing หรือเครื่องมืออื่นเป็น Optional Tooling เมื่อจำเป็น ไม่ใช่ Dependency ของ Framework; ยังไม่เปิดเส้นทาง Managed เดิม.
+PM, RE, SD และ UX ใช้งานเป็นอิสระต่อกันตามสถานะและขอบเขตที่อนุมัติ ไม่มี Runtime Activation. เลือกเฉพาะ Module ที่ต้องการ. Publishing หรือเครื่องมืออื่นเป็น Optional Tooling เมื่อจำเป็น ไม่ใช่ Dependency ของ Framework; ยังไม่เปิดเส้นทาง Managed เดิม.
 
 ### Optional Tooling — เตรียมเฉพาะเมื่อต้องใช้งาน
 
@@ -106,20 +107,20 @@ AI อ่าน Core และ Context ก่อนทำงาน ใช้เ�
 
 ### Update AISDF
 
-สำหรับ Project ที่ใช้งาน Documentation-First อยู่แล้ว ให้คัดลอก Prompt นี้ไปยัง AI Session ของ Project นั้น ไม่ต้อง Adopt ใหม่หรือเลือก Module ใหม่
+สำหรับ Project ที่ใช้งาน Documentation-First อยู่แล้ว ให้คัดลอก Prompt นี้ไปยัง AI Session ของ Project นั้น ไม่ต้อง Adopt ใหม่; รักษา Selection เดิมหรือเสนอปรับตามงานเมื่อผู้ใช้ต้องการ
 
 ```text
 ต้องการอัปเดต AISDF Documentation-First ที่ใช้งานอยู่ใน Project ปัจจุบัน
 
 Repository: https://github.com/devsabai/software-development-framework
-Knowledge revision: 72bdc0e8effc5a146a4a076daadc1db62d6b80ef
+Knowledge revision: resolve and record the full reviewed DEC-082 implementation commit before copying
 Knowledge directory: candidates/dfs/knowledge/
 
 อ่าน VERSION.md และ ADOPTION.md จาก Knowledge directory ของ revision ที่ระบุ
 ตรวจ .aisdf/ และ project-context/aisdf-selection.md ปัจจุบันแบบ read-only
-รักษา Core, Role defaults ที่มีอยู่ และ Module ที่เลือกไว้ ไม่เพิ่มหรือลบ Module โดยอัตโนมัติ
+รักษา Core, Role defaults และ Module เดิมเป็นค่าเริ่มต้น; เสนอเพิ่มหรือลด Module ที่ Implement แล้วตามงานจริงใน Update ครั้งเดียว ไม่เพิ่มหรือลบอัตโนมัติ
 ถ้ายังไม่มี Role guidance ให้เสนอเพิ่ม core guidance และ roles/ ตามขอบเขต Update; ถามบทบาทเมื่อจำเป็น
-แจ้งเมื่อ Module ที่ต้องใช้ยังไม่ available-pilot และไม่คัดลอก Module ที่ยังไม่พร้อม
+แจ้งสถานะ Role/Module และข้อจำกัดที่เกี่ยวข้องหรือเปลี่ยนไป; ให้เลือก SD/UX (implemented-pending-pilot) และ PM/RE (available-pilot) ได้เมื่อรับทราบและอนุมัติ; ไม่คัดลอก planned-not-implemented
 เปรียบเทียบ Version, revision ที่บันทึกไว้ และไฟล์จริงกับ Knowledge ที่ระบุ
 หากไม่พบ revision เดิม ให้รายงานว่าไม่ทราบและเปรียบเทียบไฟล์จริง ไม่เดาข้อมูล
 ถ้าไม่มีการเปลี่ยนแปลง ให้รายงานว่าเป็นปัจจุบันโดยไม่แก้ไฟล์
@@ -128,21 +129,21 @@ Knowledge directory: candidates/dfs/knowledge/
 เก็บสำเนาเฉพาะไฟล์ที่เปลี่ยนหรือใช้ Version History ที่ได้รับอนุญาต
 อัปเดตเฉพาะ Framework-owned files ที่ได้รับอนุมัติ ไม่เขียนทับทั้งโฟลเดอร์
 รักษา Application, AGENTS.md, Project Context, Canonical Records และ .workspace/
-บันทึก Knowledge revision ใหม่ใน aisdf-selection.md เฉพาะส่วนที่ได้รับอนุมัติ
+บันทึก Knowledge revision ใหม่, การเลือก Module/Role และข้อจำกัดที่รับทราบใน aisdf-selection.md เฉพาะส่วนที่ได้รับอนุมัติ
 หากต้องเปลี่ยน schema, migration หรือแก้ความขัดแย้ง ให้เสนอแยก ไม่ดำเนินการอัตโนมัติ
 ไม่ใช้ Manager, Bootstrap, Python, Git หรือ WSL เป็นเงื่อนไขการ Update
 ห้ามอ่านหรือใช้ Archive และห้าม stage, commit, push หรือเปลี่ยน Git/ACL โดยอัตโนมัติ
 ตรวจไฟล์หลัง Update, local links, Module selection และการรักษาข้อมูลเดิม
 อ่าน Core, Role และ Module ฉบับใหม่ แล้วทบทวนงานที่ค้างก่อนทำงานต่อ
 วางแผนก่อนเริ่ม Update บันทึกสถานะก่อนและหลังแต่ละขั้น และตรวจสอบงานที่ค้างก่อนทำต่อเมื่อ Session เปลี่ยน
-รายงาน revision ก่อน/หลัง ไฟล์ที่เปลี่ยน ผลตรวจสอบ และข้อจำกัด
+รายงาน revision ก่อน/หลัง ไฟล์ที่เปลี่ยน ผลตรวจสอบ สถานะ Role/Module และข้อจำกัด; เมื่อพบปัญหาจากงานจริงให้จัดทำ Feedback ที่ตัดข้อมูลลับให้ Human ตรวจ ไม่ส่งออกอัตโนมัติ
 ```
 
-ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ใช้ ZIP และ Knowledge directory เดียวกับส่วน [Adopt AISDF](#adopt-aisdf). คัดลอก Prompt จาก README ฉบับล่าสุดทุกครั้งเพื่อใช้ revision ที่ระบุในขณะนั้น. อ่าน [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md) สำหรับรายละเอียด. ไม่มี Upgrade chain, Full Project Backup หรือ Manager Runtime เป็นเงื่อนไข. หาก Project ยังไม่ได้ใช้ Documentation-First ให้ใช้ Adopt แทน; ห้ามเปลี่ยนจากระบบเดิมโดยอัตโนมัติ.
+ถ้า AI เข้าถึง GitHub ไม่ได้ ให้ใช้ Knowledge directory เดียวกับส่วน [Adopt AISDF](#adopt-aisdf). คัดลอก Prompt จาก README ฉบับล่าสุดทุกครั้งเพื่อใช้ revision ที่ระบุในขณะนั้น. อ่าน [Adoption/Update Guide](candidates/dfs/knowledge/ADOPTION.md) สำหรับรายละเอียด. ไม่มี Upgrade chain, Full Project Backup หรือ Manager Runtime เป็นเงื่อนไข. หาก Project ยังไม่ได้ใช้ Documentation-First ให้ใช้ Adopt แทน; ห้ามเปลี่ยนจากระบบเดิมโดยอัตโนมัติ.
 
 ## Feedback
 
-เริ่มใช้งานในขอบเขตที่ Project อนุญาต. ส่ง Feedback ที่ได้รับอนุญาตและตัดข้อมูลลับแล้ว: ขั้นตอนที่ยุ่งยาก, AI ตัดสินใจแทน Human, Template ที่ไม่เหมาะสม, การทำงานข้าม Session หรือการรักษาข้อมูลเดิม. ระบุ knowledge revision และสภาพแวดล้อมจริง. ดู [Candidate & evidence](candidates/dfs/README.md), [Pilot protocol](candidates/dfs/PILOT.md), และ [DFS Plan](project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
+เริ่มใช้งานจริงในขอบเขตที่ Project อนุญาตผ่าน Adopt หรือ Update เท่านั้น. ไม่ต้องมี Pilot Prompt แยกหรือบังคับ Project จำลอง. เมื่อพบปัญหา AI แจ้งข้อจำกัด เสนอทางแก้ และร่าง Feedback ให้ Human ตรวจ: revision, Role/Module/status, ขั้นตอน, สิ่งที่คาดหวัง/เกิดขึ้นจริง, หลักฐาน, ผลกระทบ, workaround และข้อเสนอ. Human ส่ง Feedback ที่ได้รับอนุญาตและตัดข้อมูลลับแล้ว: ขั้นตอนที่ยุ่งยาก, AI ตัดสินใจแทน Human, Template ที่ไม่เหมาะสม, การทำงานข้าม Session หรือการรักษาข้อมูลเดิม. ระบุ knowledge revision และสภาพแวดล้อมจริง. ดู [Candidate & evidence](candidates/dfs/README.md), [Pilot protocol](candidates/dfs/PILOT.md), และ [DFS Plan](project-context/planning/DOCUMENTATION_FIRST_PLAN.md).
 
 ## Repository policy
 

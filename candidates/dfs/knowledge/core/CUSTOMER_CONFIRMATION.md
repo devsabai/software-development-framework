@@ -1,6 +1,6 @@
 # Customer Confirmation Package — DEC-081
 
-Status: DEC-081 implementation candidate, Owner-approved for publication. This is a derived customer-facing document composition, not a canonical artifact type, new module, runtime or independent approval. Use only authorized actual Project sources and selected available modules; report unavailable SD/UX formal capabilities. While SD/UX are implemented-pending-pilot, their formal records may be exercised only in explicitly authorized authoring/disposable trials. An actual consumer can use PM/RE and clearly labeled informal design/UX drafts under Core or reviewed existing Project mappings; do not claim formal SD/UX workflow.
+Status: DEC-081 document composition with DEC-082 real-use policy. This derived customer-facing composition is not a canonical artifact type, module, runtime or independent approval. Use actual authorized Project sources and selected authorized modules. SD/UX implemented-pending-pilot contracts can be used in actual Projects after disclosed limits and explicit selection via Adopt/Update. If unselected or missing, use clearly labeled informal design/UX or approved existing Project mappings. No automatic issue, customer acceptance, Stable readiness or conformity claim.
 
 ## Purpose and inputs
 
@@ -22,7 +22,7 @@ PM coordinates the combined package; BA verifies requirements, SA verifies funct
 
 1. Define scope, customer-facing content, sources and review/confirmation criteria; checkpoint plan. Select actual canonical source versions. Record missing sources and actual draft/approved/baselined state.
 2. Compose [blank package outline](templates/customer-confirmation-package.md). Use supported Markdown and diagram representations; optional actual document export only when tool and operation approved. Do not promise a rendered file without producing it. No separate publishing module required.
-3. Review with relevant roles: check trace, plan/scope/requirements/design/flow/screen consistency, approved disclosures and exact evidence. Review candidate formal records only in authorized trials. Record actual findings and corrections in appropriate selected owner records; self-review is not independent. Report unavailable formal checks.
+3. Review with relevant roles: check trace, plan/scope/requirements/design/flow/screen consistency, approved disclosures and exact evidence. Review selected candidate formal records in normal authorized Project work; retain disclosed limits and actual verification/approval gates. Record actual findings and corrections in appropriate selected owner records; self-review is not independent. Report unavailable formal checks.
 4. Request actual approval to issue exact reviewed package and format; preserve issued copy, source revision manifest, delivery channel and authorized evidence under agreed Project location. Drafting is not sending. No automatic publication or customer contact.
 5. Collect actual feedback/disposition (not reviewed / changes requested / partially confirmed / confirmed for specified scope / rejected); record exact decision maker, scope, revision, date and evidence. Do not set customer confirmation on behalf of customer. Route changes to owners, revalidate impacted versions, issue a new revision only with authority; preserve previous issued copy.
 

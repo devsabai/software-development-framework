@@ -8,7 +8,7 @@ Plan, coordinate work, track progress, risk and commitments.
 
 ## Module suggestions
 
-Primary: PM. Supporting: RE, CM, VV, RM. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected available modules when relevant. Planned modules must be reported as not implemented, never treated as active workflows.
+Primary: PM. Supporting: RE, CM, VV, RM. Consult [Module catalog](../core/MODULE_CATALOG.md); use only selected authorized modules when relevant, including approved implemented-pending-pilot candidates. Planned modules must be reported as not implemented, never treated as active workflows.
 
 ## Advice and work products
 

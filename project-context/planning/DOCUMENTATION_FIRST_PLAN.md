@@ -66,3 +66,8 @@ Owner requested a plan before execution and step-by-step progress checkpoints fo
 Owner approved BA/SA only, full SD (8 templates), full UX (7 templates) and combined Customer Confirmation Package. Candidate contracts follow Core identity, revision, trace, stage and evidence gates; no duplicate ownership or runtime. SD/UX not consumer-selectable before actual independent pilot and Owner approval. VV remains planned; actual test cases/procedures/review required for SI.03 completion. Preserve 22 prior review drafts locally and other roles/PM/RE contracts. Owner approved publication of DEC-081 candidate including flow refinement, mm_001 and optional tooling; no availability promotion.
 
 DEC-081 optional tooling follow-up (Owner approved local guidance): add Core capability detection, platform-specific optional Mermaid preparation, offline package/browser/font guidance, troubleshooting and fallback. No required runtime, automatic install, new integration or module availability change. Separate CLI/platform smoke verification is needed before claiming target host readiness.
+
+
+## DEC-082 — real-use feedback through Adopt/Update
+
+Owner rejects a separate SD/UX pilot prompt and mandatory isolated trial. Keep only Adopt and Update; disclose maturity/limits of roles/modules and allow implemented-pending-pilot candidates in actual authorized Project work after acknowledgment and explicit selection. Preserve statuses and readiness/ISO gates; planned domains remain unavailable. Report defects and sanitized feedback for Human review and later Framework Update. Owner approved candidate publication on main; no automatic transfer, consumer changes or promotion.

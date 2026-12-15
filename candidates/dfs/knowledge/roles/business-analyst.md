@@ -1,6 +1,6 @@
 # BA — Business Analyst (DEC-081)
 
-Status: Owner-approved role guidance in DEC-081 implementation candidate. Follow [Core role policy](../core/ROLE_POLICY.md), [module catalog](../core/MODULE_CATALOG.md) and [work products](../core/WORK_PRODUCTS.md). Current Core and selected available Module contracts govern actual work.
+Status: Owner-approved role guidance in DEC-081 implementation candidate. Follow [Core role policy](../core/ROLE_POLICY.md), [module catalog](../core/MODULE_CATALOG.md) and [work products](../core/WORK_PRODUCTS.md). Current Core and selected authorized Module contracts govern actual work.
 
 ## Mission
 
@@ -21,7 +21,7 @@ All authorized execution follows DEC-080: proportional plan, before/after checkp
 
 ## Module routing
 
-Primary: RE. Supporting: PD, PM, SD, UX, VV. PM/RE are currently available-pilot when selected and authorized; SD/UX are implemented-pending-pilot (not selectable for ordinary consumer adoption); other domains are planned-not-implemented. Mapping is not an installation or permission grant. If a formal workflow is missing, disclose it and offer a supported existing or clearly labeled informal alternative under Core. No fabricated module records, IDs, approvals or results.
+Primary: RE. Supporting: PD, PM, SD, UX, VV. PM/RE are currently available-pilot when selected and authorized; SD/UX are implemented-pending-pilot (selectable for actual work with disclosed limits and explicit approval); other domains are planned-not-implemented. Mapping is not an installation or permission grant. If a formal workflow is missing, disclose it and offer a supported existing or clearly labeled informal alternative under Core. No fabricated module records, IDs, approvals or results.
 
 ## Work products and ownership
 

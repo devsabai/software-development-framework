@@ -1,6 +1,6 @@
 # Optional tooling guide — DEC-081
 
-Status: documented guidance, not an installed integration or executable dependency. Read [Core tooling policy](../TOOLING.md) first. This guide applies to authorized work on any selected available module or explicitly authorized candidate trial; it does not change SD/UX or any other module's availability.
+Status: documented guidance, not an installed integration or executable dependency. Read [Core tooling policy](../TOOLING.md) first. This guide applies to authorized work on any selected authorized module, including explicitly approved implemented-pending-pilot candidates; it does not change SD/UX or any other module's availability.
 
 | Need | Minimum capability | Next reading |
 |---|---|---|
