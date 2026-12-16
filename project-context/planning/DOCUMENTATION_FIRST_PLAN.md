@@ -77,3 +77,7 @@ Owner rejects a separate SD/UX pilot prompt and mandatory isolated trial. Keep o
 Owner approved A–F implementation from 11 review drafts and AC01–10. Core workflow, role collaboration, PM planning and RE/SD/UX guidance, document delivery, decision/change/monitoring, tests. Preserve existing 37 domain templates, inherited PM/RE contracts and AWR v1. Default canonical + full readable Markdown + DOCX when supported by verified host capability; no mandatory runtime. Keep Module status, two setup prompts and actual approval/issue gates; Owner separately approved publication of the exact candidate scope on main.
 
 DEC-083 presentation follow-up: implement DOCUMENT_CONVENTIONS and DOCUMENT_STYLE, update SD/UX rendering contract and tests; actual font and diagram verification where possible, regenerate private Clinic One (Case Study) example, disclose limitations. No runtime or canonical schema change.
+
+## DEC-084 — Project Schedule & Gantt Visualization
+
+Owner approved local guidance and verification: use existing PLN/TSK/MLS or approved external source; validate dates, dependencies, capacity and effort; same-source five-part schedule and actual Gantt rendering, no schema/runtime/status changes. Keep private case evidence out of publication. Owner reviewed the implementation report and separately approved publication of the exact 24 paths on main.

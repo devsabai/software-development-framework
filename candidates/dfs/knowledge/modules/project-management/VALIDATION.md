@@ -5,6 +5,8 @@ AI/Human checklist, not executable validator or proof of process acceptance. Rep
 V-01 Active knowledge identity, selection, authority, path and ownership: actual local files/version and selected domain, approved scope, no cross-domain writes. No Manager pin or activation required.
 DEC-083 delivery supplement: apply [Delivery](../../core/DELIVERY.md) actual content, source provenance, format and layout checks for requested documents using verified host capabilities, whether or not a Publisher is present. V-05 below is Publisher-specific; absent Publisher is not a blocker when another authorized exporter is actually verified. Record V-05 applicability honestly and separate delivery check evidence. Full view, actual file and missing format/approval must be reported; no fabricated pass.
 
+DEC-084 schedule supplement (no new validation ID): check [Schedule](SCHEDULE.md) source mapping and dates, inclusive range convention, invalid/TBD rows, actual vs planned, dependency/capacity gaps, full table coverage, rendered Gantt dates/labels and provenance, actual format/layout and issue gates. Missing renderer is partial/blocked for requested visualization. Preserve inherited checks below.
+
 V-02 Canonical envelope, H1, unique/reserved Project IDs, local type/prefix, timestamps, revisions and strict JSON. Check prior hashes; preserve actual history.
 V-03 Required metadata keys, meaningful null/gaps, optional reference syntax. Inspect authorized local records; unavailable foreign target is diagnostic only.
 V-04 Domain semantic checks:

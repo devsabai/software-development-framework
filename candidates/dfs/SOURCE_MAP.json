@@ -62,7 +62,7 @@
     "modules/project-management/VALIDATION.md": {
       "source": ".framework/installed/modules/project-management/VALIDATION.md",
       "sourceSha256": "a80d6dad6888dcbc2b9a0161f7b56f6fa5a540eb8344c04d195d98f046eaf300",
-      "candidateSha256": "8a611bf5b939c8c4e15c91f2ffb41d2fa26c895b2c5fe5c2b549ceef38e166a8",
+      "candidateSha256": "de78bc0919ab460da8120e6e40e106ea00091ed9e7fcec1006e8067909585316",
       "disposition": "adapted",
       "reason": "Align terminology and identity check with document-only profile; preserve artifact and validation rules"
     },
@@ -174,21 +174,21 @@
     "modules/project-management/AI.md": {
       "source": ".framework/installed/modules/project-management/AI.md",
       "sourceSha256": "9d590bbbefe5984b63db36128e44380f957c413e87c0d6677708c0a576f5d917",
-      "candidateSha256": "3a10759a5524581f5f4e6878557b294f44aef0bd4d3b129dd7a9a6b3d1f28d6a",
+      "candidateSha256": "ef4129c17162a29446ee8801bfee6898fa648f62539cd0a53d35a7d73bdf247b",
       "disposition": "adapted",
       "reason": "Replace Manager readiness/activation with Context and explicit task scope; retain routing"
     },
     "modules/project-management/README.md": {
       "source": ".framework/installed/modules/project-management/README.md",
       "sourceSha256": "a876ae133218e5da66d77a514817ba965865cbc30b960295d554e26afcd773a3",
-      "candidateSha256": "0f0684687976bfbae57d3690618897c0d01c1e050e5788983e2dd0726f7ad641",
+      "candidateSha256": "6a212fec7916f1cfd8867afec88cf98dfa0ce23b29a695d28f4323c7456e3926",
       "disposition": "adapted",
       "reason": "Document-only entry point and unchanged draft limitation"
     },
     "modules/project-management/RULES.md": {
       "source": ".framework/installed/modules/project-management/RULES.md",
       "sourceSha256": "8513761f499d25241ddd331e9658f08cc0cd06f68a4349d17fbc6d66b66ec6ae",
-      "candidateSha256": "6d0ed4ec302cbdae196bc9ed4116d767cfccefcea5119d7cf6a55d8feefe62f6",
+      "candidateSha256": "24ffbe636ac6fa66795575a5e48cac0ab1f04cb443733da457486744ff0ace99",
       "disposition": "adapted",
       "reason": "Replace managed update gate; preserve domain decision and record rules"
     },
@@ -307,7 +307,7 @@
     "VERSION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "12197772c06078c83f088917daf59a752d93ccb7bf683c8865552561eb766822",
+      "candidateSha256": "5a31298184f6a02f037b1ca43d6027e1c3c182c17f218a151e1de0a6224ccfff",
       "disposition": "new",
       "reason": "DEC-077 candidate guidance/template"
     },
@@ -517,7 +517,7 @@
     "roles/project-manager.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "88bd696dee33bcec92041f03921f02ef7eb96c73f592a9d7316a06a256091b47",
+      "candidateSha256": "f8363831f391f0c54dabb1746bff2af9fe63763881cc4403a38d1d2313b2f77c",
       "disposition": "new",
       "reason": "DEC-079 role, module availability or work-product guidance draft"
     },
@@ -804,7 +804,7 @@
     "core/tooling/diagram-rendering/README.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "e6c3cc59f239bc3ba7d1ca4c81881d1b88b6358b53baa780eba0be882c4ba8ce",
+      "candidateSha256": "81d29eaa5496c16dd9fddb5270c9d6bcf12fa827965d843e2a8d3ca7a681109d",
       "disposition": "new",
       "reason": "DEC-081 optional tooling documentary guidance"
     },
@@ -832,14 +832,14 @@
     "core/PROJECT_EXECUTION.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "0b7dfcc844522326cd52611d4ac0b512106121988d4e72c9d5be069285a6e525",
+      "candidateSha256": "a0dcaf10c8a4ab866f36f4c95e66160234cdc709cf8aab08be0134900e7a6189",
       "disposition": "new",
       "reason": "DEC-083 documentary project execution/delivery guidance"
     },
     "core/DELIVERY.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "b170891cf3ac17b85bf0665a49953436243ee570b584e154eab63c1349032751",
+      "candidateSha256": "c7292ba6fce09582a2eeaf7d8f572a9585803684145ba7c5a5420ddbe911b068",
       "disposition": "new",
       "reason": "DEC-083 documentary project execution/delivery guidance"
     },
@@ -853,16 +853,30 @@
     "core/DOCUMENT_CONVENTIONS.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "08d07f53b8b64df5bcce2e165b4cf8a704bedb2a94985db07d1a33a47f21b440",
+      "candidateSha256": "dbae465ed23d3e12a765c25ab722990e9a825813bfa57112c54b83256e9cf7fd",
       "disposition": "new",
       "reason": "DEC-083 document presentation and style convention"
     },
     "core/DOCUMENT_STYLE.md": {
       "source": null,
       "sourceSha256": null,
-      "candidateSha256": "b8022b47b3cde8ba874f8502cb02c3f4a14ec27bc3884f7e241422343f1187e3",
+      "candidateSha256": "01d758cd037dd70feb87493d892d449f107f29d85cab5dea62bd7c7a20537403",
       "disposition": "new",
       "reason": "DEC-083 document presentation and style convention"
+    },
+    "modules/project-management/SCHEDULE.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "1e723117e44ae25ce05e811b20f3aa34b1bb4c8221f4185322d6ff3aa0818106",
+      "disposition": "new",
+      "reason": "DEC-084 schedule and optional Gantt guidance"
+    },
+    "core/tooling/diagram-rendering/GANTT.md": {
+      "source": null,
+      "sourceSha256": null,
+      "candidateSha256": "bb27882ba59cfa3e5c53ed15f9c568600cb81351b8a3a6b560c94799a96de2cc",
+      "disposition": "new",
+      "reason": "DEC-084 schedule and optional Gantt guidance"
     }
   }
 }

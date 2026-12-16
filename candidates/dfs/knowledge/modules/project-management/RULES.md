@@ -14,3 +14,5 @@ Common envelope: UTF-8 H1 matching title, first fenced JSON object, id/type/titl
 Update knowledge only under [approved adoption/update](../../ADOPTION.md), preserving canonical records, config and generations. No implicit migration/downgrade; do not change another Domain. Re-read active rules and affected records after update; unresolved historical recovery or incompatible contracts stop affected work.
 
 DEC-083: apply [Project execution](../../core/PROJECT_EXECUTION.md) and [Delivery](../../core/DELIVERY.md) for authorized outcomes, handoffs, actual decisions, useful draft gaps, document composition and stale/revision checks. Preserve existing artifact/process fields, status, owner and approval gates.
+
+DEC-084: when schedule/timeline data is supplied for authorized Project Plan work, follow [Project schedule and Gantt](SCHEDULE.md): reconcile source and existing records, validate dates and dependencies, compose overview, rendered timeline, full activity schedule, proposed/actual milestones and grouped issues. Preserve existing canonical contracts, unknowns and actual approval gates. No mandatory renderer; report partial if required chart cannot be produced.

@@ -55,3 +55,5 @@ DEC-082 implementation candidate (Owner-approved publication): ordinary Adopt/Up
 DEC-083 implementation candidate (Owner-approved publication): role-driven execution and work-product delivery; 122 knowledge documents, maximum consumer selection 114 (PM/RE/SD/UX), PM/RE-only 83; eight planned placeholders excluded. See [Project execution](knowledge/core/PROJECT_EXECUTION.md), [Delivery](knowledge/core/DELIVERY.md). Existing status and artifact templates retained; actual independent acceptance and Sarabun DOCX layout verification pending.
 
 Clinic One (Case Study) is retained by name in source-level aggregate verification reporting only. Detailed review drafts, actual Project records and generated test documents are private authoring evidence, excluded from publication and consumer Knowledge.
+
+DEC-084 implementation candidate (Owner-approved publication): Project Schedule & Gantt Visualization; 124 knowledge files, PM/RE subset 85, all four selected 116. Existing module status and contracts retained. No runtime; independent acceptance pending.

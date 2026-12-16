@@ -136,7 +136,7 @@ def flow_errors(metadata):
 class DfsSourceTests(unittest.TestCase):
     def test_static_inventory_and_provenance(self):
         candidate = files(KNOWLEDGE)
-        self.assertEqual(len(candidate), 122)
+        self.assertEqual(len(candidate), 124)
         self.assertEqual(set(candidate), set(MAP["files"]))
         self.assertNotIn("SOURCE_MAP.json", candidate)
         self.assertTrue(all(Path(n).suffix in (".md", ".json") for n in candidate))
@@ -213,9 +213,9 @@ class DfsSourceTests(unittest.TestCase):
                     self.assertTrue(target.exists(), (f, target))
                 self.assertEqual(len(list((p / ".aisdf/roles").glob("*.md"))), 13)
                 if selected == DOMAINS:
-                    self.assertEqual(len(files(p / ".aisdf")), 83)
+                    self.assertEqual(len(files(p / ".aisdf")), 85)
                 if selected == SELECTABLE:
-                    self.assertEqual(len(files(p / ".aisdf")), 114)
+                    self.assertEqual(len(files(p / ".aisdf")), 116)
                 for planned in (KNOWLEDGE / "modules").iterdir():
                     if planned.name not in SELECTABLE:
                         self.assertFalse((p / ".aisdf/modules" / planned.name).exists())
@@ -586,7 +586,7 @@ class DfsSourceTests(unittest.TestCase):
         folder = KNOWLEDGE / "core/tooling"
         required = {"README.md", "CAPABILITY_DETECTION.md", "FALLBACK.md", "document-export.md",
                     "diagram-rendering/README.md", "diagram-rendering/MERMAID.md",
-                    "diagram-rendering/OFFLINE.md", "diagram-rendering/TROUBLESHOOTING.md"}
+                    "diagram-rendering/OFFLINE.md", "diagram-rendering/TROUBLESHOOTING.md", "diagram-rendering/GANTT.md"}
         self.assertEqual(set(files(folder)), required)
         guide = (folder / "CAPABILITY_DETECTION.md").read_text()
         for state in ("available", "not-installed", "unverified", "failed", "not-required"):
@@ -659,7 +659,7 @@ class DfsSourceTests(unittest.TestCase):
             for name, value in before.items():
                 if name != "project-context/aisdf-selection.md":
                     self.assertEqual((p / name).read_bytes(), value)
-            self.assertEqual(len(files(p / ".aisdf")), 114)
+            self.assertEqual(len(files(p / ".aisdf")), 116)
             self.assertFalse((p / ".aisdf/modules/verification-validation").exists())
         readme = (ROOT / "README.md").read_text()
         self.assertEqual(readme.count("Knowledge revision:"), 2)
@@ -771,3 +771,41 @@ class DfsSourceTests(unittest.TestCase):
             self.assertFalse(valid_flow(alias))
         self.assertIn("DOCUMENT_STYLE.md", (KNOWLEDGE / "core/DELIVERY.md").read_text())
         self.assertIn("DOCUMENT_CONVENTIONS.md", (KNOWLEDGE / "core/DELIVERY.md").read_text())
+
+
+    def test_dec084_schedule_policy_and_date_fixture(self):
+        from datetime import date, timedelta
+        pm = (KNOWLEDGE / "modules/project-management/SCHEDULE.md").read_text()
+        gantt = (KNOWLEDGE / "core/tooling/diagram-rendering/GANTT.md").read_text()
+        for phrase in ("Schedule Overview", "Project Timeline", "Activity Schedule", "Milestones", "Schedule Issues", "not mandays", "No invented dependencies"):
+            self.assertIn(phrase, pm)
+        for phrase in ("MM-001", "finish + one day", "no automatic excludes", "Schedule Source:"):
+            self.assertIn(phrase, gantt)
+        # Synthetic example; no consumer executable validator and no customer data.
+        rows = [("1", "2027-01-04", "2027-01-08"), ("2", "2027-01-08", "2027-01-08"), ("3", "2027-01-09", "2027-01-08"), ("4", None, None), ("5", "2027-02-30", "2027-03-02"), ("6", "2026-12-31", "2027-01-01")]
+        bars, gaps = {}, {}
+        for key, a, b in rows:
+            if not a or not b:
+                gaps[key] = "TBD"; continue
+            try:
+                start, finish = date.fromisoformat(a), date.fromisoformat(b)
+                if finish < start:
+                    raise ValueError("reversed")
+            except ValueError:
+                gaps[key] = "invalid"; continue
+            bars[key] = (start.isoformat(), (finish + timedelta(days=1)).isoformat())
+        self.assertEqual(bars, {"1": ("2027-01-04", "2027-01-09"), "2": ("2027-01-08", "2027-01-09"), "6": ("2026-12-31", "2027-01-02")})
+        self.assertEqual(gaps, {"3": "invalid", "4": "TBD", "5": "invalid"})
+        self.assertEqual(set(bars) | set(gaps), {r[0] for r in rows})
+        self.assertFalse(set(bars) & set(gaps))
+
+    def test_dec084_schedule_overlap_and_dependency_fixture(self):
+        # Synthetic policy illustration: overlap is a signal, not a dependency.
+        rows = {"TSK-001": ("A", "2027-01-04", "2027-01-08"), "TSK-002": ("A", "2027-01-08", "2027-01-09"), "TSK-003": ("B", "2027-01-08", "2027-01-10")}
+        overlaps = [(a,b) for a,x in rows.items() for b,y in rows.items() if a < b and x[0] == y[0] and max(x[1],y[1]) <= min(x[2],y[2])]
+        self.assertEqual(overlaps, [("TSK-001","TSK-002")])
+        dependencies = {"TSK-001": [], "TSK-002": ["TSK-001"], "TSK-003": ["TSK-999"]}
+        self.assertEqual([(a,b) for a,ds in dependencies.items() for b in ds if b not in rows], [("TSK-003","TSK-999")])
+        self.assertEqual([(a,b) for a,ds in dependencies.items() for b in ds if b in rows and rows[b][2] >= rows[a][1]], [("TSK-002","TSK-001")])
+        self.assertNotIn("TSK-002", dependencies["TSK-001"])
+        self.assertIn("no invented", (KNOWLEDGE / "core/DELIVERY.md").read_text())

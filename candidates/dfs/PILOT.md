@@ -54,3 +54,5 @@ Same-author disposable trial: 31 draft records (PM 8, RE 8, SD 8, UX 7), all 15 
 ## DEC-083 real-use acceptance (pending)
 
 Exercise normal Adopt/Update and one broad authorized PM/BA/SA document task. Assess AC01–10: source/context; plan and handoffs; selected canonical records; complete readable Plan/SRS; scoped Functional Design/Flow; same-data MD/DOCX with actual evidence; grouped PM decisions; affected revision regeneration and issued-copy preservation; fresh-session reconciliation; no fabricated approvals or estimates. Synthetic checks are authoring evidence, not actual independent acceptance. Report unavailable formats, actual source/role scope and sanitized feedback. No separate setup prompt, mandatory session switch for normal use, or readiness promotion.
+
+DEC-084: exercise authorized timeline intake through normal PM work, validate raw dates/units and mapping, produce five-part schedule, actual render and format parity; verify invalid/TBD rows and no false completion. Clinic One (Case Study) aggregate evidence only; raw case data and sample files remain private. No independent acceptance implied.

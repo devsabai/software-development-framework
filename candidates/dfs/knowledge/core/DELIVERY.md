@@ -30,3 +30,7 @@ On authorized decision or source change, compare exact bytes/revisions, map impa
 ## DEC-083 presentation and style
 
 Apply [Document conventions](DOCUMENT_CONVENTIONS.md) and [Document style](DOCUMENT_STYLE.md) to all new/regenerated readable work products. Keep source IDs and revisions unchanged; same content and display labels in all formats. For diagrams render actual Mermaid with MM- aliases and Sarabun when supported, preserve source/mapping, embed verified SVG or high-resolution PNG in DOCX, use Flow Source caption. No raw Mermaid code in customer DOCX by default. If required render/font unsupported report partial/unverified and seek approved alternative. Record actual style choice, source and output hashes; style-only changes do not increment canonical revision. Preserve issued copies.
+
+## DEC-084 schedule presentation
+
+When Project Plan has schedule data, include overview, rendered Gantt, activity schedule, milestones and issues; use `modules/project-management/SCHEDULE.md` when PM selected (otherwise authorized external mapping or informal guidance). Same source selection across MD, chart and DOCX, preserve invalid/TBD rows outside bars, no invented dates/effort/completion. Use [Gantt guidance](tooling/diagram-rendering/GANTT.md), authorized renderer or explicit partial fallback. Preserve exact issued copies.
