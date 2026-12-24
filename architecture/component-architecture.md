@@ -56,7 +56,7 @@ Maintains durable Project facts, constraints, architecture, technology choices, 
 
 ### 2.7 Work Product Management
 
-Defines work-product types, ownership, expected content, quality criteria, version/change history, and relationships. Work Products are durable Project records shared by humans and AI. The AI must read current files before acting and preserve human changes. Formora is the intended primary native file format for AISDF Work Products: AI operates directly on the XML files, while Human users View/Edit the same files in the Formora Application. The file itself is the shared content source of truth. Any task/review/approval/baseline governance is owned by AISDF or the consuming Project, not by Formora.
+Defines work-product types, ownership, expected content, quality criteria, version/change history, and relationships. Work Products are durable Project records shared by humans and AI. The AI must read current files before acting and preserve human changes. Formora is the primary native file format for AISDF Work Products from the outset, with Document (`.fdoc`) for document-oriented artifacts and Sheet (`.fsheet`) for structured Project data such as tasks, timelines, schedules, traceability, and test records where the adopted specification supports them. Gantt and Kanban are views over Sheet data, not separate file types. AI operates directly on the XML files, while Human users View/Edit the same files in the Formora Application. The file itself is the shared content source of truth. Any task/review/approval/baseline governance is owned by AISDF or the consuming Project, not by Formora.
 
 ### 2.8 Planning and Project Control
 
@@ -95,7 +95,7 @@ The following concepts are shared across components:
 - **Framework Revision:** the exact Framework release or source revision adopted by a Project.
 - **Applicability Record:** the Project's explicit rationale for applying or not applying a base or extension element.
 
-Detailed schemas and file formats are not established by this overview. AISDF's intended primary Work Product format is Formora XML, but integration must follow the current published Formora contract and its maturity status. Framework Execution Work files under `.workspace/` are operational records for the AI and are separate from Project-owned Formora Work Products.
+Detailed schemas and file formats are not established by this overview. AISDF's primary Work Product format is Formora XML in the two types Document (`.fdoc`) and Sheet (`.fsheet`). The current published Formora Core/Document/Sheet Draft specifications are adopted as the working contract from the outset; alternative formats are future interoperability options rather than primary outputs. Integration must follow the exact published contract and its maturity status. Framework Execution Work files under `.workspace/` are operational records for the AI and are separate from Project-owned Formora Work Products.
 
 ## 4. Dependency and integrity rules
 

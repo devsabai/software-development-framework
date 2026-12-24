@@ -42,7 +42,7 @@ project-root/
 │   ├── system-context.md
 │   └── discovery/
 ├── document/
-│   ├── project-management/   # Project Work Products (Formora files where supported)
+│   ├── project-management/   # Formora Document (.fdoc) and Sheet (.fsheet) Work Products
 │   ├── requirements/
 │   ├── architecture/
 │   ├── development/
@@ -72,7 +72,7 @@ This is a target example, not a requirement to create every listed file or folde
 - `.aisdf/framework/` is the Project's installed snapshot, not an independent canonical Framework.
 - `.aisdf/config/` records how the Project uses or tailors the Framework.
 - `.context/` is the durable source for Project context facts and decisions designated there.
-- `document/` is the source for the current state of Project Work Products, including Project plans and Project Work Management Task status where defined. Formora XML is the intended primary format for these shared artifacts; AI accesses the XML directly and Human users use the Formora Application to View/Edit the same files.
+- `document/` is the source for the current state of Project Work Products, including Project plans and Project Work Management Task status where defined. Formora Document (`.fdoc`) and Sheet (`.fsheet`) are the primary formats for these shared artifacts; AI accesses the XML directly and Human users use the Formora Application to View/Edit the same files.
 - `.workspace/` holds AISDF/AI Framework Execution Work such as the AI's execution plans, progress records, and validation notes. It is not a Project Work Product repository, is not a substitute for `document/`, and should remain private/local unless explicitly designated otherwise.
 - Source code and other Project assets remain authoritative for their respective implementation content.
 - Conversation history can provide context but must not replace the current repository files as the durable Project record.
@@ -141,7 +141,7 @@ A newer Repository revision does not itself authorize an update. The User's requ
 
 ## 8. Work Product collaboration and Formora files
 
-Work Products in `document/` are shared working artifacts. Formora is intended to provide the primary native file format for these artifacts (for example, `.fdoc` for document-oriented content and `.fsheet` for structured sheet data, subject to the applicable Formora specification and release status).
+Work Products in `document/` are shared working artifacts. Formora is the primary native file format for these artifacts from the outset, using exactly two primary file types: Document (`.fdoc`) for document-oriented content and Sheet (`.fsheet`) for structured Project data. Tasks, backlogs, timelines, schedules, traceability, test cases/results, and resource allocation belong in Sheet where supported by the adopted specification. Gantt and Kanban are views over Sheet data, not separate file types. The current published Formora Core/Document/Sheet Draft specifications are adopted as the working contract; AISDF can be used before Formora reaches normative release.
 
 - AI reads and writes the XML files directly; it does not use the Formora Application to perform file operations.
 - Human users open and edit the same underlying files through the Formora Application, whose scope is View/Edit only.
@@ -153,14 +153,18 @@ Work Products in `document/` are shared working artifacts. Formora is intended t
 
 Task status belongs in the designated Project Work Product or Project system of record. Gantt, Kanban, and other views must derive from or synchronize with authoritative Project task data under a separately specified contract.
 
-### 8.1 Formora specification maturity gate
+### 8.1 Formora Draft adoption and compatibility policy
 
-The Formora Core, Document, and Sheet specifications reviewed for this architecture are Draft 1.0.0 and are not ready for normative release. Until a normative release and preservation-capable Writer are demonstrated:
+AISDF does not wait for Formora to reach normative release. It adopts the current published Core, Document, and Sheet specifications as the working file contract from the outset. The AWR-045 review examined the [Formora Specification Repository](https://github.com/devsabai/formora-spec) at revision `52229cd2fa1165c83e96078c52efc66925a03cc3`; Core, Document, and Sheet 1.0.0 were Draft and not release-ready at that revision. Record the exact specification revision used by each Framework release or adopting Project.
+
+The two primary Work Product types are Document (`.fdoc`) and Sheet (`.fsheet`). AISDF creates these as its default outputs. Other formats are not parallel primary formats; import/export, conversion, or external-tool-specific formats may be added later as interoperability capabilities.
+
+The Formora Core, Document, and Sheet specifications reviewed for this architecture are Draft 1.0.0 and are not ready for normative release. Until normative specifications and preservation-capable Writer behavior are demonstrated:
 - treat the XML structures and extensions as draft contracts and record the exact specification revision used;
 - use available XSD/Schematron validation only as partial evidence, not proof of full conformance;
 - do not destructively rewrite existing files when unknown-content preservation cannot be guaranteed;
 - refuse unsupported or lossy updates and report the reason;
-- create new artifacts only under an explicit Draft-support policy for the adopting Project.
+- AISDF adoption explicitly authorizes creating new `.fdoc` and `.fsheet` artifacts using capabilities defined by the adopted Draft specifications; a consuming Project may impose stricter local restrictions.
 
 ## 9. Open specifications
 

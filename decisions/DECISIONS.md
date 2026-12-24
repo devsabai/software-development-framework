@@ -69,13 +69,21 @@ The repository README must provide copy-ready prompts for installing AISDF into 
 
 Formora is the native file-format owner and Human-facing Application Editor for AISDF's shared Work Products. The Formora Application provides View/Edit only and does not define or manage a document lifecycle. AI/AISDF reads, creates, validates, and edits the underlying XML files directly according to the applicable Formora specification; it does not use the Formora Application, and AI file operations do not depend on a Formora API, SDK, MCP server, or runtime. Human users View/Edit the same files through the Formora Application. The shared files are the single source of truth for artifact content.
 
-Formora is the intended primary collaboration format for AISDF Work Products, replacing Markdown, Word, and Excel as primary working formats. Markdown and other formats remain permissible where required by external tools, repository conventions, or interoperability. AISDF must not invent Formora structures or extensions. Formora itself has no lifecycle; any Project task status, review, approval, or baseline governance is owned by AISDF/Project processes.
+Formora is the primary native collaboration format for AISDF Work Products from the outset, using Document (`.fdoc`) and Sheet (`.fsheet`) as the two primary file types. Markdown, Word, Excel, and other formats are not primary AISDF Work Product outputs; they may be added later for interoperability or used where external tools/repository conventions require them. AISDF must not invent Formora structures or extensions. DEC-017 defines the Formora-first Work Product strategy and Draft adoption policy. Formora itself has no lifecycle; any Project task status, review, approval, or baseline governance is owned by AISDF/Project processes.
 
 The reviewed Formora Core/Document/Sheet 1.0.0 specifications are Draft and not release-ready. Until normative specifications and preservation-capable write behavior are demonstrated, AISDF must use explicit Draft compatibility gates, report partial validation limits, preserve IDs/references/order/unknown content, detect stale/concurrent edits where possible, and refuse lossy rewrites.
 
 ## DEC-016 — Separate Project Work Management from Framework Execution Work
 
 Project Work Management Tasks are delivery/project activities assigned to Project roles or people, governed by Project plans/schedules/status and represented in Project Work Products (normally under `document/`). Framework Execution Work is the AI's own operational plan and step-by-step record for performing a Framework/repository task; it is kept under the private `.workspace/` area. These are distinct work domains: `.workspace/` is not the Project Work Product repository, and Project task status must not be conflated with AI execution progress.
+
+## DEC-017 — Formora-first Work Product Strategy
+
+AISDF adopts Formora as its primary native Work Product format from the outset and does not make Formora's normative completion a prerequisite for AISDF adoption or use. AISDF has exactly two primary native Work Product file types: Document (`.fdoc`) for document-oriented artifacts and Sheet (`.fsheet`) for structured Project data. Document covers artifacts such as Project Briefs, requirements, architecture, technical specifications, meeting records, decisions, and reports. Sheet covers tasks, backlogs, timelines, schedules, traceability, test cases/results, and resource allocation where supported by the adopted Formora Sheet specification. Gantt and Kanban are views over Sheet data, not separate file types.
+
+AISDF adopts the current published Formora Core, Document, and Sheet specifications as its working contract even while Draft. The reviewed 1.0.0 specifications were Draft and not release-ready at AWR-045 reference revision `52229cd2fa1165c83e96078c52efc66925a03cc3`. Implementations must record the exact specification revision and supported capability level, use only defined structures and semantics, disclose partial validation, preserve unknown content and identifiers where required, and refuse unsupported or lossy writes. Incomplete Draft areas are tracked as constraints and future Formora specification work, not filled by AISDF invention.
+
+Markdown, Word, Excel, CSV, JSON, and other formats are not primary AISDF Work Product output formats. Import/export, conversion, and external-tool-specific formats may be added later as interoperability capabilities without changing AISDF's Formora-first architecture.
 
 ## Open details
 
