@@ -4,7 +4,7 @@ This register captures the architectural direction agreed for the new AISDF base
 
 ## DEC-001 — AI Operating Framework
 
-AISDF is an AI Operating Framework for Software Project Development. It defines how AI roles collaborate with humans, execute project processes, manage work products, and follow governance. It is not centered on an installer, CLI, or additional runtime tool.
+AISDF is an AI Operating Framework for Software Project Development. It defines how AI roles collaborate with humans, execute Project processes, manage Work Products, and follow governance. It is not centered on a mandatory installer, CLI, or additional runtime tool.
 
 ## DEC-002 — Hybrid AI Role Operating Model
 
@@ -12,11 +12,11 @@ Adopt both PM-centric orchestration and direct specialist-role access. Both path
 
 ## DEC-003 — User Intent Understanding
 
-Interpret what the user wants the AI to do, not only the topic mentioned. Recognize inquiry, action request, advice request, review request, information/context, decision/approval, and discussion/exploration. Multiple intents may coexist. Apply the corresponding response, prerequisite, authority, and clarification rules.
+Interpret what the User wants the AI to do, not only the topic mentioned. Recognize inquiry, action request, advice request, review request, information/context, decision/approval, and discussion/exploration. Multiple intents may coexist. Apply the corresponding response, prerequisite, authority, and clarification rules.
 
 ## DEC-004 — Methodology Tailoring
 
-Do not mandate one project methodology. Support Agile, Waterfall, iterative, incremental, and hybrid approaches, tailored to Project context.
+Do not mandate one Project methodology. Support Agile, Waterfall, iterative, incremental, evolutionary, and hybrid approaches, tailored to Project context while retaining applicable ISO base coverage.
 
 ## DEC-005 — Formora as Separate Format Owner
 
@@ -24,16 +24,47 @@ Formora is a separate Project and owns XML-based file-format specifications. AIS
 
 ## DEC-006 — Hybrid Formora Integration
 
-Support specification-based XML integration and API-based integration when Formora publishes an API. Do not assume APIs, schemas, extensions, or endpoints before they are defined. Validate compatibility and preserve equivalent work-product behavior across integration paths.
+Support specification-based XML integration and API-based integration when Formora publishes an API. Do not assume APIs, schemas, extensions, or endpoints before they are defined. Validate compatibility and preserve equivalent Work Product behavior across integration paths.
 
 ## DEC-007 — Project Data and Update Separation
 
-Separate Framework-managed definitions, Project customization, and Project-owned work products. Framework updates must preserve Project customization, human edits, and generated work products. Changes require appropriate traceability and governance.
+Separate Framework-managed definitions, Project configuration, Project Context, and Project-owned Work Products. Framework updates must preserve Project customization, human edits, and generated Work Products. Changes require appropriate traceability and governance.
 
 ## DEC-008 — Human Authority and Governed Collaboration
 
-Human direction, decisions, and approvals remain explicit. AI acts within assigned role and delegated authority. Work-product governance distinguishes editing, review, approval, and baselining; direct role access cannot bypass these controls.
+Human direction, decisions, and approvals remain explicit. AI acts within assigned role and delegated authority. Work Product governance distinguishes editing, review, approval, and baselining; direct role access cannot bypass these controls.
+
+## DEC-009 — ISO/IEC 29110-5-1-2:2025 as the Non-removable Base
+
+Use ISO/IEC 29110-5-1-2:2025, *Software engineering guidelines for the generic Basic profile*, as the base for AISDF's software Project Management and Software Implementation coverage. Retain traceability to the full standard structure, including main-body clauses, roles, Work Products, tool considerations, and Annexes A–E. AISDF may add suitable extensions but must not silently remove or omit ISO-derived elements. Project tailoring records applicability and rationale without deleting the Framework mapping. Preserve the distinction between main-body requirements and informative annex guidance. Do not claim conformity or certification without a separate evidence-based assessment.
+
+## DEC-010 — Specification and Usability Develop Together
+
+Develop AISDF specifications and practical usability in parallel. Provide a usable initial Framework and draft Work Products early; use evidence and feedback from real Project adoption to refine the Framework through controlled revisions. Foundation and Architecture are established before detailed implementation.
+
+## DEC-011 — Three Project Adoption Scenarios
+
+Support (a) new Projects, (b) existing Projects without AISDF, and (c) existing AISDF Projects requesting a Framework update. New Projects receive an appropriate starter workspace and draft Work Products. Existing Projects are inspected and documented in Project Context before Work Product generation is expanded. Framework updates are explicitly initiated by the User.
+
+## DEC-012 — Project Workspace Separation
+
+Adopt the target separation:
+- `.aisdf/framework/`: revision-identified Framework snapshot;
+- `.aisdf/config/`: Project-owned Framework configuration and tailoring;
+- `.aisdf/metadata/`: installation revision and update history;
+- `.context/`: Project facts, architecture, constraints, decisions, and discovery;
+- `document/`: Project-owned Work Products collaboratively used by humans and AI.
+
+The exact metadata schema and detailed folder taxonomy remain open for specification. Existing Project conventions and data must be inspected and preserved during adoption.
+
+## DEC-013 — Safe Framework Installation and Update
+
+The canonical AISDF Repository is the source of Framework revisions; each adopting Project holds a local snapshot. Installation and update require an explicit User request. Update operations compare revisions, inspect local changes, update only Framework-managed content, and preserve Project configuration, Context, Work Products, source code, and human edits. Project-owned migrations are separate governed changes.
+
+## DEC-014 — README as the Adoption Entry Point
+
+The repository README must provide copy-ready prompts for installing AISDF into a new or existing Project and for checking/updating an installed Framework. Prompts must require inspection, planning, preservation of Project data, validation, and a clear report.
 
 ## Open details
 
-Role catalog, authority matrix, component specifications, process/workflow definitions, work-product catalog, lifecycle transitions, traceability model, quality criteria, adoption/update procedure, and Formora contract details remain to be designed and validated. No unresolved detail is silently treated as decided.
+Detailed role catalogue, authority matrix, component interfaces, process/task definitions, Work Product catalogue, lifecycle transitions, task-status and board synchronization, traceability model, quality criteria, manifest schema, installation/update procedure, conflict resolution, and conformity evidence criteria remain to be designed and validated. No unresolved detail is silently treated as decided.
