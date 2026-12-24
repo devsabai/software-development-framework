@@ -10,6 +10,8 @@ AISDF develops its specification and practical usability together: the Framework
 - **AI performs delegated work.** AI analyzes, proposes, creates and updates work products, coordinates roles, verifies work, and reports evidence within its authority.
 - **The Framework defines the way of working.** A consuming Project provides its own context, constraints, decisions, and work products.
 - **Shared files are the working record.** AI must read the current Project files before continuing work; conversation history does not replace the repository's authoritative records.
+- **Formora is the primary collaboration format.** AI works directly with the XML files; Human users View/Edit those same files through the Formora Application. The editor is not an AI runtime dependency and does not own a document lifecycle.
+- **Separate Project work from AI execution work.** Project Work Management Tasks and Work Products belong to the Project (normally `document/`); AI Framework Execution Work belongs in the private `.workspace/` area.
 - **No mandatory methodology.** Projects may use Agile, Waterfall, iterative, incremental, evolutionary, or hybrid approaches as appropriate.
 - **ISO-based, extensible.** ISO/IEC 29110-5-1-2:2025 is the base for the software Basic profile coverage. AISDF retains traceability to the full base and adds extensions without silently removing ISO-derived elements.
 
@@ -18,7 +20,8 @@ AISDF develops its specification and practical usability together: the Framework
 1. Read [AISDF Framework Entry Point](AISDF.md).
 2. Review [Architecture Overview](architecture/overview.md).
 3. Understand [Foundation and Scope](architecture/foundation-and-scope.md), [Component Architecture](architecture/component-architecture.md), [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md), and [ISO Base and Traceability](architecture/iso-base-and-traceability.md).
-4. Use one of the prompts below to ask an AI to install or update AISDF in a Project.
+4. Review the [Formora collaboration boundary](AISDF.md#formora-collaboration-boundary) and [Decision Register](decisions/DECISIONS.md).
+5. Use one of the prompts below to ask an AI to install or update AISDF in a Project.
 
 ## Install AISDF into a Project
 

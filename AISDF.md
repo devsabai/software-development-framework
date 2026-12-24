@@ -57,7 +57,8 @@ An adopting Project separates:
 - `.aisdf/config/`: Project-owned Framework configuration and tailoring;
 - `.aisdf/metadata/`: installation revision and update history;
 - `.context/`: durable Project facts, architecture, constraints, decisions, and discovery;
-- `document/`: Project-owned Work Products shared by humans and AI.
+- `document/`: Project-owned Work Products shared by humans and AI, with Formora XML as the intended primary native format.
+- `.workspace/`: private AI/Framework Execution Work plans and progress records; not Project Work Products and not a substitute for `document/`.
 
 New Projects receive suitable initial Context and draft Work Products. Existing Projects are first inspected and documented in Context; substantial new Work Products are created when requested. Framework updates occur only when the User explicitly asks, and protect Project-owned content.
 
@@ -67,10 +68,17 @@ See [Project Adoption and Workspace Structure](architecture/project-adoption-and
 
 Human and AI collaborators work against shared Project Work Products with traceable changes. Governance distinguishes editing, reviewing, approving, and baselining authority. AI reads the latest repository state before continuing and preserves human changes. File creation or task completion markers do not by themselves imply approval or baselining.
 
-## Formora boundary
+## Formora collaboration boundary
 
-Formora is a separate Project and the designated editor/specification owner for XML-based Work Product formats. AISDF consumes Formora's published format specifications and, when actually available, its API contracts. Specification-based XML integration and API-based integration are both supported; neither API availability nor a file schema, extension, or endpoint is assumed before Formora defines it. Both paths must preserve compatible behavior and version validation.
+Formora is a separate Project that defines the XML-based native file formats and provides the Application Editor for Human users. The Formora Application is an editor only: its user-facing scope is View and Edit; it does not own a document or project lifecycle.
 
+AISDF and AI access Formora files directly as files. AI reads, creates, validates, and edits the XML content according to the applicable Formora specification; it does not operate through the Formora Application. The Formora Application is not an AI runtime dependency, and AI file operations do not require a Formora API, SDK, MCP server, or application runtime. Human users open and edit the same underlying files through the Formora Application. Those shared files are the single source of truth for the artifact content.
+
+Formora is intended to be the primary collaboration format for AISDF Work Products, replacing Markdown, Word, and Excel as the primary working formats. Markdown and other formats remain acceptable where required by external tools, repository conventions, or interoperability constraints. AISDF must consume Formora's actual specifications rather than inventing XML structures, attributes, or extensions.
+
+Formora itself has no lifecycle. Any Project task status, review, approval, or baseline governance belongs to AISDF or the consuming Project and must not be represented as a Formora-native lifecycle unless a future Formora specification explicitly defines such a capability.
+
+The reviewed Formora Core/Document/Sheet specifications are Draft 1.0.0 and not ready for normative release. Until a stable release and preservation-capable writer are demonstrated, AISDF must treat compatibility as draft-aware, validate only to the level supported by the available schemas/rules, preserve unknown content and identifiers, detect stale/concurrent edits, and refuse lossy rewrites. See [DEC-015](decisions/DECISIONS.md#dec-015-formora-as-the-shared-native-collaboration-format) and [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md).
 ## Scope boundary
 
 AISDF defines the operating Framework and its Work Product requirements. It does not define a competing XML format, duplicate Formora's schemas, or assume a particular editor implementation. Detailed specifications are added through explicit decisions and verified Project evidence.

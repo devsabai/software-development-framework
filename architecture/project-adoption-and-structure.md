@@ -42,12 +42,13 @@ project-root/
 │   ├── system-context.md
 │   └── discovery/
 ├── document/
-│   ├── project-management/
+│   ├── project-management/   # Project Work Products (Formora files where supported)
 │   ├── requirements/
 │   ├── architecture/
 │   ├── development/
 │   ├── testing/
 │   └── quality/
+├── .workspace/               # AI/framework execution work; private, not Project Work Products
 ├── src/
 └── README.md
 ```
@@ -71,7 +72,8 @@ This is a target example, not a requirement to create every listed file or folde
 - `.aisdf/framework/` is the Project's installed snapshot, not an independent canonical Framework.
 - `.aisdf/config/` records how the Project uses or tailors the Framework.
 - `.context/` is the durable source for Project context facts and decisions designated there.
-- `document/` is the source for the current state of its Work Products, including plans and task status where the Project defines them.
+- `document/` is the source for the current state of Project Work Products, including Project plans and Project Work Management Task status where defined. Formora XML is the intended primary format for these shared artifacts; AI accesses the XML directly and Human users use the Formora Application to View/Edit the same files.
+- `.workspace/` holds AISDF/AI Framework Execution Work such as the AI's execution plans, progress records, and validation notes. It is not a Project Work Product repository, is not a substitute for `document/`, and should remain private/local unless explicitly designated otherwise.
 - Source code and other Project assets remain authoritative for their respective implementation content.
 - Conversation history can provide context but must not replace the current repository files as the durable Project record.
 
@@ -137,17 +139,28 @@ A newer Repository revision does not itself authorize an update. The User's requ
 - Validate internal links, required files, compatibility, and affected work-product references after an update.
 - If safe reconciliation is not possible, stop the affected change and ask the User for a decision.
 
-## 8. Work Product collaboration
+## 8. Work Product collaboration and Formora files
 
-Work Products in `document/` are shared working artifacts:
-- AI may create a draft based on approved context and task instructions.
-- User may edit files directly in the repository.
-- Before continuing work, AI reads the current Work Product and checks its status and changes.
-- AI may update task status and related plans when authorized by the Project workflow.
-- AI must preserve human edits and resolve conflicting changes transparently.
-- Approval and baselining remain explicit governance events; file creation or a task checkbox alone does not imply approval.
+Work Products in `document/` are shared working artifacts. Formora is intended to provide the primary native file format for these artifacts (for example, `.fdoc` for document-oriented content and `.fsheet` for structured sheet data, subject to the applicable Formora specification and release status).
 
-Task status should be maintained in the designated Project Work Product or system of record. If a Gantt, Kanban, or spreadsheet view is introduced later, it must derive from or synchronize with the authoritative task data under a separately defined contract.
+- AI reads and writes the XML files directly; it does not use the Formora Application to perform file operations.
+- Human users open and edit the same underlying files through the Formora Application, whose scope is View/Edit only.
+- The shared file is the single source of truth for artifact content; neither an AI-only copy nor an editor-only copy is authoritative.
+- Formora has no document lifecycle. Project task status, review, approval, and baseline governance are defined by AISDF/Project processes and remain separate from the editor and file format.
+- Before continuing work, AI reads the current file and checks for newer changes. It must preserve IDs, references, ordering, and unknown content where required by the format contract.
+- AI must detect stale/concurrent edits where possible and must not overwrite newer human changes. If safe preservation cannot be guaranteed, it must stop or use a read-only path rather than perform a lossy rewrite.
+- Approval and baselining remain explicit Project governance events; file creation or a task checkbox alone does not imply approval.
+
+Task status belongs in the designated Project Work Product or Project system of record. Gantt, Kanban, and other views must derive from or synchronize with authoritative Project task data under a separately specified contract.
+
+### 8.1 Formora specification maturity gate
+
+The Formora Core, Document, and Sheet specifications reviewed for this architecture are Draft 1.0.0 and are not ready for normative release. Until a normative release and preservation-capable Writer are demonstrated:
+- treat the XML structures and extensions as draft contracts and record the exact specification revision used;
+- use available XSD/Schematron validation only as partial evidence, not proof of full conformance;
+- do not destructively rewrite existing files when unknown-content preservation cannot be guaranteed;
+- refuse unsupported or lossy updates and report the reason;
+- create new artifacts only under an explicit Draft-support policy for the adopting Project.
 
 ## 9. Open specifications
 

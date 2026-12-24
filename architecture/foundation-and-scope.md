@@ -103,12 +103,25 @@ The Framework supports:
 
 The detailed operating and folder model is specified in [Project Adoption and Workspace Structure](project-adoption-and-structure.md).
 
-## 7. Out of scope
+## 7. Formora collaboration and work domains
+
+AISDF uses Formora as the intended primary native format for shared Project Work Products. Formora owns the XML file-format specifications and the Human-facing Application Editor. AI reads and modifies the XML files directly; Human users View/Edit the same files through the Application. The Application is not an AI dependency, and AI file operations do not require a Formora API, SDK, MCP server, or runtime. Formora has no document lifecycle. Any Project task, review, approval, or baseline governance is defined by AISDF/Project processes.
+
+Formora specifications currently reviewed by AISDF are Draft 1.0.0 and not release-ready. AISDF must follow the exact available specification, label Draft compatibility, avoid claiming full conformance from partial schema validation, preserve unknown content and identifiers, and refuse lossy rewrites when safe preservation cannot be demonstrated. Markdown remains acceptable when external repository/tool conventions require it; it is not the primary shared Work Product format.
+
+AISDF distinguishes two work domains:
+- **Project Work Management:** delivery tasks assigned to Project roles/people, represented by Project plans, schedules, status, and Work Products (normally in `document/`).
+- **Framework Execution Work:** the AI's own execution plan, progress, and validation record for Framework/repository tasks, kept in private `.workspace/` and not treated as Project Work Products.
+
+See [DEC-015 and DEC-016](../decisions/DECISIONS.md) and [Project Adoption and Workspace Structure](project-adoption-and-structure.md).
+
+## 8. Out of scope
 
 AISDF does not:
 - replace human authority or customer/management approval;
 - require a specific AI provider, model, editor, source-control product, or executable runtime;
 - create or own Formora's XML formats, schemas, or API contracts;
+- require AI to use the Formora Application or a Formora API/SDK/MCP/runtime to access the shared XML files;
 - treat conversation history as the only durable record of Project state;
 - authorize overwriting Project-owned files during installation or update;
 - claim ISO conformity solely because a Project uses AISDF.

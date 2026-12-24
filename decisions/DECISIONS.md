@@ -18,13 +18,13 @@ Interpret what the User wants the AI to do, not only the topic mentioned. Recogn
 
 Do not mandate one Project methodology. Support Agile, Waterfall, iterative, incremental, evolutionary, and hybrid approaches, tailored to Project context while retaining applicable ISO base coverage.
 
-## DEC-005 — Formora as Separate Format Owner
+## DEC-005 — Formora as Separate Format and Editor Owner
 
-Formora is a separate Project and owns XML-based file-format specifications. AISDF must follow published Formora specifications and must not create a competing format or duplicate schemas.
+Formora is a separate Project and owns the XML-based file-format specifications and the Human-facing Formora Application Editor. AISDF must follow published Formora specifications and must not create a competing format or duplicate schemas. The Application's View/Edit role and the AI's direct file access are specified in DEC-015.
 
-## DEC-006 — Hybrid Formora Integration
+## DEC-006 — Formora File-Based Integration Boundary
 
-Support specification-based XML integration and API-based integration when Formora publishes an API. Do not assume APIs, schemas, extensions, or endpoints before they are defined. Validate compatibility and preserve equivalent Work Product behavior across integration paths.
+AISDF integrates with Formora primarily through the native XML files and the applicable published file-format specifications. AI reads and modifies those files directly; it does not depend on the Formora Application or require an API, SDK, MCP server, or runtime for file operations. Do not assume or invent schemas, extensions, attributes, or other format behavior before Formora defines them. Any future API-based integration is optional and outside the required AI file-operation path; it must be separately specified before use.
 
 ## DEC-007 — Project Data and Update Separation
 
@@ -64,6 +64,18 @@ The canonical AISDF Repository is the source of Framework revisions; each adopti
 ## DEC-014 — README as the Adoption Entry Point
 
 The repository README must provide copy-ready prompts for installing AISDF into a new or existing Project and for checking/updating an installed Framework. Prompts must require inspection, planning, preservation of Project data, validation, and a clear report.
+
+## DEC-015 — Formora as the Shared Native Collaboration Format
+
+Formora is the native file-format owner and Human-facing Application Editor for AISDF's shared Work Products. The Formora Application provides View/Edit only and does not define or manage a document lifecycle. AI/AISDF reads, creates, validates, and edits the underlying XML files directly according to the applicable Formora specification; it does not use the Formora Application, and AI file operations do not depend on a Formora API, SDK, MCP server, or runtime. Human users View/Edit the same files through the Formora Application. The shared files are the single source of truth for artifact content.
+
+Formora is the intended primary collaboration format for AISDF Work Products, replacing Markdown, Word, and Excel as primary working formats. Markdown and other formats remain permissible where required by external tools, repository conventions, or interoperability. AISDF must not invent Formora structures or extensions. Formora itself has no lifecycle; any Project task status, review, approval, or baseline governance is owned by AISDF/Project processes.
+
+The reviewed Formora Core/Document/Sheet 1.0.0 specifications are Draft and not release-ready. Until normative specifications and preservation-capable write behavior are demonstrated, AISDF must use explicit Draft compatibility gates, report partial validation limits, preserve IDs/references/order/unknown content, detect stale/concurrent edits where possible, and refuse lossy rewrites.
+
+## DEC-016 — Separate Project Work Management from Framework Execution Work
+
+Project Work Management Tasks are delivery/project activities assigned to Project roles or people, governed by Project plans/schedules/status and represented in Project Work Products (normally under `document/`). Framework Execution Work is the AI's own operational plan and step-by-step record for performing a Framework/repository task; it is kept under the private `.workspace/` area. These are distinct work domains: `.workspace/` is not the Project Work Product repository, and Project task status must not be conflated with AI execution progress.
 
 ## Open details
 

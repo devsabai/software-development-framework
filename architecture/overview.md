@@ -75,21 +75,24 @@ Maintain a common source of Project context, decisions, constraints, and authori
 
 ### 5.6 Work Product management
 
-Define expected Work Products, ownership, lifecycle, quality criteria, traceability, and change controls. Support collaboration by humans and AI on the same artifacts. Keep Framework-managed definitions, Project configuration, Project Context, and Project-owned Work Products separate. Preserve human changes during Framework updates.
+Define expected Work Products, ownership, quality criteria, traceability, and change controls. Support collaboration by humans and AI on the same underlying files. Formora is the intended primary native format for AISDF documents and structured work data; AI reads and edits the XML files directly, while Human users View/Edit those same files through the Formora Application. The shared file is the content source of truth.
 
-### 5.7 Formora integration
+Keep Framework-managed definitions, Project configuration, Project Context, Project Work Products, and Framework Execution Work separate. Preserve human changes during Framework updates. Project Work Product governance (including any task status, review, approval, or baseline controls) is owned by AISDF/Project workflow, not by Formora.
 
-Formora is a separate Project and owns the XML-based format specifications and any API contracts it publishes. AISDF may integrate by reading/writing XML according to those specifications or by calling published APIs when available. Validate format/API versions and maintain equivalent Work Product meaning across integration paths. Do not invent schemas, extensions, endpoints, or API availability.
+### 5.7 Formora file integration
 
+Formora is a separate Project that owns its XML-based file-format specifications and the Formora Application Editor. The Application is for Human View/Edit only and has no document lifecycle. AI/AISDF accesses the files directly according to the published Formora specifications; AI file operations do not require the Formora Application, API, SDK, MCP server, or runtime. Do not assume or invent schemas, extensions, attributes, or behaviors beyond the applicable specification.
+
+The reviewed Formora Core/Document/Sheet 1.0.0 specifications are Draft and not release-ready. Until normative specifications and preservation-capable write behavior are available, AISDF must apply explicit Draft compatibility gates, report validation limits, preserve IDs/references/order/unknown content, detect stale writes, and refuse lossy updates. See DEC-015 and the adoption specification.
 ## 6. Conceptual interaction flow
 
 `User Message → Intent Understanding → Governance & Authority → Role Orchestration → Process/Workflow → Work Product and Context → Verification / Response`
 
 The selected role works with shared Project Context and Work Products under the same Workflow and Governance rules regardless of whether the role was reached through PM or direct access.
 
-## 7. Work-product lifecycle
+## 7. Project Work Product governance
 
-A candidate lifecycle for detailed design is: Initiated → Draft → In Review → Verified → Approved → Baselined. Exact states, transition authority, and change-request rules must be specified and tailored before adoption by a Project; this overview does not establish a universal mandatory lifecycle.
+A candidate governance lifecycle for Project Work Products (owned by AISDF/Project processes, not Formora) is: Initiated → Draft → In Review → Verified → Approved → Baselined. Exact states, transition authority, and change-request rules must be specified and tailored before adoption by a Project; this overview does not establish a universal mandatory lifecycle. Formora itself provides no lifecycle.
 
 ## 8. Separation of concerns
 
