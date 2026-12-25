@@ -42,6 +42,8 @@ The proposed [Software Lifecycle and Delivery Architecture](software-lifecycle-a
 
 The proposed [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md) inventories the ISO Basic-profile Work Products and informative-annex additions, and defines AISDF's Human-AI collaboration, role, traceability, and delivery mapping. It remains a proposal pending User review.
 
+The proposed [Priority Work Product Definitions and Role Responsibility Mapping](priority-work-product-definitions.md) details the initial five priority Basic-profile Work Products (Agreement, Project Plan, Requirements Specification, Software Design, and Traceability Record), including content, role authority, review criteria, handoffs, and Formora capability boundaries. It remains a proposal pending User review.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:
