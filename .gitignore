@@ -1,0 +1,48 @@
+# Local development and generated files
+.venv-publishing/
+publishing/diagram-runtime/node_modules/
+.publishing-demo/
+__pycache__/
+*.py[cod]
+
+# Local release archives/snapshots; tracked catalogue and manifests remain outside.
+/releases/storage/
+
+# Local disposable agent working data; never include in shared commits.
+/.workspace/
+
+# Local Framework recovery state; preserve locally, never share in Git.
+/.framework/transactions/
+/.framework/.operation-in-progress
+
+# Local derived document outputs and portal transaction state.
+/documents/.portal-in-progress
+
+# Local Project Context transaction markers; never share in Git.
+/.project-context-operation
+/.pc-marker-*.tmp
+
+# Project-local Framework Manager operational data
+/.framework-manager/
+
+# DEC-071 shared Framework and local operational exclusions
+/.framework/manager/releases/
+/.framework/manager/packages/
+/.framework/manager/staging/
+/.framework/manager/recovery/
+/.framework/manager/plans/
+/.framework/manager/verification/
+/documents/.portal-*.tmp
+/documents/.history-*.tmp
+/documents/generated/**/.publishing
+/documents/generated/**/.stage-*/
+/documents/generated/**/.pointer-*.json
+/documents/versions/**/.history-*.tmp
+
+# Local Serena memories and machine-specific overrides; shared Serena project.yml is tracked.
+/.serena/memories/
+/.serena/project.local.yml
+/.serena/cache/
+
+# Unapproved/private design-draft collections; preserve locally until explicitly selected for publication.
+/candidates/
