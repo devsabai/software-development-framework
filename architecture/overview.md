@@ -38,6 +38,8 @@ These components share Project Context, Decisions, Work Products, Workflow, and 
 
 See [Component Architecture](component-architecture.md) for responsibilities, dependencies, and open interfaces.
 
+The proposed [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md) describes the shared Core lifecycle, Project-based/SaaS/Managed Service variants, Conditional Extensions, and lifecycle quality gates. It remains a proposal pending User approval; it does not yet change the agreed Foundation or Decision Register.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:
