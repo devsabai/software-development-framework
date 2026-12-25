@@ -40,6 +40,8 @@ See [Component Architecture](component-architecture.md) for responsibilities, de
 
 The proposed [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md) describes the shared Core lifecycle, Project-based/SaaS/Managed Service variants, Conditional Extensions, and lifecycle quality gates. It remains a proposal pending User approval; it does not yet change the agreed Foundation or Decision Register.
 
+The proposed [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md) inventories the ISO Basic-profile Work Products and informative-annex additions, and defines AISDF's Human-AI collaboration, role, traceability, and delivery mapping. It remains a proposal pending User review.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:
@@ -86,6 +88,7 @@ Keep Framework-managed definitions, Project configuration, Project Context, Proj
 Formora is a separate Project that owns its XML-based file-format specifications and the Formora Application Editor. The Application is for Human View/Edit only and has no document lifecycle. AI/AISDF accesses the files directly according to the published Formora specifications; AI file operations do not require the Formora Application, API, SDK, MCP server, or runtime. Do not assume or invent schemas, extensions, attributes, or behaviors beyond the applicable specification.
 
 AISDF adopts the current published Formora Core/Document/Sheet specifications as its working contract even while Draft; Formora completion is not a prerequisite for AISDF adoption or use. The reviewed 1.0.0 specifications were Draft and not release-ready at the AWR-045 reference revision (`52229cd2fa1165c83e96078c52efc66925a03cc3`). Alternative formats and conversion are future interoperability capabilities, not primary Work Product output formats. Until normative specifications and preservation-capable write behavior are available, AISDF must apply explicit Draft compatibility gates, report validation limits, preserve IDs/references/order/unknown content, detect stale writes, and refuse lossy updates. See DEC-015 and the adoption specification.
+
 ## 6. Conceptual interaction flow
 
 `User Message → Intent Understanding → Governance & Authority → Role Orchestration → Process/Workflow → Work Product and Context → Verification / Response`
