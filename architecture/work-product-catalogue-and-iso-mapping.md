@@ -229,9 +229,9 @@ A Work Product can be applicable but not yet created; created but not verified; 
 
 ## 14. Formora representation boundary
 
-Formora Document (.fdoc) and Sheet (.fsheet) remain the two primary native Work Product formats:
+Formora Document (`.fdocument`) and Spreadsheet (`.fspreadsheet`) are the two primary native Work Product formats:
 - Use Document for narrative artifacts such as Agreement, Project Plan narrative, Requirements Specification, Software Design, meeting/acceptance records, and reports where the Draft Document specification supports the needed structure.
-- Use Sheet for structured records such as catalogue indexes, task/role mappings, traceability, test cases/results, schedules, and status registers where the Draft Sheet specification supports the needed structure.
+- Use Spreadsheet for structured records such as catalogue indexes, task/role mappings, traceability, test cases/results, schedules, and status registers where the Draft Spreadsheet specification supports the needed structure. A Sheet is a container inside a Spreadsheet, not a separate file type.
 
 This is a content-to-format recommendation only. The catalogue does not prescribe XML structures. Record the exact Formora specification revision and supported capabilities in any implementation. Do not invent schema elements, lifecycle semantics, or unsupported relationships. Preserve IDs and unknown content when editing existing files.
 
@@ -257,7 +257,7 @@ Phase 2 mapping must be considered complete only when:
 - Detailed ISO-role-to-AISDF-role crosswalk for all task tables, including role multiplicity and independence rules.
 - Exact Work Product templates/content checklists, quality criteria, and review checklists.
 - Project applicability decision workflow and evidence requirements.
-- Formora .fdoc/.fsheet concrete layouts after capability-by-capability validation against the exact adopted Draft revision.
+- Formora `.fdocument`/`.fspreadsheet` concrete layouts after capability-by-capability validation against the exact adopted Draft revision.
 - Detailed SaaS/Managed Service conditional-extension catalogue and service/customer RACI.
 - Handling of the printed Annex C WP.D.01/WP.D.02 identifiers in catalogue references without changing ISO source identifiers.
 - Detailed security Annex D cross-reference, including WP.xxSA as printed.

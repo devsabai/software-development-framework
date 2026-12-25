@@ -8,7 +8,7 @@
 
 This document defines the proposed lifecycle architecture through which AISDF supports software development, delivery, transition, operation, support, change, and exit. It establishes one common Core and selectable delivery variants rather than separate frameworks.
 
-The architecture is a design-level specification. Detailed process tasks, role definitions, Work Product schemas, workflow states, quality criteria, and Formora `.fdoc` / `.fsheet` structures are specified separately. This document does not claim ISO conformity or certification.
+The architecture is a design-level specification. Detailed process tasks, role definitions, Work Product schemas, workflow states, quality criteria, and Formora `.fdocument` / `.fspreadsheet` structures are specified separately. This document does not claim ISO conformity or certification.
 
 ## 2. Governing principles
 
@@ -203,7 +203,7 @@ Maintain a single ISO-to-AISDF Work Product crosswalk and extend it with AISDF-s
 - related requirements, decisions, risks, tasks, tests, releases and other Work Products;
 - status/baseline/change governance owned by AISDF/Project processes;
 - evidence required at relevant gates and retention expectations;
-- applicable Formora type (`.fdoc` or `.fsheet`) only where the adopted Formora specification supports the needed structure.
+- applicable Formora type (`.fdocument` or `.fspreadsheet`) only where the adopted Formora specification supports the needed structure.
 
 Formora remains the primary native collaboration format under the existing AISDF decisions. This architecture does not define new Formora XML elements, attributes, schemas, formulas, or lifecycle semantics. If a required structure is not supported by the adopted Formora specification, record the limitation and resolve it through a separately governed interoperability/specification decision; do not invent a format extension.
 

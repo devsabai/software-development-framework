@@ -1,0 +1,129 @@
+# Formora Specification Adoption Baseline
+
+**Status:** Adopted working contract for AISDF; source specifications remain Draft and continue to evolve.
+**Reviewed repository:** https://github.com/devsabai/formora-spec
+**Reviewed revision:** `cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc` (`main`, 2026-12-25)
+**Decision:** [DEC-018](../decisions/DECISIONS.md#dec-018-adopt-current-formora-draft-and-transition-to-spreadsheet)
+
+## 1. Adoption decision
+
+AISDF uses the current published Formora specifications as its working file-format contract now. Formora remaining Draft or changing in future is not a reason to pause AISDF development. This adoption is controlled and revision-aware: each implementation or adopting Project records the exact Formora repository revision, specification versions, and capability level it uses.
+
+This document records the source state reviewed at the revision above. It does not freeze Formora, promote Draft specifications to Stable/Released, or claim conformance beyond the checks actually performed. When Formora changes, AISDF reviews the new revision and updates this baseline deliberately.
+
+## 2. Current specification inventory
+
+The source `spec-index.json` at the reviewed revision declares the following:
+
+| Specification | Version | Status | Namespace / role | Canonical file |
+|---|---:|---|---|---|
+| Core | 1.0.0 | Draft | `urn:formora:core:1`; shared XML contract | Used by both formats |
+| Document | 1.0.0 | Draft | `urn:formora:document:1` | `.fdocument` |
+| Spreadsheet | 1.0.0 | Draft | `urn:formora:spreadsheet:1` | `.fspreadsheet` |
+| Legacy Sheet | 1.0.0 | Deprecated | `urn:formora:sheet:1`; prior single-Sheet format | `.fsheet`, legacy input only |
+
+The index itself is Draft. Version directory names do not mean that a specification has been released.
+
+**Important transition:** `.fdoc` is a legacy filename for the unchanged Document XML root/namespace; `.fdocument` is the canonical Document filename. `.fsheet` is the legacy single-Sheet format; `.fspreadsheet` is the new Spreadsheet container format. A Sheet is now an entity inside a Spreadsheet, not a separate primary file type. Renaming a legacy file is not migration.
+
+## 3. AISDF primary Work Product formats
+
+AISDF has exactly two primary native Formora Work Product file types:
+
+1. **Document — `.fdocument`** for narrative and document-oriented Work Products: Agreement, Project Brief, Requirements Specification, Software Design, meeting/review records, decisions, reports, and delivery/acceptance documentation.
+2. **Spreadsheet — `.fspreadsheet`** for structured Project data where supported: Project task data, backlogs, schedules/timelines, traceability, test cases/results, structured registers, and resource allocation.
+
+Spreadsheet 1.0.0 defines a single Spreadsheet file with one or more Sheets. Each Sheet contains one or more Tables, records, typed Fields, and Views. Grid is a View, not a file type or identity container. Gantt and Kanban remain AISDF views/representations over structured data; they are not separate Formora formats and must not be assumed to exist as native Formora view types.
+
+AISDF must not create new `.fdoc` or `.fsheet` files. Existing legacy files may be read/imported only through an explicit compatibility path supported by the applicable specification. Migration must not happen by filename change, silent rewrite, or data loss.
+
+## 4. Supported capability baseline
+
+### 4.1 Core 1.0.0
+
+Core defines the common XML contract, including:
+- XML 1.0 and UTF-8 requirements, extension-owned roots, namespace-based vocabulary identity, and root identity/version attributes;
+- Semantic Version and Core Version Range parsing/compatibility;
+- Core metadata and extension manifests/dependency manifests;
+- explicit selection of Draft dependencies for an operation;
+- shared data types, stable IDs, typed references, and identity rules;
+- semantic preservation of unknown elements/attributes, namespace context, comments, processing instructions, and CDATA character content;
+- validation stages/diagnostics and secure XML processing requirements.
+
+Core distinguishes Reader, Preservation Reader, and Writer conformance levels. Successful parsing or schema validation alone does not prove preservation-capable Writer behavior. If preservation cannot be guaranteed, destructive whole-document writes must be refused.
+
+### 4.2 Document 1.0.0
+
+Document is a flow-based rich-document model. The Draft defines Sections, page setup/layout, headers/footers, paragraphs/headings, inline formatting, lists/numbering, quotes, images/assets, text boxes, tables, bookmarks/references/hyperlinks, footnotes, citations/bibliography, TOC, index, styles, and explicit page/section breaks. It excludes nested Text Boxes, Endnotes, collaboration annotations/comments/suggestions, macros, arbitrary code, and live external entities.
+
+The canonical file is `.fdocument`. `.fdoc` is accepted only as an explicitly handled legacy filename for the unchanged Document root/namespace.
+
+### 4.3 Spreadsheet 1.0.0
+
+Spreadsheet is a multi-Sheet structured-data container. The Draft defines:
+- Spreadsheet, Sheet, Table, Field, Record, Value, and View identity/scope;
+- typed fields: text, integer, decimal, boolean, date, date-time, enum, and reference;
+- missing, explicit null, and empty string as distinct states;
+- Grid Views over records and fields, with stable IDs independent of row/column positions;
+- inline enum dropdowns with stable option IDs;
+- cross-Sheet reference dropdowns using target Sheet/Table/Field IDs and target Record IDs;
+- reference deletion policies `restrict` and `clear`, including atomic deletion behavior;
+- basic Field/Value formatting for width, alignment, wrapping, emphasis, colors, number display, and date display;
+- legacy import mapping constraints for the old single-Sheet format.
+
+Charts, pivot tables, cross-Sheet formulas, arbitrary external references, live external-service entities, advanced spreadsheet analytics, and automation are outside the initial Spreadsheet 1.0 contract. Do not infer or implement them as supported features.
+
+A legacy `.fsheet` import is not yet an implemented Formora Application feature according to the transition plan. The written mapping requires a new destination, validation, source preservation, a transformation report, and user selection of a display Field where the legacy source does not define one. Unsupported formulas/charts/pivots/semantics require an explicit user-approved conversion/preservation decision or the import must stop.
+
+### 4.4 Deprecated Sheet 1.0.0
+
+The former single-Sheet format remains described for explicit legacy import/compatibility only. It is not the target for new AISDF Work Products. Do not apply its formula language or other legacy semantics to Spreadsheet 1.0.0.
+
+## 5. Validation evidence and limitations at reviewed revision
+
+The Formora repository's local validation was run using its existing `/tmp/formora-spec-venv` environment:
+- Unit/semantic suite: **142 tests passed**.
+- Repository validator: **PASS** for index, JSON Schema/registry/coverage, 46 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.
+
+This is evidence for the repository's current specification/fixture checks only. It does **not** prove full implementation conformance or safe file editing. The Formora source explicitly records these remaining limitations:
+- no real preservation-capable Reader/Writer round-trip harness;
+- independent third-party interoperability review remains open;
+- security/resource-limit and hostile-input assurance is not complete;
+- actual legacy import implementation and source-preservation behavior remain open;
+- Application discovery/open/save and multi-Sheet editing implementation remain open;
+- Spreadsheet reference deletion runtime behavior remains pending an Application implementation;
+- release readiness remains **Not ready for normative release**; G3 and G4 remain pending in the current release-readiness record.
+
+Do not report a file as fully conformant solely because it passes XSD, Schematron, repository fixtures, or these tests.
+
+### Documentation consistency note
+
+At this reviewed revision, `FORMORA.md`, `spec-index.json`, and `FORMAT-TRANSITION-PLAN.md` describe the new `.fdocument` / `.fspreadsheet` target and deprecated legacy Sheet format. `RELEASE-READINESS.md` still has an older opening candidate list and WP-1–WP-3 narrative naming the legacy Sheet formula contract, even though its later WP-4 audit mentions Spreadsheet diagnostics and the current transition plan records Spreadsheet 1.0. Treat the machine index and current format entry guide/transition plan as authoritative for the current file types; retain the release-readiness file as evidence of release blockers, but regard its stale format inventory as needing Formora-owner reconciliation. The Formora repository was not modified by this AISDF review.
+
+## 6. AISDF implementation rules
+
+1. Pin the Formora repository revision and Core/extension versions in each Framework adoption baseline and relevant Project metadata.
+2. Inspect each file's XML root expanded name, namespace URI, format version, Core version range, and extension dependencies before reading or editing.
+3. Explicitly select the exact Draft artifacts required for an operation; mere presence in the index does not implicitly select Draft dependencies.
+4. Use only structures, attributes, values, and semantics defined by the pinned specification. Never invent XML structures, attributes, formulas, workflow states, extension points, or application behavior.
+5. Declare the actual Reader/Preservation Reader/Writer capability. Treat XSD/Schematron/semantic checks as partial evidence unless all required stages and preservation guarantees are established.
+6. Preserve IDs, references, source order, unknown content, comments, processing instructions, and CDATA character content as required by Core and the owning extension.
+7. Detect stale/concurrent edits before writes where possible. If safe semantic preservation cannot be guaranteed, refuse destructive writes and provide read-only analysis or ask for a decision.
+8. Do not silently upgrade, downgrade, migrate, rename, or reinterpret `.fdoc`/`.fsheet` files. Use explicit migration to new canonical extensions and retain original sources.
+9. Re-review this baseline whenever Formora changes its index, specification, schema, Schematron, conformance fixtures, or release status.
+
+## 7. Source files reviewed
+
+- `spec-index.json`
+- `FORMORA.md`
+- `core/1.0.0/specification.md`
+- `extensions/document/1.0.0/specification.md`
+- `extensions/spreadsheet/1.0.0/specification.md`
+- `extensions/sheet/1.0.0/specification.md` (deprecated legacy)
+- `extensions/spreadsheet/1.0.0/schemas/spreadsheet.xsd`
+- `extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch`
+- `FORMAT-TRANSITION-PLAN.md`
+- `RELEASE-READINESS.md`
+- `SESSION-HANDOFF.md`
+- `validation/README.md`
+- `conformance/README.md`

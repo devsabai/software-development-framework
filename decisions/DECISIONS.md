@@ -88,3 +88,21 @@ Markdown, Word, Excel, CSV, JSON, and other formats are not primary AISDF Work P
 ## Open details
 
 Detailed role catalogue, authority matrix, component interfaces, process/task definitions, Work Product catalogue, lifecycle transitions, task-status and board synchronization, traceability model, quality criteria, manifest schema, installation/update procedure, conflict resolution, and conformity evidence criteria remain to be designed and validated. No unresolved detail is silently treated as decided.
+
+## DEC-018 — Adopt Current Formora Draft and Transition to Spreadsheet
+
+**Status: Accepted by User — 2026-12-25.** This decision supersedes the format-selection and specification-baseline portions of DEC-015 and DEC-017 wherever they refer to `.fdoc` / `.fsheet` as the current primary outputs or treat the former Sheet extension as the current structured-data contract.
+
+AISDF shall use the current published Formora specifications as its working contract now, even while they remain Draft and continue to evolve. The reviewed Formora repository is `devsabai/formora-spec`, branch `main`, revision `cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc`.
+
+The current `spec-index.json` declares Core 1.0.0 Draft, Document 1.0.0 Draft, Spreadsheet 1.0.0 Draft, and the former single-Sheet 1.0.0 extension Deprecated. AISDF has exactly two primary native Work Product file types:
+- Document (`.fdocument`) for narrative/document-oriented Work Products.
+- Spreadsheet (`.fspreadsheet`) for structured Project data. A Spreadsheet contains one or more Sheets; Sheet is not a standalone primary file type.
+
+The former `.fdoc` and `.fsheet` are legacy filenames/formats, not targets for new AISDF outputs. They may be handled only through explicit legacy compatibility/import paths; filename changes alone are not migration. Do not apply deprecated single-Sheet formulas or semantics to the new Spreadsheet format.
+
+Formora's Draft status is not a blocker to AISDF adoption. AISDF must pin the exact repository revision and specification versions, use only defined XML structures and semantics, declare actual validation/preservation capability, preserve IDs/references/order/unknown content, and refuse lossy writes. Future Formora changes trigger a compatibility review; AISDF does not silently float to new semantics or wait for normative release before using the currently adopted Draft.
+
+At the reviewed revision, the Formora repository's 142 unit/semantic tests and repository validator passed locally. This evidence covers the published checks and fixtures only. It does not establish a preservation-capable Writer, complete security assurance, independent interoperability, a completed legacy importer, or Application runtime behavior. Formora itself still marks the specifications Draft and release readiness Not ready for normative release.
+
+The authoritative detailed inventory, capability boundary, validation evidence, and implementation rules are in [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md).
