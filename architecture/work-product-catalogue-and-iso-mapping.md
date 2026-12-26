@@ -131,6 +131,14 @@ Annex E is informative and describes a deployment package as a set of artefacts 
 
 AISDF may use the deployment-package concept to organize guidance, examples, checklists, and templates. Such AISDF guidance is an extension/implementation aid, not a new ISO Basic Work Product and not evidence of conformity by itself.
 
+## 8A. Detailed AISDF Work Product definitions
+
+The proposed detailed definitions are maintained in separate architecture documents so the ISO catalogue remains concise and the collaboration design can evolve without changing ISO source identifiers:
+- [Priority Work Product Definitions](priority-work-product-definitions.md): WP.02, WP.10, WP.13, WP.16 and WP.21.
+- [Project Management and Project Control Work Product Definitions](project-management-work-product-definitions.md): WP.01, WP.03, WP.04, WP.07, WP.09, WP.11 and WP.12.
+
+These definitions are AISDF proposals, not replacements for Clause 9 or the PM/SI task tables.
+
 ## 9. AISDF collaboration metadata — additions, not ISO replacements
 
 For each managed Work Product, AISDF should maintain a structured catalogue entry with the following fields where supported by the adopted Formora specification:

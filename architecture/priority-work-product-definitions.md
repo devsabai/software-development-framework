@@ -367,15 +367,15 @@ WP.21 is updated as WP.13, WP.16, WP.15, WP.19, and WP.20 evolve. It supports Ve
 
 ## 9. Formora representation guidance and capability limits
 
-The five Work Products have the following candidate representations:
+The first five priority Work Products have the following candidate representations:
 
 | Work Product | Candidate Formora type | Reason | Draft capability considerations |
 |---|---|---|---|
 | WP.02 Agreement | Document (.fdocument) | Primarily narrative commitments, scope, conditions, and approval information. | Use supported headings, paragraphs, lists, tables, metadata, and references. Do not invent approval/signature workflow semantics. |
-| WP.10 Project Plan | Document (.fdocument) + Spreadsheet (.fspreadsheet) | Narrative plan plus structured task, schedule, resource, risk, and Work Product register data. | Spreadsheet 1.0 supports typed fields/values, enum and cross-Sheet reference dropdowns, basic formatting, validation, and Grid Views. It does not define formulas, charts, pivots, Gantt semantics, dependency scheduling, or workflow engines. |
+| WP.10 Project Plan | Document (.fdocument) + Spreadsheet (.fspreadsheet) | Narrative plan plus structured task, schedule, resource, risk, and Work Product register data. | Spreadsheet 1.0 supports typed fields/values, enum and cross-Sheet reference dropdowns, basic formatting, validation, Grid Views and computed Fields under Formula Language 1.0.0. Formula use is limited to the explicitly defined syntax, functions and same-Spreadsheet reference rules; formula source is authoritative and cached values are not. It does not define charts, pivots, Gantt semantics, dependency scheduling or workflow engines. |
 | WP.13 Requirements Specification | Document (.fdocument) | Narrative specification organized into sections and uniquely identified requirements. | Use supported document structures and stable IDs/references; do not assume a dedicated requirements schema or requirement lifecycle. |
 | WP.16 Software Design | Document (.fdocument) | Narrative architecture and detailed design with textual/graphical references. | Use supported text, tables, images/assets and references; do not assume arbitrary embedded diagram semantics or executable architecture models. |
-| WP.21 Traceability Record | Spreadsheet (.fspreadsheet) | Structured relationships and coverage views are naturally tabular. | Use supported typed fields, values, references, validation, formatting, and Grid Views; do not assume formulas, charts, pivots, graph traversal, or automatic bidirectional synchronization. |
+| WP.21 Traceability Record | Spreadsheet (.fspreadsheet) | Structured relationships and coverage views are naturally tabular. | Use supported typed fields, values, references, validation, formatting, Grid Views and computed Fields under the pinned Formula Language 1.0.0 contract; do not assume unsupported formula functions, charts, pivots, graph traversal or automatic bidirectional synchronization. |
 
 **Working specification reference**
 - Formora Core 1.0.0, Document 1.0.0, and Spreadsheet 1.0.0 are Draft at repository revision `740012e4ce9cc094c37d93477612d0d7f515443a`.

@@ -42,7 +42,9 @@ The proposed [Software Lifecycle and Delivery Architecture](software-lifecycle-a
 
 The proposed [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md) inventories the ISO Basic-profile Work Products and informative-annex additions, and defines AISDF's Human-AI collaboration, role, traceability, and delivery mapping. It remains a proposal pending User review.
 
-The proposed [Priority Work Product Definitions and Role Responsibility Mapping](priority-work-product-definitions.md) details the initial five priority Basic-profile Work Products (Agreement, Project Plan, Requirements Specification, Software Design, and Traceability Record), including content, role authority, review criteria, handoffs, and Formora capability boundaries. It remains a proposal pending User review.
+The proposed [Priority Work Product Definitions and Role Responsibility Mapping](priority-work-product-definitions.md) details the initial five priority Basic-profile Work Products (WP.02, WP.10, WP.13, WP.16 and WP.21), including content, role authority, review criteria, handoffs and Formora capability boundaries. It remains a proposal pending User review.
+
+The proposed [Project Management and Project Control Work Product Definitions](project-management-work-product-definitions.md) defines WP.01, WP.03, WP.04, WP.07, WP.09, WP.11 and WP.12, including ISO-grounded content/states, PM task handoffs, authority boundaries and repository/backup distinctions. It remains a proposal pending User review.
 
 ## 4. Project adoption and workspace
 
@@ -81,7 +83,7 @@ Maintain a common source of Project context, decisions, constraints, and authori
 
 ### 5.6 Work Product management
 
-Define expected Work Products, ownership, quality criteria, traceability, and change controls. Support collaboration by humans and AI on the same underlying files. AISDF adopts Formora as its primary native Work Product format from the outset, with exactly two primary file types: Document (`.fdoc`) for narrative/document-oriented artifacts and Sheet (`.fsheet`) for structured project data. Tasks, backlogs, timelines, schedules, traceability, test records, and resource data belong in Sheet where supported by the adopted specification; Gantt and Kanban are views over Sheet data, not separate file types. AI reads and writes the XML files directly, while Human users View/Edit the same files through the Formora Application. The shared file is the content source of truth.
+Define expected Work Products, ownership, quality criteria, traceability, and change controls. Support collaboration by humans and AI on the same underlying files. AISDF adopts Formora as its primary native Work Product format from the outset, with exactly two primary file types: Document (`.fdocument`) for narrative/document-oriented artifacts and Spreadsheet (`.fspreadsheet`) for structured Project data. A Spreadsheet contains one or more Sheets; a Sheet is not a separate primary file type. Tasks, backlogs, timelines, schedules, traceability, test records and resource data belong in Spreadsheet where supported by the adopted specification. Gantt and Kanban are AISDF views over structured data, not assumed native Formora view types. AI reads and writes the XML files directly according to the adopted specification, while Human users View/Edit the same files through the Formora Application.
 
 Keep Framework-managed definitions, Project configuration, Project Context, Project Work Products, and Framework Execution Work separate. Preserve human changes during Framework updates. Project Work Product governance (including any task status, review, approval, or baseline controls) is owned by AISDF/Project workflow, not by Formora.
 
@@ -89,7 +91,7 @@ Keep Framework-managed definitions, Project configuration, Project Context, Proj
 
 Formora is a separate Project that owns its XML-based file-format specifications and the Formora Application Editor. The Application is for Human View/Edit only and has no document lifecycle. AI/AISDF accesses the files directly according to the published Formora specifications; AI file operations do not require the Formora Application, API, SDK, MCP server, or runtime. Do not assume or invent schemas, extensions, attributes, or behaviors beyond the applicable specification.
 
-AISDF adopts the current Formora Core 1.0.0, Document 1.0.0, and Spreadsheet 1.0.0 Draft specifications as its working contract. The former single-Sheet 1.0.0 format is deprecated and legacy-only. At the reviewed revision (`cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc`), all current target specifications remain Draft and Formora is not ready for normative release. Formora may continue evolving; AISDF records and reviews exact revisions rather than waiting for Stable. Apply the compatibility, validation, preservation, and migration rules in [Formora Specification Adoption Baseline](formora-spec-adoption.md).
+AISDF adopts Formora Core 1.0.0, Document 1.0.0 and Spreadsheet 1.0.0 Draft specifications as its working contract at reviewed revision `740012e4ce9cc094c37d93477612d0d7f515443a`. The former single-Sheet 1.0.0 format is deprecated and legacy-only. Spreadsheet 1.0.0 supports computed Fields under its companion Formula Language 1.0.0, subject to the defined function and reference rules. Formora remains not ready for normative release; independent interoperability and preservation-capable Reader/Writer evidence remain open. Formora may continue evolving; AISDF records and reviews exact revisions rather than waiting for Stable. Apply the compatibility, validation, preservation and migration rules in [Formora Specification Adoption Baseline](formora-spec-adoption.md).
 
 ## 6. Conceptual interaction flow
 
