@@ -46,6 +46,8 @@ The proposed [Priority Work Product Definitions and Role Responsibility Mapping]
 
 The proposed [Project Management and Project Control Work Product Definitions](project-management-work-product-definitions.md) defines WP.01, WP.03, WP.04, WP.07, WP.09, WP.11 and WP.12, including ISO-grounded content/states, PM task handoffs, authority boundaries and repository/backup distinctions. It remains a proposal pending User review.
 
+The proposed [Software Implementation and Product Delivery Work Product Definitions](software-implementation-work-product-definitions.md) defines WP.05, WP.06, WP.08, WP.14, WP.15, WP.17 and WP.18, including implementation/product boundaries, conditional documentation, SI task handoffs and release assembly. It remains a proposal pending User review.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:

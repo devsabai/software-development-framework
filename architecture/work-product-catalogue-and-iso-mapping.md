@@ -136,6 +136,7 @@ AISDF may use the deployment-package concept to organize guidance, examples, che
 The proposed detailed definitions are maintained in separate architecture documents so the ISO catalogue remains concise and the collaboration design can evolve without changing ISO source identifiers:
 - [Priority Work Product Definitions](priority-work-product-definitions.md): WP.02, WP.10, WP.13, WP.16 and WP.21.
 - [Project Management and Project Control Work Product Definitions](project-management-work-product-definitions.md): WP.01, WP.03, WP.04, WP.07, WP.09, WP.11 and WP.12.
+- [Software Implementation and Product Delivery Work Product Definitions](software-implementation-work-product-definitions.md): WP.05, WP.06, WP.08, WP.14, WP.15, WP.17 and WP.18.
 
 These definitions are AISDF proposals, not replacements for Clause 9 or the PM/SI task tables.
 
