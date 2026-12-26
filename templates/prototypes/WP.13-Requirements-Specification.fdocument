@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fd:document xmlns:fd="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="f9cbe46a-c5f6-4ed9-a8a7-2cc6d0d92c31" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata><core:created-at>2026-12-27T00:00:00Z</core:created-at><core:title>WP.13 Requirements Specification — AISDF Draft Prototype</core:title></core:metadata>
+  <core:extensions/>
+  <fd:sections><fd:section id="a78e5bb7-4c42-4a48-a0e0-75e2d7b8719a" start="next-page"><fd:body>
+    <fd:heading level="1">Document Control</fd:heading>
+    <fd:paragraph>Work Product: WP.13 — Requirements Specification.</fd:paragraph>
+    <fd:paragraph>Status: Draft prototype for design trial only. Not approved, baselined, or authorized for Project execution.</fd:paragraph>
+    <fd:paragraph>Project: [Project name] | Product: [Product name] | Revision: [Revision] | Prepared date: [Date]</fd:paragraph>
+    <fd:paragraph>Responsible human owner: [Name / role] | Authorized approval authority: [Name / role and authority source]</fd:paragraph>
+    <fd:paragraph>ISO source: ISO/IEC 29110-5-1-2:2025, Basic Profile, WP.13 Requirements Specification (Clause 9) and applicable PM/SI task tables.</fd:paragraph>
+    <fd:paragraph>Content labels distinguish ISO baseline, AISDF collaboration additions, and conditional extensions. These labels are explanatory, not additional ISO requirements.</fd:paragraph>
+    <fd:heading level="1">1. Purpose and Scope</fd:heading>
+    <fd:paragraph>Purpose: Define uniquely identified software requirements in a clear and verifiable or assessable form, including relevant quality characteristics.</fd:paragraph>
+    <fd:paragraph>Product and system boundary: [Product, intended use, users, interfaces, and boundary.]</fd:paragraph>
+    <fd:paragraph>In scope: [Included capabilities and constraints.]</fd:paragraph>
+    <fd:paragraph>Out of scope: [Exclusions and their authority/source.]</fd:paragraph>
+    <fd:paragraph>Relationship to Agreement (WP.02): [Agreement identifier and revision.]</fd:paragraph>
+    <fd:heading level="1">2. Stakeholders and Context</fd:heading>
+    <fd:paragraph>Stakeholders and user groups: [Identify stakeholders, goals, and concerns.]</fd:paragraph>
+    <fd:paragraph>Operating context and external interfaces: [Systems, actors, environments, and interfaces.]</fd:paragraph>
+    <fd:paragraph>Business rules and domain definitions: [Record or reference applicable rules and definitions.]</fd:paragraph>
+    <fd:heading level="1">3. Requirements</fd:heading>
+    <fd:paragraph>Repeat the following structure for each requirement. Requirement identifiers must be unique and stable; do not derive identity from section order or display position.</fd:paragraph>
+    <fd:heading level="2">REQ-[ID] — [Short requirement title]</fd:heading>
+    <fd:paragraph>Statement: [One clear, atomic requirement expressed so it can be verified or assessed.]</fd:paragraph>
+    <fd:paragraph>Requirement type / characteristic: [Functional, interface, data, performance, security, privacy, usability, accessibility, reliability, maintainability, portability, or other applicable category.]</fd:paragraph>
+    <fd:paragraph>Source and rationale: [Stakeholder, Agreement, regulation, decision, or other source; explain why needed.]</fd:paragraph>
+    <fd:paragraph>Priority / release allocation: [Value and scale, if used by the Project.]</fd:paragraph>
+    <fd:paragraph>Acceptance / success conditions: [Observable and measurable conditions.]</fd:paragraph>
+    <fd:paragraph>Verification or assessment method: [Inspection, analysis, demonstration, test, or other method.]</fd:paragraph>
+    <fd:paragraph>Dependencies, assumptions, and constraints: [Identify linked items or state none known.]</fd:paragraph>
+    <fd:paragraph>Owner / clarifier: [Responsible person or role.]</fd:paragraph>
+    <fd:paragraph>Decision status: [Proposed / agreed / rejected / deferred, according to Project governance.]</fd:paragraph>
+    <fd:paragraph>Related design, component, test, validation, and change references: [Identifiers; maintain WP.21.]</fd:paragraph>
+    <fd:heading level="1">4. Quality Characteristics and Constraints</fd:heading>
+    <fd:paragraph>Specify applicable quality characteristics and measurable targets, proportionate to product context.</fd:paragraph>
+    <fd:paragraph>Technical, platform, interoperability, data, and environmental constraints: [Constraints and sources.]</fd:paragraph>
+    <fd:heading level="1">5. Assumptions, Dependencies, and Open Questions</fd:heading>
+    <fd:paragraph>Assumptions: [Owner, validation method, and impact if false.]</fd:paragraph>
+    <fd:paragraph>Dependencies: [External decisions, systems, suppliers, or Work Products.]</fd:paragraph>
+    <fd:paragraph>Open questions and unresolved conflicts: [Question, owner, due date, affected requirements, and decision needed.]</fd:paragraph>
+    <fd:heading level="1">6. Conditional Extensions</fd:heading>
+    <fd:paragraph>Include only when triggered by contract, regulation, delivery model, risk, architecture, or approved tailoring. Record applicability, trigger/source, rationale, owner, authority, dependencies, and review trigger.</fd:paragraph>
+    <fd:paragraph>Security and privacy: [Applicable requirements or Not applicable with rationale.]</fd:paragraph>
+    <fd:paragraph>Accessibility and usability: [Applicable requirements or Not applicable with rationale.]</fd:paragraph>
+    <fd:paragraph>Performance, availability, resilience, and recovery: [Applicable requirements or Not applicable with rationale.]</fd:paragraph>
+    <fd:paragraph>Data protection, retention, migration, localization, and interoperability: [Applicable requirements or Not applicable with rationale.]</fd:paragraph>
+    <fd:paragraph>Service / SaaS / Managed Service requirements: [Applicable requirements and responsibility boundaries, or Not applicable with rationale.]</fd:paragraph>
+    <fd:heading level="1">7. Review, Validation, and Baseline</fd:heading>
+    <fd:paragraph>Review criteria: Requirements are uniquely identified, clear, unambiguous, feasible, consistent, appropriately complete, and verifiable or assessable. Sources, assumptions, constraints, dependencies, and unresolved decisions are visible where needed.</fd:paragraph>
+    <fd:paragraph>Validation participants and evidence: [Stakeholders, sessions, scenarios, findings, and WP.22 references.]</fd:paragraph>
+    <fd:paragraph>Review findings and disposition: [Finding, severity, owner, resolution, and evidence.]</fd:paragraph>
+    <fd:paragraph>Authorized approval decision: [Decision, approver, authority source, approved revision, date, and evidence. AI output is not approval.]</fd:paragraph>
+    <fd:paragraph>Baseline identity and change control: [Baseline reference; link approved WP.03 Change Requests.]</fd:paragraph>
+    <fd:heading level="1">8. Traceability and Handoffs</fd:heading>
+    <fd:paragraph>Maintain forward and backward links in WP.21 to relevant design elements, software components, test cases/procedures, test results, validation evidence, and approved changes.</fd:paragraph>
+    <fd:paragraph>Primary handoffs: WP.16 Software Design; WP.19 Test Cases and Test Procedures; WP.21 Traceability Record; WP.22 Validation Record. Update affected links when requirements change.</fd:paragraph>
+    <fd:heading level="1">9. Revision History</fd:heading>
+    <fd:paragraph>[Revision] | [Date] | [Author] | [Change summary] | [Review / approval evidence]</fd:paragraph>
+  </fd:body></fd:section></fd:sections>
+</fd:document>
