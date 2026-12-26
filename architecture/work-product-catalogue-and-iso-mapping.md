@@ -289,3 +289,5 @@ Primary source: user-supplied **ISO/IEC 29110-5-1-2:2025 (English)**, 102-page P
 - Annex E: deployment package guidance (standard pages 90–91).
 
 This document contains original summaries and mappings only. The licensed standard remains authoritative for full wording, diagrams, tables, and interpretation.
+
+The proposed [Work Product Template Design Specification](work-product-template-design-specification.md) provides the representation map and logical template composition for WP.01–WP.23, while preserving ISO baseline content and separating informative Annex Work Products. It remains Proposed pending User review.
