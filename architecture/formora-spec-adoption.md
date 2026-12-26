@@ -2,7 +2,7 @@
 
 **Status:** Adopted working contract for AISDF; source specifications remain Draft and continue to evolve.
 **Reviewed repository:** https://github.com/devsabai/formora-spec
-**Reviewed revision:** `cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc` (`main`, 2026-12-25)
+**Reviewed revision:** `740012e4ce9cc094c37d93477612d0d7f515443a` (`main`, 2026-12-26)
 **Decision:** [DEC-018](../decisions/DECISIONS.md#dec-018-adopt-current-formora-draft-and-transition-to-spreadsheet)
 
 ## 1. Adoption decision
@@ -69,9 +69,16 @@ Spreadsheet is a multi-Sheet structured-data container. The Draft defines:
 - cross-Sheet reference dropdowns using target Sheet/Table/Field IDs and target Record IDs;
 - reference deletion policies `restrict` and `clear`, including atomic deletion behavior;
 - basic Field/Value formatting for width, alignment, wrapping, emphasis, colors, number display, and date display;
+- computed Fields with formula source stored separately from optional non-authoritative cached values;
+- A1 formula references, ranges, absolute/mixed references, and same-Spreadsheet cross-Sheet references; cross-Sheet references must identify the target Sheet's Grid View via `formula-view-ref`;
+- atomic formula-reference maintenance for structural edits: preserve logical cell identity or fail atomically;
+- deterministic, safe, locale-independent formula evaluation without executing formula text as host-language code;
+- the explicit initial function catalog in the companion Formula Language 1.0.0 specification;
 - legacy import mapping constraints for the old single-Sheet format.
 
-Charts, pivot tables, cross-Sheet formulas, arbitrary external references, live external-service entities, advanced spreadsheet analytics, and automation are outside the initial Spreadsheet 1.0 contract. Do not infer or implement them as supported features.
+Formula syntax, XML representation, function behavior, dependency evaluation, and error semantics are defined by `extensions/spreadsheet/1.0.0/formula-language.md`. Formula source begins with `=` and is stored in a `formula` child; optional `cached-value` is never authoritative; formula Fields are marked `computed="true"`. The initial function catalog includes aggregation (`SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `COUNTBLANK`), logical (`IF`, `AND`, `OR`, `NOT`, `IFERROR`), text (`CONCATENATE`, `CONCAT`, `LEFT`, `RIGHT`, `LEN`, `LOWER`, `UPPER`, `TRIM`), numeric (`ABS`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`, `INT`, `MOD`, `POWER`, `SQRT`), and information (`ISBLANK`, `ISNUMBER`, `ISTEXT`, `ISERROR`, `ISERR`, `ISNA`, `VALUE`) functions. Unknown functions produce defined formula errors, not approximations.
+
+Cross-Sheet formulas are supported only under the explicit same-Spreadsheet and `formula-view-ref` rules above. Arbitrary external references, live external-service entities, advanced spreadsheet analytics, and automation remain outside the initial Spreadsheet 1.0 contract. Reserved `styles` and `rules` containers must be omitted; named styles, style inheritance, conditional formatting, charts, and pivot tables are not defined and must not be generated.
 
 A legacy `.fsheet` import is not yet an implemented Formora Application feature according to the transition plan. The written mapping requires a new destination, validation, source preservation, a transformation report, and user selection of a display Field where the legacy source does not define one. Unsupported formulas/charts/pivots/semantics require an explicit user-approved conversion/preservation decision or the import must stop.
 
@@ -82,23 +89,24 @@ The former single-Sheet format remains described for explicit legacy import/comp
 ## 5. Validation evidence and limitations at reviewed revision
 
 The Formora repository's local validation was run using its existing `/tmp/formora-spec-venv` environment:
-- Unit/semantic suite: **142 tests passed**.
-- Repository validator: **PASS** for index, JSON Schema/registry/coverage, 46 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.
+- Unit/semantic suite at the latest reviewed revision: **128 tests passed**.
+- Repository validator: **PASS** for index, JSON Schema/registry/coverage, 32 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.
+- GitHub Actions validation run **#60** for revision `740012e` completed successfully.
 
 This is evidence for the repository's current specification/fixture checks only. It does **not** prove full implementation conformance or safe file editing. The Formora source explicitly records these remaining limitations:
 - no real preservation-capable Reader/Writer round-trip harness;
-- independent third-party interoperability review remains open;
+- independent third-party interoperability review remains open; the new AI interoperability suite has four prepared prompts (create Document, create multi-Sheet Spreadsheet with formulas, edit Document preserving unrelated content, edit Spreadsheet preserving formulas and other Sheets), but independent execution is pending and no interoperability pass is claimed;
 - security/resource-limit and hostile-input assurance is not complete;
 - actual legacy import implementation and source-preservation behavior remain open;
 - Application discovery/open/save and multi-Sheet editing implementation remain open;
-- Spreadsheet reference deletion runtime behavior remains pending an Application implementation;
+- Spreadsheet reference deletion and formula calculation/reference-maintenance runtime behavior still require implementation-level verification;
 - release readiness remains **Not ready for normative release**; G3 and G4 remain pending in the current release-readiness record.
 
 Do not report a file as fully conformant solely because it passes XSD, Schematron, repository fixtures, or these tests.
 
-### Documentation consistency note
+### Release-readiness and interoperability note
 
-At this reviewed revision, `FORMORA.md`, `spec-index.json`, and `FORMAT-TRANSITION-PLAN.md` describe the new `.fdocument` / `.fspreadsheet` target and deprecated legacy Sheet format. `RELEASE-READINESS.md` still has an older opening candidate list and WP-1–WP-3 narrative naming the legacy Sheet formula contract, even though its later WP-4 audit mentions Spreadsheet diagnostics and the current transition plan records Spreadsheet 1.0. Treat the machine index and current format entry guide/transition plan as authoritative for the current file types; retain the release-readiness file as evidence of release blockers, but regard its stale format inventory as needing Formora-owner reconciliation. The Formora repository was not modified by this AISDF review.
+At revision `740012e`, `RELEASE-READINESS.md` aligns its current candidate inventory with `.fdocument` and `.fspreadsheet` and states **Not ready for normative release**. It separately marks the authoring workflow ready for independent AI file-authoring trials, while G3 validation/diagnostics and G4 conformance/interoperability remain pending. The new four-prompt AI interoperability suite is prepared but has not been independently executed; no pass is claimed. Treat local CI and repository fixtures as specification-maintainer evidence, not as proof of independent AI interoperability or preservation-capable editing.
 
 ## 6. AISDF implementation rules
 
@@ -119,11 +127,15 @@ At this reviewed revision, `FORMORA.md`, `spec-index.json`, and `FORMAT-TRANSITI
 - `core/1.0.0/specification.md`
 - `extensions/document/1.0.0/specification.md`
 - `extensions/spreadsheet/1.0.0/specification.md`
+- `extensions/spreadsheet/1.0.0/formula-language.md`
 - `extensions/sheet/1.0.0/specification.md` (deprecated legacy)
 - `extensions/spreadsheet/1.0.0/schemas/spreadsheet.xsd`
 - `extensions/spreadsheet/1.0.0/schematron/spreadsheet.sch`
 - `FORMAT-TRANSITION-PLAN.md`
 - `RELEASE-READINESS.md`
 - `SESSION-HANDOFF.md`
+- `AI-AUTHORING-GUIDE.md`
+- `AI-INTEROPERABILITY-STATUS.md`
+- `conformance/ai-interoperability/` (four prompts and result-report template)
 - `validation/README.md`
 - `conformance/README.md`

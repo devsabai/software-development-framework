@@ -106,3 +106,15 @@ Formora's Draft status is not a blocker to AISDF adoption. AISDF must pin the ex
 At the reviewed revision, the Formora repository's 142 unit/semantic tests and repository validator passed locally. This evidence covers the published checks and fixtures only. It does not establish a preservation-capable Writer, complete security assurance, independent interoperability, a completed legacy importer, or Application runtime behavior. Formora itself still marks the specifications Draft and release readiness Not ready for normative release.
 
 The authoritative detailed inventory, capability boundary, validation evidence, and implementation rules are in [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md).
+
+## DEC-019 — Refresh Formora Draft Baseline and Adopt Spreadsheet Formulas
+
+**Status: Accepted as the current AISDF technical baseline — 2026-12-26.** This decision updates the revision pin established by DEC-018; it does not change the decision to use Formora Draft specifications while they continue evolving.
+
+AISDF's reviewed Formora source is `devsabai/formora-spec`, branch `main`, revision `740012e4ce9cc094c37d93477612d0d7f515443a`. The index continues to declare Core 1.0.0, Document 1.0.0, and Spreadsheet 1.0.0 as Draft. The two primary AISDF output types remain `.fdocument` and `.fspreadsheet`; legacy `.fdoc` / `.fsheet` are not new-output targets.
+
+Spreadsheet 1.0.0 now includes computed Fields and the companion Formula Language 1.0.0 contract. AISDF may use only its specified formula XML representation, A1 references/ranges, same-Spreadsheet cross-Sheet references through the required target Grid View reference, structural-edit preservation rules, deterministic safe evaluation semantics, and explicit supported function catalog. Formula source is authoritative; cached values are not. Unknown functions must not be approximated. Arbitrary external references, external-service entities, advanced analytics, automation, named styles, conditional formatting, charts, and pivot tables remain unsupported in this contract.
+
+Latest reviewed validation evidence: 128 local unit/semantic tests passed; repository validation passed for 32 XML-family files, five XSDs, five Schematron sets and fixtures; GitHub Actions run #60 succeeded. These checks do not prove preservation-capable Reader/Writer behavior or independent AI interoperability. Four independent-AI interoperability prompts are prepared but execution remains pending; no independent pass is claimed. Formora specifications remain Draft.
+
+The detailed capability, safety, validation, and interoperability boundaries are maintained in [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md).
