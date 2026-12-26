@@ -138,6 +138,7 @@ The proposed detailed definitions are maintained in separate architecture docume
 - [Project Management and Project Control Work Product Definitions](project-management-work-product-definitions.md): WP.01, WP.03, WP.04, WP.07, WP.09, WP.11 and WP.12.
 - [Software Implementation and Product Delivery Work Product Definitions](software-implementation-work-product-definitions.md): WP.05, WP.06, WP.08, WP.14, WP.15, WP.17 and WP.18.
 - [Test, Verification and Validation Work Product Definitions](test-verification-validation-work-product-definitions.md): WP.19, WP.20, WP.22 and WP.23.
+- [Work Product Definition Consistency Review](work-product-definition-consistency-review.md): cross-document coverage, authority, handoff, delivery-variant and Formora consistency review.
 
 These definitions are AISDF proposals, not replacements for Clause 9 or the PM/SI task tables.
 

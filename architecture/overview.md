@@ -50,6 +50,8 @@ The proposed [Software Implementation and Product Delivery Work Product Definiti
 
 The proposed [Test, Verification and Validation Work Product Definitions](test-verification-validation-work-product-definitions.md) completes the detailed Basic Profile definitions for WP.19, WP.20, WP.22 and WP.23, distinguishing test execution, verification, validation and customer acceptance. It remains a proposal pending User review.
 
+The [Work Product Definition Consistency Review](work-product-definition-consistency-review.md) records the cross-document review of all 23 Basic Profile Work Products. The review found complete coverage and no material contradiction requiring changes; all definitions remain Proposed pending User review.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:
