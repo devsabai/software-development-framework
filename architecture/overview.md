@@ -48,6 +48,8 @@ The proposed [Project Management and Project Control Work Product Definitions](p
 
 The proposed [Software Implementation and Product Delivery Work Product Definitions](software-implementation-work-product-definitions.md) defines WP.05, WP.06, WP.08, WP.14, WP.15, WP.17 and WP.18, including implementation/product boundaries, conditional documentation, SI task handoffs and release assembly. It remains a proposal pending User review.
 
+The proposed [Test, Verification and Validation Work Product Definitions](test-verification-validation-work-product-definitions.md) completes the detailed Basic Profile definitions for WP.19, WP.20, WP.22 and WP.23, distinguishing test execution, verification, validation and customer acceptance. It remains a proposal pending User review.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:
