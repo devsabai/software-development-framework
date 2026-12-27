@@ -118,3 +118,13 @@ Spreadsheet 1.0.0 now includes computed Fields and the companion Formula Languag
 Latest reviewed validation evidence: 128 local unit/semantic tests passed; repository validation passed for 32 XML-family files, five XSDs, five Schematron sets and fixtures; GitHub Actions run #60 succeeded. These checks do not prove preservation-capable Reader/Writer behavior or independent AI interoperability. Four independent-AI interoperability prompts are prepared but execution remains pending; no independent pass is claimed. Formora specifications remain Draft.
 
 The detailed capability, safety, validation, and interoperability boundaries are maintained in [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md).
+
+## DEC-020 — Human Accept in Formora Applies an AI Suggestion Atomically
+
+**Status: Accepted by User — 2026-12-28.**
+
+For changes to an existing authoritative AISDF Work Product, an AI role may prepare and submit a supported Formora Collaboration suggestion, but may not Accept or Reject it. The human reviewer uses the Formora Application to inspect the suggestion and make the decision. Under Formora Collaboration Extension 1.0.0, the human's Accept action is the approval decision and the canonical-content application in one atomic operation; Reject changes the suggestion state without changing canonical content. AISDF must not require a separate AI-operated Apply step after Accept or misrepresent the native operation as two independent events.
+
+Each native suggestion contains exactly one operation. Formora does not define group atomicity or multi-suggestion partial approval. AISDF may split changes only when each suggestion is independently safe and meaningful; dependent/all-or-nothing changes must not be represented as separately actionable suggestions. The suggestion author descriptor is not authentication or authorization evidence. The deployed Application/governance environment must authenticate the human and establish decision authority.
+
+This decision establishes the AISDF workflow direction only. It does not adopt Formora revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`, change the current pin `740012e4ce9cc094c37d93477612d0d7f515443a`, or assert that any Formora Application build implements the required UI, authentication, authorization, atomic persistence, or audit evidence. Those capabilities require implementation-level verification. The detailed interaction contract is in [Document Suggestion and Human Review Interaction](../architecture/document-suggestion-and-approval-interaction.md).

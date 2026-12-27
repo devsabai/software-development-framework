@@ -167,4 +167,12 @@ Upstream adds collaboration XSD/Schematron, semantic and conformance test code, 
 
 ### AISDF pin decision
 
-Keep the existing adopted revision `740012e4ce9cc094c37d93477612d0d7f515443a` unchanged until the User explicitly approves a new adoption baseline. The latest upstream is a significant candidate update and should be considered for adoption, but it changes the available collaboration contract and has unresolved product-level/authentication and workflow gaps. Review the detailed impact and proposed decisions before changing the pin or generating new templates against the new extension.
+Keep the existing adopted revision `740012e4ce9cc094c37d93477612d0d7f515443a` unchanged until the User explicitly approves a new adoption baseline. The latest upstream is a significant candidate update and should be considered for adoption, but it changes the available collaboration contract and has unresolved product-level/authentication and workflow gaps. Review the detailed impact before changing the pin or generating new templates against the new extension.
+
+### AISDF workflow decision — human Accept applies the suggestion
+
+On 2026-12-28, the User confirmed the intended AISDF interaction direction: the human uses the Formora Application as the review surface; the human's Accept action is both the decision and the atomic application of that suggestion. Reject changes suggestion state without changing canonical content. AI roles may prepare suggestions but must not Accept/Reject for the human. This direction aligns with the Collaboration Extension's atomic Accept semantics and is recorded in [DEC-020](../decisions/DECISIONS.md#dec-020--human-accept-in-formora-applies-an-ai-suggestion-atomically).
+
+This workflow decision does not change the adopted Formora revision pin. The current adopted baseline at `740012e4ce9cc094c37d93477612d0d7f515443a` does not include the reviewed Collaboration Extension. The candidate extension is Draft, supports one operation per suggestion, and has no group transaction or multi-suggestion partial approval. Its author descriptor is not authentication/authorization evidence. The reviewed specification also does not prove that a deployed Formora Application build exposes Suggest/Review/Accept/Reject UI or provides authentication, authorization, atomic persistence, and audit evidence. These require Application-level implementation and end-to-end verification.
+
+AISDF therefore records the workflow direction as accepted while retaining the new Formora revision as a candidate pending a separate baseline decision. See [Document Suggestion and Human Review Interaction](document-suggestion-and-approval-interaction.md) for the proposed interaction contract and implementation acceptance criteria.
