@@ -13,6 +13,7 @@
           <sp:option id="test-case" label="Test case"/>
           <sp:option id="test-procedure" label="Test procedure"/>
           <sp:option id="test-result" label="Test result"/>
+          <sp:option id="evidence-record" label="Evidence record (AISDF extension)"/>
         </sp:options></sp:field>
         <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d102" name="Related Item ID" type="text"/>
         <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d103" name="Related Item Revision" type="text"/>

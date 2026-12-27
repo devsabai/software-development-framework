@@ -20,8 +20,8 @@ The first internal review refined both prototypes against ISO/IEC 29110-5-1-2:20
 
 ### WP.21
 
-- Uses one row per requirement-to-related-item relationship. Repeat the Requirement ID for every related Design Element, Software Component, Test Case, Test Procedure, and Test Result.
-- Separates Related Item Type from Related Item ID; Test Case, Test Procedure, and Test Result are distinct types.
+- Uses one row per requirement-to-related-item relationship. Repeat the Requirement ID for every related Design Element, Software Component, Test Case, Test Procedure, Test Result, and (for AISDF supplementary links) Evidence Record.
+- Separates Related Item Type from Related Item ID; Test Case, Test Procedure, and Test Result are distinct types. `evidence-record` is an AISDF-only supplementary target for WP.22/WP.23 or other evidence records; it does not replace any ISO WP.21 target category.
 - Uses Relationship and Coverage Status as AISDF collaboration values, not ISO-defined states.
 - Separates the ISO Work Product state and record-level control evidence onto a distinct Record Control Sheet. Applicable ISO states are verified, baselined, and updated.
 - The source Work Products remain authoritative; the matrix records links and coverage, not copies of source content.
@@ -36,6 +36,31 @@ Each row represents exactly one relationship from one Requirement ID to one rela
 
 The relationship vocabulary (allocated-to, implemented-by, verified-by, tested-by, evidenced-by) and coverage values (pending, linked, covered, partial, gap, not-applicable) are proposed AISDF conventions. They do not alter the ISO definition of WP.21 or its applicable states.
 
+### Relationship and target-type pairing
+
+Use only the following pairings in this prototype:
+
+| Relationship | Related Item Type | Meaning |
+|---|---|---|
+| allocated-to | design-element | Requirement is allocated to a design element. |
+| implemented-by | software-component | Requirement is implemented by a software component. |
+| verified-by | test-case or test-procedure | The test case/procedure defines how the requirement is verified. |
+| tested-by | test-result | The test result records execution evidence for the requirement's verification. |
+| evidenced-by | evidence-record | Supplementary evidence record (AISDF extension), such as WP.22 or WP.23. |
+
+Do not use other combinations. A relationship row is directional from the Requirement ID to exactly one target item. The same target may be linked from multiple requirements; backward traceability is obtained by filtering the Related Item Type and Related Item ID (including revision and Work Product ID).
+
+### Coverage Status meanings
+
+- `pending`: relationship or coverage has not yet been assessed/reconciled.
+- `linked`: a target link exists, but its adequacy has not been confirmed.
+- `covered`: the target and supporting evidence have been reviewed and judged to satisfy the requirement for the stated scope/revision.
+- `partial`: only part of the requirement or its acceptance conditions is covered; explain the uncovered part.
+- `gap`: no adequate target/evidence exists or a known coverage failure remains; record owner and resolution action.
+- `not-applicable`: an authorized human has approved non-applicability for this relationship/scope and the rationale/evidence is recorded. Do not use it to waive legal, contractual, or ISO requirements.
+
+When a requirement or target revision changes, preserve historical records according to Project configuration management, create/update the affected relationship rows for the new revision, set affected coverage to `pending` until reconciled, and record change impact and evidence. Do not silently overwrite historical traceability.
+
 The Record Control Sheet uses one row per Work Product revision. The ISO Work Product State value represents the current applicable state for that revision; retain prior revisions and their evidence through the Project's approved version-control and repository practices.
 
 ## Formora contract
@@ -49,7 +74,7 @@ The Record Control Sheet uses one row per Work Product revision. The ISO Work Pr
 
 ## Validation
 
-Validation evidence and limitations are recorded in the private AISDF task plan AWR-064.md and the published review report. Passing XML well-formedness or XSD checks alone does not establish full Formora conformance or preservation safety.
+The logical data-entry trial and structural validation evidence are recorded in the private AISDF task plan AWR-065.md and the published review report. Passing XML well-formedness or XSD checks alone does not establish full Formora conformance or preservation safety.
 
 ## Review questions for User
 

@@ -15,7 +15,7 @@
 
 ## 1. Review method
 
-The review compared prototype content with the ISO Work Product descriptions and task-table handoffs, checked the intended one-row-per-relationship semantics, and inspected the pinned Formora Draft structures and declared field types. The Formora repository was read-only throughout.
+The review compared prototype content with the ISO Work Product descriptions and task-table handoffs, checked the intended one-row-per-relationship semantics, and inspected the pinned Formora Draft structures and declared field types. A fictional logical data-entry fixture exercised two requirements, multiple target links, forward/backward lookup, evidence links, revision changes, and separation of ISO Work Product state from relationship coverage. The Formora repository was read-only throughout.
 
 ## 2. Findings and disposition
 
@@ -65,6 +65,12 @@ The review compared prototype content with the ISO Work Product descriptions and
 
 **Disposition:** Limitation recorded. Python standard-library XML parsing and focused structural/content assertions passed. This is not XSD, Schematron, full Formora conformance, preservation, or Application behavior evidence. The prior prototype validation results do not automatically validate these modified files.
 
+### F-07 — WP.21 relationship vocabulary and coverage values needed operational semantics
+
+**Observation:** The first logical data-entry trial found that `evidenced-by` had no compatible target type, and that the allowed Relationship × Related Item Type combinations and Coverage Status meanings were not defined. This could result in ambiguous or invalid traceability rows.
+
+**Disposition:** Corrected in the prototype guidance. Added the AISDF-only `evidence-record` target type for supplementary WP.22/WP.23 evidence; defined the permitted relationship/target pairings, directional row semantics, bidirectional lookup convention, and Coverage Status meanings. Added a revision-change rule requiring affected links to be reconciled before they are considered covered. The five ISO WP.21 target categories remain intact; `evidence-record` is an AISDF extension only.
+
 ## 3. Formora structure review
 
 The revised files use only structures already present in the pinned Draft prototype contract:
@@ -82,11 +88,15 @@ No formula, external reference, automation, chart, pivot, or custom XML extensio
 | WP.13 explicit ISO characteristic prompts | PASS | Focused content assertions |
 | WP.13 SI.02.03–SI.02.05 and WP.22/WP.23 references | PASS | Focused content assertions |
 | WP.21 XML parsing | PASS | Python standard-library ElementTree |
-| WP.21 unique XML IDs | PASS | 46 unique IDs across Spreadsheet |
+| WP.21 unique XML IDs | PASS | 47 unique IDs across Spreadsheet |
 | WP.21 Sheet/Table/Data/View references | PASS | Focused structural assertions |
 | WP.21 field types and enum option IDs | PASS | Focused structural assertions |
 | WP.21 five ISO target item types | PASS | Focused content assertions |
 | WP.21 ISO states | PASS | Exactly verified, baselined, updated |
+| WP.21 relationship/target pairing and Coverage Status semantics | PASS | Pairing matrix and status meanings exercised with fictional fixture |
+| WP.21 forward/backward navigation | PASS | Multiple links and shared target across two requirements |
+| WP.21 revision change impact | PASS | Retained prior revision links; new revision links queued as pending |
+| WP.21 ISO state vs relationship coverage | PASS | Independent fields and states exercised |
 | XSD validation | NOT RUN | `lxml` unavailable |
 | Schematron validation | NOT RUN | `lxml` unavailable |
 | Formora Reader/Writer preservation round-trip | NOT RUN | No demonstrated preservation-capable runtime |
@@ -95,10 +105,10 @@ No formula, external reference, automation, chart, pivot, or custom XML extensio
 
 ## 5. Remaining risks and decisions for User review
 
-1. The one-row-per-relationship model is explicit and normalized, but its practical usability should be evaluated with representative requirements and linked design/component/test records.
-2. The Relationship and Coverage Status vocabularies are proposed AISDF conventions. They should be reviewed and approved as AISDF conventions before being treated as stable.
-3. The Record Control Sheet represents Work Product-level state separately from relationship-level coverage. The Project should decide how it wants to retain historical state transitions and evidence over revisions.
-4. No sample data rows have been populated; this remains a template prototype, not an operational traceability dataset.
+1. The one-row-per-relationship model passed a logical trial with representative requirements and linked design/component/test/evidence records; actual Formora Application data entry remains untested.
+2. The Relationship and Coverage Status vocabularies are proposed AISDF conventions and remain subject to User approval.
+3. The Record Control Sheet represents Work Product-level state separately from relationship-level coverage. Historical state transitions depend on Project version-control and evidence-retention practices.
+4. Trial data was fictional and kept private; no sample data rows were inserted into the published prototypes.
 5. Neither prototype is approved, baselined, or authorized for Project execution. The template design specification remains Proposed.
 
 ## 6. Recommendation
