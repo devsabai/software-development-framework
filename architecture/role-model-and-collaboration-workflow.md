@@ -2,7 +2,7 @@
 
 **Status:** Proposed — detailed operating model for User review; not an approved universal Project policy.
 **Scope:** Human–AI role collaboration, role authority, intent handling, handoffs, and workflow touchpoints for ISO/IEC 29110-5-1-2:2025 Basic-profile WP.01–WP.23.
-**Related:** [Architecture Overview](overview.md), [Component Architecture](component-architecture.md), [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [Software Lifecycle and Delivery](software-lifecycle-and-delivery.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md).
+**Related:** [Document Suggestion and Approval Interaction](document-suggestion-and-approval-interaction.md), [Architecture Overview](overview.md), [Component Architecture](component-architecture.md), [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [Software Lifecycle and Delivery](software-lifecycle-and-delivery.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md).
 
 ## 1. Purpose and design principles
 
