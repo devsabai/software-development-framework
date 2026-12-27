@@ -21,7 +21,7 @@
 | WP.02 | Agreement | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.02 Agreement direction. This authorizes detailed design/prototyping for WP.02 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
 | WP.03 | Change request | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.03 Change Request direction. This authorizes detailed design/prototyping for WP.03 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
 | WP.04 | Correction Register | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.04 Correction Register direction. This authorizes detailed design/prototyping for WP.04 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
-| WP.05 | Implementation environment | Next for review | — | Awaiting individual presentation and User decision. |
+| WP.05 | Implementation environment | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.05 Implementation environment direction. This authorizes detailed design/prototyping for WP.05 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
 | WP.06–WP.12 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
 | WP.13 | Requirements specification | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
 | WP.14–WP.20 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
@@ -30,7 +30,8 @@
 
 ## Current position
 
-- WP.01, WP.02, WP.03, and WP.04 directions: approved.
+- WP.01, WP.02, WP.03, WP.04, and WP.05 directions: approved.
 - All other WP directions: not yet approved.
+- WP.06 is next for individual review.
 - Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
 - No production template is claimed complete or approved by this register.
