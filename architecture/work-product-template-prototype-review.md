@@ -4,6 +4,8 @@
 
 **Review date:** 2026-12-27
 
+**Baseline note:** This is a historical review of prototypes against Formora revision `740012e4ce9cc094c37d93477612d0d7f515443a`. It does not validate Collaboration Extension 1.0.0 or establish compatibility with the newly adopted revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`. Revalidate prototype files and design assumptions before further use.
+
 **Reviewed artifacts**
 - `templates/prototypes/WP.13-Requirements-Specification.fdocument`
 - `templates/prototypes/WP.21-Traceability-Record.fspreadsheet`

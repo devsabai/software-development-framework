@@ -2,16 +2,39 @@
 
 **Status:** Adopted working contract for AISDF; source specifications remain Draft and continue to evolve.
 **Reviewed repository:** https://github.com/devsabai/formora-spec
-**Reviewed revision:** `740012e4ce9cc094c37d93477612d0d7f515443a` (`main`, 2026-12-26)
-**Decision:** [DEC-018](../decisions/DECISIONS.md#dec-018-adopt-current-formora-draft-and-transition-to-spreadsheet)
+**Current adopted revision:** `f1cf1549b281afa12e5cfe76b04652fd2724f187` (`main`, 2026-12-27T17:42:35Z)
+**Decision:** [DEC-021](../decisions/DECISIONS.md#dec-021-adopt-formora-collaboration-extension-1-0-0-as-working-contract)
+**Prior baseline:** `740012e4ce9cc094c37d93477612d0d7f515443a` (historical snapshot; see sections below)
 
-## 1. Adoption decision
+## Current adoption — revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`
 
-AISDF uses the current published Formora specifications as its working file-format contract now. Formora remaining Draft or changing in future is not a reason to pause AISDF development. This adoption is controlled and revision-aware: each implementation or adopting Project records the exact Formora repository revision, specification versions, and capability level it uses.
+**Status:** Adopted by User on 2026-12-28 as AISDF's current Draft working specification contract. This is not a Formora release, a Stable designation, or a claim of full implementation conformance.
 
-This document records the source state reviewed at the revision above. It does not freeze Formora, promote Draft specifications to Stable/Released, or claim conformance beyond the checks actually performed. When Formora changes, AISDF reviews the new revision and updates this baseline deliberately.
+The adopted source is `devsabai/formora-spec`, branch `main`, revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`. Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The two primary AISDF native file types remain `.fdocument` and `.fspreadsheet`.
 
-## 2. Current specification inventory
+The revision adds Formora Collaboration Extension 1.0.0 (`urn:formora:collaboration:1`) as an optional in-file collaboration payload for Document and Spreadsheet. The payload is declared through the Core extension manifest and attached immediately after `core:extensions`. It defines View, Edit, Suggest, Review, and Cleanup modes; typed stable targets; snapshot digests; and one Insert/Delete/Replace/Format operation per suggestion. Suggest creates Pending without changing canonical content. Human Accept validates the target/snapshot and atomically applies the operation with Accepted status. Reject changes suggestion state only. Archive is a logical marker; Cleanup is guarded.
+
+**AISDF usage constraints:**
+- AI may prepare/submit a supported suggestion but must never Accept or Reject on behalf of a human. Human Accept is both the decision and atomic apply; do not add a separate AI Apply step.
+- One suggestion contains one operation. There is no native group transaction or all-or-nothing acceptance across multiple suggestions. Do not decompose dependent changes into independently actionable suggestions unless each is safe and meaningful on its own.
+- `author` is descriptive metadata, not authenticated identity or permission evidence. Authentication, authorization, reviewer authority, and audit governance remain deployment/Project responsibilities.
+- The specification does not prove that any deployed Formora Application build implements Suggest/Review/Accept/Reject UI, authentication, authorization, atomic persistence, or audit evidence. Treat those as unverified Application-level capabilities until tested end to end.
+- Document text targets are limited to supported plain-text Paragraph/Heading ranges with deterministic Unicode code-point offsets. Spreadsheet cell targets require stable Sheet/Record/Field IDs, not visual coordinates. Stale or ambiguous targets must conflict without mutation; unsupported payload must be preserved or editing refused.
+- The upstream Collaboration XSD/Schematron, examples, and test tooling were inspected, but local independent execution was blocked because `pytest` and `lxml` are unavailable. No package was installed. Do not claim those tests passed in this environment, nor claim preservation-capable Reader/Writer or independent interoperability evidence.
+
+This is a controlled revision pin. Future upstream changes do not automatically alter AISDF's adopted contract; review and record each new revision deliberately.
+
+## Historical baseline — revision `740012e4ce9cc094c37d93477612d0d7f515443a`
+
+The following sections preserve the detailed capability inventory and validation evidence for the prior adopted revision. They remain useful historical evidence but must not be read as a complete inventory of the newly adopted Collaboration Extension revision.
+
+## 1. Prior adoption decision
+
+AISDF used the published Formora specifications as its working file-format contract. Formora remaining Draft or changing in future is not a reason to pause AISDF development. This adoption is controlled and revision-aware: each implementation or adopting Project records the exact Formora repository revision, specification versions, and capability level it uses.
+
+This historical snapshot does not freeze Formora, promote Draft specifications to Stable/Released, or claim conformance beyond the checks actually performed.
+
+## 2. Prior specification inventory
 
 The source `spec-index.json` at the reviewed revision declares the following:
 
@@ -165,14 +188,12 @@ The extension defines participant operation modes View, Edit, Suggest, Review, a
 
 Upstream adds collaboration XSD/Schematron, semantic and conformance test code, 12 minimum conformance scenarios, and Document/Spreadsheet payload examples. In this AISDF environment, direct execution was blocked: `pytest` is not installed, and `tools/validate_repo.py` cannot start because `lxml` is not installed. No packages were installed. The new CI/test artifacts were inspected but not independently executed here. This does not establish preservation-capable Formora Application Reader/Writer behavior, end-to-end human review UI, identity/authorization integration, or independent AI interoperability.
 
-### AISDF pin decision
+### Historical AISDF pin decision — superseded on 2026-12-28
 
-Keep the existing adopted revision `740012e4ce9cc094c37d93477612d0d7f515443a` unchanged until the User explicitly approves a new adoption baseline. The latest upstream is a significant candidate update and should be considered for adoption, but it changes the available collaboration contract and has unresolved product-level/authentication and workflow gaps. Review the detailed impact before changing the pin or generating new templates against the new extension.
+At the time of the prior review, AISDF retained revision `740012e4ce9cc094c37d93477612d0d7f515443a` pending User approval. The User subsequently approved use of the latest reviewed revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`; DEC-021 records the adoption. The Application-level UI/authentication and implementation gaps described above remain open and are not waived by adoption.
 
 ### AISDF workflow decision — human Accept applies the suggestion
 
-On 2026-12-28, the User confirmed the intended AISDF interaction direction: the human uses the Formora Application as the review surface; the human's Accept action is both the decision and the atomic application of that suggestion. Reject changes suggestion state without changing canonical content. AI roles may prepare suggestions but must not Accept/Reject for the human. This direction aligns with the Collaboration Extension's atomic Accept semantics and is recorded in [DEC-020](../decisions/DECISIONS.md#dec-020--human-accept-in-formora-applies-an-ai-suggestion-atomically).
+On 2026-12-28, the User confirmed that the human uses the Formora Application as the review surface; human Accept is both the decision and atomic application of that suggestion, while Reject changes suggestion state without changing canonical content. AI roles may prepare suggestions but must not Accept/Reject for the human. This direction is recorded in [DEC-020](../decisions/DECISIONS.md#dec-020--human-accept-in-formora-applies-an-ai-suggestion-atomically) and is now supported by the adopted Collaboration Extension 1.0.0 Draft file contract.
 
-This workflow decision does not change the adopted Formora revision pin. The current adopted baseline at `740012e4ce9cc094c37d93477612d0d7f515443a` does not include the reviewed Collaboration Extension. The candidate extension is Draft, supports one operation per suggestion, and has no group transaction or multi-suggestion partial approval. Its author descriptor is not authentication/authorization evidence. The reviewed specification also does not prove that a deployed Formora Application build exposes Suggest/Review/Accept/Reject UI or provides authentication, authorization, atomic persistence, and audit evidence. These require Application-level implementation and end-to-end verification.
-
-AISDF therefore records the workflow direction as accepted while retaining the new Formora revision as a candidate pending a separate baseline decision. See [Document Suggestion and Human Review Interaction](document-suggestion-and-approval-interaction.md) for the proposed interaction contract and implementation acceptance criteria.
+Adoption does not prove a deployed Formora Application build exposes Suggest/Review/Accept/Reject UI or provides authentication, authorization, atomic persistence, and audit evidence. Those remain implementation-level requirements requiring end-to-end verification. The extension supports one operation per suggestion and no group transaction; its author descriptor is not identity or authorization evidence. See [Document Suggestion and Human Review Interaction](document-suggestion-and-approval-interaction.md) for the AISDF interaction contract and acceptance criteria.

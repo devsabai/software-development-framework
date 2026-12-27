@@ -66,7 +66,8 @@ The Record Control Sheet uses one row per Work Product revision. The ISO Work Pr
 ## Formora contract
 
 - Formora Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0 Draft.
-- Pinned source revision: 740012e4ce9cc094c37d93477612d0d7f515443a.
+- Pinned source revision used when these prototypes were authored: 740012e4ce9cc094c37d93477612d0d7f515443a (historical).
+- Current AISDF adoption is Formora revision f1cf1549b281afa12e5cfe76b04652fd2724f187. These prototypes have not yet been revalidated for Collaboration Extension 1.0.0 attachment/preservation behavior.
 - Canonical extensions: .fdocument and .fspreadsheet.
 - Uses only existing Document sections/headings/paragraphs and Spreadsheet sheets/tables/fields/enum options/table-data/grid views with field types declared in the pinned specification.
 - No formulas, external references, charts, pivots, automation, or unsupported schema extensions are used.

@@ -440,7 +440,7 @@ SI.02.06 conditionally creates a preliminary version; SI.02.07 verifies it again
 | WP.17 | Release manifest/package with linked Work Products | Complete release set is not necessarily a single Formora file; do not invent package XML semantics. |
 | WP.18 | Document (.fdocument) | Conditional user-facing documentation. |
 
-Formora Core 1.0.0, Document 1.0.0 and Spreadsheet 1.0.0 remain Draft at reviewed revision 740012e4ce9cc094c37d93477612d0d7f515443a. Canonical extensions are .fdocument and .fspreadsheet. Spreadsheet computed Fields and formulas may be used only under the pinned Formula Language 1.0.0 contract; formula source is authoritative and cached values are not. Do not invent XML elements, attributes, package structures, workflow semantics or unsupported capabilities. See [Formora Specification Adoption Baseline](formora-spec-adoption.md).
+Formora Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 remain Draft at adopted revision f1cf1549b281afa12e5cfe76b04652fd2724f187. Canonical extensions are .fdocument and .fspreadsheet. Spreadsheet computed Fields and formulas may be used only under the pinned Formula Language 1.0.0 contract; formula source is authoritative and cached values are not. Collaboration suggestions are limited to the defined single-operation model and stable targets; human Accept atomically applies. Do not invent XML elements, attributes, package structures, workflow semantics or unsupported capabilities. Application UI/authentication remains unverified. See [Formora Specification Adoption Baseline](formora-spec-adoption.md).
 
 ## 12. ISO source traceability and limitations
 

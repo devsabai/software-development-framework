@@ -19,9 +19,9 @@ This specification defines how AISDF roles prepare changes to existing authorita
 
 ## 2. Formora capability boundary and adopted revision
 
-The currently adopted AISDF Formora baseline remains Core 1.0.0, Document 1.0.0, and Spreadsheet 1.0.0 at `740012e4ce9cc094c37d93477612d0d7f515443a`. The newer upstream revision `f1cf1549b281afa12e5cfe76b04652fd2724f187` adds Formora Collaboration Extension 1.0.0 (Draft), which defines an in-file suggestion model for `.fdocument` and `.fspreadsheet`. The new revision is a reviewed candidate, not yet the AISDF adopted pin. See [Formora Spec Adoption](formora-spec-adoption.md).
+AISDF adopts Formora revision `f1cf1549b281afa12e5cfe76b04652fd2724f187` as its current Draft working contract under [DEC-021](../decisions/DECISIONS.md#dec-021-adopt-formora-collaboration-extension-1-0-0-as-working-contract). Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The Collaboration Extension defines the in-file suggestion model for `.fdocument` and `.fspreadsheet`; it does not prove deployed Application UI or authentication/authorization support. See [Formora Spec Adoption](formora-spec-adoption.md).
 
-The User has confirmed the intended AISDF workflow direction: the Formora Application is the human-facing review surface, and the human's Accept action both decides and applies the suggestion. This workflow decision does **not** by itself change the adopted Formora revision pin.
+The User has confirmed the intended AISDF workflow direction: the Formora Application is the human-facing review surface, and the human's Accept action both decides and atomically applies the suggestion. AI roles may prepare suggestions but must not Accept/Reject for the human.
 
 The reviewed Collaboration Extension defines:
 - participant modes View, Edit, Suggest, Review, and Cleanup;

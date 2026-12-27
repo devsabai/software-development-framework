@@ -318,7 +318,7 @@ SI.02.03/SI.02.04 verify and validate the Requirements Specification through sep
 | WP.22 | .fdocument | Validation event, checklist outcomes, findings and authorized signatures/evidence references. |
 | WP.23 | .fdocument | Verification event, checklist outcomes, findings and author signature/evidence references. |
 
-Formora Core 1.0.0, Document 1.0.0 and Spreadsheet 1.0.0 remain Draft at reviewed revision `740012e4ce9cc094c37d93477612d0d7f515443a`. Canonical formats are `.fdocument` and `.fspreadsheet`. Use only structures/semantics supported by that pinned specification; formulas only under the adopted Spreadsheet Formula Language contract. Do not invent XML elements, attributes, signatures, workflow states, automation, external references or unsupported test execution features. See [Formora Specification Adoption Baseline](formora-spec-adoption.md).
+Formora revision `f1cf1549b281afa12e5cfe76b04652fd2724f187` is the current AISDF Draft working contract: Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. Canonical formats are `.fdocument` and `.fspreadsheet`. Use only structures/semantics supported by that pinned specification; formulas only under the adopted Spreadsheet Formula Language contract. Collaboration suggestions are limited to the defined single-operation and stable-target model; human Accept atomically applies. Do not invent XML elements, attributes, signatures, workflow states, automation, external references or unsupported test execution features. Application UI/authentication and preservation-capable Writer behavior remain unverified. See [Formora Specification Adoption Baseline](formora-spec-adoption.md).
 
 ## 9. ISO source traceability and limitations
 
