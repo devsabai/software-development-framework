@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sp:spreadsheet xmlns:sp="urn:formora:spreadsheet:1" xmlns:core="urn:formora:core:1" id="e3bc7195-8026-49ab-bfb0-6d75dbab8f7f" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
   <core:metadata><core:created-at>2026-12-27T00:00:00Z</core:created-at><core:title>WP.21 Traceability Record — AISDF Draft Prototype</core:title></core:metadata>
+  <core:extensions><core:extension namespace="urn:formora:collaboration:1" version-range="&gt;=1.0.0 &lt;2.0.0" required="false"/></core:extensions>
+  <collab:collaboration xmlns:collab="urn:formora:collaboration:1" format-version="1.0.0"/>
   <sp:sheets>
     <sp:sheet id="9f6d25d4-f0c0-4e8a-a9c9-32ef2a0c4c12" name="Traceability" default-view="grid">
       <core:metadata><core:title>Requirement Relationships</core:title></core:metadata>

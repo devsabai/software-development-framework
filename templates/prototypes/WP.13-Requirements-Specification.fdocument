@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fd:document xmlns:fd="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="f9cbe46a-c5f6-4ed9-a8a7-2cc6d0d92c31" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
   <core:metadata><core:created-at>2026-12-27T00:00:00Z</core:created-at><core:title>WP.13 Requirements Specification — AISDF Draft Prototype</core:title></core:metadata>
-  <core:extensions/>
+  <core:extensions><core:extension namespace="urn:formora:collaboration:1" version-range="&gt;=1.0.0 &lt;2.0.0" required="false"/></core:extensions>
+  <collab:collaboration xmlns:collab="urn:formora:collaboration:1" format-version="1.0.0"/>
   <fd:sections><fd:section id="a78e5bb7-4c42-4a48-a0e0-75e2d7b8719a" start="next-page"><fd:body>
     <fd:heading level="1">Document Control</fd:heading>
     <fd:paragraph>Work Product: WP.13 — Requirements Specification.</fd:paragraph>

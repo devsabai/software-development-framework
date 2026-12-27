@@ -121,3 +121,58 @@ Ask the User to review the revised prototypes, especially:
 - The separate Work Product Control Sheet and the handling of state history.
 
 Do not create the remaining 21 templates or promote the design until the User reviews and explicitly approves the design baseline. A future Formora validator / preservation-capable Reader-Writer test remains a separate technical gate.
+
+
+## 7. Revalidation against adopted Formora Collaboration Extension 1.0.0
+
+**Revalidation date:** 2026-12-28
+**Adopted Formora source:** `devsabai/formora-spec`, `main`, revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`. The Formora repository was inspected read-only and remained at this revision with a clean worktree.
+
+### 7.1 Findings
+
+**F-08 — Existing prototypes did not declare the adopted optional Collaboration extension**
+
+- WP.13 contained an empty `core:extensions` element but did not declare Collaboration 1.0.0 and had no `collab:collaboration` payload.
+- WP.21 had neither an extension manifest nor a Collaboration payload.
+- The adopted contract requires a Collaboration payload to be declared in `core:extensions`; the payload is a sibling immediately after `core:extensions` and before canonical Document/Spreadsheet content. The reference fixtures use namespace `urn:formora:collaboration:1`, version range `>=1.0.0 <2.0.0`, `required="false"`, and payload `format-version="1.0.0"`.
+- **Disposition: Corrected.** Both prototypes now declare the optional extension and include an empty Collaboration payload. No Pending/Accepted/Rejected suggestion is fabricated; canonical Work Product content remains unchanged. The extension is optional and a consumer that does not support it must not silently discard it when writing.
+
+**F-09 — Collaboration attachment did not require canonical-content changes**
+
+- AWR-071 compared each updated prototype with its committed pre-change source using XML canonicalization (C14N), excluding only the newly inserted root-level extension manifest and Collaboration payload.
+- All original non-extension root children compared equal; every pre-existing `id` remained unchanged.
+- **Disposition: PASS for this narrowly scoped insertion.** This demonstrates that the edit itself did not alter the existing canonical content or IDs. It is not evidence that an independent Formora Reader/Writer will preserve the payload during a later open/save cycle.
+
+### 7.2 Revalidation results
+
+| Check | WP.13 | WP.21 | Evidence boundary |
+|---|---|---|---|
+| XML well-formedness | PASS | PASS | Parsed with lxml from the existing Formora virtual environment. |
+| Owning-format XSD | PASS | PASS | Document 1.0.0 / Spreadsheet 1.0.0 schema from the adopted revision. |
+| Owning-format Schematron | PASS | PASS | Document / Spreadsheet Schematron from the adopted revision. |
+| Owning-format semantic validator | PASS | PASS | Formora maintainer reference validators. |
+| Collaboration payload XSD | PASS | PASS | Collaboration Extension 1.0.0 schema. |
+| Collaboration Schematron | PASS | PASS | Includes manifest declaration, payload version, suggestion structure and target/operation rules. |
+| Manifest and attachment order | PASS | PASS | Optional declaration precedes the payload; payload immediately follows `core:extensions`. |
+| Existing canonical content C14N | PASS | PASS | All prior non-extension root children unchanged. |
+| Existing IDs | PASS | PASS | All original IDs preserved exactly and in order. |
+| Formora Collaboration reference tests | PASS | PASS | 31 tests passed using the Formora repo's existing `.venv`; this is specification/reference-adapter evidence, not Application testing. |
+| Formora Application open/edit/save | NOT RUN | NOT RUN | No Application UI test performed. |
+| Independent Reader/Writer preservation round-trip | NOT RUN | NOT RUN | No independent preservation-capable implementation tested. |
+| Authentication / authorization / audit identity | NOT ESTABLISHED | NOT ESTABLISHED | The extension's `author` is descriptive metadata only. |
+
+### 7.3 Preservation and operation constraints
+
+- The Collaboration payload is an optional extension, not part of the ISO WP.13/WP.21 content baseline. Its presence does not imply that a human has reviewed or approved anything.
+- Suggestions must use UUID v4 identifiers, a timezone-qualified creation timestamp, descriptive non-empty author, a supported typed stable target, a SHA-256 snapshot digest, and exactly one Insert/Delete/Replace/Format operation.
+- Document text-range targets are limited to plain-text Paragraph/Heading content with deterministic Unicode code-point offsets. Spreadsheet cell targets must identify stable Sheet, Record, and Field IDs; coordinates are not stable targets.
+- Suggest creates Pending without changing canonical content. Human Accept checks the current target and snapshot, then atomically applies the operation with Accepted status. Reject changes suggestion state only. Stale/ambiguous targets conflict without mutation.
+- One suggestion carries one operation; there is no native group transaction. Do not split dependent changes into independently acceptable suggestions unless each is independently safe and meaningful.
+- Unsupported extension content must be preserved or editing refused. The prototype edit was a text-level insertion and did not invoke a Writer; no round-trip preservation claim is made.
+- The extension does not provide proof of authenticated identity, authorization, Application UI, audit evidence, or independent Reader/Writer support.
+
+### 7.4 Overall disposition
+
+Both Draft prototypes are now structurally aligned with the optional Collaboration Extension 1.0.0 attachment contract at the adopted revision. The existing WP.13 and WP.21 content, IDs, and ISO mappings were not changed. The only XML changes are the extension manifest declaration and empty payload. This closes the attachment-structure gap for these prototypes, but does not approve the template design, promote either prototype to a baseline, or clear the Formora Application / independent preservation gates.
+
+The earlier F-06 statement that `lxml` was unavailable describes the 2026-12-27 validation environment and is superseded for this revalidation: the Formora repository's existing `.venv` provided `lxml` on 2026-12-28, so the owning-format and Collaboration XSD/Schematron checks were run. No packages were installed and the Formora repository was not modified.

@@ -67,7 +67,9 @@ The Record Control Sheet uses one row per Work Product revision. The ISO Work Pr
 
 - Formora Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0 Draft.
 - Pinned source revision used when these prototypes were authored: 740012e4ce9cc094c37d93477612d0d7f515443a (historical).
-- Current AISDF adoption is Formora revision f1cf1549b281afa12e5cfe76b04652fd2724f187. These prototypes have not yet been revalidated for Collaboration Extension 1.0.0 attachment/preservation behavior.
+- Current AISDF adoption is Formora revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`, including Collaboration Extension 1.0.0 (Draft).
+- Both prototypes now declare the optional Collaboration extension in `core:extensions` (`required="false"`, version range `>=1.0.0 <2.0.0`) and contain an empty `collab:collaboration format-version="1.0.0"` payload immediately after the manifest. No suggestion records or approvals are pre-created.
+- The attachment enables the file structure to carry future suggestions; it does not prove Formora Application Suggest/Review UI, identity, authentication, authorization, audit, or Reader/Writer preservation support.
 - Canonical extensions: .fdocument and .fspreadsheet.
 - Uses only existing Document sections/headings/paragraphs and Spreadsheet sheets/tables/fields/enum options/table-data/grid views with field types declared in the pinned specification.
 - No formulas, external references, charts, pivots, automation, or unsupported schema extensions are used.
@@ -75,7 +77,13 @@ The Record Control Sheet uses one row per Work Product revision. The ISO Work Pr
 
 ## Validation
 
-The logical data-entry trial and structural validation evidence are recorded in the private AISDF task plan AWR-065.md and the published review report. Passing XML well-formedness or XSD checks alone does not establish full Formora conformance or preservation safety.
+The logical data-entry trial is recorded in AWR-065.md and the published review report. Revalidation against the adopted revision is recorded in AWR-071.md (private plan) and the review report:
+- Both prototypes pass XML parsing, Document/Spreadsheet XSD, Document/Spreadsheet Schematron, and Formora semantic validators.
+- Both Collaboration payloads pass Collaboration XSD and Schematron, and their extension manifest and attachment ordering are checked.
+- Canonical content and every pre-existing `id` were compared against the committed pre-change files using XML canonicalization; all were unchanged. Only the optional manifest declaration and empty Collaboration payload were added.
+- The Formora Collaboration reference suite passed 31 tests using the existing Formora repository virtual environment. These tests exercise the published reference adapter and fixtures; they do not test these prototypes in the Formora Application or prove independent Reader/Writer interoperability.
+
+Passing these checks does not establish Application UI/authentication behavior or preservation by an independent Reader/Writer. See the review report for the exact validation boundary.
 
 ## Review questions for User
 
