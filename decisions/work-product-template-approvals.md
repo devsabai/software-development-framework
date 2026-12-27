@@ -1,0 +1,33 @@
+# Work Product Template Individual Approval Register
+
+**Purpose:** Record User decisions for each AISDF Work Product template independently. Approval of a template's direction does not approve other templates, the overall Template Design Specification, or a generated prototype/file unless explicitly stated.
+
+**Governing design reference:** [Work Product Template Design Specification](../architecture/work-product-template-design-specification.md). The specification remains **Proposed** as a shared design reference; individual template decisions are recorded here.
+
+## Decision rules
+
+- Present and review one Work Product template at a time.
+- A decision applies only to the identified WP and the exact direction presented.
+- **Approved direction** authorizes AISDF to proceed with detailed template design/prototyping for that WP, subject to ISO source reconciliation, Formora capability/preservation gates, and later artifact validation.
+- It does not mean the actual template file is complete, validated, baselined, or approved.
+- A request to revise or discuss leaves that WP unapproved until a later explicit decision.
+- Preserve the ISO Work Product identifiers and required content; AISDF additions must remain distinguishable.
+
+## Individual decisions
+
+| ISO WP | Work Product | Decision | Date | Scope / notes |
+|---|---|---|---|---|
+| WP.01 | Acceptance record | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.01 Acceptance Record direction. This is not approval of a generated .fdocument, nor a claim that ISO reconciliation or Formora implementation validation is complete. |
+| WP.02 | Agreement | Next for review | — | Awaiting individual presentation and User decision. |
+| WP.03–WP.12 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
+| WP.13 | Requirements specification | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
+| WP.14–WP.20 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
+| WP.21 | Traceability record | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
+| WP.22–WP.23 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
+
+## Current position
+
+- WP.01 direction: approved.
+- All other WP directions: not yet approved.
+- Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
+- No production template is claimed complete or approved by this register.
