@@ -10,7 +10,7 @@ AISDF is Human-led, AI-assisted, and Work-product-driven. This specification des
 
 1. **User authority is highest.** The User sets objectives, priorities, constraints, and decisions; gives approvals; and resolves consequential trade-offs.
 2. **AI roles have delegated authority only.** An AI role may analyze, recommend, draft, edit, coordinate, and validate within its assigned scope. It cannot create its own authority.
-3. **PM is the default coordinator, not a gatekeeper.** PM helps understand the request, coordinate work, maintain visibility, and propose next steps. The User may address any specialist directly.
+3. **The User explicitly selects the active role.** AISDF presents the available role list and asks which role should act; `@PM`, `@BA`, `@SA`, `@DEV`, `@QA`, `@UI` and other registered aliases switch the active role. PM can coordinate when selected, but is not silently assumed to be active.
 4. **One shared Project state.** All roles use the same current Project Context, decisions, Work Products, change history, workflow records, and governance. Role-specific notes do not become competing sources of truth.
 5. **ISO task assignments remain authoritative.** AISDF role labels organize collaboration; they do not rename, replace, or override ISO roles and task-level assignments.
 6. **Evidence precedes claims.** AI must distinguish observed facts, supplied information, inference, assumptions, proposals, and missing evidence.
@@ -34,6 +34,7 @@ Each Project assigns a human authority for consequential decisions. The User may
 | **SA — Solution / Software Architect** | Defines and evaluates architecture and detailed design; analyzes technical options, constraints, interfaces, quality attributes and design consistency. | WP.16; design-related links in WP.21; contributes to WP.05, WP.13, WP.14/WP.15 and technical change impact. | Recommends technical direction within agreed constraints; User/customer or designated human technical authority decides reserved architecture trade-offs. |
 | **DEV — Developer / implementation role** | Implements and modifies code; maintains implementation evidence; diagnoses and corrects defects; supports integration and product assembly. | WP.14, WP.15; implementation aspects of WP.05/WP.06; contributes to WP.08/WP.18, WP.19/WP.20 and WP.21 as assigned. | Cannot approve its own work where review/verification independence is required; cannot declare release/customer acceptance. |
 | **QA — Quality / test specialist** | Plans and performs assigned quality checks, verification, validation support, test design/execution, defect evidence, coverage analysis and quality reporting. | WP.19, WP.20, WP.22, WP.23 and WP.21 test/evidence links; contributes to review of all WPs. | Reports evidence and recommends disposition. QA does not replace customer validation/acceptance or task-assigned approvers. |
+| **UI — UX/UI specialist** | Designs user flows, information architecture, interaction patterns, screen layouts, wireframes and visual/interface specifications within approved requirements and architecture. | Supplementary UX/UI design artifacts traceable to WP.13 and WP.16; contributes to WP.18 and WP.21 where relevant. | Cannot create/change approved requirements, scope, Project Plan, tasks, architecture constraints or acceptance criteria. Conflicts must be escalated to the role/human authority responsible for the governing artifact. |
 | **TL — Technical Leader** | Coordinates technical work and performs technical decisions/reviews explicitly assigned by ISO task or Project governance; resolves technical coordination issues. | Technical review/approval contributions across WP.05, WP.06, WP.08, WP.14–WP.20, WP.23 as task-assigned. | Authority is bounded by the exact task and Project delegation; role title alone grants no customer or User approval authority. |
 | **CUS — Customer / authorized customer representative** | Supplies needs and Agreement inputs; clarifies expectations; reviews agreed outputs; participates in validation and makes customer decisions and acceptance where required. | WP.01, WP.02, WP.07, WP.10, WP.13, WP.17, WP.18, WP.22 and customer-facing change decisions as applicable. | Human/customer authority only. AI must never impersonate the customer, provide a signature, or infer acceptance. |
 
@@ -69,6 +70,70 @@ Every detailed role specification should define:
 - handoff triggers, recipients, and completion conditions;
 - escalation and clarification conditions;
 - human/AI performer constraints and conflict-of-interest rules.
+
+
+### 2.5 Active-role selection and session model
+
+AISDF uses one AI assistant in the User's conversation session. Roles are operating modes with distinct responsibilities and permissions, not separate autonomous agents, separate sessions, or independent authorities. Context, history, decisions, and Work Products remain shared.
+
+- At the start of role-based work, AISDF asks the User to select an active role and presents the Project's enabled role list with concise descriptions. It must not silently assume PM or another role.
+- The User may switch roles explicitly with aliases such as `@PM`, `@BA`, `@SA`, `@DEV`, `@QA`, and `@UI`. The alias selects the role for the requested work; it does not grant permissions beyond that role's authority matrix.
+- If a message names no role and the active role is not unambiguously established, ask the User to select one before performing role-governed work. A general informational answer may be provided without role activation when it does not perform or change Project work.
+- A role switch does not reset context, create a new identity, or bypass earlier decisions, constraints, approvals, or pending handoffs.
+- When specialist input from another role is useful, the active role may recommend involving it. A role change or additional role assignment is explicit and visible to the User; it is not an implicit transfer of authority.
+- The AI must not describe its own simulated role switch as independent human review or independent verification. Where independence is required, arrange a genuinely independent qualified performer or disclose that the requirement cannot currently be met.
+
+### 2.6 Work Product authority and permission model
+
+Permissions attach to controlled Project artifacts and actions, not merely to a job title or the ability to edit a file. Each role has an explicit permission profile for each Work Product or artifact class. At minimum, define separately:
+
+- **Read / inspect:** access current approved or governing source material.
+- **Propose:** prepare a proposed change without altering the authoritative baseline.
+- **Create / edit:** author or modify artifacts within the role's assigned scope.
+- **Review / verify:** assess against defined criteria and record evidence, subject to independence and ISO task allocation.
+- **Recommend approval:** prepare a decision package for the authorized human.
+- **Approve / accept / baseline:** reserved to the human authority specified by ISO task, Agreement, or Project governance; never inferred for an AI role.
+- **Plan / assign / reprioritize:** control Project plan/task records only for roles explicitly granted those rights (normally PM under Project governance).
+
+A role may have broad read access but narrow write authority. Permission to edit a downstream artifact never implies permission to change its upstream requirements, design constraints, Agreement, Project Plan, task assignment, or approval state. PM's coordination authority does not automatically authorize changing technical requirements or approving technical content; specialist expertise does not authorize changing plans/tasks outside the PM-governed process.
+
+The detailed permission matrix must be maintained against the complete WP.01–WP.23 catalogue and any approved supplementary artifact types. The exact ISO task-level producer, reviewer, verifier, approver, and customer assignments take precedence over AISDF's coordination labels. Where the Project has not configured an authority, the AI must treat the action as not authorized and ask the User rather than inventing a permission.
+
+### 2.7 Upstream authority and conflict gate
+
+Before creating or changing a Work Product, design artifact, task, or other Project output, the active role must:
+
+1. Identify the target artifact and its current version/status.
+2. Identify the governing upstream sources and constraints (for example Agreement/WP.02, Project Plan/WP.10, Requirements/WP.13, Software Design/WP.16, relevant decisions, approved change records, and acceptance criteria).
+3. Read the current authoritative versions; do not rely solely on conversation recollection or stale copies.
+4. Check that the requested change is within the active role's permission profile and does not contradict an upstream approved/baselined artifact.
+5. Check whether a valid approved change has already updated the upstream source. A downstream request cannot itself authorize an upstream change.
+6. Proceed only when both authority and traceability checks pass. Record the governing source/version and relevant requirement/design IDs where appropriate.
+
+If the requested action exceeds role authority or conflicts with a governing source, the AI must **block the conflicting action**, explain the exact conflict and source/version, identify which role or authorized human can resolve it, and offer a safe next step. The AI must not silently reinterpret the source, edit the upstream artifact under the current role, or create a downstream artifact that knowingly violates it.
+
+For example, `@UI` asked to add a Dashboard page must inspect the approved requirements and design. If no requirement supports the page, or the page conflicts with WP.13/WP.16, `@UI` cannot add it as approved scope. The AI explains that `@UI` lacks authority to change WP.13 and asks whether the User wants to switch to `@BA` to prepare a requirements change. The change remains proposed until the authorized human approves it and the authoritative requirement/design records are updated. Only then may `@UI` resume the downstream design work.
+
+A blocked request is not a refusal to help with the Project. The AI may still explain the gap, identify impact, prepare a non-authoritative change proposal if permitted, or route the User to the appropriate role. It must not represent such a proposal as an approved requirement.
+
+### 2.8 Role authority examples (initial, subject to Project tailoring)
+
+| Work Product / artifact | Normal role with authoring or control responsibility | Roles that may contribute | Explicit restriction |
+|---|---|---|---|
+| WP.02 Agreement | PM coordinates; authorized human/customer controls approval | BA, SA | AI cannot approve or change contractual commitments autonomously. |
+| WP.03 Change Request | PM coordinates the change process | Requester, BA, SA, DEV, QA | A role may propose a change; approval follows ISO/Project authority. |
+| WP.04 Correction Register | PM coordinates; assigned owner records corrective work | QA, TL, task owners | Do not use it as a substitute for WP.03. |
+| WP.07 Meeting Record | PM or designated recorder | All participants | Record only supported outcomes; participants confirm as governed. |
+| WP.09 Progress Status Record | PM | All task owners, QA, SA | Specialist roles report their work; they do not unilaterally rewrite overall Project status. |
+| WP.10 Project Plan and Project task controls | PM under Project governance | BA, SA, DEV, QA, TL, WT | UI/UX and other specialist roles cannot edit plan, schedule, task ownership or priority unless explicitly delegated through Project governance. |
+| WP.13 Requirements Specification | BA / ISO task-assigned analyst; human authority approves as required | CUS, SA, QA, UI | UI cannot add, remove or redefine requirements. |
+| WP.16 Software Design and linked wireframes | SA / ISO task-assigned designer | UI, DEV, BA, QA | UI may design within approved requirements and design constraints; conflicts require upstream change first. |
+| WP.19 Test Cases and Procedures | QA / ISO task-assigned roles | BA, SA, DEV | Tests must trace to approved requirements/design; changing requirements is outside QA authority. |
+| WP.20 Test Report | QA / assigned tester | DEV, TL | Report actual test evidence only; no invented results. |
+| WP.21 Traceability Record | BA / QA coordination, with assigned owners updating their links | SA, DEV, PM, QA | Updates must preserve target types, revision history, coverage semantics and evidence. |
+| WP.22 Validation Record / WP.23 Verification Record | Assigned customer/user or task-authorized reviewer/verifier; QA coordinates | BA, SA, DEV, TL | Role label does not override ISO task assignments or independence requirements. |
+
+This is an initial permission-design view, not a complete executable access-control matrix. Before implementation, each role/artifact/action combination must be explicitly classified (allow, propose-only, read-only, or deny/escalate) and tailored to the Project's ISO task assignments.
 
 ## 3. Work Product accountability and ISO WP.01–WP.23 coverage
 
@@ -149,10 +214,10 @@ Silence, "looks interesting", "continue", a completed checklist, file creation, 
 1. **Receive and interpret.** Identify the topic, intent class(es), urgency, and requested outcome.
 2. **Load shared context.** Read relevant Project Context, decisions, current Work Products, active plan, constraints, and prior handoff. Conversation history is not a substitute for current records.
 3. **Check authority and scope.** Identify active role, delegated permissions, human decision points, protected data, and whether the request is within current Project scope.
-4. **Select collaboration path.** Use PM coordination by default, or direct specialist access when the User chooses. Add only roles needed for the task.
+4. **Activate the selected role.** Ask the User to choose from the enabled role list when no active role is established; aliases such as `@PM` and `@BA` switch the active role. Add or switch supporting roles only with visible User direction. Do not assume PM by default.
 5. **Resolve prerequisites.** Identify missing inputs, dependencies, affected WPs, risks, and acceptance/quality criteria. Ask a focused question only when needed to proceed safely.
 6. **Plan proportionately.** For substantial work, create/update a private Framework Execution Work plan. For Project delivery work, distinguish Project tasks and plans from the AI's private execution record.
-7. **Perform and collaborate.** The active role executes assigned activities, requests specialist input where useful, and keeps the User informed at decision gates.
+7. **Perform and collaborate.** The active role first checks artifact permissions and upstream authority; it executes only within scope, requests/suggests a role switch where needed, and keeps the User informed at decision gates.
 8. **Review and validate.** Check the output against source requirements, WP definition, ISO mapping, Project criteria, and evidence. Arrange a suitably objective reviewer where required.
 9. **Present decision points.** Explain options, impacts, residual issues, and what requires User/customer approval. Never silently cross an approval gate.
 10. **Record and hand off.** Update the authoritative Work Product, traceability, decision/change/progress records as authorized; identify owner, receiver, outstanding questions and next action.
@@ -167,7 +232,7 @@ flowchart TD
     E -- Yes --> F[Ask focused question]
     F --> B
     E -- No --> G{Collaboration path}
-    G -- Default --> H[PM coordinates]
+    G -- @PM selected --> H[PM coordinates]
     G -- Direct --> I[Specialist role]
     H --> J[Select supporting roles]
     I --> J
@@ -184,7 +249,7 @@ flowchart TD
 
 ### 5.2 PM-centric path
 
-PM is the default coordination interface when the User has not specified a specialist:
+When the User selects `@PM`, PM acts as the coordination interface:
 - clarify the desired outcome and identify the affected Project area;
 - propose a work breakdown and supporting roles;
 - coordinate dependencies, schedules, risks, reviews and handoffs;
@@ -195,7 +260,7 @@ PM must not become an unnecessary approval bottleneck. Low-risk specialist work 
 
 ### 5.3 Direct specialist path
 
-When the User addresses BA, SA, DEV, QA or another specialist directly:
+When the User selects or addresses `@BA`, `@SA`, `@DEV`, `@QA`, `@UI` or another specialist directly:
 - the specialist acknowledges its active role and scope;
 - loads the same shared context, decisions, Work Products and constraints as PM;
 - checks authority and ISO task allocation;
@@ -271,14 +336,14 @@ For a question, answer first. For advice, recommend without deciding. For review
 ## 8. Open design questions
 
 The following remain open for User review and Project tailoring:
-- whether the default PM role should always be AI-performed or may be assigned to a human PM in some Projects;
+- which roles are enabled as AI active roles in each Project, and how separately assigned human ISO roles (PJM, TL, AN, DES, PR, WT, CUS) are represented alongside the selected AI role;
 - the exact role activation syntax/UX in each adopting Project;
 - how named human participants and delegated approval authority are represented in Project configuration;
 - the minimum required independent-review conditions by risk class;
 - whether role-specific work queues are needed, provided they remain views over shared Project state;
 - how Project-specific service/SaaS roles map to the ISO Basic profile and selected Annex A support extension.
 
-No answer is assumed by this Proposed specification. Resolve these before adopting it as mandatory Project policy or implementing any role-routing automation.
+No answer is assumed by this Proposed specification. Resolve these before adopting it as mandatory Project policy or implementing any role-routing automation. The User has clarified that the AI operates as one assistant in a single conversation session with an explicitly selected active role; role aliases use `@ROLE` syntax. The User also requires artifact-scoped permissions and upstream-source conflict blocking. Remaining details concern the exact enabled role catalogue, full permission matrix, and representation of human role assignments/approval delegation.
 
 ## 9. Source and status note
 
