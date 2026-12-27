@@ -36,7 +36,7 @@ AISDF comprises cooperating specification components:
 
 These components share Project Context, Decisions, Work Products, Workflow, and Governance. PM-centric coordination and direct specialist access use the same shared state and controls.
 
-See [Component Architecture](component-architecture.md) for responsibilities, dependencies, and open interfaces.
+See [Component Architecture](component-architecture.md) for responsibilities, dependencies, and open interfaces. The proposed [Role Model and Collaboration Workflow](role-model-and-collaboration-workflow.md) specifies the PM-centric and direct-specialist collaboration paths, role authority, intent handling, handoffs, and WP.01–WP.23 accountability mapping; it remains Proposed pending User review.
 
 The proposed [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md) describes the shared Core lifecycle, Project-based/SaaS/Managed Service variants, Conditional Extensions, and lifecycle quality gates. It remains a proposal pending User approval; it does not yet change the agreed Foundation or Decision Register.
 

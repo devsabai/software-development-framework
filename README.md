@@ -73,6 +73,7 @@ Do not update automatically merely because a newer revision exists. Do not disca
 - [Architecture Overview](architecture/overview.md)
 - [Foundation and Scope](architecture/foundation-and-scope.md)
 - [Component Architecture](architecture/component-architecture.md)
+- [Role Model and Collaboration Workflow](architecture/role-model-and-collaboration-workflow.md)
 - [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md)
 - [ISO Base and Traceability](architecture/iso-base-and-traceability.md)
 - [Architectural Decision Register](decisions/DECISIONS.md)
