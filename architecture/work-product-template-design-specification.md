@@ -3,7 +3,7 @@
 **Status:** Proposed — template design specification for User review; not an active Project execution policy.
 **ISO baseline:** ISO/IEC 29110-5-1-2:2025, Basic Profile Clause 9 and applicable PM/SI task tables; informative Annexes A–E remain separately classified.
 **Formora baseline:** Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0 Draft at revision `740012e4ce9cc094c37d93477612d0d7f515443a`.
-**Related documents:** [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md), [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md), [Formora Specification Adoption Baseline](formora-spec-adoption.md).
+**Related documents:** [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md), [WP.13 and WP.21 Template Prototype Review](work-product-template-prototype-review.md), [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md), [Formora Specification Adoption Baseline](formora-spec-adoption.md).
 
 ## 1. Purpose and design boundary
 

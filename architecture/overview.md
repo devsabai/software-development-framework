@@ -52,6 +52,8 @@ The proposed [Test, Verification and Validation Work Product Definitions](test-v
 
 The [Work Product Definition Consistency Review](work-product-definition-consistency-review.md) records the cross-document review of all 23 Basic Profile Work Products. The review found complete coverage and no material contradiction requiring changes; all definitions remain Proposed pending User review.
 
+The [WP.13 and WP.21 Template Prototype Review](work-product-template-prototype-review.md) records the first internal review and refinement of the two Draft Formora template prototypes. It does not approve the template design or authorize production use.
+
 ## 4. Project adoption and workspace
 
 AISDF supports three adoption scenarios:

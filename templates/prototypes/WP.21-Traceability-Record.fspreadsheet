@@ -1,23 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sp:spreadsheet xmlns:sp="urn:formora:spreadsheet:1" xmlns:core="urn:formora:core:1" id="e3bc7195-8026-49ab-bfb0-6d75dbab8f7f" format-version="1.0.0" core-version-range="&gt;=1.0.0 &lt;2.0.0">
   <core:metadata><core:created-at>2026-12-27T00:00:00Z</core:created-at><core:title>WP.21 Traceability Record — AISDF Draft Prototype</core:title></core:metadata>
-  <sp:sheets><sp:sheet id="9f6d25d4-f0c0-4e8a-a9c9-32ef2a0c4c12" name="Traceability" default-view="grid">
-    <core:metadata><core:title>Requirements Traceability</core:title></core:metadata>
-    <sp:schema><sp:table id="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c" name="Requirement Links">
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb101" name="Requirement ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb102" name="Requirement Revision" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb103" name="Design Element ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb104" name="Software Component ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb105" name="Test Case or Procedure ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb106" name="Test Result ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb107" name="Validation Evidence ID" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb108" name="Relationship" type="enum"><sp:options><sp:option id="realizes" label="Realizes"/><sp:option id="implemented-by" label="Implemented by"/><sp:option id="verified-by" label="Verified by"/><sp:option id="validated-by" label="Validated by"/></sp:options></sp:field>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb109" name="Coverage Status" type="enum"><sp:options><sp:option id="not-linked" label="Not linked"/><sp:option id="linked" label="Linked"/><sp:option id="covered" label="Covered"/><sp:option id="gap" label="Gap"/><sp:option id="not-applicable" label="Not applicable"/></sp:options></sp:field>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb110" name="Evidence Reference" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb111" name="Change Impact / Notes" type="text"/>
-      <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb112" name="Review Disposition" type="text"/>
-    </sp:table></sp:schema>
-    <sp:data><sp:table-data table-ref="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c"/></sp:data>
-    <sp:views><sp:view id="1e1c7a36-7c58-4c0e-9b3d-4bbacdd75d01" type="grid" name="Traceability Grid" table-ref="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c"/></sp:views>
-  </sp:sheet></sp:sheets>
+  <sp:sheets>
+    <sp:sheet id="9f6d25d4-f0c0-4e8a-a9c9-32ef2a0c4c12" name="Traceability" default-view="grid">
+      <core:metadata><core:title>Requirement Relationships</core:title></core:metadata>
+      <sp:schema><sp:table id="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c" name="Requirement Links">
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb101" name="Requirement ID" type="text"/>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb102" name="Requirement Revision" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d101" name="Related Item Type" type="enum"><sp:options>
+          <sp:option id="design-element" label="Design element"/>
+          <sp:option id="software-component" label="Software component"/>
+          <sp:option id="test-case" label="Test case"/>
+          <sp:option id="test-procedure" label="Test procedure"/>
+          <sp:option id="test-result" label="Test result"/>
+        </sp:options></sp:field>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d102" name="Related Item ID" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d103" name="Related Item Revision" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d104" name="Related Work Product ID" type="text"/>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb108" name="Relationship" type="enum"><sp:options>
+          <sp:option id="allocated-to" label="Allocated to"/>
+          <sp:option id="implemented-by" label="Implemented by"/>
+          <sp:option id="verified-by" label="Verified by"/>
+          <sp:option id="tested-by" label="Tested by"/>
+          <sp:option id="evidenced-by" label="Evidenced by"/>
+        </sp:options></sp:field>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb109" name="Coverage Status" type="enum"><sp:options>
+          <sp:option id="pending" label="Pending"/>
+          <sp:option id="linked" label="Linked"/>
+          <sp:option id="covered" label="Covered"/>
+          <sp:option id="partial" label="Partial"/>
+          <sp:option id="gap" label="Gap"/>
+          <sp:option id="not-applicable" label="Not applicable"/>
+        </sp:options></sp:field>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb110" name="Evidence Reference" type="text"/>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb111" name="Change Impact / Notes" type="text"/>
+        <sp:field id="9c2f8c8e-8db5-4a93-ae39-18d9a0ecb112" name="Review Disposition" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d105" name="Last Reconciled" type="date"/>
+      </sp:table></sp:schema>
+      <sp:data><sp:table-data table-ref="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c"/></sp:data>
+      <sp:views><sp:view id="1e1c7a36-7c58-4c0e-9b3d-4bbacdd75d01" type="grid" name="Traceability Grid" table-ref="ff2b8e0a-f38e-4f21-bf25-20e9df9e2f2c"/></sp:views>
+    </sp:sheet>
+    <sp:sheet id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d201" name="Record Control" default-view="grid">
+      <core:metadata><core:title>Work Product Control</core:title></core:metadata>
+      <sp:schema><sp:table id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d202" name="WP.21 Control">
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d203" name="Work Product ID" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d204" name="Work Product Revision" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d205" name="ISO Work Product State" type="enum"><sp:options>
+          <sp:option id="verified" label="Verified"/>
+          <sp:option id="baselined" label="Baselined"/>
+          <sp:option id="updated" label="Updated"/>
+        </sp:options></sp:field>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d206" name="State Evidence Reference" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d207" name="Baseline Reference" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d208" name="Last Updated" type="date"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d209" name="Responsible Role" type="text"/>
+        <sp:field id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d210" name="Review Disposition" type="text"/>
+      </sp:table></sp:schema>
+      <sp:data><sp:table-data table-ref="b2b72a16-0aef-4c17-9bd0-0c6f17e9d202"/></sp:data>
+      <sp:views><sp:view id="b2b72a16-0aef-4c17-9bd0-0c6f17e9d211" type="grid" name="WP.21 Control Grid" table-ref="b2b72a16-0aef-4c17-9bd0-0c6f17e9d202"/></sp:views>
+    </sp:sheet>
+  </sp:sheets>
 </sp:spreadsheet>
