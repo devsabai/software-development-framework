@@ -139,3 +139,32 @@ At revision `740012e`, `RELEASE-READINESS.md` aligns its current candidate inven
 - `conformance/ai-interoperability/` (four prompts and result-report template)
 - `validation/README.md`
 - `conformance/README.md`
+
+## Latest upstream re-review — 2026-12-28
+
+**Latest inspected upstream:** `devsabai/formora-spec` `main` at `f1cf1549b281afa12e5cfe76b04652fd2724f187` (2026-12-27T17:42:35Z). This is newer than the currently adopted pin above. This section is an impact assessment only; it does not silently move the adopted pin.
+
+### Material change
+
+The upstream revision adds **Formora Collaboration Extension 1.0.0** (`urn:formora:collaboration:1`, Draft), plus its XSD, Schematron, dependency manifest, Document/Spreadsheet attachment points, conformance vectors, example files, and reference validation/test tooling. It is designed for `.fdocument` and `.fspreadsheet` and stores a `collab:collaboration` payload in the same file immediately after `core:extensions`, declared in the Core extension manifest. The Document and Spreadsheet 1.0 specifications now explicitly describe this optional attachment. The canonical content model remains unchanged until a suggestion is accepted.
+
+The extension defines participant operation modes View, Edit, Suggest, Review, and Cleanup. A suggestion has a unique UUID v4, author descriptor, timestamp, typed stable target, SHA-256 target snapshot digest, rationale, and exactly one Insert/Delete/Replace/Format operation. Suggest creates Pending without changing canonical content. Accept re-resolves the target, checks its snapshot, validates the operation, and applies canonical content plus Accepted status atomically. Reject changes suggestion state only; Archive retains resolved records; Cleanup has guarded resolved-only defaults and explicit destructive protection for Pending items. Stale/ambiguous targets conflict without changes. Unsupported payload must be preserved or editing refused.
+
+### Important limitations and design impact
+
+- Extension status remains **Draft**; Core, Document, Spreadsheet, and repository status remain Draft. The new extension does not make Formora ready for normative release.
+- The extension defines a file-level suggestion lifecycle and operation semantics, not proof that a particular Formora Application build exposes the required UI or implements every operation.
+- Authentication and authorization are explicitly deployment responsibilities. The `author` field is descriptive and is not proof of identity or permission.
+- The native suggestion statuses are only `pending`, `accepted`, and `rejected`; Archive is a separate logical marker. There is no native multi-item partial-approval transaction. Multiple independent suggestions can be reviewed individually, subject to stale-snapshot conflicts.
+- Accept combines approval and canonical application in one atomic operation and changes the suggestion to Accepted. It does not provide the separate approval event followed by a later independently auditable apply event required by the AISDF interaction proposal. AISDF must decide whether to adopt this coupling or require an additional governed workflow layer; it must not misrepresent Accept as a distinct approval record.
+- The extension's single operation per suggestion means a multi-change proposal should be decomposed into independently reviewable suggestion records only when safe. There is no guarantee of all-or-nothing acceptance across a group of suggestions.
+- Target support is deliberately constrained: Document text ranges require plain-text Paragraph/Heading content and deterministic Unicode code-point offsets; Spreadsheet cells require stable Sheet/Record/Field IDs, not coordinates. Unsupported or ambiguous targets must be rejected.
+- Collaboration metadata does not itself authorize the human reviewer. Project governance must establish the authenticated reviewer and authority.
+
+### Validation evidence and remaining gaps
+
+Upstream adds collaboration XSD/Schematron, semantic and conformance test code, 12 minimum conformance scenarios, and Document/Spreadsheet payload examples. In this AISDF environment, direct execution was blocked: `pytest` is not installed, and `tools/validate_repo.py` cannot start because `lxml` is not installed. No packages were installed. The new CI/test artifacts were inspected but not independently executed here. This does not establish preservation-capable Formora Application Reader/Writer behavior, end-to-end human review UI, identity/authorization integration, or independent AI interoperability.
+
+### AISDF pin decision
+
+Keep the existing adopted revision `740012e4ce9cc094c37d93477612d0d7f515443a` unchanged until the User explicitly approves a new adoption baseline. The latest upstream is a significant candidate update and should be considered for adoption, but it changes the available collaboration contract and has unresolved product-level/authentication and workflow gaps. Review the detailed impact and proposed decisions before changing the pin or generating new templates against the new extension.

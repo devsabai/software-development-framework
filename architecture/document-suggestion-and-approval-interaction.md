@@ -18,16 +18,19 @@ This specification makes the existing-document suggestion-only rule operational.
 
 ## 2. Capability boundary and current Formora position
 
-The reviewed Formora working baseline is Core 1.0.0, Document 1.0.0 and Spreadsheet 1.0.0, Draft, pinned for AISDF adoption at `740012e4ce9cc094c37d93477612d0d7f515443a`. The Formora repository states that it defines XML formats only and does not define an Application integration, API, SDK, plugin contract, or runtime. The Document 1.0.0 content model describes document structures and preservation requirements; it does not define an in-document suggestion/approval workflow. The AI authoring guide also says it does not define an editor UI.
+The currently adopted AISDF baseline remains Core 1.0.0, Document 1.0.0 and Spreadsheet 1.0.0 at `740012e4ce9cc094c37d93477612d0d7f515443a`. A newer upstream revision, `f1cf1549b281afa12e5cfe76b04652fd2724f187`, adds Formora Collaboration Extension 1.0.0 (Draft). That extension now defines an in-file suggestion model and Suggest/Review operations for `.fdocument` and `.fspreadsheet`; see [Formora Spec Adoption](formora-spec-adoption.md) for the re-review. The new revision is not yet the AISDF adopted pin.
 
-Therefore:
-- `.fdocument` remains the canonical document file under the adopted Draft contract; no new XML element, attribute, namespace, extension, or status is introduced by this proposal.
-- XML comments and processing instructions mentioned by Core are preservation concerns, not document-review comments or approval controls.
-- The current Formora Application must not be assumed to support inline suggestions, anchored comments, approve/reject controls, partial approval, identity attribution, or approval audit events.
-- AISDF may create and safely edit files according to the pinned Formora specification, but that file-format capability is not equivalent to the human interaction required here.
-- Until a real application supports this contract, existing authoritative documents are not directly edited by AI. A separate proposal artifact may be used only after the User explicitly chooses that fallback; it does not approve or replace the source.
+The Collaboration Extension materially advances the file-format contract but does not fully satisfy this AISDF interaction proposal:
+- It defines `pending`, `accepted`, and `rejected` suggestion states, with Archive as a logical marker; it does not define a multi-item partial-approval transaction.
+- Each suggestion contains exactly one operation. Multiple independent changes may be separate suggestions, but group atomicity is not defined.
+- Accept validates the target snapshot and applies canonical content plus Accepted status atomically. Approval and application are therefore coupled, unlike the separately auditable approval-then-apply stages required by this AISDF proposal.
+- The `author` value is descriptive, not authentication or authorization evidence. Identity and reviewer authorization remain deployment responsibilities.
+- The extension is Draft and does not establish that a specific Formora Application build implements the required review UI or authorization integration. The Formora repository still does not define a general Application API/runtime contract.
+- Stable target constraints are strict: Document text ranges are limited to plain-text Paragraph/Heading nodes and deterministic offsets; Spreadsheet cells require stable Sheet/Record/Field IDs. Unsupported targets must be rejected, not guessed.
 
-This capability assessment is based on the reviewed pinned repository sources and is not a claim about unreviewed application builds or future Formora releases.
+Accordingly, the extension must not be described as full implementation of AISDF's approval governance. AISDF must decide whether to adapt its workflow to the native atomic Accept operation or retain a separate governed approval record/layer. Until the User approves the new Formora pin and that workflow decision is resolved, existing authoritative documents remain protected from direct AI edits. A separate proposal artifact remains an explicit fallback, not an approval of the source.
+
+This capability assessment distinguishes the latest published Draft file-format contract from the currently adopted AISDF pin and from any actual Formora Application build. It does not claim UI, authentication, authorization, or runtime support that has not been demonstrated.
 
 ## 3. Proposal lifecycle
 
