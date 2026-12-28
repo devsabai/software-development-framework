@@ -28,6 +28,7 @@
 | WP.09 | Progress status record | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.09 Progress status record direction. This authorizes detailed design/prototyping for WP.09 only; it does not approve a generated .fspreadsheet or claim ISO conformity/Formora Application support. |
 | WP.10 | Project plan | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.10 Project Plan direction. This authorizes detailed design/prototyping for WP.10 only; it does not approve a generated .fdocument or linked .fspreadsheet, nor claim ISO conformity/Formora Application support. |
 | WP.11 | Project repository | **Approved direction** | 2026-12-28 | User approved the GitHub-based Project Repository direction: one GitHub Repository per Project; Git is the primary Work Product storage and version-control mechanism; GitHub Settings govern repository access and access to contained Work Products; Catalogue/Configuration document repository contents and controls without duplicating Git versioning or GitHub access control. WP.12 backup/recovery remains separate. Approval does not approve a generated artifact or establish that all ISO characteristics are automatically satisfied by GitHub. |
+| WP.12 | Project repository backup | **Approved direction** | 2026-12-28 | User approved the revised direction: the Git Repository and its committed version history are treated as the backup mechanism; restoring a committed version by Git rollback/checkout/restore is treated as Restore. Repository clones on working machines are additional distributed copies. No separate dedicated Backup Repository is mandated. The template must still address synchronization/copy currency, committed versus uncommitted/untracked data boundaries, and evidence that the required restore operation works. This is the AISDF implementation interpretation, not a claim that Git alone automatically proves every ISO WP.12 characteristic. Approval authorizes detailed design/prototyping only; it does not approve a generated artifact or establish ISO/Formora Application conformance. |
 | WP.13 | Requirements specification | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
 | WP.14–WP.20 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
 | WP.21 | Traceability record | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
@@ -35,8 +36,8 @@
 
 ## Current position
 
-- WP.01 through WP.11 directions: approved.
-- WP.12 through WP.23 directions: not yet approved.
-- WP.12 is next for individual review.
+- WP.01 through WP.12 directions: approved.
+- WP.13 through WP.23 directions: not yet approved.
+- WP.13 is next for individual review.
 - Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
 - No production template is claimed complete or approved by this register.
