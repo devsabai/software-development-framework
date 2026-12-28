@@ -97,3 +97,11 @@ The User's approval establishes the logical design baseline only. Any change to 
 - Approval scope: logical detailed design for WP.04, preserving Table 16 purpose, characteristics and exactly the ISO states `initiated`, `approved`, `completed`; including problem/solution/action tracking, responsibility, dates, follow-up, WP.03 boundary and Formora limitations.
 - This approval does not approve production `.fdocument`/`.fspreadsheet` files, a generated template/prototype, Formora Application behavior, consuming-Project approval authority assignments, migration, or ISO conformity/certification.
 - **Next step:** Proceed in ISO order to WP.05 Implementation Environment controlled detailed design.
+
+
+## WP.05 Implementation Environment Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp05-implementation-environment-detailed-design.md` as presented.
+- Approval scope: logical detailed design for WP.05, including selected implementation tools/environment identity, tool register, establishment evidence, change history, cross-WP boundaries, Formora mapping constraints and readiness gates.
+- This approval does not approve Project-specific tool selections, procurement or license entitlement, installation/configuration, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
+- No production template or prototype is approved or claimed complete by this decision.
+- **Next step:** Proceed in ISO order to WP.06 Maintenance Documentation controlled detailed design.
