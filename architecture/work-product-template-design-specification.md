@@ -237,12 +237,12 @@ Do not generate production template files until the User reviews this design and
 - Exact Spreadsheet constructs for multi-Sheet register layouts, reference fields, formula use and record identity must be confirmed against the pinned specification before template XML is authored.
 - External artifact reference conventions (URI/path, repository revision, package digest, log/evidence identifiers) require Project governance and must not be represented through unsupported Formora extensions.
 - Signature, identity assurance, access control, electronic approval and audit-trail semantics are not supplied merely by creating a Formora document; use the authorized Project/customer system and evidence.
-- The proposed definitions and this design have not been approved by the User and do not establish a mandatory workflow or claim ISO conformity.
+- The logical template design in this specification is approved as the AISDF baseline by the User on 2026-12-28 at revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`. Approval does not establish a mandatory Formora Application workflow, prove implementation capability, or claim ISO conformity.
 
 ## 13. Review checklist
 
-- [ ] User explicitly approves this exact TDS revision as the logical template design baseline.
-- [ ] No generated template artifact, Formora Application workflow, ISO conformity claim, or file migration is inferred from that approval.
+- [x] User explicitly approved this exact TDS revision (`d89dca29775a7a3ecac1e157537169b91ed7d53e`) as the logical template design baseline on 2026-12-28.
+- [x] No generated template artifact, Formora Application workflow, ISO conformity claim, or file migration is inferred from that approval.
 - [ ] All WP.01–WP.23 remain present and correctly identified.
 - [ ] ISO baseline content and task-level evidence remain intact.
 - [ ] Annex A–E items remain separately classified and correctly identified.

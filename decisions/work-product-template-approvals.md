@@ -2,7 +2,7 @@
 
 **Purpose:** Record User decisions for each AISDF Work Product template independently. Approval of a template's direction does not approve other templates, the overall Template Design Specification, or a generated prototype/file unless explicitly stated.
 
-**Governing design reference:** [Work Product Template Design Specification](../architecture/work-product-template-design-specification.md). The specification remains **Proposed** as a shared design reference; individual template decisions are recorded here.
+**Governing design reference:** [Work Product Template Design Specification](../architecture/work-product-template-design-specification.md). The specification is approved as the **Logical Template Design Baseline** by the User on 2026-12-28 at revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`; individual template decisions and subsequent implementation evidence are recorded here.
 
 ## Decision rules
 
@@ -41,18 +41,33 @@
 | WP.22 | Validation record | **Approved direction** | 2026-12-28 | User approved the WP.22 Validation Record direction: a controlled `.fdocument` documents validation execution. Preserve the ISO Table 34 content: participants, date, place, duration, validation checklist, passed/failed/pending items, defects identified during validation, and Project Manager and Customer signatures. Preserve applicable states `initiated` and `approved`. AISDF additions may include Validation ID/session, linked Requirement and acceptance-criterion references, evidence, defect references, repeated validation rounds, and revision history. Distinguish validation execution from WP.01 customer acceptance record/PM.04 formal acceptance and from test execution documentation. Approval authorizes detailed design/prototyping only; it does not approve a generated artifact, the overall Template Design Specification, or establish ISO conformity/Formora Application support. |
 | WP.23 | Verification record | **Approved direction** | 2026-12-28 | User approved the WP.23 Verification Record direction: a controlled `.fdocument` records verification execution, preserving ISO Table 35 content: participants, date, place, duration, verification checklist, passed/failed/pending items, defects identified during verification, and author signature. Preserve applicable ISO states `initiated` and `approved`. AISDF additions may include Requirement ID and Work Product ID links, verification type (Requirements, Design, Test Specification), evidence and defect references, re-verification after correction, revision history, and distinct author/verifier/approver identities. Keep WP.23 distinct from WP.22 validation and WP.01 formal customer acceptance. Approval authorizes detailed WP.23 design/prototyping only; it does not approve a generated artifact, the overall Template Design Specification, or establish ISO conformity/Formora Application support. |
 
+## Overall Logical Template Design Baseline approval
+
+| Item | Record |
+|---|---|
+| Document | AISDF Work Product Template Design Specification (`architecture/work-product-template-design-specification.md`) |
+| Approved revision | `d89dca29775a7a3ecac1e157537169b91ed7d53e` |
+| Decision | **Approved as Logical Template Design Baseline** |
+| Decision date | 2026-12-28 |
+| Authority | User |
+| Scope | Consolidated logical template design, representation map, shared composition, cross-WP consistency rules, delivery-variant applicability, and stated implementation constraints/readiness gates. |
+| Exclusions | Does not approve generated `.fdocument` / `.fspreadsheet` files or their contents; does not prove or approve Formora Application capabilities/workflows; does not authorize lossy conversion or migration; does not establish ISO conformity/certification; and does not waive Project-specific tailoring or applicable obligations. |
+| Next phase | Controlled detailed template design and implementation planning, gated by ISO content reconciliation, exact Formora construct mapping, preservation/validation evidence, representative trials, and Project tailoring. |
+
+The User's approval establishes the logical design baseline only. Any change to an individually approved WP direction must follow the existing change-proposal and explicit re-approval rules; prior approval evidence must be retained.
+
 ## Current position
 
 - WP.01 through WP.23 directions: approved.
-- WP.20, WP.21, and WP.22 directions: approved on 2026-12-28.
-- Individual direction approval phase WP.01–WP.23 is complete; proceed to the next planned phase of detailed design/prototyping and overall reconciliation, without treating this as blanket approval of generated artifacts.
-- Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
+- Overall AISDF Work Product Template Design Specification: approved by User as the Logical Template Design Baseline on 2026-12-28 at revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`.
+- Generated production template artifacts and Formora Application workflow remain subject to separate implementation and validation gates.
+- Individual direction approval phase WP.01–WP.23 and overall logical design approval are complete; proceed to controlled detailed template design and implementation planning under the readiness gates.
 - No production template is claimed complete or approved by this register.
 
 
 ## Reconciliation approval and next approval gate (2026-12-28)
 
 - **Approved:** WP.01–WP.23 Template Reconciliation, recorded in `architecture/work-product-template-reconciliation.md`. This approves the reconciliation findings and consolidated cross-WP boundaries only.
-- **Not approved by this decision:** the overall `architecture/work-product-template-design-specification.md`, generated `.fdocument`/`.fspreadsheet` templates, prototypes, Formora Application workflows, ISO conformity, or format migrations.
-- **Next decision:** User review and explicit approval/rejection of the exact consolidated Template Design Specification revision. If approved, it establishes the logical template design baseline only; detailed artifacts and implementation remain subject to the readiness gates in that specification and separate authorization as applicable.
+- **Not approved by the reconciliation decision:** generated `.fdocument`/`.fspreadsheet` templates, prototypes, Formora Application workflows, ISO conformity, or format migrations. The separate overall TDS approval is recorded above and does not alter these exclusions.
+- **Superseded next gate:** User review/approval of the overall TDS. This gate was completed on 2026-12-28 as recorded above. Detailed artifacts and implementation remain subject to the TDS readiness gates and separate validation evidence.
 - All 23 individual WP direction approvals remain unchanged and in force.
