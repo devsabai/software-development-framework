@@ -176,3 +176,47 @@ Do not create the remaining 21 templates or promote the design until the User re
 Both Draft prototypes are now structurally aligned with the optional Collaboration Extension 1.0.0 attachment contract at the adopted revision. The existing WP.13 and WP.21 content, IDs, and ISO mappings were not changed. The only XML changes are the extension manifest declaration and empty payload. This closes the attachment-structure gap for these prototypes, but does not approve the template design, promote either prototype to a baseline, or clear the Formora Application / independent preservation gates.
 
 The earlier F-06 statement that `lxml` was unavailable describes the 2026-12-27 validation environment and is superseded for this revalidation: the Formora repository's existing `.venv` provided `lxml` on 2026-12-28, so the owning-format and Collaboration XSD/Schematron checks were run. No packages were installed and the Formora repository was not modified.
+
+## 8. Revalidation addendum — Formora revision `0faf93b2399b5705e21fbabd488e5371fdce557f` (2026-12-28)
+
+### 8.1 Scope and baseline
+
+After User approval of DEC-022, both existing prototypes were revalidated against the exact adopted Formora `main` revision `0faf93b2399b5705e21fbabd488e5371fdce557f`. The Formora repository was read-only, at that exact revision, and clean. This addendum supplements the historical review above; it does not rewrite the historical review evidence or change either prototype's Draft status.
+
+### 8.2 Results
+
+| Check | WP.13 | WP.21 | Result / boundary |
+|---|---|---|---|
+| XML parse | PASS | PASS | Both files parsed successfully. |
+| Owning-format XSD | PASS | PASS | Document 1.0.0 and Spreadsheet 1.0.0 schemas accepted their respective files. |
+| Core Schematron | PASS | PASS | Both passed Core rules. |
+| Owning-format Schematron | PASS | PASS | Document and Spreadsheet rules passed. |
+| Owning-format semantic validation | PASS | PASS | Zero diagnostics for each prototype. |
+| Collaboration manifest declaration | PASS | PASS | Exactly one optional declaration in `core:extensions`. |
+| Collaboration payload placement | PASS | PASS | Exactly one payload, immediately after `core:extensions`. |
+| Collaboration XSD | PASS | PASS | Both empty Collaboration payloads validated. |
+| Collaboration Schematron | PASS | PASS | Both root documents passed Collaboration integrity rules. |
+| XML ID uniqueness | PASS | PASS | WP.13: 2 IDs; WP.21: 47 IDs; no duplicates. |
+| In-memory parse/serialize/reload C14N | PASS | PASS | Canonical XML including comments was identical after round-trip in memory. This is not an independent Formora Reader/Writer test. |
+| Document Image asset path | N/A | N/A | WP.13 contains no Image elements; WP.21 is a Spreadsheet and contains no Document Image asset. |
+| Prototype file mutation | NONE | NONE | Both original prototype files were only read; no prototype XML edits were made. |
+
+The Core XSD was also tried directly against each Document/Spreadsheet root and rejected those roots because it declares Core vocabulary rather than the owning extension root. This is not a prototype failure: the owning-format XSDs passed, and Core Schematron rules passed for both documents.
+
+### 8.3 Formora reference test evidence
+
+Using the existing Formora repository `.venv` (no packages installed):
+
+- Schematron-focused suite: 10/10 passed.
+- Collaboration conformance and semantics suites: 31/31 passed.
+- Document semantic suite: 19/19 passed.
+- Spreadsheet semantic suite: 19/19 passed.
+- Full `tools/validate_repo.py`: PASS for index, JSON Schema/registry/coverage, 38 XML-family files, five XSDs, five Schematron sets, validation reports, and positive/negative fixtures.
+
+These are specification/tooling and reference-adapter tests. They do not establish Formora Application UI behavior, authentication/authorization/audit integration, independent Reader/Writer preservation, or full conformance.
+
+### 8.4 Disposition
+
+No Formora-driven XML change is required for either prototype under revision `0faf93b`. Both prototypes pass the applicable static validation checks, and their existing XML content and IDs remain unchanged. WP.13 has no Image element, so the newly adopted Project-level `images/` asset rule does not require a migration or edit.
+
+The prototype guidance and this report were updated to identify `0faf93b2399b5705e21fbabd488e5371fdce557f` as the current adopted baseline while preserving earlier review history. Both files remain Draft prototypes only; this revalidation does not approve their template design, baseline either Work Product, or close Application/independent Reader-Writer capability gaps.
