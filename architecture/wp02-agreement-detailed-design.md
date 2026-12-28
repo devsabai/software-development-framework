@@ -1,7 +1,7 @@
 # WP.02 Agreement — Controlled Detailed Template Design
 
-**Status:** Proposed — pending User review and approval  
-**ISO baseline:** ISO/IEC 29110-5-1-2:2025 (EN), Table 14; Clause 5.2; PM process outcomes; PM.01 and PM.02 tasks  
+**Status:** Proposed — pending User review and approval
+**ISO baseline:** ISO/IEC 29110-5-1-2:2025 (EN), Table 14; Clause 5.2; PM process outcomes; PM.01 and PM.02 tasks
 **Formora working baseline:** devsabai/formora-spec revision 0faf93b2399b5705e21fbabd488e5371fdce557f (Core 1.0.0 Draft; Document 1.0.0 Draft)
 
 ## 1. Purpose and authority
