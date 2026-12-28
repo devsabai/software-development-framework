@@ -105,3 +105,11 @@ The User's approval establishes the logical design baseline only. Any change to 
 - This approval does not approve Project-specific tool selections, procurement or license entitlement, installation/configuration, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
 - No production template or prototype is approved or claimed complete by this decision.
 - **Next step:** Proceed in ISO order to WP.06 Maintenance Documentation controlled detailed design.
+
+
+## WP.06 Maintenance Documentation Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp06-maintenance-documentation-detailed-design.md` as presented.
+- Approval scope: logical detailed design preserving Table 18 product/environment description, developed product element coverage, maintenance-personnel usability and applicable states `validated` and `baselined`; including SI.06 task flow, state terminology nuance, cross-WP boundaries, Formora constraints and readiness gates.
+- This approval does not approve a Project-specific maintenance document or product inventory/environment, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
+- No production template or prototype is approved or claimed complete.
+- **Next step:** Proceed in ISO order to WP.07 Meeting Record controlled detailed design.
