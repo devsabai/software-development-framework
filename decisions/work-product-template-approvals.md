@@ -78,3 +78,9 @@ The User's approval establishes the logical design baseline only. Any change to 
 - **Explicit policy boundary:** The mass-market customer exception remains a policy decision of each consuming Project. AISDF does not introduce or alter an ISO state to represent that exception; WP.01 applicable states remain `initiated` and `signed`.
 - **Approval scope:** This approves the logical detailed design only. It does not approve a generated `.fdocument`/`.fspreadsheet`, production template, Formora Application workflow, signature/identity implementation, or ISO conformity/certification.
 - **Next step:** Proceed in ISO order to WP.02 Agreement controlled detailed design, subject to source review and Formora construct/preservation gates.
+
+## WP.02 Agreement Detailed Design approval (2026-12-28)
+
+- **Approved:** User approved the proposed `architecture/wp02-agreement-detailed-design.md` as the WP.02 controlled detailed logical design direction.
+- **Approval scope:** Logical detailed design only. This does not approve a generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application workflow, contract text for a specific Project, legal sufficiency, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.03 Change Request controlled detailed design, retaining the distinction between a Change Request (WP.03) and corrective action tracking for plan deviations (WP.04).
