@@ -71,3 +71,10 @@ The User's approval establishes the logical design baseline only. Any change to 
 - **Not approved by the reconciliation decision:** generated `.fdocument`/`.fspreadsheet` templates, prototypes, Formora Application workflows, ISO conformity, or format migrations. The separate overall TDS approval is recorded above and does not alter these exclusions.
 - **Superseded next gate:** User review/approval of the overall TDS. This gate was completed on 2026-12-28 as recorded above. Detailed artifacts and implementation remain subject to the TDS readiness gates and separate validation evidence.
 - All 23 individual WP direction approvals remain unchanged and in force.
+
+## WP.01 Acceptance Record Detailed Design approval (2026-12-28)
+
+- **Approved:** User approved the proposed `architecture/wp01-acceptance-record-detailed-design.md` as the WP.01 detailed design direction.
+- **Explicit policy boundary:** The mass-market customer exception remains a policy decision of each consuming Project. AISDF does not introduce or alter an ISO state to represent that exception; WP.01 applicable states remain `initiated` and `signed`.
+- **Approval scope:** This approves the logical detailed design only. It does not approve a generated `.fdocument`/`.fspreadsheet`, production template, Formora Application workflow, signature/identity implementation, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.02 Agreement controlled detailed design, subject to source review and Formora construct/preservation gates.
