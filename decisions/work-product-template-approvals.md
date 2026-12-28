@@ -49,6 +49,7 @@
 | WP.06 | Maintenance Documentation | **Approved Detailed Design** | 2026-12-29 | User approved the exact logical detailed design. Does not approve a Project-specific maintenance document/inventory/environment, generated Formora file, production template/prototype, Formora Application workflow, or ISO conformity/certification. |
 | WP.07 | Meeting Record | **Approved Detailed Design** | 2026-12-29 | User approved the proposed logical detailed design. Does not approve a Project-specific meeting record, signature method, generated .fdocument/.fspreadsheet, production template/prototype, Formora Application behavior, or ISO conformity/certification. |
 | WP.08 | Product Operation Guideline | **Approved Detailed Design** | 2026-12-29 | User approved the proposed logical detailed design. Does not approve a Project-specific operating guideline/procedure, certification or warranty claim, generated .fdocument/.fspreadsheet, production template/prototype, Formora Application behavior, or ISO conformity/certification. |
+| WP.09 | Progress Status Record | **Approved Detailed Design** | 2026-12-29 | User approved the proposed logical detailed design. Does not approve a Project-specific progress report, status scale/calculation method, generated .fspreadsheet/.fdocument, production template/prototype, Formora Application behavior, signature mechanism, or ISO conformity/certification. |
 
 ## Overall Logical Template Design Baseline approval
 
