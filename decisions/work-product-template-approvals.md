@@ -84,3 +84,10 @@ The User's approval establishes the logical design baseline only. Any change to 
 - **Approved:** User approved the proposed `architecture/wp02-agreement-detailed-design.md` as the WP.02 controlled detailed logical design direction.
 - **Approval scope:** Logical detailed design only. This does not approve a generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application workflow, contract text for a specific Project, legal sufficiency, or ISO conformity/certification.
 - **Next step:** Proceed in ISO order to WP.03 Change Request controlled detailed design, retaining the distinction between a Change Request (WP.03) and corrective action tracking for plan deviations (WP.04).
+
+## WP.03 Change Request Detailed Design approval (2026-12-28)
+- User explicitly approved `architecture/wp03-change-request-detailed-design.md` as presented on 2026-12-28.
+- Approval scope: the proposed logical detailed design for WP.03 Change Request, including its ISO Table 15 characteristics/states, request/evaluation/decision/history structure, authority boundaries, distinction from WP.04, Formora mapping and readiness gates.
+- This approval does not approve a production `.fdocument`/`.fspreadsheet`, a Formora Application workflow or capability, project-specific legal sufficiency, or ISO conformity/certification.
+- The WP.03 design proposal remains the approved logical direction; no production template/prototype was created by this approval.
+- **Next step:** Proceed in ISO order to WP.04 Correction Register controlled detailed design.
