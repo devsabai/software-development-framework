@@ -24,7 +24,8 @@
 | WP.05 | Implementation environment | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.05 Implementation environment direction. This authorizes detailed design/prototyping for WP.05 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
 | WP.06 | Maintenance documentation | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.06 Maintenance Documentation direction. This authorizes detailed design/prototyping for WP.06 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
 | WP.07 | Meeting record | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.07 Meeting Record direction. This authorizes detailed design/prototyping for WP.07 only; it does not approve a generated artifact or claim ISO/Formora implementation validation. |
-| WP.08–WP.12 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
+| WP.08 | Product operation guideline | **Approved direction** | 2026-12-28 | User explicitly approved the presented WP.08 Product operation guideline direction. This authorizes detailed design/prototyping for WP.08 only; it does not approve a generated .fdocument or claim ISO conformity/Formora Application support. |
+| WP.09–WP.12 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
 | WP.13 | Requirements specification | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
 | WP.14–WP.20 | As listed in the Basic Profile catalogue | Not yet reviewed | — | Individual decisions required. |
 | WP.21 | Traceability record | Not yet reviewed for individual approval | — | Existing Draft prototype and its Revalidation do not constitute User approval. |
@@ -32,8 +33,8 @@
 
 ## Current position
 
-- WP.01, WP.02, WP.03, WP.04, WP.05, WP.06, and WP.07 directions: approved.
+- WP.01 through WP.08 directions: approved.
 - All other WP directions: not yet approved.
-- WP.08 is next for individual review.
+- WP.09 is next for individual review.
 - Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
 - No production template is claimed complete or approved by this register.
