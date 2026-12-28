@@ -91,3 +91,9 @@ The User's approval establishes the logical design baseline only. Any change to 
 - This approval does not approve a production `.fdocument`/`.fspreadsheet`, a Formora Application workflow or capability, project-specific legal sufficiency, or ISO conformity/certification.
 - The WP.03 design proposal remains the approved logical direction; no production template/prototype was created by this approval.
 - **Next step:** Proceed in ISO order to WP.04 Correction Register controlled detailed design.
+
+## WP.04 Correction Register Detailed Design approval (2026-12-28)
+- User explicitly approved `architecture/wp04-correction-register-detailed-design.md` as presented on 2026-12-28.
+- Approval scope: logical detailed design for WP.04, preserving Table 16 purpose, characteristics and exactly the ISO states `initiated`, `approved`, `completed`; including problem/solution/action tracking, responsibility, dates, follow-up, WP.03 boundary and Formora limitations.
+- This approval does not approve production `.fdocument`/`.fspreadsheet` files, a generated template/prototype, Formora Application behavior, consuming-Project approval authority assignments, migration, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.05 Implementation Environment controlled detailed design.
