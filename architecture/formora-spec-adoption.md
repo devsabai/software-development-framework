@@ -2,11 +2,31 @@
 
 **Status:** Adopted working contract for AISDF; source specifications remain Draft and continue to evolve.
 **Reviewed repository:** https://github.com/devsabai/formora-spec
-**Current adopted revision:** `f1cf1549b281afa12e5cfe76b04652fd2724f187` (`main`, 2026-12-27T17:42:35Z)
-**Decision:** [DEC-021](../decisions/DECISIONS.md#dec-021-adopt-formora-collaboration-extension-1-0-0-as-working-contract)
-**Prior baseline:** `740012e4ce9cc094c37d93477612d0d7f515443a` (historical snapshot; see sections below)
+**Current adopted revision:** `0faf93b2399b5705e21fbabd488e5371fdce557f` (`main`, reviewed 2026-12-28)
+**Decision:** [DEC-022](../decisions/DECISIONS.md#dec-022-adopt-formora-revision-0faf93b-as-working-baseline)
+**Previous adopted baseline:** `f1cf1549b281afa12e5cfe76b04652fd2724f187` (superseded by DEC-022; retained below as history)
 
-## Current adoption — revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`
+## Current adoption — revision `0faf93b2399b5705e21fbabd488e5371fdce557f`
+
+**Status:** Adopted by User on 2026-12-28 as AISDF's current Draft working specification contract. This is not a Formora release, Stable designation, certification, or claim of full implementation conformance.
+
+The adopted source is `devsabai/formora-spec`, branch `main`, revision `0faf93b2399b5705e21fbabd488e5371fdce557f`. Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The two primary AISDF native file types remain `.fdocument` and `.fspreadsheet`.
+
+This revision standardizes Document Image assets under the Project Folder's shared top-level `images/` directory. Document Image `asset` values contain safe Project-relative paths beginning `images/`; the same binary asset may be referenced by multiple Documents and Spreadsheets. Image bytes MUST NOT be embedded, Base64-encoded, or otherwise stored as binary payload in Document XML. Absolute paths, URI schemes, backslashes, traversal segments, and paths resolving outside the Project `images/` directory are prohibited. A missing referenced file is an asset-resolution/runtime diagnostic and MUST NOT cause the Image element or reference to be silently removed.
+
+**AISDF usage constraints added by this adoption:**
+- Use `images/...` for Document Image assets; legacy `assets/...` paths are invalid under this baseline.
+- Store image binaries separately in the Project Folder's top-level shared `images/` directory. Never embed image bytes or Base64 in XML.
+- Reuse shared image assets where appropriate. Resolve assets only within the authorized Project Folder and preserve references when an asset is missing; report the missing asset instead of silently deleting the Image element.
+- Revalidate existing templates/prototypes and any generated `.fdocument` that uses Images against this exact revision before claiming readiness. Do not perform an unapproved bulk migration.
+
+All previously adopted Collaboration Extension 1.0.0 constraints remain unchanged: AI may submit supported suggestions but cannot Accept/Reject; human Accept performs atomic apply; suggestions contain one operation; author metadata is not identity/authorization proof; and the specification does not prove deployed Application UI, authentication, authorization, audit evidence, or preservation-capable Reader/Writer behavior.
+
+**Validation evidence for this review:** upstream Document semantic unit tests passed 19/19 using `PYTHONPATH=tools .venv/bin/python -m unittest discover -s tools -p 'test_document_semantics.py' -v`. This is limited semantic unit-test evidence, not full conformance, deployed Application testing, or independent interoperability evidence.
+
+## Previous adoption history — revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`
+
+
 
 **Status:** Adopted by User on 2026-12-28 as AISDF's current Draft working specification contract. This is not a Formora release, a Stable designation, or a claim of full implementation conformance.
 

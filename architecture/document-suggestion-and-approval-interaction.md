@@ -19,7 +19,7 @@ This specification defines how AISDF roles prepare changes to existing authorita
 
 ## 2. Formora capability boundary and adopted revision
 
-AISDF adopts Formora revision `f1cf1549b281afa12e5cfe76b04652fd2724f187` as its current Draft working contract under [DEC-021](../decisions/DECISIONS.md#dec-021-adopt-formora-collaboration-extension-1-0-0-as-working-contract). Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The Collaboration Extension defines the in-file suggestion model for `.fdocument` and `.fspreadsheet`; it does not prove deployed Application UI or authentication/authorization support. See [Formora Spec Adoption](formora-spec-adoption.md).
+AISDF adopts Formora revision `0faf93b2399b5705e21fbabd488e5371fdce557f` as its current Draft working contract under [DEC-021](../decisions/DECISIONS.md#dec-021-adopt-formora-collaboration-extension-1-0-0-as-working-contract). Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The Collaboration Extension defines the in-file suggestion model for `.fdocument` and `.fspreadsheet`; it does not prove deployed Application UI or authentication/authorization support. See [Formora Spec Adoption](formora-spec-adoption.md).
 
 The User has confirmed the intended AISDF workflow direction: the Formora Application is the human-facing review surface, and the human's Accept action both decides and atomically applies the suggestion. AI roles may prepare suggestions but must not Accept/Reject for the human.
 

@@ -2,7 +2,7 @@
 
 **Status:** Proposed — Phase 3 design baseline for User review; not an active Project execution policy.
 **ISO baseline:** ISO/IEC 29110-5-1-2:2025, Basic Profile Work Products WP.02, WP.10, WP.13, WP.16, and WP.21.
-**Formora capability reference:** see [Formora Specification Adoption Baseline](formora-spec-adoption.md), pinned to `f1cf1549b281afa12e5cfe76b04652fd2724f187`. Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft; legacy Sheet 1.0.0 is deprecated.
+**Formora capability reference:** see [Formora Specification Adoption Baseline](formora-spec-adoption.md), pinned to `0faf93b2399b5705e21fbabd488e5371fdce557f`. Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft; legacy Sheet 1.0.0 is deprecated.
 **Related:** [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [ISO Base and Traceability](iso-base-and-traceability.md), [Component Architecture](component-architecture.md).
 
 ## 1. Purpose and design rules
@@ -378,7 +378,7 @@ The first five priority Work Products have the following candidate representatio
 | WP.21 Traceability Record | Spreadsheet (.fspreadsheet) | Structured relationships and coverage views are naturally tabular. | Use supported typed fields, values, references, validation, formatting, Grid Views and computed Fields under the pinned Formula Language 1.0.0 contract; do not assume unsupported formula functions, charts, pivots, graph traversal or automatic bidirectional synchronization. |
 
 **Working specification reference**
-- Formora Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft at repository revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`.
+- Formora Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft at repository revision `0faf93b2399b5705e21fbabd488e5371fdce557f`.
 - Formora Sheet 1.0.0 is deprecated and legacy-only.
 - Recheck the source `spec-index.json` and [Formora Specification Adoption Baseline](formora-spec-adoption.md) before creating `.fdocument` or `.fspreadsheet` files.
 
@@ -402,6 +402,6 @@ Primary ISO source: user-supplied ISO/IEC 29110-5-1-2:2025 (English).
 - Their source processes and applicable states are listed in Clause 9; task-level inputs, outputs, and role assignments are defined in the PM and SI process task tables in Clauses 6 and 7.
 - The concise content summaries above are based on Clause 9 and related task intent; the full licensed standard remains authoritative.
 
-Formora source: `devsabai/formora-spec`, revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`; Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft, while the former Sheet 1.0.0 extension is deprecated. See [Formora Specification Adoption Baseline](formora-spec-adoption.md) for detailed source evidence and limitations.
+Formora source: `devsabai/formora-spec`, revision `0faf93b2399b5705e21fbabd488e5371fdce557f`; Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 are Draft, while the former Sheet 1.0.0 extension is deprecated. See [Formora Specification Adoption Baseline](formora-spec-adoption.md) for detailed source evidence and limitations.
 
 This document is an AISDF proposal and mapping aid. It does not claim ISO conformity, customer approval, or Formora normative conformance.

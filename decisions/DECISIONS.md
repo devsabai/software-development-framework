@@ -145,3 +145,18 @@ AI roles may prepare/submit supported suggestions but must not Accept or Reject 
 The upstream extension's schemas, examples, and test tooling were inspected. Local independent execution was blocked because `pytest` and `lxml` are unavailable; no packages were installed. No local test pass, preservation-capable Reader/Writer behavior, deployed Application support, or independent AI interoperability is claimed. Formora remains not ready for normative release.
 
 The authoritative revision inventory, detailed capability limits, and validation constraints are maintained in [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md). This decision supersedes DEC-019's revision pin only; it does not alter the Formora-first file strategy, canonical `.fdocument` / `.fspreadsheet` formats, or DEC-020's human approval authority.
+
+
+## DEC-022 — Adopt Formora Revision 0faf93b as Working Baseline
+
+**Status:** Approved by User on 2026-12-28.
+
+AISDF adopts `devsabai/formora-spec`, branch `main`, revision `0faf93b2399b5705e21fbabd488e5371fdce557f` as its current Formora Draft working specification contract, superseding the prior adopted revision `f1cf1549b281afa12e5cfe76b04652fd2724f187`. Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, Repository, and Collaboration Extension 1.0.0 remain Draft. The canonical AISDF native Work Product formats remain `.fdocument` and `.fspreadsheet`.
+
+This adoption incorporates the Document Image asset-path rule: binary assets are stored outside XML in the shared Project Folder top-level `images/` directory; Document Image `asset` values use safe Project-relative `images/...` paths; binary/Base64 payloads are prohibited in Document XML; unsafe/traversal paths are rejected; and missing assets must be reported without silently removing the Image element or reference. The rule applies to Documents within the Project and permits shared references across Documents and Spreadsheets.
+
+AISDF shall revalidate applicable templates, prototypes, and generated Documents against this exact revision. Existing files must not be bulk-migrated or destructively rewritten without the applicable approval and preservation safeguards. The prior Collaboration Extension 1.0.0 adoption constraints and limitations remain unchanged.
+
+This decision does not assert Formora Stable/release status, certification, full conformance, deployed Application UI/authentication/authorization support, audit evidence, or preservation-capable Reader/Writer interoperability. The review's 19/19 semantic unit-test result is limited evidence and is not a full conformance claim.
+
+See [Formora Specification Adoption Baseline](../architecture/formora-spec-adoption.md) and review plan `.workspace/work/AWR-097.md`.
