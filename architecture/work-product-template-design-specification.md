@@ -10,13 +10,13 @@
 This specification translates the proposed definitions of Basic-profile Work Products WP.01–WP.23 into a reusable template design. It describes logical content composition, representation choices, shared conventions, and implementation constraints. It does not create template files, prescribe a new ISO process, or establish a mandatory Project workflow.
 
 The design preserves three distinct content classes in every applicable template:
-1. **ISO baseline** — content and evidence required by the applicable ISO Work Product definition and PM/SI task tables.
+1. **ISO baseline** — preserve the Work Product definition and applicable PM/SI task outputs. Treat each Clause 9 item introduced by “may include” as an informative content prompt, not automatically as a mandatory field; determine mandatory content from applicable task requirements, Agreement/Delivery Instructions, and Project obligations.
 2. **AISDF collaboration additions** — information that helps people and AI roles collaborate, trace, review, and hand over work.
 3. **Conditional extensions** — content included only when justified or required by delivery context, risk, contract, regulation, architecture, or an approved tailoring decision.
 
 An AISDF template may organize or make the ISO content easier to produce; it must not remove, weaken, or silently replace it. Where a template is not a suitable container for the actual artifact (for example source code, executable software, repository history, or backups), the template is a companion record or manifest, not a substitute for that artifact.
 
-All definitions and this specification remain **Proposed** pending User review and approval.
+All definitions and this specification remain **Proposed** pending User review and approval. The User approved the WP.01–WP.23 reconciliation on 2026-12-28; that decision approves the reconciliation result only and does not approve this specification or authorize template artifact generation.
 
 ## 2. Governing design principles
 
@@ -192,7 +192,32 @@ The pinned Formora Draft is the working contract, not a claim of normative relea
 - Formora's release readiness remains Not ready for normative release. Independent AI interoperability and preservation-capable Reader/Writer evidence remain pending. XSD/Schematron or repository fixture success alone does not prove safe round-trip editing.
 - For existing files, preserve IDs, references, order, unknown content and other required constructs. If safe preservation cannot be guaranteed, refuse destructive edits and provide read-only analysis or request a decision.
 
-## 10. Template implementation readiness gates
+## 10. Consolidated design decisions and approval scope
+
+The following is the consolidated design proposed for approval. It reflects existing individual WP direction approvals and the approved reconciliation; it does not silently create new WP approvals.
+
+| Decision area | Proposed consolidated rule | Approval boundary / evidence |
+|---|---|---|
+| ISO inventory | Preserve all Basic-profile WP.01–WP.23 identities, names, source distinctions and applicable states. Keep Annex A–E additions separately identified. | ISO baseline; reconciliation matrix and individual approval register. |
+| ISO content interpretation | Preserve applicable process/task outputs and the full meaning of each WP definition. Clause 9 “may include” lists are content prompts, not a claim that every listed item is universally mandatory. | Applicability and mandatory content are established by task, Agreement, Delivery Instructions and Project obligations. |
+| Primary representation | Retain the individually approved `.fdocument`, `.fspreadsheet`, or native-system representation for each WP as listed in Section 6. | No format migration or change to an approved WP direction without a separate impact analysis and explicit User approval. |
+| Native artifacts | Repository, backup data, source code, components, executable/package and delivered release bytes remain authoritative in their native systems. Formora companions are descriptions, indexes or manifests only. | Exact authority for each fact/artifact must be identifiable; do not treat a manifest as the artifact. |
+| Shared composition | Use identity/source, ownership/authority, content/evidence, traceability, status/revision/change and handoff information only where relevant and supported. | Logical design guidance only; not a Formora schema or mandatory metadata model. |
+| Authority and collaboration | User/human authority controls approvals. AI may draft, analyze and propose; AI role switching is not independent review. Formora suggestion metadata is not identity or authorization evidence. | Human approver and evidence source must come from the applicable ISO task, Agreement or Project governance. |
+| Lifecycle and status | Keep ISO WP states, task-table states, Project workflow states and Formora collaboration states distinct. | No inferred approval/baseline from file presence, AI completion or unverified signatures. |
+| Delivery variants | One shared Basic-profile template baseline for Project-based Delivery, SaaS and Managed Service; conditional sections are selected by an approved applicability assessment. | Do not remove Basic-profile WP content because a task/section is conditional in a particular Project. |
+| Formora contract | Pin the adopted Draft revision and use only structures/semantics defined there; preserve unknown content or refuse unsafe edits. | No assumption of Application UI, authentication/authorization, audit, atomic workflow, or preservation-capable Reader/Writer. |
+| Implementation | Template generation and production use remain gated by construct mapping, preservation, validation and human trial evidence. | This TDS approval alone does not approve any generated `.fdocument`/`.fspreadsheet`, prototype, workflow or ISO conformity claim. |
+
+### 10.1 What User approval of this specification will mean
+
+If the User approves this exact TDS revision, the approval will establish the consolidated **logical template design baseline** for subsequent detailed template design and controlled implementation planning. It will not: (a) approve individual generated template files or their content; (b) prove Formora Application capabilities; (c) authorize lossy conversion or format migration; (d) establish ISO conformity/certification; or (e) waive Project-specific tailoring, contractual, regulatory, security, accessibility or service obligations.
+
+### 10.2 Required review focus
+
+The User's review should confirm: completeness and interpretation of ISO content; the representation map and native-artifact boundaries; shared composition and authority model; delivery-variant conditionality; Formora Draft constraints; and the implementation readiness gates. Any requested change to an individually approved WP direction must be raised as a separate change proposal and must preserve its prior approval evidence.
+
+## 11. Template implementation readiness gates
 
 Do not generate production template files until the User reviews this design and the following gates are addressed:
 
@@ -205,7 +230,7 @@ Do not generate production template files until the User reviews this design and
 | T5 — Template trial | Representative templates created and opened/edited by Human and AI workflows; no independent interoperability pass assumed before evidence exists. | User/Project-authorized reviewers |
 | T6 — Project tailoring | Delivery variant, conditional extensions, customer/contract/regulatory obligations and approval authority recorded for the consuming Project. | Project authority / User |
 
-## 11. Open decisions and limitations
+## 12. Open decisions and limitations
 
 - Whether each Work Product should be a single file or a coordinated Document plus Spreadsheet remains a Project-level decision based on supported structures and usability; this design identifies the primary representation only.
 - Exact Document constructs for reusable section hierarchy, tables, links, metadata and review evidence must be confirmed against the pinned specification before template XML is authored.
@@ -214,9 +239,10 @@ Do not generate production template files until the User reviews this design and
 - Signature, identity assurance, access control, electronic approval and audit-trail semantics are not supplied merely by creating a Formora document; use the authorized Project/customer system and evidence.
 - The proposed definitions and this design have not been approved by the User and do not establish a mandatory workflow or claim ISO conformity.
 
-## 12. Review checklist
+## 13. Review checklist
 
-- [ ] User approves the Proposed design and representation choices.
+- [ ] User explicitly approves this exact TDS revision as the logical template design baseline.
+- [ ] No generated template artifact, Formora Application workflow, ISO conformity claim, or file migration is inferred from that approval.
 - [ ] All WP.01–WP.23 remain present and correctly identified.
 - [ ] ISO baseline content and task-level evidence remain intact.
 - [ ] Annex A–E items remain separately classified and correctly identified.

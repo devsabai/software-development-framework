@@ -48,3 +48,11 @@
 - Individual direction approval phase WP.01–WP.23 is complete; proceed to the next planned phase of detailed design/prototyping and overall reconciliation, without treating this as blanket approval of generated artifacts.
 - Overall Work Product Template Design Specification: remains Proposed; it is a shared design reference and is not being promoted to Approved by the per-template decisions.
 - No production template is claimed complete or approved by this register.
+
+
+## Reconciliation approval and next approval gate (2026-12-28)
+
+- **Approved:** WP.01–WP.23 Template Reconciliation, recorded in `architecture/work-product-template-reconciliation.md`. This approves the reconciliation findings and consolidated cross-WP boundaries only.
+- **Not approved by this decision:** the overall `architecture/work-product-template-design-specification.md`, generated `.fdocument`/`.fspreadsheet` templates, prototypes, Formora Application workflows, ISO conformity, or format migrations.
+- **Next decision:** User review and explicit approval/rejection of the exact consolidated Template Design Specification revision. If approved, it establishes the logical template design baseline only; detailed artifacts and implementation remain subject to the readiness gates in that specification and separate authorization as applicable.
+- All 23 individual WP direction approvals remain unchanged and in force.

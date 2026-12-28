@@ -1,6 +1,6 @@
 # AISDF Work Product Template Reconciliation — WP.01–WP.23
 
-**Status:** Proposed — reconciliation result for User review; does not approve the overall Template Design Specification or any generated template artifact.
+**Status:** Reconciliation approved by User on 2026-12-28. This approves the reconciliation result only; it does not approve the overall Template Design Specification or any generated template artifact.
 **Date:** 2026-12-28
 **ISO baseline:** ISO/IEC 29110-5-1-2:2025, Basic Profile; Clause 9 Tables 13–35 (printed pages 39–51), Clause 6 PM tasks, Clause 7 SI tasks, and Clause 4.2 conventions.
 **AISDF baseline:** Individually approved WP.01–WP.23 directions dated 2026-12-28; [Individual Approval Register](../decisions/work-product-template-approvals.md).
@@ -80,7 +80,7 @@ The ISO conventions in 4.2 distinguish Clause 9 Work Product states from task-ta
 | R-07 | Companion Formora representations for native code/repository/backup/release artifacts could be mistaken for the artifacts themselves. | Reconciled: authoritative native artifact/system remains primary; Formora companion is an index/manifest only. |
 | R-08 | The approved WP.13/WP.21 directions use Formora Document/Spreadsheet under a Draft specification; Application and preservation-capable Reader/Writer evidence are not established. | No change to approved directions; retain implementation readiness gates and limitations. |
 
-No finding in this pass is treated as authority to change an individually approved direction. If subsequent implementation reveals a substantive conflict, submit a scoped change proposal under the approved Work Product file-type/design-decision policy and preserve prior approval evidence.
+The User approved this reconciliation result on 2026-12-28. No finding in this pass is treated as authority to change an individually approved direction. If subsequent implementation reveals a substantive conflict, submit a scoped change proposal under the approved Work Product file-type/design-decision policy and preserve prior approval evidence.
 
 ## 5. Design decisions retained (not re-opened)
 
