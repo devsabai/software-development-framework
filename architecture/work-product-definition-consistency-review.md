@@ -4,6 +4,10 @@
 **Review baseline:** ISO/IEC 29110-5-1-2:2025 Basic Profile, Clause 9 and applicable PM/SI task tables; Formora Draft adoption revision `740012e4ce9cc094c37d93477612d0d7f515443a`.
 **Scope:** Basic Profile WP.01–WP.23 across the four detailed definition documents, the Work Product Catalogue, Architecture Overview, Software Lifecycle and Delivery Architecture, and Formora Specification Adoption Baseline.
 
+## 0A. Subsequent WP template reconciliation (2026-12-28)
+
+A subsequent reconciliation of the individually approved WP.01–WP.23 template directions against ISO Clause 9 Tables 13–35 and the PM/SI process model is recorded in [WP.01–WP.23 Template Reconciliation](work-product-template-reconciliation.md). This later record uses the current Formora adoption revision `0faf93b2399b5705e21fbabd488e5371fdce557f`; the original review baseline below is retained as historical context. The reconciliation does not convert this review or the template design into an approval or conformity claim.
+
 ## 1. Executive result
 
 The cross-document review found **complete coverage of all 23 Basic Profile Work Products** across four detailed definition documents. The reviewed definitions use a consistent per-Work-Product structure and preserve the distinction between ISO source requirements, AISDF collaboration additions, and conditional extensions.

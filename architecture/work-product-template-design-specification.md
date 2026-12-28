@@ -3,7 +3,7 @@
 **Status:** Proposed — template design specification for User review; not an active Project execution policy.
 **ISO baseline:** ISO/IEC 29110-5-1-2:2025, Basic Profile Clause 9 and applicable PM/SI task tables; informative Annexes A–E remain separately classified.
 **Formora baseline:** Core 1.0.0, Document 1.0.0, Spreadsheet 1.0.0, and Collaboration Extension 1.0.0 Draft at revision `0faf93b2399b5705e21fbabd488e5371fdce557f`. The WP.13/WP.21 Draft prototypes were revalidated for the optional Collaboration 1.0.0 attachment on 2026-12-28; see the prototype review report. Application and independent Reader/Writer preservation remain unverified.
-**Related documents:** [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md), [WP.13 and WP.21 Template Prototype Review](work-product-template-prototype-review.md), [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md), [Formora Specification Adoption Baseline](formora-spec-adoption.md).
+**Related documents:** [Work Product Catalogue and ISO Mapping](work-product-catalogue-and-iso-mapping.md), [WP.01–WP.23 Template Reconciliation](work-product-template-reconciliation.md), [Work Product Definition Consistency Review](work-product-definition-consistency-review.md), [WP.13 and WP.21 Template Prototype Review](work-product-template-prototype-review.md), [Software Lifecycle and Delivery Architecture](software-lifecycle-and-delivery.md), [Formora Specification Adoption Baseline](formora-spec-adoption.md).
 
 ## 1. Purpose and design boundary
 
@@ -160,6 +160,12 @@ The table above is deliberately limited to the 23 Basic-profile Work Products. D
 8. Requirements and change identifiers remain stable across revisions; do not reuse identifiers for different items.
 9. Every referenced artifact must identify enough context (item identity/version or baseline) to avoid ambiguous evidence links.
 10. A companion representation must declare which file/system is authoritative for each information item; avoid uncontrolled duplicate editing.
+
+### 7.1 WP.01–WP.23 reconciliation
+
+The individually approved Work Product directions have been reconciled against ISO/IEC 29110-5-1-2:2025 Clause 9 Tables 13–35 and the applicable PM/SI process model. The detailed matrix, cross-Work Product boundaries, conditionality, Annex classification, findings and remaining gates are maintained in [WP.01–WP.23 Template Reconciliation](work-product-template-reconciliation.md).
+
+The reconciliation is a Proposed design review record. It does not amend individual approvals, approve this overall specification, approve generated template artifacts, or establish ISO conformity or Formora Application capability.
 
 ## 8. Delivery-variant applicability
 
