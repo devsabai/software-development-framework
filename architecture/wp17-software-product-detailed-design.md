@@ -1,6 +1,6 @@
 # WP.17 Software Product — Detailed Design
 
-**Status:** Proposed for User approval
+**Status:** Approved Logical Detailed Design
 **Date:** 2026-12-29
 **Basis:** ISO/IEC 29110-5-1-2:2025, Table 29, SI.06 Table 10 and PM.04 Table 4
 **Related approved baselines:** WP.01–WP.16 individually approved directions; WP.10 Project Plan; WP.11 Project Repository; WP.13–WP.16 Detailed Designs; Work Product Template Design Specification revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`
