@@ -138,3 +138,8 @@ The User's approval establishes the logical design baseline only. Any change to 
 - This approval does not select or configure a Project-specific backup provider, schedule, retention, RPO/RTO, encryption, immutable storage, or actual backup/recovery operation; nor does it approve generated Formora files, production templates/prototypes, Formora Application behavior, or ISO conformity/certification.
 - No actual backup or recovery is claimed complete by this logical design approval.
 - **Next step:** Proceed in ISO order to WP.13 Requirements Specification controlled detailed design.
+## WP.13 Requirements Specification Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp13-requirements-specification-detailed-design.md` as presented.
+- Approval scope: logical detailed design for WP.13 Requirements Specification, preserving ISO Table 25 content and exact applicable states `verified`, `validated`, and `baselined`; SI.02.01–SI.02.08 responsibilities, requirement identification/uniqueness/verifiability, Agreement traceability, verification, Customer validation, conditional WP.18 and specification-baseline inclusion.
+- This approval does not approve a Project-specific Requirements Specification or actual requirements, generated Formora files, production template/prototype, Formora Application behavior, migration, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.14 Software controlled detailed design.
