@@ -1,6 +1,6 @@
 # WP.18 Software User Documentation — Detailed Design
 
-**Status:** Proposed for User approval
+**Status:** Approved Logical Detailed Design
 **Date:** 2026-12-29
 **Basis:** ISO/IEC 29110-5-1-2:2025, Table 30 and SI.05 Table 9 (including SI.05.09–SI.05.11)
 **Related approved baselines:** WP.18 approved direction; WP.13 Requirements Specification; WP.14 Software; WP.16 Software Design; WP.17 Software Product; WP.19 Software Test Specification; WP.21 Traceability Record; Work Product Template Design Specification revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`
