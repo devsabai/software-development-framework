@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fd:document xmlns:fd="urn:formora:document:1" xmlns:core="urn:formora:core:1" id="73834f81-cbec-4ce2-b0cd-2e49189f35ec" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata><core:created-at>2026-12-29T00:00:00Z</core:created-at><core:title>WP.19 Test Cases and Test Procedures — AISDF Draft Prototype</core:title></core:metadata>
+  <core:extensions><core:extension namespace="urn:formora:collaboration:1" version-range="&gt;=1.0.0 &lt;2.0.0" required="false"/></core:extensions>
+  <collab:collaboration xmlns:collab="urn:formora:collaboration:1" format-version="1.0.0"/>
+  <fd:sections><fd:section id="7813bed0-d80c-4e6d-881a-863a3184ab9d" start="next-page"><fd:body>
+    <fd:heading level="1">Document Control</fd:heading>
+    <fd:paragraph>Work Product: WP.19 — Test Cases and Test Procedures. AISDF display name: Software Test Specification.</fd:paragraph>
+    <fd:paragraph>Prototype status: Draft for template design trial only. This file is not an approved, verified, or baselined Project Work Product and contains no project-approved test content.</fd:paragraph>
+    <fd:paragraph>ISO applicable Work Product states (Table 31): verified, baselined. Record a state only when the corresponding review, verification, and baseline evidence exists. These states are not the prototype status.</fd:paragraph>
+    <fd:paragraph>Project: [Project name] | Product: [Product name] | Release/build: [Release/build] | WP.19 identifier: [Identifier] | Revision: [Revision] | Prepared date: [Date]</fd:paragraph>
+    <fd:paragraph>Responsible human owner: [Name / role] | Authorized reviewer / approver: [Name / role and authority source]</fd:paragraph>
+    <fd:paragraph>Software / component versions covered: [Exact version identifiers] | Test Plan / Project Plan reference: [WP.10 identifier and revision]</fd:paragraph>
+    <fd:paragraph>ISO source: ISO/IEC 29110-5-1-2:2025, Basic Profile, Clause 9, Table 31 — WP.19 Test cases and test procedures.</fd:paragraph>
+    <fd:paragraph>Content is a test design specification. Actual execution dates, observed results, pass/fail outcomes, defects, and execution evidence belong in WP.20 Software Test Report.</fd:paragraph>
+    <fd:heading level="1">1. Test Basis, Scope, and Strategy References</fd:heading>
+    <fd:paragraph>Purpose: Define the test cases and procedures needed to test the identified software code, components, and integrations against the approved test basis.</fd:paragraph>
+    <fd:paragraph>Test scope and objectives: [In-scope features, quality attributes, test objectives, and exclusions with rationale.]</fd:paragraph>
+    <fd:paragraph>Test levels / test items: [Unit, component, integration, or other applicable test items. Identify the software unit, component, interface, or integrated product under test.]</fd:paragraph>
+    <fd:paragraph>Test basis — WP.13 Requirements Specification: [Exact identifier, revision, requirement IDs.]</fd:paragraph>
+    <fd:paragraph>Test basis — WP.16 Software Design: [Exact identifier, revision, design element / interface IDs.]</fd:paragraph>
+    <fd:paragraph>Other approved basis / change references: [WP.03 Change Request, risk, approved decision, or other source and revision.]</fd:paragraph>
+    <fd:paragraph>Test strategy, priorities, coverage criteria, resources, schedule, and environment governance: [Reference the approved WP.10 Test Plan / Project Plan; do not redefine it here.]</fd:paragraph>
+    <fd:paragraph>Environment and configuration baseline: [WP.05 Implementation Environment and specific hardware, software, platform, service, network, configuration, tool, and version references.]</fd:paragraph>
+    <fd:paragraph>Test data and external dependencies: [Controlled data references, services, accounts/permissions, interface endpoints, simulators, and prerequisites.]</fd:paragraph>
+    <fd:heading level="1">2. Test Case Catalogue</fd:heading>
+    <fd:paragraph>Repeat the Test Case Record for each uniquely identified test case. Keep the Test Case ID stable across revisions while the test identity remains the same. A test case specifies expected behavior; it does not record observed execution results.</fd:paragraph>
+    <fd:heading level="2">[WP19-TC-001] — [Test case title]</fd:heading>
+    <fd:paragraph>Test Case ID: [Unique stable ID, e.g. WP19-TC-001] | Revision: [Revision] | Applicability: [Applicable / Conditional / Not applicable with rationale]</fd:paragraph>
+    <fd:paragraph>Objective / behavior under test: [What behavior, requirement, or design condition is tested and why.]</fd:paragraph>
+    <fd:paragraph>Test item and level: [Unit / component / integration / other; identify exact unit, component, software, interface, or integrated item.]</fd:paragraph>
+    <fd:paragraph>Test basis and requirement/design links: [WP.13 requirement IDs and revisions; WP.16 design element/interface IDs and revisions; other approved basis.]</fd:paragraph>
+    <fd:paragraph>Input specifications: [Exact values, data sets, events, parameters, valid/boundary/invalid inputs, and data preparation references.]</fd:paragraph>
+    <fd:paragraph>Expected output specifications / pass criteria: [Observable outputs, state changes, responses, messages, calculations, and measurable acceptance conditions.]</fd:paragraph>
+    <fd:paragraph>Environmental needs: [Hardware, software, platform, configuration, services, tools, data stores, connectivity, accounts/permissions, and versions.]</fd:paragraph>
+    <fd:paragraph>Special procedural requirements: [Timing, ordering, isolation, setup/teardown, reset, repeatability, security, or other execution constraints; state none identified where appropriate.]</fd:paragraph>
+    <fd:paragraph>Interface dependencies: [APIs, modules, components, external services, protocols, and interface versions; state none identified where appropriate.]</fd:paragraph>
+    <fd:paragraph>Related Test Procedure IDs: [One or more WP19-TP-nnn identifiers.]</fd:paragraph>
+    <fd:paragraph>WP.21 Traceability references: [Traceability Record identifier/revision and relationship references. WP.21 remains authoritative for requirement/design/test links.]</fd:paragraph>
+    <fd:paragraph>Design notes / assumptions / limitations: [Clarify assumptions without inventing implementation behavior.]</fd:paragraph>
+    <fd:heading level="1">3. Test Procedure Catalogue</fd:heading>
+    <fd:paragraph>Repeat the Test Procedure Record for each uniquely identified procedure. A procedure defines how one or more test cases are carried out. Procedure definition completion date is not the date on which a test is executed.</fd:paragraph>
+    <fd:heading level="2">[WP19-TP-001] — [Test procedure name]</fd:heading>
+    <fd:paragraph>Procedure ID: [Unique stable ID, e.g. WP19-TP-001] | Revision: [Revision]</fd:paragraph>
+    <fd:paragraph>Test name and description: [Purpose, scope, and concise description of this procedure.]</fd:paragraph>
+    <fd:paragraph>Related Test Case IDs: [WP19-TC-nnn identifiers covered by this procedure.]</fd:paragraph>
+    <fd:paragraph>Procedure definition completion date: [Date the procedure definition was completed; not test execution date.]</fd:paragraph>
+    <fd:paragraph>Person completing / preparing the procedure: [Name and role.]</fd:paragraph>
+    <fd:paragraph>Potential implementation issues: [Known implementation-dependent conditions, limitations, or risks affecting execution; state none identified where appropriate.]</fd:paragraph>
+    <fd:paragraph>Prerequisites: [Required environment, configuration, test data, permissions, initial state, dependent procedures/cases, and preconditions.]</fd:paragraph>
+    <fd:paragraph>Ordering and dependencies: [Execution sequence, predecessor/successor procedures, dependency rationale, and priority from the approved Test Plan.]</fd:paragraph>
+    <fd:paragraph>Environment and test data setup: [Exact setup instructions or references to controlled setup assets.]</fd:paragraph>
+    <fd:paragraph>Tools / scripts: [Tool or automation script name, version, location/reference, and expected evidence; state none where manual execution applies.]</fd:paragraph>
+    <fd:paragraph>Cleanup / reset: [Required restoration of environment and test data after the procedure.]</fd:paragraph>
+    <fd:heading level="2">Procedure Steps — [WP19-TP-001]</fd:heading>
+    <fd:paragraph>Repeat the numbered step structure. Each step must specify the tester action and an observable expected result or checkpoint. Make branches, retries, setup, teardown, and conditional paths explicit.</fd:paragraph>
+    <fd:heading level="3">Step [1] — [Short step title]</fd:heading>
+    <fd:paragraph>Tester action: [Exact action, command, UI/API interaction, input, or observation to perform.]</fd:paragraph>
+    <fd:paragraph>Expected result: [Observable result / checkpoint that determines whether this step behaved as specified.]</fd:paragraph>
+    <fd:paragraph>Optional note / evidence instruction / branch condition: [Instruction or reference; omit when not needed.]</fd:paragraph>
+    <fd:heading level="3">Step [2] — [Short step title]</fd:heading>
+    <fd:paragraph>Tester action: [Exact next action.]</fd:paragraph>
+    <fd:paragraph>Expected result: [Observable result / checkpoint.]</fd:paragraph>
+    <fd:paragraph>Optional note / evidence instruction / branch condition: [Instruction or reference; omit when not needed.]</fd:paragraph>
+    <fd:paragraph>Additional steps: [Continue sequential numbering for all required actions; do not compress multiple independently judged actions into an ambiguous step.]</fd:paragraph>
+    <fd:heading level="1">4. Review and Verification</fd:heading>
+    <fd:paragraph>Review completeness against Table 31: test case identification; test items; input specifications; output specifications; environmental needs; special procedural requirements; interface dependencies; procedure name/description/completion date; potential implementation issues; person completing; prerequisites; numbered tester actions; and expected results.</fd:paragraph>
+    <fd:paragraph>Consistency checks: [Requirements, design, test basis revisions, cases, procedures, inputs, expected outputs, preconditions, environment, dependencies, and procedure ordering.]</fd:paragraph>
+    <fd:paragraph>Coverage disposition: [Identify uncovered or not-applicable requirements/design elements and rationale. Maintain authoritative relationship records in WP.21.]</fd:paragraph>
+    <fd:paragraph>Verification findings and corrections: [Finding ID, description, severity, responsible owner, disposition, and WP.23 Verification Record reference.]</fd:paragraph>
+    <fd:paragraph>Verification evidence: [WP.23 identifier/revision, reviewer, review date, criteria, outcome, and evidence location.]</fd:paragraph>
+    <fd:paragraph>Authorized human decision: [Decision, authorized person, role/authority source, exact reviewed WP.19 revision, date, and evidence. AI review or generation is not independent verification or approval.]</fd:paragraph>
+    <fd:paragraph>ISO state verified: Assign only after the applicable verification criteria and human/process approval evidence are satisfied and recorded.</fd:paragraph>
+    <fd:heading level="1">5. Baseline and Configuration Control</fd:heading>
+    <fd:paragraph>Baseline identity: [Baseline name/ID, repository reference, exact WP.19 revision, incorporation date, and evidence.]</fd:paragraph>
+    <fd:paragraph>Baseline incorporation: [Record the controlled incorporation of the verified test cases and procedures by the authorized configuration/baseline role under the applicable SI.05.11 activity.]</fd:paragraph>
+    <fd:paragraph>Related controlled assets: [Versioned test scripts, test data, environment definitions, and other separately controlled assets with exact references; do not imply these assets are embedded in WP.19.]</fd:paragraph>
+    <fd:paragraph>Change impact and re-verification: [Affected test cases/procedures, basis revisions, WP.03 Change Request references, review/verification needed, and superseded baseline references.]</fd:paragraph>
+    <fd:paragraph>ISO state baselined: Assign only when the verified WP.19 revision is incorporated into the applicable controlled baseline and the incorporation evidence is recorded.</fd:paragraph>
+    <fd:paragraph>Verified and baselined are distinct states. Saving this file in a repository does not by itself establish either state.</fd:paragraph>
+    <fd:heading level="1">6. Cross-Work-Product Boundaries and Handoffs</fd:heading>
+    <fd:paragraph>WP.10 Project Plan / Test Plan defines test strategy, scope, resources, schedule, environment, and version-control approach. WP.19 elaborates test cases and procedures within that approved basis.</fd:paragraph>
+    <fd:paragraph>WP.13 Requirements Specification and WP.16 Software Design provide the revision-specific test basis. WP.15 Software Components and WP.14 Software identify implementation and integration test items.</fd:paragraph>
+    <fd:paragraph>WP.21 Traceability Record remains authoritative for requirement/design/test-case/test-procedure relationships. This document may reference WP.21 but does not replace its relationship records.</fd:paragraph>
+    <fd:paragraph>WP.20 Software Test Report records test execution, actual outcomes, pass/fail results, defects, dates, and resolution. Do not place execution results or defect dispositions in WP.19.</fd:paragraph>
+    <fd:paragraph>WP.23 Verification Record documents verification of this specification and resolution of review findings. It is distinct from WP.20 execution reporting.</fd:paragraph>
+    <fd:paragraph>WP.05 Implementation Environment records the established project environment; WP.11 Project Repository and WP.12 Project Repository Backup control storage and recovery of exact revisions.</fd:paragraph>
+    <fd:paragraph>Annex B informative WP.T03 Test Cases and WP.T04 Test Procedures remain separate catalogue items. This Basic Profile WP.19 prototype does not merge, rename, or create those Annex B work products.</fd:paragraph>
+    <fd:heading level="1">7. Revision History</fd:heading>
+    <fd:paragraph>[Revision] | [Date] | [Author] | [Change summary] | [Review / verification / approval evidence] | [Baseline reference]</fd:paragraph>
+  </fd:body></fd:section></fd:sections>
+</fd:document>

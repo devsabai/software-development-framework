@@ -1,10 +1,11 @@
 # AISDF Work Product Template Prototypes
 
-**Status:** Draft prototypes for the WP.13/WP.21 design trial only. These files are not approved templates, not baselined Project Work Products, and not an active execution policy.
+**Status:** Draft prototypes for WP.13, WP.19, and WP.21 design trials only. These files are not approved templates, not baselined Project Work Products, and not an active execution policy.
 
 ## Files
 
 - WP.13-Requirements-Specification.fdocument — Document-oriented requirements specification prototype.
+- WP.19-Test-Cases-and-Test-Procedures.fdocument — document-oriented test case and test procedure specification prototype.
 - WP.21-Traceability-Record.fspreadsheet — structured traceability matrix prototype.
 
 ## Review outcome
@@ -62,6 +63,27 @@ Do not use other combinations. A relationship row is directional from the Requir
 When a requirement or target revision changes, preserve historical records according to Project configuration management, create/update the affected relationship rows for the new revision, set affected coverage to `pending` until reconciled, and record change impact and evidence. Do not silently overwrite historical traceability.
 
 The Record Control Sheet uses one row per Work Product revision. The ISO Work Product State value represents the current applicable state for that revision; retain prior revisions and their evidence through the Project's approved version-control and repository practices.
+
+### WP.19
+
+- WP.19 Test Cases and Test Procedures — AISDF display name: Software Test Specification. The Draft `.fdocument` prototype is a document-oriented test design specification; it is not an execution log or approved/baselined Project Work Product.
+- Preserves the ISO/IEC 29110-5-1-2:2025 Basic Profile Table 31 states exactly: `verified`, `baselined`. The prototype's Draft status is separate from those Work Product states.
+- Includes specification control, test basis/scope and environment references, repeatable Test Case and Test Procedure records, ordered tester actions with expected results, verification evidence, baseline control, revision history, and cross-Work-Product boundaries.
+- Table 31 characteristics are prompted: test-case identification, test items, input/output specifications, environmental needs, special procedural requirements, interface dependencies; procedure name/description/completion date, potential implementation issues, person completing, prerequisites, numbered tester actions, and expected results.
+- Uses stable human-readable logical IDs such as `WP19-TC-001` and `WP19-TP-001` as document content, distinct from Formora UUID v4 XML element IDs. WP.21 remains authoritative for relationship records; WP.20 remains authoritative for execution outcomes and defects.
+- Annex B informative WP.T03 Test Cases and WP.T04 Test Procedures remain separate catalogue items and are not merged into this Basic Profile WP.19 prototype.
+- No actual project test case, execution result, defect, human approval, or baseline evidence is pre-populated.
+
+### WP.19 prototype validation (2026-12-29)
+
+- XML well-formedness and root/section/extension attachment checks: PASS (Python standard-library XML parser).
+- XML ID uniqueness and UUID v4 checks: PASS (2 unique IDs: Document and Section).
+- Table 31 content and WP.20/WP.21/WP.23 / Annex B boundary assertions: PASS (21 focused assertions).
+- Parse/serialize/reload expanded-name structural equivalence: PASS (Python standard-library XML parser; this is not an independent Formora Writer/Reader round-trip).
+- Formora Document semantic validator: PASS (zero diagnostics from the adopted revision's `tools/document_semantics.py`).
+- XSD and Schematron validation: NOT RUN. The current runtime does not have `lxml` or `xmllint`/`xmlstarlet`/Java/Saxon/Jing available; the existing Formora `.venv` interpreter link points to an unavailable former runtime path. No dependencies were installed and the Formora repository was not modified.
+- Formora Application open/edit/save, authentication/authorization, and independent Reader/Writer preservation: NOT RUN / NOT ESTABLISHED.
+- Overall result: limited static prototype checks passed; this is not full Formora conformance, production readiness, ISO conformity, human verification, or baseline approval.
 
 ## Formora contract
 
