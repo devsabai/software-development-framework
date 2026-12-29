@@ -124,3 +124,10 @@ The User's approval establishes the logical design baseline only. Any change to 
 - This approval does not approve a Project-specific maintenance document or product inventory/environment, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
 - No production template or prototype is approved or claimed complete.
 - **Next step:** Proceed in ISO order to WP.07 Meeting Record controlled detailed design.
+
+## WP.11 Project Repository Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp11-project-repository-detailed-design.md` as presented.
+- Approval scope: logical detailed design for WP.11 Project Repository, preserving ISO Table 23 characteristics and applicable states `recovered` and `updated`; repository/index/version/baseline/access/change-traceability/retrieval controls; PM/SI process interfaces; WP.12 boundary; Formora constraints and readiness gates.
+- This approval does not approve a Project-specific GitHub repository configuration, permissions, branch protection/rulesets, PR review policy, retention, integrations, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
+- No Project-specific GitHub settings or repository deployment are claimed complete by this decision.
+- **Next step:** Proceed in ISO order to WP.12 Project Repository Backup controlled detailed design.
