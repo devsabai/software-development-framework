@@ -155,3 +155,9 @@ The User's approval establishes the logical design baseline only. Any change to 
 - Approval scope: logical detailed design for WP.15 Software Components, preserving Table 27 description and exact applicable states `unit tested`, `corrected`, and `baselined`; SI.04.03–SI.04.07 construction, unit-test, correction, traceability and product-baseline relationships; distinction between Table 27 states and SI.04.05 task output label `[verified]`; component identity/source-revision register, design/interface mapping, test/correction evidence, traceability and baseline references; WP.14/WP.16/WP.17/WP.19/WP.20/WP.21/WP.11 boundaries; and Formora Draft constraints/readiness gates.
 - This approval does not approve a Project-specific component inventory, source code changes, build/release or CI/CD configuration, repository deployment, generated Formora files, production template/prototype, Formora Application capabilities, migration, or ISO conformity/certification.
 - **Next step:** Proceed in ISO order to WP.16 Software Design controlled detailed design.
+
+## WP.16 Software Design Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp16-software-design-detailed-design.md` as presented.
+- Approval scope: logical detailed design preserving Table 28's description and applicable parts for architectural/high-level and low-level/detailed software design; exact states `verified` and `approved`; SI.03.01–SI.03.09 design, verification/approval, test-case/procedure development, traceability and repository handoff; and boundaries with WP.13, WP.15, WP.14, WP.19, WP.21, WP.23 and WP.11.
+- This approval does not approve a Project-specific architecture/technology selection, generated Formora files, production template/prototype, diagramming/Application capability, source code, deployment design, migration, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.17 Software Product controlled detailed design.

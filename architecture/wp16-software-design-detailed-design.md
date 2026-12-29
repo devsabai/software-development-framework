@@ -1,6 +1,6 @@
 # WP.16 Software Design — Detailed Design
 
-**Status:** Proposed for User approval
+**Status:** Approved Logical Detailed Design (User approval: 2026-12-29)
 **Date:** 2026-12-29
 **Basis:** ISO/IEC 29110-5-1-2:2025, Table 28 and SI.03 (Table 7)
 **Related approved baselines:** WP.13 Requirements Specification Detailed Design; WP.14 Software Detailed Design; WP.15 Software Components Detailed Design; Work Product Template Design Specification revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`
@@ -193,4 +193,4 @@ The adopted Formora specification revision `0faf93b2399b5705e21fbabd488e5371fdce
 
 This proposal does not approve a Project-specific architecture or technology selection, design for a particular software product, generated `.fdocument`/ `.fspreadsheet`, production template/prototype, diagramming or Formora Application capability, source code, build/deployment design, migration, or ISO conformity/certification.
 
-**Requested decision:** approve or request revision of this WP.16 logical Detailed Design. Approval would authorize the next controlled design/validation step for WP.16 only, subject to the approved TDS and Formora readiness gates.
+**Approval record:** User approved this logical WP.16 Detailed Design on 2026-12-29. Approval scope and exclusions are recorded in `decisions/work-product-template-approvals.md`. Production artifacts and implementation remain subject to the approved TDS and Formora readiness gates.
