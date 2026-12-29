@@ -272,3 +272,46 @@ The static assertions were run against the exact AISDF prototype file and checke
 2. Rerun Spreadsheet XSD, Schematron and semantic validation using a working validator environment without changing the adopted Formora repository.
 3. Perform a preservation-capable Formora Reader/Writer round-trip and Application open/edit/save test when such an implementation is available.
 4. Keep the Prototype Draft until the User separately reviews the complete evidence and decides whether to promote it.
+
+## 10. WP.22 Validation Record — Draft Prototype review (2026-12-29)
+
+### 10.1 Basis and scope
+
+- User approved the WP.22 Template / Prototype Approach and explicitly authorized creation and checks of a Draft .fdocument Prototype; the User explicitly withheld Prototype approval.
+- Exact attached ISO/IEC 29110-5-1-2:2025 PDF was reopened through Project Files. Table 34 is on PDF page 58 (printed page 50). It identifies WP.22 Validation record, purpose “Documents the validation execution,” and these optional characteristics: Participants; Date; Place; Duration; Validation checklist; Passed items of validation; Failed items of validation; Pending items of validation; Defects identified during validation; Signature of project manager; Signature of customer. Applicable states are exactly initiated, approved.
+- SI.02.05 was inspected on PDF pages 34–35 (printed pages 26–27): CUS and AN validate and obtain customer approval of the Software Requirements Specification; corrections continue until customer approval; significant changes affecting schedule/cost etc. may conditionally initiate a Change Request; requirements should satisfy needs and agreed expectations, including user interface usability; validation results are documented in WP.22. SI.02.05 output includes Validation Record [published] and, conditionally, Change Request [initiated].
+- TDS baseline remains d89dca29775a7a3ecac1e157537169b91ed7d53e; its WP.22 mapping selects .fdocument and distinguishes validation from WP.23 verification, WP.20 test execution and WP.01 acceptance.
+- Formora source checkout /home/sarankon/serena/project/formora/formora-spec was inspected read-only; HEAD is exactly 0faf93b2399b5705e21fbabd488e5371fdce557f, with clean worktree. Document 1.0.0 XSD and Schematron are present. The WP.22 Detailed Design remains unavailable; no Detailed Design alignment is claimed.
+
+### 10.2 Prototype structure
+
+- Created templates/prototypes/WP.22-Validation-Record.fdocument as a blank event-oriented Draft Prototype: 14 sections and 47 paragraphs.
+- Sections cover Document Control and Validation Identity; Purpose/Scope/Intended Use; Validation Basis/User Needs/Agreed Expectations; Participants; Date/Place/Duration; Validation Checklist; Passed; Failed; Pending; Defects; Conclusions/Limitations/Follow-up; Project Manager Signature; Customer Signature; Traceability/Revision/Related Rounds.
+- Every Table 34 characteristic is an explicit prompt. AISDF additions include record/round identity, product and requirements revision, intended-use and user-group context, stable checklist IDs, requirement/criterion links, evidence references, defect ownership/follow-up, assumptions/exclusions, related rounds and revision history.
+- The Prototype contains placeholders only. No project-specific validation results, defects, actual participants, signatures, customer approval or ISO lifecycle-state transition was populated.
+- published is explicitly distinguished as an SI.02.05 task output, not a Clause 9 WP.22 lifecycle state. WP.22 is explicitly distinguished from WP.23, WP.20, WP.01 and PM.04.
+
+### 10.3 Validation results and limitations
+
+| Check | Result | Evidence / limitation |
+|---|---|---|
+| XML parsing | PASS | Python standard-library ElementTree parsed the complete file. |
+| Root/version and namespaces | PASS | Formora Document namespace, format version 1.0.0 and Core version range checked. |
+| Addressable IDs | PASS | 15 UUID IDs, all valid and unique. |
+| Structure | PASS | 14 Sections and 47 Paragraphs. |
+| ISO Table 34 prompts and Clause 9 states | PASS | All 11 prompts and exact states initiated, approved asserted. |
+| SI.02.05 and cross-WP boundaries | PASS | Task output / conditional Change Request and WP.23/WP.20/WP.01/PM.04 distinctions asserted. |
+| Blank Draft guard | PASS | Placeholders only; no signature, validation outcome or approval evidence populated. |
+| git diff --check | PASS | No whitespace errors. |
+| Formora Document XSD | NOT RUN | Exact pinned XSD is present, but lxml is unavailable in the active Python runtime; no xmllint, Java, Saxon, Jing or XMLStarlet validator is available. No dependencies were installed. |
+| Formora Document Schematron | NOT RUN | Same runtime/tooling limitation; no Schematron engine available. |
+| Formora semantic validator | NOT RUN | Its XML validation dependency cannot run in this environment. |
+| Formora Application open/edit/save | NOT RUN | Not performed. |
+| Independent Reader/Writer preservation round-trip | NOT RUN | Not performed; interoperability/preservation is unestablished. |
+
+### 10.4 Disposition
+
+- The Prototype has passed the available static structure and content checks; this does not establish full Formora schema/Schematron validity, Application compatibility, preservation interoperability, ISO conformity or certification.
+- The Prototype remains **Draft and NOT APPROVED**, as expressly directed by the User. No ISO state is asserted as achieved.
+- The WP.22 Detailed Design comparison remains outstanding because no approved Detailed Design artifact was located. This Prototype is based on the approved Approach, ISO Table 34/SI.02.05 and TDS baseline only.
+- Further promotion requires separate User review and decision, plus XSD/Schematron/semantic validation and Application Reader/Writer preservation tests when suitable tooling is available.

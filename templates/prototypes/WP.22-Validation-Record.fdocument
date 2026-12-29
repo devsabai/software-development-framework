@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fd:document xmlns:core="urn:formora:core:1" xmlns:fd="urn:formora:document:1" format-version="1.0.0" id="53271c0a-8f32-46b7-941f-fa4c0d41a802" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata>
+    <core:created-at>2026-12-29T00:00:00Z</core:created-at>
+    <core:title>WP.22 Validation Record — AISDF Draft Prototype</core:title>
+  </core:metadata>
+  <fd:sections>
+    <fd:section id="c2911369-6536-448b-ae26-ff7d5289c506" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Document Control and Validation Identity</fd:heading>
+        <fd:paragraph>Work Product: WP.22 — Validation record. AISDF display name: Validation Record.</fd:paragraph>
+        <fd:paragraph>Prototype status: DRAFT TEMPLATE — NOT APPROVED. Blank structure only; no project validation execution evidence.</fd:paragraph>
+        <fd:paragraph>Validation Record ID: [controlled ID] | Round: [round] | Revision: [revision] | Prepared by: [name / role] | Prepared date: [date].</fd:paragraph>
+        <fd:paragraph>ISO Clause 9 lifecycle state: [initiated / approved — select only with actual evidence and authorized process].</fd:paragraph>
+        <fd:paragraph>AISDF document/prototype status is separate from ISO lifecycle state. Drafting, review, publication or passing checklist items does not itself make this Work Product approved.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="c948f606-2aee-4074-961e-abc9968cf71c" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Validation Purpose, Scope and Intended-Use Context</fd:heading>
+        <fd:paragraph>Project / customer: [identify]. Software / product / item: [name and stable identity]. Version / build / baseline: [immutable identifier].</fd:paragraph>
+        <fd:paragraph>Validation purpose and decision sought: [describe]. Scope and included functions / user journeys: [describe]. Exclusions and rationale: [describe].</fd:paragraph>
+        <fd:paragraph>Intended users, operating context and intended use: [describe]. Relevant user groups / representative coverage: [identify or explain limits].</fd:paragraph>
+        <fd:paragraph>Validation event / session reference: [identify]. Validation method and activities: [describe].</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="dfbec638-c420-4d82-807c-c21073da112e" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Validation Basis, User Needs and Agreed Expectations</fd:heading>
+        <fd:paragraph>Requirements Specification ID, revision and state: [reference]. Relevant user needs / requirements: [stable IDs and descriptions].</fd:paragraph>
+        <fd:paragraph>Agreed expectations and acceptance criteria: [exact source, version and IDs]. Include user interface usability expectations where applicable.</fd:paragraph>
+        <fd:paragraph>Other validation basis (Agreement, Product Description, delivery instructions, policies or prior decisions): [references and versions].</fd:paragraph>
+        <fd:paragraph>Assumptions, constraints and interpretation boundaries: [record explicitly]. Do not turn unapproved expectations into acceptance criteria.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="01b16b65-028e-45ec-bdee-6d5e0859dd13" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Participants and Roles — ISO Table 34</fd:heading>
+        <fd:paragraph>Participants: [name / role / organization or controlled participant reference; identify participation and authority relevant to this validation].</fd:paragraph>
+        <fd:paragraph>Customer representative(s): [identify and establish authority]. Project Manager: [identify and establish authority]. Analyst / facilitator / user representatives: [identify as applicable].</fd:paragraph>
+        <fd:paragraph>Participation limitations, unavailable user groups, conflicts or representation gaps: [record or state none with basis].</fd:paragraph>
+        <fd:paragraph>Collect only participant information needed for validation traceability; use controlled references where personal details are unnecessary.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="243bda7f-f92d-48d6-ba4a-1419e5d3b0de" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Date, Place and Duration — ISO Table 34</fd:heading>
+        <fd:paragraph>Date: [date or date range, including timezone where relevant]. Place: [physical location or remote platform/context]. Duration: [elapsed duration and unit].</fd:paragraph>
+        <fd:paragraph>Session start/end and interruptions, if material: [record].</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="5d18ec5e-88c6-48de-92ce-867cfa5a06a7" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Validation Checklist and Criteria — ISO Table 34</fd:heading>
+        <fd:paragraph>Validation checklist: [record each checklist item, criterion, linked user need/requirement, scenario or method, expected evidence and applicability].</fd:paragraph>
+        <fd:paragraph>For each item: Checklist Item ID [ID]; criterion / user need reference [ID and revision]; scenario / method [description]; observed outcome [facts]; evidence reference [controlled ID/location]; disposition [passed / failed / pending / not applicable with rationale].</fd:paragraph>
+        <fd:paragraph>Checklist population and coverage rule: [explain derivation and completeness]. Do not infer coverage from counts without a defined denominator and evidence.</fd:paragraph>
+        <fd:paragraph>AISDF addition: link each checklist item to stable requirement / acceptance-criterion IDs and the exact product / requirements revision under review.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="79aad929-a67d-4f81-a7f1-74e13125fba6" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Passed Items of Validation — ISO Table 34</fd:heading>
+        <fd:paragraph>Passed items of validation: [list Checklist Item IDs, criteria, observed facts and evidence references].</fd:paragraph>
+        <fd:paragraph>Only record an item as passed when its stated criterion is met by recorded evidence and authorized validation participants agree with the disposition.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="9de8275d-552c-4bee-b7cc-e1e63028e3fe" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Failed Items of Validation — ISO Table 34</fd:heading>
+        <fd:paragraph>Failed items of validation: [list Checklist Item IDs, unmet criteria, observed facts, impact and evidence references].</fd:paragraph>
+        <fd:paragraph>Link related defect / issue / change records where applicable. Preserve original results; link later correction and revalidation rather than overwriting.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="281e374e-8d6a-4f48-8314-066cf285d72d" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Pending Items of Validation — ISO Table 34</fd:heading>
+        <fd:paragraph>Pending items of validation: [list Checklist Item IDs, reason pending, missing evidence/dependency, owner and next action/trigger].</fd:paragraph>
+        <fd:paragraph>Unexecuted, blocked, deferred or inconclusive items remain visible as pending or are otherwise clearly explained; do not count them as passed.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="20ab1ae0-c7dc-437a-9436-fb906b2911a5" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Defects Identified During Validation — ISO Table 34</fd:heading>
+        <fd:paragraph>Defects identified during validation: [one record per defect; stable Defect ID, summary, affected requirement/checklist item, observed behavior, impact/severity and evidence reference].</fd:paragraph>
+        <fd:paragraph>Correction / Change Request / Correction Register references: [WP.03 / WP.04 IDs where applicable]. Owner, status, target and retest/revalidation relationship: [record].</fd:paragraph>
+        <fd:paragraph>WP.03 Change Request and WP.04 Correction Register remain separate Work Products. WP.22 references them and does not replace them.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="0917a1b1-1acd-4415-ba3a-a1325427a0dc" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Validation Conclusions, Limitations and Follow-up</fd:heading>
+        <fd:paragraph>Conclusion for this product/version, intended use, user groups, criteria, scope and validation round only: [evidence-based conclusion].</fd:paragraph>
+        <fd:paragraph>Unmet expectations, residual defects, pending items, assumptions, exclusions and limitations: [summarize with references].</fd:paragraph>
+        <fd:paragraph>Follow-up actions, owners, due dates/triggers and required next validation round: [record].</fd:paragraph>
+        <fd:paragraph>This conclusion is a validation outcome; it is not WP.01 customer acceptance, WP.23 verification, WP.20 test execution, release authorization or formal customer delivery under PM.04.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="a3df120f-17dd-4a4e-9610-e54e41add630" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Project Manager Signature — ISO Table 34</fd:heading>
+        <fd:paragraph>Signature of project manager: [signature / controlled electronic signature evidence reference]. Name and role: [identify]. Date/time: [record].</fd:paragraph>
+        <fd:paragraph>Authority basis and signature evidence location/integrity reference: [record]. Leave uncompleted until the actual authorized Project Manager signs through an approved means. A typed name or AI-generated mark is not a signature.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="45b3b899-39d7-4640-aac1-a19ed422b25f" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Customer Signature — ISO Table 34</fd:heading>
+        <fd:paragraph>Signature of customer: [signature / controlled electronic signature evidence reference]. Name and role: [identify]. Date/time: [record].</fd:paragraph>
+        <fd:paragraph>Authority basis and signature evidence location/integrity reference: [record]. Leave uncompleted until the actual authorized Customer representative signs through an approved means. A typed name, AI-generated mark or document status is not customer approval.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+    <fd:section id="5815aaf0-6489-4f52-b5cb-51f0a1912876" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Traceability, Revision and Related Validation Rounds</fd:heading>
+        <fd:paragraph>Related Requirements Specification / Agreement / Product Description references and revisions: [identify]. WP.21 Traceability Record references: [identify relevant links].</fd:paragraph>
+        <fd:paragraph>Product / software / component / build identity and baseline context: [immutable IDs]. Evidence references and integrity identifiers: [controlled source references].</fd:paragraph>
+        <fd:paragraph>Related validation record IDs / prior and subsequent rounds: [link without overwriting earlier rounds]. Correction / Change Request / defect references: [IDs].</fd:paragraph>
+        <fd:paragraph>Revision history: [revision, date, author, change summary, review reference]. Preserve original checklist outcomes and approval/signature evidence across revisions.</fd:paragraph>
+        <fd:paragraph>ISO Table 34 applicable states are exactly: initiated; approved. The state approved requires actual authorized approval evidence, including applicable Project Manager and Customer signature evidence; it must not be inferred from a draft, completed checklist or positive conclusion.</fd:paragraph>
+        <fd:paragraph>SI.02.05: CUS and AN validate and obtain customer approval of the Software Requirements Specification; corrections continue until customer approval. Significant changes affecting schedule/cost etc. may conditionally initiate a Change Request. Requirements should satisfy needs and agreed expectations, including user interface usability. Validation results are documented in WP.22; SI.02.05 output includes Validation Record [published] and, conditionally, Change Request [initiated].</fd:paragraph>
+        <fd:paragraph>Publication (published) is a task output distinct from ISO Clause 9 WP.22 lifecycle states (initiated, approved). WP.22 validation is distinct from WP.23 verification, WP.20 test execution, WP.01 customer acceptance and PM.04 formal delivery/acceptance.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+  </fd:sections>
+</fd:document>

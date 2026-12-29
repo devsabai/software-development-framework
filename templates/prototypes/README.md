@@ -130,3 +130,11 @@ The User approved the WP.21 Template / Prototype Approach on 2026-12-29, with th
 - Fresh XSD, Schematron, and Formora semantic validation: NOT RUN because the configured Python environment is unavailable and the current runtime lacks `lxml`. No dependencies were installed.
 - Formora Application open/edit/save and independent Reader/Writer round-trip: NOT RUN.
 - The approved WP.21 Detailed Design comparison remains outstanding. See [WP.13 and WP.21 Template Prototype Review](../../architecture/work-product-template-prototype-review.md), section 9, for evidence and limitations.
+
+## WP.22 — Validation Record (Draft Prototype)
+
+- `WP.22-Validation-Record.fdocument` — blank, event-oriented Draft Prototype created under the User-approved WP.22 Template / Prototype Approach on 2026-12-29.
+- Primary representation: Formora Document. No companion Spreadsheet is included.
+- Retains every optional information prompt in ISO/IEC 29110-5-1-2:2025 Table 34 and exact applicable states `initiated` and `approved`; AISDF-only prompts are identified by context.
+- Contains no actual validation results, defects, participant signatures or customer approval. The Prototype is **not approved**. `published` is an SI.02.05 task output, not a Clause 9 lifecycle state.
+- WP.22 remains distinct from WP.23 verification, WP.20 test execution, WP.01 acceptance and PM.04 formal delivery/acceptance. See the WP.22 entry in the prototype review report for checks and limitations.
