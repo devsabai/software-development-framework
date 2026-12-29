@@ -83,3 +83,7 @@ Do not update automatically merely because a newer revision exists. Do not disca
 This repository is the clean-start baseline for AISDF. Foundation and architecture direction are documented; detailed role catalogues, task specifications, work-product definitions, workflow states, metadata contracts, installation/update mechanics, and evidence-based conformity criteria remain to be developed and validated.
 
 The Framework does not claim ISO conformity or certification merely by being installed. Project applicability and implementation evidence must be assessed separately.
+
+## Master Roadmap
+
+See [`roadmap.md`](roadmap.md) for the reconciled AISDF Framework and WP.01–WP.23 execution roadmap, current approval/prototype status, validation gaps, dependencies, and decision gates. The roadmap is a planning baseline, not an approval or ISO conformity claim.
