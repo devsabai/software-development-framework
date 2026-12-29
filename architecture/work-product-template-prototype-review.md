@@ -220,3 +220,55 @@ These are specification/tooling and reference-adapter tests. They do not establi
 No Formora-driven XML change is required for either prototype under revision `0faf93b`. Both prototypes pass the applicable static validation checks, and their existing XML content and IDs remain unchanged. WP.13 has no Image element, so the newly adopted Project-level `images/` asset rule does not require a migration or edit.
 
 The prototype guidance and this report were updated to identify `0faf93b2399b5705e21fbabd488e5371fdce557f` as the current adopted baseline while preserving earlier review history. Both files remain Draft prototypes only; this revalidation does not approve their template design, baseline either Work Product, or close Application/independent Reader-Writer capability gaps.
+
+## 9. WP.21 revalidation after Template / Prototype Approach approval (2026-12-29)
+
+### 9.1 Scope and authority
+
+The User approved the WP.21 Template / Prototype Approach on 2026-12-29, explicitly acknowledging that the approach had not been compared with an approved WP.21 Detailed Design. This revalidation therefore checks the existing Draft Prototype against that approved Approach, the ISO/IEC 29110-5-1-2:2025 WP.21 requirements and task handoffs, the approved TDS Baseline, and the adopted Formora revision `0faf93b2399b5705e21fbabd488e5371fdce557f`. It does not claim Detailed Design alignment.
+
+The AISDF repository was clean at `78af51523154a941061d9cabb1662a3024c4ee73` before review. The Formora `formora-spec` repository was clean at the exact adopted revision `0faf93b2399b5705e21fbabd488e5371fdce557f`. Formora remained read-only.
+
+### 9.2 Existing prototype review
+
+Inspected `templates/prototypes/WP.21-Traceability-Record.fspreadsheet` and the WP.21 guidance in this README. No prototype content change was required for the approved Approach.
+
+| Check | Result | Evidence / boundary |
+|---|---|---|
+| XML parse and Spreadsheet root/version | PASS | Python standard-library ElementTree; Spreadsheet 1.0.0 root. |
+| Optional Collaboration manifest and payload | PASS | Manifest exists and one empty payload is attached at the expected root location. |
+| Sheet structure | PASS | Exactly `Traceability` and `Record Control`. |
+| Addressable IDs | PASS | 27 addressable IDs are UUID v4 and unique. Enum option tokens are not addressable UUID IDs. |
+| Traceability field model | PASS | 12 fields: source Requirement identity/revision, target type/identity/revision/WP, relationship, coverage, evidence, change, review, reconciliation date. |
+| ISO target categories | PASS | Design Element, Software Component, Test Case, Test Procedure, Test Result are distinct enum values. |
+| AISDF supplementary target | PASS | `evidence-record` is additive and does not replace ISO target categories. |
+| Relationship vocabulary | PASS | Existing enum contains allocated-to, implemented-by, verified-by, tested-by, evidenced-by. README specifies allowed target pairings. |
+| Coverage vocabulary and meanings | PASS | pending, linked, covered, partial, gap, not-applicable; semantics and human approval constraint are documented. |
+| ISO Work Product states | PASS | Record Control contains exactly `verified`, `baselined`, `updated`, separately from relationship Coverage Status. |
+| Table/Data/View bindings | PASS | Each Sheet has one Table, matching table-data, and a Grid View bound to the Table. |
+| Revision/history guidance | PASS | README requires retaining historical links and reconciling affected new revisions; no silent overwrite. |
+| Unsupported Spreadsheet constructs | PASS | No formulas, reserved styles, or rules containers in the prototype. |
+| XSD validation | NOT RUN | Current Python 3.13 runtime has no `lxml`; configured Formora `.venv/bin/python` symlink points to a missing interpreter. No `xmllint`, `xmlstarlet`, Java, Saxon, or Jing executable was available. No package was installed. |
+| Schematron validation | NOT RUN | Same unavailable `lxml`/validator environment. |
+| Formora semantic validator | NOT RUN | Validator imports `lxml`; could not execute. |
+| Formora Application open/edit/save | NOT RUN | Not performed. |
+| Independent Formora Reader/Writer round-trip | NOT RUN | Not performed; preservation interoperability remains unestablished. |
+| Project-specific traceability data | NOT RUN | Prototype remains blank; no project records or coverage claims were created. |
+
+The static assertions were run against the exact AISDF prototype file and checked root/version, Collaboration attachment, Sheet names, UUID v4 uniqueness, field sets, ISO target types, AISDF relationship and coverage values, exact ISO states, Table/Data/View references, and absence of formulas/styles/rules. A first assertion attempt incorrectly treated enum option tokens as UUIDs; the check was corrected to validate only addressable object IDs and then passed. No file was changed by that check.
+
+### 9.3 Disposition
+
+- The existing WP.21 Draft Prototype matches the User-approved Template / Prototype Approach at the static structure/content level; no refinement is required at this stage.
+- The prototype file was not modified.
+- The WP.21 Detailed Design comparison remains explicitly outstanding; this report does not assert that the Prototype conforms to a missing Detailed Design.
+- XSD, Schematron and Formora semantic validation are **NOT RUN** in this session because the current validation runtime is unavailable. Historical passes recorded in earlier review addenda remain historical evidence and are not represented as a fresh pass.
+- Formora Application behavior and independent Reader/Writer preservation remain unverified.
+- The prototype remains **Draft**. No project-specific data, ISO state, approval, baseline, or conformity claim is created by this review.
+
+### 9.4 Follow-up gates
+
+1. Restore an approved/authoritative WP.21 Detailed Design or obtain User direction for a new proposal, then perform an explicit comparison before claiming design alignment.
+2. Rerun Spreadsheet XSD, Schematron and semantic validation using a working validator environment without changing the adopted Formora repository.
+3. Perform a preservation-capable Formora Reader/Writer round-trip and Application open/edit/save test when such an implementation is available.
+4. Keep the Prototype Draft until the User separately reviews the complete evidence and decides whether to promote it.

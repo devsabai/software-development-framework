@@ -120,3 +120,13 @@ The initial Collaboration attachment validation is recorded in AWR-071.md and th
 - Primary representation: Formora Document. No companion `.fspreadsheet` is included.
 - This is a blank report structure only; it contains no project-specific test execution, defect, correction, retest, publication, approval or baseline evidence.
 - Review status: Draft; static XML parsing, focused content assertions, Formora Document 1.0.0 XSD and Schematron validation passed. Formora Application Writer/Reader round-trip is not established.
+
+### WP.21 approach-approved revalidation (2026-12-29)
+
+The User approved the WP.21 Template / Prototype Approach on 2026-12-29, with the explicit limitation that it had not been compared with an approved WP.21 Detailed Design. The existing `WP.21-Traceability-Record.fspreadsheet` was revalidated against that Approach, ISO WP.21 content/task handoffs, TDS Baseline, and Formora revision `0faf93b2399b5705e21fbabd488e5371fdce557f`.
+
+- Static XML/content assertions: PASS, including two Sheets, 27 unique addressable UUID v4 IDs, ISO target categories, AISDF relationship/coverage values, exact ISO states, Table/Data/View bindings, and no unsupported formula/styles/rules constructs.
+- No Prototype XML change was needed; the file remains Draft and contains no project-specific traceability records.
+- Fresh XSD, Schematron, and Formora semantic validation: NOT RUN because the configured Python environment is unavailable and the current runtime lacks `lxml`. No dependencies were installed.
+- Formora Application open/edit/save and independent Reader/Writer round-trip: NOT RUN.
+- The approved WP.21 Detailed Design comparison remains outstanding. See [WP.13 and WP.21 Template Prototype Review](../../architecture/work-product-template-prototype-review.md), section 9, for evidence and limitations.
