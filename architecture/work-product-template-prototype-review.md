@@ -315,3 +315,9 @@ The static assertions were run against the exact AISDF prototype file and checke
 - The Prototype remains **Draft and NOT APPROVED**, as expressly directed by the User. No ISO state is asserted as achieved.
 - The WP.22 Detailed Design comparison remains outstanding because no approved Detailed Design artifact was located. This Prototype is based on the approved Approach, ISO Table 34/SI.02.05 and TDS baseline only.
 - Further promotion requires separate User review and decision, plus XSD/Schematron/semantic validation and Application Reader/Writer preservation tests when suitable tooling is available.
+
+### 10.5 User disposition (2026-12-29)
+
+- User decision: **Keep the WP.22 Draft Prototype unchanged**; additional comments: none.
+- The Prototype status remains `Draft` and **NOT APPROVED**. Do not change it to `Approved` or imply approval unless and until the User gives a separate, explicit approval for the Prototype.
+- This disposition does not close the outstanding technical validation gates listed in 10.3, and does not establish any ISO lifecycle state as achieved.
