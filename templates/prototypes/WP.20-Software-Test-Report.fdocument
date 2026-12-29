@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fd:document xmlns:core="urn:formora:core:1" xmlns:fd="urn:formora:document:1" format-version="1.0.0" id="e62d5649-7962-467e-ad1f-7aa42456ee26" core-version-range="&gt;=1.0.0 &lt;2.0.0">
+  <core:metadata>
+    <core:created-at>2026-12-29T00:00:00Z</core:created-at>
+    <core:title>WP.20 Software Test Report — AISDF Draft Prototype</core:title>
+  </core:metadata>
+  <fd:sections>
+    <fd:section id="8950d21c-c31d-4df8-abb3-2a2ab0f0f10d" start="next-page">
+      <fd:body>
+        <fd:heading level="1">Document Control</fd:heading>
+        <fd:paragraph>Work Product: WP.20 — Test report. AISDF display name: Software Test Report.</fd:paragraph>
+        <fd:paragraph>Prototype status: DRAFT TEMPLATE. This file is a blank structure and contains no project test execution evidence.</fd:paragraph>
+        <fd:paragraph>Report ID: [assign controlled report identifier] | Revision: [revision] | Prepared by: [name / role] | Prepared date: [date].</fd:paragraph>
+        <fd:paragraph>Report lifecycle state (ISO Clause 9): [initiated / [defects] corrected / baselined — select only when supported by evidence and authorized process].</fd:paragraph>
+        <fd:paragraph>Publication state and prototype review state are recorded separately. Draft Prototype status is not an ISO WP.20 lifecycle state.</fd:paragraph>
+        <fd:heading level="1">Test Basis, Scope and Execution Context</fd:heading>
+        <fd:paragraph>Project / customer: [identify]. Product / software item: [name and version]. Build / commit / package identity: [immutable identifier].</fd:paragraph>
+        <fd:paragraph>Test cycle / run ID: [identifier]. Test scope and objectives: [describe]. Included functions/components: [identify]. Exclusions and rationale: [describe].</fd:paragraph>
+        <fd:paragraph>Test basis: WP.19 Test Cases and Test Procedures ID, revision and state: [reference]. Approved test scope / instructions: [reference].</fd:paragraph>
+        <fd:paragraph>Test environment and configuration: [WP.05 reference, platform, dependencies, configuration and relevant versions]. Test execution period: [start/end with timezone].</fd:paragraph>
+        <fd:paragraph>Testers and participants: [identify]. Deviations from approved procedures, environment or inputs: [describe or state none, with evidence].</fd:paragraph>
+        <fd:heading level="1">Execution Summary</fd:heading>
+        <fd:paragraph>Execution population and denominator: [state source and counting rule]. Pass: [count]. Fail: [count]. Blocked: [count]. Not Run: [count]. Skipped: [count]. Inconclusive: [count].</fd:paragraph>
+        <fd:paragraph>These are AISDF execution-result labels, not ISO Clause 9 WP.20 lifecycle states. Do not calculate or infer counts unless supported by recorded execution results.</fd:paragraph>
+        <fd:paragraph>Coverage achieved and not achieved: [describe with WP.19 / WP.21 references]. Exit criteria and source: [reference]. Assessment against each criterion: [evidence-based result].</fd:paragraph>
+        <fd:paragraph>Overall execution observations: [summarize]. Blockers, limitations, residual risks and known issues: [identify or state none with supporting evidence].</fd:paragraph>
+        <fd:heading level="1">Test Execution Result Records</fd:heading>
+        <fd:paragraph>Create one record per actual test execution. Duplicate this record block as needed; do not overwrite earlier executions or collapse retest history.</fd:paragraph>
+        <fd:paragraph>Execution Result ID: [ID] | Test Case ID: [WP.19 reference] | Procedure ID / revision: [reference] | Build / run ID: [reference].</fd:paragraph>
+        <fd:paragraph>Tester: [name / role] | Execution date/time and timezone: [value] | Outcome: [Pass / Fail / Blocked / Not Run / Skipped / Inconclusive].</fd:paragraph>
+        <fd:paragraph>Expected result: [as defined by WP.19]. Actual result: [observed facts]. Evidence reference(s): [controlled repository / system / artifact identifiers].</fd:paragraph>
+        <fd:paragraph>Related defect ID(s): [reference or none]. Deviation / notes: [details]. Retest relationship: [original execution ID / not a retest].</fd:paragraph>
+        <fd:heading level="1">Defect Register — ISO Table 32 Characteristics</fd:heading>
+        <fd:paragraph>Create one record per identified defect. Preserve the eight ISO Table 32 information prompts below. The standard says the report may include these characteristics; record unknown, not recorded or not applicable explicitly rather than inventing a value.</fd:paragraph>
+        <fd:paragraph>Defect ID: [controlled identifier]. Summary of defect: [description]. Related test case: [WP.19 test case ID].</fd:paragraph>
+        <fd:paragraph>Tester who found the defect: [name / role]. Defect severity: [severity and applicable scale]. Affected function(s): [identify].</fd:paragraph>
+        <fd:paragraph>Date defect originated: [date/time/timezone or unknown]. Date defect resolved: [date/time/timezone or not resolved]. Person who resolved the defect: [name / role or not resolved].</fd:paragraph>
+        <fd:paragraph>AISDF supplemental information — expected vs actual behavior and reproduction details: [facts]. Affected build/component: [reference]. Reporter / owner: [identify].</fd:paragraph>
+        <fd:paragraph>Correction / change reference (WP.04 / WP.03 where applicable): [reference]. Resolution description and evidence: [reference]. Retest execution result ID(s): [reference].</fd:paragraph>
+        <fd:paragraph>Current disposition: [open / corrected-awaiting-retest / retested / deferred / accepted-risk / closed — project-defined, not ISO Clause 9 states]. Authorized disposition reference: [record or not applicable].</fd:paragraph>
+        <fd:heading level="1">Correction, Retest and Residual Issue Summary</fd:heading>
+        <fd:paragraph>For each corrected defect, identify the correction reference, corrected build, retest and regression execution result IDs, actual outcomes and evidence. Do not infer correction from a code change alone.</fd:paragraph>
+        <fd:paragraph>Open, unresolved, deferred or accepted-risk defects: [list IDs, impact, rationale, owner, target/condition and authorized disposition].</fd:paragraph>
+        <fd:paragraph>Retest / regression scope and results: [summarize with execution IDs]. Remaining limitations and residual risks: [describe].</fd:paragraph>
+        <fd:paragraph>WP.04 Correction Register and WP.03 Change Request remain separate Work Products; this report references them and does not replace them.</fd:paragraph>
+        <fd:heading level="1">Conclusions, Limitations and Recommendations</fd:heading>
+        <fd:paragraph>Conclusion for the tested product/build, scope, environment and period only: [evidence-based conclusion].</fd:paragraph>
+        <fd:paragraph>Failed, blocked, skipped, inconclusive and unexecuted tests: [identify and assess]. Exit-criteria assessment: [met / not met / partially met / not assessed, with rationale].</fd:paragraph>
+        <fd:paragraph>Limitations, assumptions and residual risks: [state]. Recommendations / required follow-up: [state with owner and trigger where known].</fd:paragraph>
+        <fd:paragraph>This test report does not by itself establish WP.22 validation, WP.23 verification, WP.01 customer acceptance, release authorization or fitness for all intended uses.</fd:paragraph>
+        <fd:heading level="1">Traceability and Baseline Handoff</fd:heading>
+        <fd:paragraph>WP.19 Test Cases and Test Procedures revision/state: [reference]. WP.21 Traceability Record revision/state and updated result links: [reference].</fd:paragraph>
+        <fd:paragraph>Software / component / build baseline: [immutable identity]. Evidence locations and integrity identifiers: [controlled references].</fd:paragraph>
+        <fd:paragraph>SI.05.06 traceability update reference: [record]. SI.05.11 Software Product baseline and Project Repository handoff reference: [record / pending].</fd:paragraph>
+        <fd:paragraph>The WP.21 Traceability Record remains the authoritative traceability matrix. Raw logs, screenshots, videos and external test evidence remain in their controlled source systems.</fd:paragraph>
+        <fd:heading level="1">Revision and Publication History</fd:heading>
+        <fd:paragraph>Revision: [revision] | Date: [date] | Author: [name / role] | Change summary: [summary] | Review / publication reference: [record].</fd:paragraph>
+        <fd:paragraph>ISO Clause 9 states are exactly: initiated; [defects] corrected; baselined. Apply only with the evidence and authority required by the project process.</fd:paragraph>
+        <fd:paragraph>SI.05.04 initiates WP.20 during integration testing. SI.05.05 corrects detected defects / retests and publishes WP.20. SI.05.06 updates WP.21 with integration test cases and results. SI.05.11 incorporates the published report into the Software Product baseline and updates the Project Repository.</fd:paragraph>
+        <fd:paragraph>Publication is not the same as baselining. Neither publication nor baselining is customer acceptance. Record the actual responsible person, date, decision and evidence; do not simulate signatures or approval.</fd:paragraph>
+      </fd:body>
+    </fd:section>
+  </fd:sections>
+</fd:document>

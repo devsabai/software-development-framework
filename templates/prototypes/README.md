@@ -113,3 +113,10 @@ The initial Collaboration attachment validation is recorded in AWR-071.md and th
 2. Is the WP.21 one-row-per-relationship approach practical?
 3. Are the target item types and control fields sufficient for bidirectional coverage and change-impact review?
 4. Which conditional extensions should remain optional sections versus linked specialist Work Products?
+
+## WP.20 — Software Test Report
+
+- `WP.20-Software-Test-Report.fdocument` — Draft `.fdocument` Prototype created under the User-approved WP.20 Template / Prototype Approach on 2026-12-29.
+- Primary representation: Formora Document. No companion `.fspreadsheet` is included.
+- This is a blank report structure only; it contains no project-specific test execution, defect, correction, retest, publication, approval or baseline evidence.
+- Review status: Draft; static XML parsing, focused content assertions, Formora Document 1.0.0 XSD and Schematron validation passed. Formora Application Writer/Reader round-trip is not established.
