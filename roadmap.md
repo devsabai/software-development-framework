@@ -124,6 +124,8 @@ A schema pass is not an Application round-trip pass. An Application visual save/
 
 ## 6. Framework completion roadmap
 
+**Current release posture: BETA — controlled pilot use is open (2026-12-30).** The repository now provides a BETA workflow guide and inspect-first installation/update prompts. Adoption remains a guided snapshot process; the manifest format and automated installation/update/rollback mechanics are not yet standardized or implemented as a complete installer. Pilot use must preserve the limitations and approval gates stated in the README and Workflow Guide.
+
 The repository README identifies the following Framework areas as still requiring development and validation. They are separate from the 23 template artifacts.
 
 | Workstream | Scope / expected outcome | Status |
@@ -213,3 +215,4 @@ Do not interpret this order as blanket authorization to create or modify artifac
 | Date | Change |
 |---|---|
 | 2026-12-29 | Initial Master Roadmap reconciled against repository baseline `49ecfd4`, approved design records, prototype inventory and current review evidence. |
+| 2026-12-30 | Opened controlled BETA pilot use; added the end-to-end Software Project Workflow Guide and revised README install/update prompts to reflect current adoption limitations. |

@@ -8,6 +8,10 @@ AISDF develops specification and usability together. It is designed to provide u
 
 It is primarily a repository-distributed set of structured specifications, role definitions, process guidance, workflows, governance rules, and work-product definitions. It is not centered on a mandatory installer, CLI, or executable Project runtime.
 
+## Current operating status
+
+**BETA — controlled pilot use is open.** AISDF can be used as a guided Human–AI working framework in real Projects while its role/task specifications, workflow contracts, metadata, installation/update mechanics, template validation and release evidence continue to mature. Draft Work Product prototypes are not approved production templates. Installation or use does not establish ISO conformity or certification. Start with the [BETA Software Project Workflow Guide](guides/software-project-workflow-guide.md) and the [Repository README](README.md) installation/update prompts.
+
 ## Foundation and ISO base
 
 ISO/IEC 29110-5-1-2:2025, *Software engineering guidelines for the generic Basic profile*, is the base for AISDF's software Project Management and Software Implementation coverage. AISDF retains traceability to the full standard structure, including clauses, roles, work products, tools, and Annexes A–E. AISDF may add further capabilities, but must not silently remove ISO-derived elements.
@@ -62,7 +66,7 @@ An adopting Project separates:
 
 New Projects receive suitable initial Context and draft Work Products. Existing Projects are first inspected and documented in Context; substantial new Work Products are created when requested. Framework updates occur only when the User explicitly asks, and protect Project-owned content.
 
-See [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md).
+See [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md) and the [BETA Software Project Workflow Guide](guides/software-project-workflow-guide.md).
 
 ## Work products and collaboration
 
