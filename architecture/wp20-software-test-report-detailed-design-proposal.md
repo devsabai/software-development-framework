@@ -1,6 +1,6 @@
 # WP.20 Software Test Report — Detailed Design Proposal
 
-**Status:** Proposed — submitted for User review and approval; not an approved Detailed Design.
+**Status:** Approved Detailed Design — User approved this exact proposal on 2026-12-29. This approval does not authorize Prototype creation.
 **Date:** 2026-12-29
 **ISO Work Product:** WP.20 — Test report
 **AISDF display name:** Software Test Report
@@ -371,7 +371,7 @@ This Detailed Design does not:
 
 ## 12. Approval scope and next gates
 
-If approved, this exact proposal will become the logical Detailed Design for WP.20 and authorize revalidation of readiness for a separate Template/Prototype Approach. It will not approve a generated `.fdocument`/`.fspreadsheet`, a Project-specific test report, Formora Application behavior, actual execution evidence, baseline promotion or ISO conformity.
+The User approved this exact proposal on 2026-12-29. It is now the logical Detailed Design for WP.20 and authorizes revalidation of readiness for a separate Template/Prototype Approach. It does not approve a generated `.fdocument`/`.fspreadsheet`, a Project-specific test report, Formora Application behavior, actual execution evidence, baseline promotion or ISO conformity.
 
 The next gates remain separate:
 
@@ -392,4 +392,4 @@ The next gates remain separate:
 - [x] Annex B WP.T05/WP.T06 kept separate.
 - [x] TDS representation and Formora Draft constraints reflected.
 - [x] No Prototype or project-specific execution evidence created.
-- [ ] User review and approval of this exact Detailed Design Proposal.
+- [x] User review and approval of this exact Detailed Design Proposal (2026-12-29).
