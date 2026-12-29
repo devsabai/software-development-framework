@@ -1,6 +1,6 @@
 # WP.15 Software Components — Detailed Design
 
-**Status:** Proposed for User approval
+**Status:** Approved Logical Detailed Design (User approval: 2026-12-29)
 **Date:** 2026-12-29
 **Basis:** ISO/IEC 29110-5-1-2:2025, Table 27 and SI.04 (Table 8)
 **Related approved baseline:** WP.14 Software Detailed Design; Work Product Template Design Specification revision d89dca29775a7a3ecac1e157537169b91ed7d53e
@@ -149,4 +149,4 @@ The currently adopted Formora specification revision is 0faf93b2399b5705e21fbabd
 
 This proposal does not approve a Project-specific component inventory, source code changes, build/release configuration, repository or CI/CD setup, security controls, generated Formora files, production templates/prototypes, Application capabilities, data migration, or ISO conformity/certification.
 
-**Requested decision:** approve or request revision of this WP.15 logical Detailed Design. Approval would authorize the next controlled design/validation step for WP.15 only, subject to the existing TDS and Formora readiness gates.
+**Approval record:** User approved this logical WP.15 Detailed Design on 2026-12-29. Approval scope and exclusions are recorded in `decisions/work-product-template-approvals.md`. The next controlled step is WP.16 Software Design Detailed Design; production artifacts and implementation remain subject to the TDS and Formora readiness gates.
