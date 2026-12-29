@@ -143,3 +143,9 @@ The User's approval establishes the logical design baseline only. Any change to 
 - Approval scope: logical detailed design for WP.13 Requirements Specification, preserving ISO Table 25 content and exact applicable states `verified`, `validated`, and `baselined`; SI.02.01–SI.02.08 responsibilities, requirement identification/uniqueness/verifiability, Agreement traceability, verification, Customer validation, conditional WP.18 and specification-baseline inclusion.
 - This approval does not approve a Project-specific Requirements Specification or actual requirements, generated Formora files, production template/prototype, Formora Application behavior, migration, or ISO conformity/certification.
 - **Next step:** Proceed in ISO order to WP.14 Software controlled detailed design.
+
+## WP.14 Software Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp14-software-detailed-design.md` as presented.
+- Approval scope: logical detailed design for WP.14 Software, preserving ISO Table 26 description and exact applicable states `tested`, `corrected`, and `baselined`; SI.04 construction/component baseline relationships, SI.05 integration/testing/correction/traceability, SI.06 product-baseline assembly, and boundaries with WP.15, WP.16 and WP.17.
+- This approval does not approve a Project-specific software item or source/binary content, build/release process, artifact repository configuration, signing/provenance/security controls, generated Formora files, production template/prototype, Formora Application behavior, migration, or ISO conformity/certification.
+- **Next step:** Proceed in ISO order to WP.15 Software Components detailed design.
