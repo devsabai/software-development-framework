@@ -131,3 +131,10 @@ The User's approval establishes the logical design baseline only. Any change to 
 - This approval does not approve a Project-specific GitHub repository configuration, permissions, branch protection/rulesets, PR review policy, retention, integrations, generated `.fdocument`/`.fspreadsheet`, production template/prototype, Formora Application behavior, or ISO conformity/certification.
 - No Project-specific GitHub settings or repository deployment are claimed complete by this decision.
 - **Next step:** Proceed in ISO order to WP.12 Project Repository Backup controlled detailed design.
+
+## WP.12 Project Repository Backup Detailed Design approval (2026-12-29)
+- User explicitly approved `architecture/wp12-project-repository-backup-detailed-design.md` as presented.
+- Approval scope: logical detailed design for WP.12 Project Repository Backup, preserving ISO Table 24 purpose and the exact applicable state `recovered`; backup identity and coverage, exclusions, establishment/currency/integrity, recovery procedure, recovery verification/evidence, PM.02.06–PM.02.07 interfaces, WP.11 boundary, and stated readiness gates.
+- This approval does not select or configure a Project-specific backup provider, schedule, retention, RPO/RTO, encryption, immutable storage, or actual backup/recovery operation; nor does it approve generated Formora files, production templates/prototypes, Formora Application behavior, or ISO conformity/certification.
+- No actual backup or recovery is claimed complete by this logical design approval.
+- **Next step:** Proceed in ISO order to WP.13 Requirements Specification controlled detailed design.
