@@ -1,118 +1,118 @@
-# AISDF Master Roadmap
+# แผนดำเนินงานหลักของ AISDF (Master Roadmap)
 
-- **Document status:** Proposed execution roadmap (planning baseline; not a release or ISO conformity claim)
-- **Last reconciled:** 2026-12-29
-- **Repository branch:** `main`
-- **Repository baseline inspected:** `49ecfd41278ee7f00421f7a021294752e80af852`
-- **Logical Template Design Baseline:** `architecture/work-product-template-design-specification.md`, approved revision `d89dca29775a7a3ecac1e157537169b91ed7d53e`
-- **Formora adopted working baseline:** `devsabai/formora-spec` revision `0faf93b2399b5705e21fbabd488e5371fdce557f` (Draft specifications; read-only for AISDF)
+- **สถานะเอกสาร:** แผนดำเนินงานที่เสนอ (Planning Baseline ไม่ใช่การ Release หรือการยืนยันความสอดคล้องกับ ISO)
+- **ปรับปรุงสถานะล่าสุด:** 2026-12-29
+- **Branch ของ Repository:** `main`
+- **Repository Baseline ที่ตรวจสอบ:** `49ecfd41278ee7f00421f7a021294752e80af852`
+- **Logical Template Design Baseline:** `architecture/work-product-template-design-specification.md`, Revision ที่อนุมัติแล้ว `d89dca29775a7a3ecac1e157537169b91ed7d53e`
+- **Formora Working Baseline ที่นำมาใช้:** `devsabai/formora-spec` revision `0faf93b2399b5705e21fbabd488e5371fdce557f` (Specification ยังเป็น Draft; AISDF ใช้ Repository นี้แบบ Read-only)
 
-> This roadmap is a planning and status instrument. It does not grant approval for a Work Product design, prototype, baseline promotion, Formora change, or implementation. User approval remains the controlling decision gate. No ISO conformity or certification is claimed.
+> Roadmap นี้ใช้สำหรับวางแผนและติดตามสถานะ ไม่ได้เป็นการอนุมัติ Work Product Design, Prototype, การยกระดับ Baseline, การเปลี่ยนแปลง Formora หรือการนำไป Implement การอนุมัติจากผู้ใช้ยังคงเป็น Decision Gate หลัก และไม่มีการกล่าวอ้างว่าได้รับการรับรองหรือสอดคล้องกับ ISO
 
-## 1. Purpose and scope
+## 1. วัตถุประสงค์และขอบเขต
 
-This roadmap coordinates completion of AISDF as an AI-assisted Software Development Framework and the preparation of its ISO/IEC 29110-5-1-2:2025 Work Product support. It separates four kinds of work that must not be conflated:
+Roadmap นี้ใช้ประสานงานการพัฒนา AISDF ในฐานะ AI-assisted Software Development Framework และการจัดเตรียมการรองรับ Work Product ตาม ISO/IEC 29110-5-1-2:2025 โดยแยกงานออกเป็น 4 กลุ่ม ซึ่งไม่ควรนำมาปะปนกัน ได้แก่
 
-1. Framework architecture, roles, tasks, workflows, adoption, installation and update behavior.
-2. ISO Work Product definitions, detailed designs, templates and prototypes (WP.01–WP.23).
-3. Technical validation of Formora document/sheet artifacts and preservation behavior.
-4. End-to-end operational trials and evidence-based assessment.
+1. Framework Architecture, Roles, Tasks, Workflows, การนำไปใช้ การติดตั้ง และพฤติกรรมการ Update
+2. คำจำกัดความ ISO Work Product, Detailed Design, Template และ Prototype (WP.01–WP.23)
+3. Technical Validation ของ Formora Document/Spreadsheet Artifact และการรักษาข้อมูล
+4. การทดลองใช้งาน End-to-end และการประเมินโดยอ้างอิงหลักฐาน
 
-The ISO Work Product set WP.01–WP.23 must be retained. AISDF additions may supplement it but must not silently remove ISO content. The ISO profile is a basis for coverage, not evidence that AISDF or a Project conforms. Applicability and implementation evidence must be assessed separately.
+ต้องคงชุด ISO Work Product WP.01–WP.23 ไว้ทั้งหมด ส่วนเพิ่มเติมของ AISDF สามารถเสริมได้แต่ห้ามตัดเนื้อหาจาก ISO ออกโดยไม่ระบุ การใช้ ISO Profile เป็นพื้นฐานไม่ได้เป็นหลักฐานว่า AISDF หรือ Project สอดคล้องกับมาตรฐาน ต้องประเมิน Applicability และหลักฐานการนำไปใช้แยกต่างหาก
 
-## 2. Status vocabulary and decision gates
+## 2. คำศัพท์สถานะและ Decision Gate
 
-| Status | Meaning |
+| สถานะ | ความหมาย |
 |---|---|
-| Complete | Work item has the stated deliverable and its defined checks/evidence are complete. |
-| Approved | User explicitly approved that specific design or artifact at the stated scope. |
-| Draft | Artifact exists but has not received separate approval. |
-| In progress | Work has started; exit criteria remain. |
-| Pending | Not yet started or awaiting a prerequisite/decision. |
-| Blocked | Cannot safely proceed until a named dependency or capability is resolved. |
-| Not evidenced | Repository/history currently does not provide sufficient evidence; do not infer completion. |
+| Complete | มี Deliverable ตามที่กำหนด และดำเนินการตรวจสอบ/จัดเตรียมหลักฐานครบแล้ว |
+| Approved | ผู้ใช้อนุมัติ Design หรือ Artifact รายการนั้นอย่างชัดเจน ภายในขอบเขตที่ระบุ |
+| Draft | มี Artifact แล้ว แต่ยังไม่ได้รับการอนุมัติแยกต่างหาก |
+| In progress | เริ่มดำเนินงานแล้ว แต่ยังไม่ผ่าน Exit Criteria |
+| Pending | ยังไม่เริ่ม หรือรอเงื่อนไข/การตัดสินใจที่จำเป็น |
+| Blocked | ยังไม่สามารถดำเนินการต่อได้อย่างปลอดภัยจนกว่าจะจัดการ Dependency หรือ Capability ที่ระบุ |
+| Not evidenced | Repository หรือ History ยังไม่มีหลักฐานเพียงพอ ห้ามอนุมานว่าเสร็จแล้ว |
 
-Approval is granular: Direction approval does not approve Detailed Design; Detailed Design approval does not approve a Template/Prototype Approach or generated artifact; Approach approval does not approve the resulting Prototype; technical validation does not itself constitute User approval. `verified`, `validated`, `baselined`, `published`, `delivered` and `accepted` are Work Product/process states and must only be recorded when their actual criteria and evidence are met.
+การอนุมัติแยกเป็นรายขั้นตอน: การอนุมัติ Direction ไม่ได้หมายถึงอนุมัติ Detailed Design; การอนุมัติ Detailed Design ไม่ได้อนุมัติ Template/Prototype Approach หรือ Artifact ที่สร้างขึ้น; การอนุมัติ Approach ไม่ได้อนุมัติ Prototype ที่ได้จาก Approach นั้น และ Technical Validation ไม่ถือเป็นการอนุมัติจากผู้ใช้โดยอัตโนมัติ สถานะ `verified`, `validated`, `baselined`, `published`, `delivered` และ `accepted` เป็นสถานะของ Work Product/Process ซึ่งบันทึกได้เมื่อผ่านเกณฑ์และมีหลักฐานจริงเท่านั้น
 
-## 3. Current baseline and completed milestones
+## 3. Baseline ปัจจุบันและ Milestone ที่ดำเนินการแล้ว
 
-### 3.1 Governance and design
+### 3.1 Governance และ Design
 
-- WP.01–WP.23 Directions have been individually approved.
-- The WP.01–WP.23 reconciliation has been approved.
-- The overall logical Template Design Specification is approved at the exact revision recorded above. Its scope is logical design and representation rules; it does not approve generated artifacts, Application behavior, migration or ISO conformity.
-- Formora is adopted as the working native file-format specification at the exact revision above. Core/Document/Spreadsheet and Collaboration Extension specifications are Draft; capabilities not demonstrated by the adopted specifications or Application must not be assumed.
-- Formora repository is treated as read-only for AISDF adoption/review unless separately authorized.
+- Direction ของ WP.01–WP.23 ได้รับการอนุมัติแยกเป็นรายรายการแล้ว
+- การ Reconciliation สำหรับ WP.01–WP.23 ได้รับการอนุมัติแล้ว
+- Logical Template Design Specification โดยรวมได้รับการอนุมัติที่ Revision ซึ่งระบุไว้ด้านบน ขอบเขตครอบคลุม Logical Design และกฎการแสดงข้อมูลเท่านั้น ไม่ได้เป็นการอนุมัติ Artifact ที่สร้างขึ้น พฤติกรรมของ Application การ Migration หรือการรับรอง ISO
+- นำ Formora มาใช้เป็น Native File-format Specification สำหรับการทำงานตาม Revision ที่ระบุไว้ โดย Specification ของ Core/Document/Spreadsheet และ Collaboration Extension ยังเป็น Draft ห้ามสมมติว่ามีความสามารถใด หากยังไม่มีหลักฐานจาก Specification หรือ Application ที่นำมาใช้
+- ให้ถือ Formora Repository เป็น Read-only สำหรับการ Adopt/Review ของ AISDF เว้นแต่จะได้รับอนุญาตแยกต่างหาก
 
-### 3.2 Detailed Design approval status
+### 3.2 สถานะการอนุมัติ Detailed Design
 
-- WP.01–WP.18 Detailed Designs: approved individually, as recorded in the approval register.
-- WP.19 Test Cases and Test Procedures: approved design restored by **Controlled Reconstruction** after the original file could not be found in tracked repository/history. The recovered document is not claimed byte-for-byte identical to the missing original.
-- WP.20 Software Test Report: new Detailed Design Proposal explicitly approved on 2026-12-29.
-- WP.21 Traceability Record: the current approval evidence establishes Direction and Template/Prototype Approach, but an approved Detailed Design artifact has not been located. Do not claim alignment to an approved WP.21 Detailed Design.
-- WP.22 Validation Record: approved Direction and Approach; no approved Detailed Design artifact has been located.
-- WP.23 Verification Record: approved Direction; no approved Detailed Design artifact has been located.
+- Detailed Design ของ WP.01–WP.18: ได้รับการอนุมัติแยกเป็นรายรายการตาม Approval Register
+- WP.19 Test Cases and Test Procedures: กู้คืน Design ที่ได้รับอนุมัติด้วยวิธี **Controlled Reconstruction** หลังไม่พบไฟล์ต้นฉบับใน Tracked Repository/History โดยไม่กล่าวอ้างว่าเอกสารที่กู้คืนมีเนื้อหาเหมือนต้นฉบับทุก Byte
+- WP.20 Software Test Report: Detailed Design Proposal ฉบับใหม่ได้รับการอนุมัติอย่างชัดเจนเมื่อ 2026-12-29
+- WP.21 Traceability Record: หลักฐานการอนุมัติปัจจุบันครอบคลุม Direction และ Template/Prototype Approach แต่ยังไม่พบ Detailed Design Artifact ที่ได้รับอนุมัติ ห้ามกล่าวอ้างว่ามีการดำเนินงานสอดคล้องกับ WP.21 Detailed Design ที่อนุมัติแล้ว
+- WP.22 Validation Record: Direction และ Approach ได้รับอนุมัติแล้ว แต่ยังไม่พบ Detailed Design Artifact ที่ได้รับอนุมัติ
+- WP.23 Verification Record: Direction ได้รับอนุมัติแล้ว แต่ยังไม่พบ Detailed Design Artifact ที่ได้รับอนุมัติ
 
-### 3.3 Existing Draft Prototypes
+### 3.3 Draft Prototype ที่มีอยู่
 
-| Work Product | Artifact | Current disposition |
+| Work Product | Artifact | สถานะปัจจุบัน |
 |---|---|---|
-| WP.13 Requirements Specification | `templates/prototypes/WP.13-Requirements-Specification.fdocument` | Draft; not promoted to Approved |
-| WP.19 Test Cases and Test Procedures | `templates/prototypes/WP.19-Test-Cases-and-Test-Procedures.fdocument` | Draft; User chose to keep as-is |
-| WP.20 Software Test Report | `templates/prototypes/WP.20-Software-Test-Report.fdocument` | Draft; User chose to keep as-is |
-| WP.21 Traceability Record | `templates/prototypes/WP.21-Traceability-Record.fspreadsheet` | Draft; User chose to keep as-is |
-| WP.22 Validation Record | `templates/prototypes/WP.22-Validation-Record.fdocument` | Draft; User explicitly decided to keep unchanged; **must not be changed to Approved without separate explicit approval** |
+| WP.13 Requirements Specification | `templates/prototypes/WP.13-Requirements-Specification.fdocument` | Draft; ยังไม่ได้ยกระดับเป็น Approved |
+| WP.19 Test Cases and Test Procedures | `templates/prototypes/WP.19-Test-Cases-and-Test-Procedures.fdocument` | Draft; ผู้ใช้เลือกให้คงไว้ตามเดิม |
+| WP.20 Software Test Report | `templates/prototypes/WP.20-Software-Test-Report.fdocument` | Draft; ผู้ใช้เลือกให้คงไว้ตามเดิม |
+| WP.21 Traceability Record | `templates/prototypes/WP.21-Traceability-Record.fspreadsheet` | Draft; ผู้ใช้เลือกให้คงไว้ตามเดิม |
+| WP.22 Validation Record | `templates/prototypes/WP.22-Validation-Record.fdocument` | Draft; ผู้ใช้ยืนยันให้คงไว้โดยไม่แก้ไข และ **ห้ามเปลี่ยนเป็น Approved หากไม่ได้รับอนุมัติแยกต่างหากอย่างชัดเจน** |
 
-No WP.23 Prototype is recorded in the current prototype directory. The existence of these five artifacts does not imply they are production-ready templates or ISO-conformant.
+ยังไม่มี WP.23 Prototype ใน Directory ปัจจุบัน การมี Artifact ทั้ง 5 รายการไม่ได้หมายความว่าเป็น Template ที่พร้อมใช้ใน Production หรือสอดคล้องกับ ISO
 
-## 4. Work Product roadmap (WP.01–WP.23)
+## 4. Roadmap ของ Work Product (WP.01–WP.23)
 
-All 23 Directions are approved. The following table tracks the next deliverables; it intentionally does not infer approval from file existence.
+Direction ทั้ง 23 รายการได้รับอนุมัติแล้ว ตารางต่อไปนี้ใช้ติดตาม Deliverable ขั้นถัดไป โดยจะไม่อนุมานการอนุมัติจากการมีไฟล์อยู่ใน Repository
 
-| WP | Work Product | Detailed Design | Prototype / Template | Next work |
+| WP | Work Product | Detailed Design | Prototype / Template | งานถัดไป |
 |---|---|---|---|---|
-| 01 | Acceptance Record | Approved | Not created | Prepare Approach, then Draft prototype |
-| 02 | Agreement | Approved | Not created | Prepare Approach, then Draft prototype |
-| 03 | Change Request | Approved | Not created | Prepare Approach, then Draft prototype |
-| 04 | Correction Register | Approved | Not created | Prepare Approach, then Draft prototype |
-| 05 | Implementation Environment | Approved | Not created | Prepare Approach, then Draft prototype |
-| 06 | Maintenance Documentation | Approved | Not created | Prepare Approach, then Draft prototype |
-| 07 | Meeting Record | Approved | Not created | Prepare Approach, then Draft prototype |
-| 08 | Product Operation Guideline | Approved | Not created | Prepare Approach, then Draft prototype |
-| 09 | Progress Status Record | Approved | Not created | Prepare Approach, then Draft prototype |
-| 10 | Project Plan | Approved | Not created | Prepare Approach, then Draft prototype |
-| 11 | Project Repository | Approved | Not created | Prepare Approach, then Draft prototype |
-| 12 | Project Repository Backup | Approved | Not created | Prepare Approach, then Draft prototype |
-| 13 | Requirements Specification | Approved | Draft exists | Revalidate when appropriate; keep Draft until separately approved |
-| 14 | Software | Approved | Not created | Prepare Approach, then Draft prototype |
-| 15 | Software Components | Approved | Not created | Prepare Approach, then Draft prototype |
-| 16 | Software Design | Approved | Not created | Prepare Approach, then Draft prototype |
-| 17 | Software Product | Approved | Not created | Prepare Approach, then Draft prototype |
-| 18 | Software User Documentation | Approved | Not created | Prepare Approach, then Draft prototype |
-| 19 | Test Cases and Test Procedures | Approved (Controlled Reconstruction) | Draft exists | Keep Draft; complete outstanding technical checks before any promotion request |
-| 20 | Software Test Report | Approved | Draft exists | Keep Draft; complete Application preservation check before any promotion request |
-| 21 | Traceability Record | **Not evidenced** | Draft exists | Resolve Detailed Design evidence gap; do not claim design alignment; retain Draft |
-| 22 | Validation Record | **Not evidenced** | Draft exists | Prepare/approve Detailed Design separately; retain current Draft unchanged unless User requests refinement |
-| 23 | Verification Record | **Not evidenced** | Not created | Prepare Detailed Design Proposal, obtain approval, then Approach and Prototype approvals |
+| 01 | Acceptance Record | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 02 | Agreement | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 03 | Change Request | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 04 | Correction Register | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 05 | Implementation Environment | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 06 | Maintenance Documentation | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 07 | Meeting Record | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 08 | Product Operation Guideline | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 09 | Progress Status Record | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 10 | Project Plan | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 11 | Project Repository | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 12 | Project Repository Backup | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 13 | Requirements Specification | Approved | มี Draft แล้ว | Revalidate เมื่อเหมาะสม และคง Draft จนกว่าจะได้รับอนุมัติแยกต่างหาก |
+| 14 | Software | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 15 | Software Components | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 16 | Software Design | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 17 | Software Product | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 18 | Software User Documentation | Approved | ยังไม่สร้าง | จัดทำ Approach แล้วสร้าง Draft Prototype |
+| 19 | Test Cases and Test Procedures | Approved (Controlled Reconstruction) | มี Draft แล้ว | คง Draft และดำเนินการ Technical Check ที่ค้างก่อนเสนอปรับสถานะ |
+| 20 | Software Test Report | Approved | มี Draft แล้ว | คง Draft และตรวจสอบ Application Preservation ก่อนเสนอปรับสถานะ |
+| 21 | Traceability Record | **Not evidenced** | มี Draft แล้ว | แก้ไขช่องว่างหลักฐาน Detailed Design ห้ามกล่าวอ้างว่า Design สอดคล้องกัน และคง Draft |
+| 22 | Validation Record | **Not evidenced** | มี Draft แล้ว | จัดทำ/อนุมัติ Detailed Design แยกต่างหาก และคง Draft ปัจจุบันโดยไม่แก้ไข เว้นแต่ผู้ใช้ร้องขอ |
+| 23 | Verification Record | **Not evidenced** | ยังไม่สร้าง | จัดทำ Detailed Design Proposal และขออนุมัติ จากนั้นจึงขออนุมัติ Approach และ Prototype |
 
-### 4.1 Per-WP production sequence
+### 4.1 ลำดับการจัดทำ Work Product แต่ละรายการ
 
-For each WP, follow this controlled sequence:
+สำหรับ WP แต่ละรายการ ให้ดำเนินการตามลำดับที่ควบคุมดังนี้:
 
-1. Reconcile ISO clause/table/process inputs and applicable states.
-2. Confirm Direction and Detailed Design evidence; recover missing prior work only with explicit User authorization and label the recovery accurately.
-3. Present Template/Prototype Approach and obtain separate User approval.
-4. Create a Draft artifact within the approved scope.
-5. Run relevant static, schema, semantic and cross-WP checks; record checks not run and why.
-6. Test Formora Application behavior and independent Reader/Writer preservation where available and authorized.
-7. Present evidence and limitations for User review.
-8. Change status only on explicit User decision; record revision and approval evidence.
+1. Reconcile ISO Clause/Table/Process Inputs และสถานะที่เกี่ยวข้อง
+2. ตรวจสอบหลักฐาน Direction และ Detailed Design หากต้องกู้คืนงานเดิมที่ขาดหาย ต้องได้รับอนุญาตจากผู้ใช้อย่างชัดเจนและระบุสถานะการกู้คืนให้ถูกต้อง
+3. นำเสนอ Template/Prototype Approach และขออนุมัติจากผู้ใช้แยกต่างหาก
+4. สร้าง Draft Artifact ภายใน Scope ที่ได้รับอนุมัติ
+5. ดำเนินการ Static, Schema, Semantic และ Cross-WP Check ที่เกี่ยวข้อง พร้อมบันทึกรายการที่ไม่ได้ตรวจสอบและเหตุผล
+6. ทดสอบพฤติกรรม Formora Application และการรักษาข้อมูลด้วย Independent Reader/Writer เมื่อมีเครื่องมือและได้รับอนุญาต
+7. นำเสนอหลักฐานและข้อจำกัดให้ผู้ใช้ Review
+8. เปลี่ยนสถานะเมื่อได้รับการตัดสินใจจากผู้ใช้อย่างชัดเจนเท่านั้น พร้อมบันทึก Revision และ Approval Evidence
 
-## 5. Technical validation roadmap
+## 5. Roadmap การทำ Technical Validation
 
-The following are known outstanding checks from the latest prototype reviews. Recheck current tool/application availability before execution; do not install packages or alter external environments without authorization.
+รายการต่อไปนี้คือการตรวจสอบที่ยังค้างจาก Prototype Review ล่าสุด ก่อนดำเนินการให้ตรวจสอบความพร้อมของ Tool/Application อีกครั้ง ห้ามติดตั้ง Package หรือเปลี่ยนแปลง Environment ภายนอกโดยไม่ได้รับอนุญาต
 
-| WP | Static/content checks | XSD / Schematron | Formora Application + independent preservation |
+| WP | Static/Content Checks | XSD / Schematron | Formora Application และการตรวจสอบ Preservation แบบอิสระ |
 |---|---|---|---|
 | WP.13 | Prior checks passed | Prior XSD/Schematron checks passed | Not yet evidenced; open/edit/save/reopen and independent Reader/Writer round-trip remain |
 | WP.19 | Content/design review passed with noted usability/anchor observation | Not run in its review | Not run |
@@ -120,99 +120,99 @@ The following are known outstanding checks from the latest prototype reviews. Re
 | WP.21 | XML/content assertions and README guidance passed | Not run during latest revalidation due missing validator runtime/tools | Not run; WP.21 Detailed Design comparison also open |
 | WP.22 | XML/content assertions and `git diff --check` passed | Not run due unavailable validation tooling in that execution environment | Not run; WP.22 Detailed Design comparison also open |
 
-A schema pass is not an Application round-trip pass. An Application visual save/reopen is not, by itself, proof of lossless XML preservation. Test only disposable copies; preserve originals and capture reproducible evidence. Where required tooling is unavailable, report **Not Run/Blocked**, not Pass.
+การผ่าน Schema Validation ไม่ได้หมายความว่าผ่าน Application Round-trip Test และการ Save/Reopen ผ่านหน้าจอ Application เพียงอย่างเดียวก็ไม่ได้พิสูจน์ว่า XML ถูกเก็บรักษาโดยไม่มีข้อมูลสูญหาย ให้ทดสอบกับสำเนาที่ทิ้งได้เท่านั้น เก็บต้นฉบับไว้และบันทึกหลักฐานที่ทำซ้ำได้ หากไม่มี Tool ที่จำเป็น ให้รายงานเป็น **Not Run/Blocked** ไม่ใช่ Pass
 
-## 6. Framework completion roadmap
+## 6. Roadmap การพัฒนา Framework ให้สมบูรณ์
 
-**Current release posture: BETA — controlled pilot use is open (2026-12-30).** The repository now provides a BETA workflow guide and inspect-first installation/update prompts. Adoption remains a guided snapshot process; the manifest format and automated installation/update/rollback mechanics are not yet standardized or implemented as a complete installer. Pilot use must preserve the limitations and approval gates stated in the README and Workflow Guide.
+**สถานะการใช้งานปัจจุบัน: BETA — เปิดให้ทดลองใช้งานแบบมีการควบคุมแล้ว (2026-12-30)** Repository มี Workflow Guide สำหรับ BETA และ Prompt ติดตั้ง/Update ที่กำหนดให้ตรวจสอบก่อนเปลี่ยนแปลง การนำไปใช้ยังเป็นกระบวนการ Snapshot ที่มี AI ช่วยแนะนำ โดยรูปแบบ Manifest และกลไก Installation/Update/Rollback อัตโนมัติยังไม่ได้กำหนดเป็นมาตรฐานหรือพัฒนาเป็น Installer ที่สมบูรณ์ การทดลองใช้งานต้องคำนึงถึงข้อจำกัดและ Approval Gate ใน README และ Workflow Guide
 
-The repository README identifies the following Framework areas as still requiring development and validation. They are separate from the 23 template artifacts.
+README ของ Repository ระบุว่ายังมีส่วนของ Framework ที่ต้องพัฒนาและตรวจสอบเพิ่มเติมดังต่อไปนี้ ซึ่งเป็นงานคนละส่วนกับ Template Artifact ทั้ง 23 รายการ
 
-| Workstream | Scope / expected outcome | Status |
+| Workstream | ขอบเขต / ผลลัพธ์ที่คาดหวัง | สถานะ |
 |---|---|---|
-| Foundation and Architecture | Maintain principles, boundaries, component responsibilities and adoption model | Foundation documentation exists; continue consistency review |
-| Role catalogue | Define role context, authority, responsibilities, inputs/outputs, handoffs and support-role invocation | Pending further specification |
-| Task specifications | Define role-owned tasks, triggers, preconditions, steps, outputs and completion criteria | Pending further specification |
-| Workflow and lifecycle | Define user intent handling, task routing, approvals, state transitions, exceptions and escalation | Pending further specification |
-| Work Product definitions and metadata | Complete WP contracts, identity, revision, status, traceability and evidence metadata | In progress; tied to WP.01–WP.23 work |
-| Project adoption and context | Support new/existing Project discovery, context capture, tailoring and ownership boundaries | Architecture documented; operational validation pending |
-| Installation and update mechanics | Safe User-initiated install/update; preserve Project config, context, Work Products, source and human edits | Pending implementation and validation |
-| ISO traceability and conformity evidence | Map applicable clauses/annexes to roles, tasks, WPs, tools and objective evidence | Mapping/evidence criteria need completion; no conformity claim |
-| Integration and release | Integrate Framework components, version manifests, compatibility checks, upgrade/rollback and release evidence | Pending |
+| Foundation and Architecture | ดูแลหลักการ ขอบเขต ความรับผิดชอบของ Component และรูปแบบการนำไปใช้ | มีเอกสาร Foundation แล้ว อยู่ระหว่างตรวจสอบความสอดคล้องต่อเนื่อง |
+| Role Catalogue | กำหนด Context, Authority, Responsibilities, Inputs/Outputs, Handoffs และการเรียกใช้ Support Role | รอจัดทำ Specification เพิ่มเติม |
+| Task Specifications | กำหนด Task ของแต่ละ Role, Trigger, Preconditions, ขั้นตอน, Outputs และ Completion Criteria | รอจัดทำ Specification เพิ่มเติม |
+| Workflow and Lifecycle | กำหนดการจัดการ User Intent, Task Routing, Approval, State Transition, Exception และ Escalation | รอจัดทำ Specification เพิ่มเติม |
+| Work Product Definitions and Metadata | จัดทำ WP Contract, Identity, Revision, Status, Traceability และ Evidence Metadata ให้ครบ | อยู่ระหว่างดำเนินการ เชื่อมโยงกับ WP.01–WP.23 |
+| Project Adoption and Context | รองรับการสำรวจ Project ใหม่/เดิม การเก็บ Context, Tailoring และขอบเขตความเป็นเจ้าของข้อมูล | มี Architecture แล้ว รอ Operational Validation |
+| Installation and Update Mechanics | ติดตั้ง/Update ตามคำสั่งผู้ใช้อย่างปลอดภัย และรักษา Project Config, Context, Work Product, Source และการแก้ไขของมนุษย์ | รอ Implement และ Validation |
+| ISO Traceability and Conformity Evidence | เชื่อมโยง Clauses/Annexes ที่เกี่ยวข้องกับ Roles, Tasks, WPs, Tools และ Objective Evidence | ต้องจัดทำ Mapping/Evidence Criteria ให้ครบ ยังไม่มีการกล่าวอ้าง Conformity |
+| Integration and Release | รวม Framework Components, Version Manifest, Compatibility Check, Upgrade/Rollback และ Release Evidence | รอดำเนินการ |
 
-## 7. Recommended execution phases and dependencies
+## 7. Phase การดำเนินงานที่แนะนำและ Dependencies
 
-### Phase A — Close design evidence gaps
+### Phase A — ปิดช่องว่างหลักฐานด้าน Design
 
-1. Inspect repository/history and approval records for WP.21 Detailed Design; if absent, present a controlled next step rather than asserting approval.
-2. Prepare a WP.22 Detailed Design Proposal based on its approved Direction, ISO and TDS; the current Draft Prototype remains unchanged unless separately instructed.
-3. Prepare WP.23 Detailed Design Proposal based on its approved Direction and ISO.
-4. Obtain User decisions for each proposal independently.
+1. ตรวจสอบ Repository/History และ Approval Record ของ WP.21 Detailed Design หากไม่พบ ให้เสนอขั้นตอนถัดไปที่ควบคุมได้ แทนการกล่าวอ้างว่าได้รับอนุมัติแล้ว
+2. จัดทำ WP.22 Detailed Design Proposal โดยอ้างอิง Direction ที่อนุมัติแล้ว ISO และ TDS โดยคง Draft Prototype ปัจจุบันไว้ตามเดิม เว้นแต่จะได้รับคำสั่งแยกต่างหาก
+3. จัดทำ WP.23 Detailed Design Proposal โดยอ้างอิง Direction ที่อนุมัติแล้วและ ISO
+4. ขอการตัดสินใจจากผู้ใช้แยกสำหรับ Proposal แต่ละรายการ
 
-**Exit gate:** WP.21–WP.23 design status and evidence are unambiguous; no artifact is treated as approved by inference.
+**Exit Gate:** สถานะ Design และหลักฐานของ WP.21–WP.23 ชัดเจน ไม่มี Artifact ใดถูกถือว่าอนุมัติจากการอนุมาน
 
-### Phase B — Complete the WP prototype set
+### Phase B — จัดทำ WP Prototype ให้ครบชุด
 
-1. Progress WP.23 after its Detailed Design and Approach approvals.
-2. Create the remaining WP.01–WP.12 and WP.14–WP.18 Draft prototypes through individually approved Approaches.
-3. Keep existing WP.13/WP.19/WP.20/WP.21/WP.22 artifacts Draft unless the User separately approves promotion.
+1. ดำเนินการ WP.23 หลังจาก Detailed Design และ Approach ได้รับอนุมัติแล้ว
+2. จัดทำ Draft Prototype ที่เหลือของ WP.01–WP.12 และ WP.14–WP.18 ตาม Approach ที่ได้รับอนุมัติแยกเป็นรายรายการ
+3. คง Artifact ของ WP.13/WP.19/WP.20/WP.21/WP.22 เป็น Draft จนกว่าผู้ใช้จะอนุมัติการยกระดับสถานะแยกต่างหาก
 
-**Exit gate:** Draft artifacts exist for all applicable WP.01–WP.23, with review evidence and known limitations recorded.
+**Exit Gate:** มี Draft Artifact สำหรับ WP.01–WP.23 ที่เกี่ยวข้อง พร้อมบันทึกหลักฐาน Review และข้อจำกัดที่ทราบแล้ว
 
-### Phase C — Technical validation and preservation
+### Phase C — Technical Validation และ Preservation
 
-1. Resolve validator runtime/tool availability without unapproved environment changes.
-2. Execute XSD, Schematron and semantic validation against the pinned Formora revision.
-3. Run disposable-copy Application open/edit/save/reopen trials.
-4. Run independent Reader/Writer round-trip and preservation checks; capture before/after evidence and unknown-content/ID/order preservation.
-5. Correct defects only within approved scope; re-run affected checks.
+1. แก้ไขข้อจำกัดด้าน Validator Runtime/Tool โดยไม่เปลี่ยนแปลง Environment โดยไม่ได้รับอนุญาต
+2. ดำเนินการ XSD, Schematron และ Semantic Validation โดยอ้างอิง Formora Revision ที่กำหนดไว้
+3. ทดลองเปิด/แก้ไข/บันทึก/เปิดซ้ำผ่าน Application โดยใช้สำเนาที่สามารถทิ้งได้
+4. ทดสอบ Reader/Writer Round-trip และ Preservation แบบอิสระ บันทึกหลักฐานก่อน/หลัง รวมถึงการรักษา Unknown Content, ID และลำดับข้อมูล
+5. แก้ไข Defect เฉพาะภายใน Scope ที่อนุมัติ และทดสอบส่วนที่ได้รับผลกระทบซ้ำ
 
-**Exit gate:** each artifact has an evidence-based validation record and explicit Not Run/Blocked items; User decides any promotion individually or under a separately approved batch scope.
+**Exit Gate:** แต่ละ Artifact มี Validation Record ที่อ้างอิงหลักฐาน และระบุรายการ Not Run/Blocked อย่างชัดเจน ผู้ใช้เป็นผู้ตัดสินใจยกระดับสถานะเป็นรายรายการหรือภายใต้ Batch Scope ที่อนุมัติแยกต่างหาก
 
-### Phase D — Establish the Template Baseline
+### Phase D — จัดตั้ง Template Baseline
 
-1. Reconcile all WP artifacts against ISO, approved Detailed Designs, TDS and Formora baseline.
-2. Verify cross-WP boundaries, references, lifecycle states, traceability and revision context.
-3. Record artifact inventory, exact hashes/revisions, validation evidence, exceptions and approval records.
-4. Present the baseline package for User approval.
+1. Reconcile WP Artifact ทั้งหมดกับ ISO, Detailed Design ที่อนุมัติแล้ว, TDS และ Formora Baseline
+2. ตรวจสอบขอบเขตระหว่าง WP, References, Lifecycle States, Traceability และ Revision Context
+3. บันทึก Artifact Inventory, Hash/Revision ที่แน่นอน, Validation Evidence, Exceptions และ Approval Records
+4. นำเสนอ Baseline Package เพื่อขออนุมัติจากผู้ใช้
 
-**Exit gate:** User explicitly approves the defined baseline scope. Baseline approval does not imply ISO conformity.
+**Exit Gate:** ผู้ใช้ออกการอนุมัติ Baseline Scope ที่กำหนดไว้อย่างชัดเจน การอนุมัติ Baseline ไม่ได้หมายถึงการรับรอง ISO
 
-### Phase E — Complete and validate AISDF Framework
+### Phase E — พัฒนาและตรวจสอบ AISDF Framework ให้สมบูรณ์
 
-1. Complete Role Catalogues and Task Specifications.
-2. Complete workflow, authority, approval and exception contracts.
-3. Complete Work Product metadata and ISO traceability/evidence mapping.
-4. Implement and test User-initiated Project installation/update, protection and rollback behavior.
-5. Integrate components and run end-to-end trials across new and existing Project scenarios.
-6. Prepare release notes, compatibility constraints and evidence-based assessment; obtain User release decision.
+1. จัดทำ Role Catalogue และ Task Specification ให้ครบถ้วน
+2. จัดทำ Workflow, Authority, Approval และ Exception Contract ให้ครบถ้วน
+3. จัดทำ Work Product Metadata และ ISO Traceability/Evidence Mapping ให้ครบถ้วน
+4. Implement และทดสอบการติดตั้ง/Update Project ตามคำสั่งผู้ใช้ รวมถึงการปกป้องข้อมูลและ Rollback
+5. Integrate Components และทดลอง End-to-end กับทั้ง Project ใหม่และ Project ที่มีอยู่แล้ว
+6. จัดทำ Release Notes, Compatibility Constraints และผลประเมินที่อ้างอิงหลักฐาน จากนั้นขอการตัดสินใจ Release จากผู้ใช้
 
-**Exit gate:** Framework release package and operational evidence are reviewed and explicitly approved by User.
+**Exit Gate:** Framework Release Package และหลักฐานการทำงานได้รับการ Review และอนุมัติอย่างชัดเจนจากผู้ใช้
 
-## 8. Immediate next actions
+## 8. งานถัดไปที่แนะนำให้ดำเนินการ
 
-Recommended order, subject to User direction:
+ลำดับที่แนะนำ ทั้งนี้ขึ้นอยู่กับการตัดสินใจของผู้ใช้:
 
-1. **WP.21 Detailed Design evidence reconciliation** — establish whether a prior approved design can be recovered from authoritative evidence; otherwise ask User how to proceed with a new proposal.
-2. **WP.22 Detailed Design Proposal** — separate from the already approved Approach and unchanged Draft Prototype.
-3. **WP.23 Detailed Design Proposal** — then proceed through its individual approval gates.
-4. **WP.23 Approach and Draft Prototype** after design approval.
-5. **Technical validation planning** — identify available tools/Application and propose safe trial setup before changing the environment.
+1. **WP.21 Detailed Design Evidence Reconciliation** — ตรวจสอบว่าสามารถกู้คืน Design ที่เคยอนุมัติจากหลักฐานที่เชื่อถือได้หรือไม่ หากไม่ได้ให้สอบถามผู้ใช้ก่อนจัดทำ Proposal ใหม่
+2. **WP.22 Detailed Design Proposal** — ดำเนินการแยกจาก Approach ที่อนุมัติแล้วและ Draft Prototype ที่ยังคงเดิม
+3. **WP.23 Detailed Design Proposal** — จากนั้นดำเนินการผ่าน Approval Gate ของรายการนี้แยกต่างหาก
+4. **WP.23 Approach และ Draft Prototype** หลังจาก Design ได้รับอนุมัติแล้ว
+5. **Technical Validation Planning** — ตรวจสอบ Tool/Application ที่มีอยู่ และเสนอรูปแบบการทดลองที่ปลอดภัยก่อนเปลี่ยนแปลง Environment
 
-Do not interpret this order as blanket authorization to create or modify artifacts. Each detailed design proposal, approach, prototype and promotion remains subject to its applicable User decision.
+ลำดับดังกล่าวไม่ถือเป็นการอนุญาตล่วงหน้าให้สร้างหรือแก้ไข Artifact ทุกประเภท แต่ละ Detailed Design Proposal, Approach, Prototype และการยกระดับสถานะยังต้องได้รับการตัดสินใจจากผู้ใช้ตามขั้นตอน
 
-## 9. Governance and maintenance
+## 9. Governance และการดูแลรักษา
 
-- Update this roadmap when a material approval, artifact, validation result, blocker, baseline or release decision changes.
-- Record exact commit/revision IDs and evidence locations; do not use vague labels such as “latest” where an exact revision is available.
-- Keep execution plans and private working notes under `.workspace/work/`; do not publish them as Project Work Products.
-- Commit and push coherent public roadmap/status updates; verify remote ref and clean worktree.
-- Preserve user authority: AI may propose, prepare and validate within scope, but cannot self-approve, sign, accept or claim independent verification.
-- Preserve all applicable ISO Work Products and process requirements; additions must be explicitly identified as AISDF extensions.
+- ปรับปรุง Roadmap เมื่อมีการเปลี่ยนแปลงที่สำคัญ เช่น Approval, Artifact, Validation Result, Blocker, Baseline หรือ Release Decision
+- บันทึก Commit/Revision ID และตำแหน่งหลักฐานที่แน่นอน หลีกเลี่ยงคำกว้าง ๆ เช่น “latest” เมื่อสามารถระบุ Revision ที่ชัดเจนได้
+- เก็บ Execution Plan และ Working Note ส่วนตัวไว้ภายใต้ `.workspace/work/` ห้ามเผยแพร่เป็น Project Work Product
+- Commit และ Push การเปลี่ยนแปลง Roadmap/Status ที่เกี่ยวข้องกันเป็นชุด พร้อมตรวจสอบ Remote Ref และ Working Tree ให้สะอาด
+- รักษา Authority ของผู้ใช้: AI สามารถเสนอ จัดเตรียม และตรวจสอบภายใน Scope ได้ แต่ไม่สามารถอนุมัติงาน ลงนาม ยอมรับงาน หรืออ้างว่าเป็น Independent Verification ด้วยตนเอง
+- คง ISO Work Product และ Process Requirements ที่เกี่ยวข้องทั้งหมด ส่วนที่เพิ่มต้องระบุให้ชัดเจนว่าเป็น AISDF Extension
 
-## 10. Change log
+## 10. ประวัติการเปลี่ยนแปลง (Change Log)
 
-| Date | Change |
+| วันที่ | รายละเอียดการเปลี่ยนแปลง |
 |---|---|
-| 2026-12-29 | Initial Master Roadmap reconciled against repository baseline `49ecfd4`, approved design records, prototype inventory and current review evidence. |
-| 2026-12-30 | Opened controlled BETA pilot use; added the end-to-end Software Project Workflow Guide and revised README install/update prompts to reflect current adoption limitations. |
+| 2026-12-29 | จัดทำ Master Roadmap ฉบับแรก โดยตรวจสอบกับ Repository Baseline `49ecfd4`, Approval Record, Prototype Inventory และหลักฐาน Review ที่มีอยู่ |
+| 2026-12-30 | เปิดให้ทดลองใช้ BETA แบบมีการควบคุม เพิ่ม Software Project Workflow Guide ตั้งแต่ต้นจนจบ และปรับ README Install/Update Prompt ให้ตรงกับข้อจำกัดปัจจุบัน |

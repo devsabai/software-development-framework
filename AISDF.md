@@ -1,90 +1,90 @@
 # AISDF — Framework Entry Point
 
-## Purpose
+## วัตถุประสงค์
 
-AISDF is an AI Operating Framework for Software Project Development. It defines how humans and AI collaborate across Project Management, software engineering, work-product management, verification, and governance.
+AISDF คือ AI Operating Framework สำหรับการพัฒนา Software Project กำหนดวิธีทำงานร่วมกันระหว่างมนุษย์และ AI ในด้าน Project Management, Software Engineering, การจัดการ Work Product, Verification และ Governance
 
-AISDF develops specification and usability together. It is designed to provide usable initial guidance and draft work products early, then improve through feedback and evidence from real Project use.
+AISDF พัฒนา Specification ควบคู่กับความสามารถในการใช้งานจริง โดยมุ่งให้มีแนวทางเริ่มต้นและ Work Product ฉบับ Draft ที่นำไปใช้ได้ตั้งแต่ระยะแรก จากนั้นจึงปรับปรุงด้วย Feedback และหลักฐานจากการใช้งานใน Project จริง
 
-It is primarily a repository-distributed set of structured specifications, role definitions, process guidance, workflows, governance rules, and work-product definitions. It is not centered on a mandatory installer, CLI, or executable Project runtime.
+AISDF จัดส่งในรูปแบบ Repository ที่ประกอบด้วย Specification แบบมีโครงสร้าง คำจำกัดความของ Role แนวทางกระบวนการ Workflow กฎ Governance และคำจำกัดความ Work Product ไม่ได้ออกแบบโดยยึด Installer, CLI หรือ Project Runtime ที่ต้องทำงานอัตโนมัติเป็นศูนย์กลาง
 
-## Current operating status
+## สถานะการใช้งานปัจจุบัน
 
-**BETA — controlled pilot use is open.** AISDF can be used as a guided Human–AI working framework in real Projects while its role/task specifications, workflow contracts, metadata, installation/update mechanics, template validation and release evidence continue to mature. Draft Work Product prototypes are not approved production templates. Installation or use does not establish ISO conformity or certification. Start with the [BETA Software Project Workflow Guide](guides/software-project-workflow-guide.md) and the [Repository README](README.md) installation/update prompts.
+**BETA — เปิดให้ทดลองใช้งานแบบมีการควบคุมแล้ว** สามารถนำ AISDF ไปใช้เป็น Framework สำหรับการทำงานร่วมกันระหว่างมนุษย์กับ AI ใน Project จริงได้ ขณะที่ Role/Task Specification, Workflow Contract, Metadata, กลไก Installation/Update, Template Validation และ Release Evidence ยังคงอยู่ระหว่างพัฒนา Work Product Prototype ที่เป็น Draft ยังไม่ใช่ Production Template ที่ได้รับอนุมัติ การติดตั้งหรือใช้งานไม่ได้ยืนยันการสอดคล้องหรือการรับรอง ISO เริ่มต้นจาก [คู่มือ Workflow สำหรับ Software Project (BETA)](guides/software-project-workflow-guide.md) และ Prompt ติดตั้ง/Update ใน [README](README.md)
 
-## Foundation and ISO base
+## Foundation และ ISO ที่ใช้เป็นพื้นฐาน
 
-ISO/IEC 29110-5-1-2:2025, *Software engineering guidelines for the generic Basic profile*, is the base for AISDF's software Project Management and Software Implementation coverage. AISDF retains traceability to the full standard structure, including clauses, roles, work products, tools, and Annexes A–E. AISDF may add further capabilities, but must not silently remove ISO-derived elements.
+ISO/IEC 29110-5-1-2:2025, *Software engineering guidelines for the generic Basic profile* เป็นมาตรฐานพื้นฐานสำหรับขอบเขต Project Management และ Software Implementation ของ AISDF โดยต้องรักษา Traceability ไปยังโครงสร้างทั้งหมดของมาตรฐาน ทั้ง Clauses, Roles, Work Products, Tools และ Annexes A–E สามารถเพิ่มความสามารถอื่นได้ แต่ห้ามตัดองค์ประกอบที่มาจาก ISO ออกโดยไม่ระบุ
 
-Project tailoring records applicability and rationale; it does not delete the element from the Framework baseline. The standard's stated profile scope and the distinction between main-body requirements and informative annex guidance must remain visible. AISDF does not claim conformity or certification solely from this architecture.
+การ Tailoring ของ Project ต้องบันทึก Applicability และเหตุผลประกอบ ไม่ใช่การลบองค์ประกอบนั้นออกจาก Framework Baseline ต้องแสดงขอบเขต Profile ของมาตรฐานและแยกข้อกำหนดในเนื้อหาหลักออกจากแนวทางใน Annex ที่เป็น Informative ให้ชัดเจน Architecture นี้เพียงอย่างเดียวไม่ใช่หลักฐานว่า AISDF สอดคล้องหรือได้รับการรับรอง
 
-See:
-- [Foundation and Scope](architecture/foundation-and-scope.md)
-- [ISO Base and Traceability](architecture/iso-base-and-traceability.md)
+เอกสารที่เกี่ยวข้อง:
+- [Foundation และ Scope](architecture/foundation-and-scope.md)
+- [ISO Base และ Traceability](architecture/iso-base-and-traceability.md)
 
-## Operating principles
+## หลักการทำงาน
 
-1. Human authority remains explicit: AI does not infer approval from discussion, silence, or stored text.
-2. AI work is bounded by assigned role, delegated authority, Project Context, and applicable workflow.
-3. User intent is interpreted before choosing an answer, advice, review, discussion, or action.
-4. Project Context and governed Work Products are shared across role access paths.
-5. Work-product changes are traceable and must preserve human edits and Project-owned information.
-6. Framework updates must not overwrite Project configuration, Project Context, Work Products, source code, or other Project-owned data.
-7. Unknown requirements and external contracts remain explicit; do not invent them.
-8. Installation and update are initiated by an explicit User request.
-9. The canonical Repository is the Framework source; each adopting Project maintains a revision-identified local snapshot.
+1. ต้องระบุอำนาจการตัดสินใจของมนุษย์ให้ชัดเจน AI ห้ามอนุมานว่าได้รับอนุมัติจากการพูดคุย ความเงียบ หรือข้อความที่บันทึกไว้
+2. งานของ AI ต้องอยู่ภายใต้ Role ที่ได้รับมอบหมาย Authority ที่ได้รับมอบหมาย Project Context และ Workflow ที่เกี่ยวข้อง
+3. ต้องทำความเข้าใจเจตนาของผู้ใช้ก่อนเลือกรูปแบบการตอบ การให้คำปรึกษา การ Review การพูดคุย หรือการลงมือดำเนินการ
+4. Project Context และ Work Product ที่อยู่ภายใต้ Governance ต้องใช้ร่วมกันได้จากทุกช่องทางการเรียก Role
+5. การเปลี่ยนแปลง Work Product ต้องตรวจสอบย้อนกลับได้ และต้องรักษาการแก้ไขของมนุษย์และข้อมูลที่เป็นของ Project
+6. การ Update Framework ต้องไม่เขียนทับ Project Configuration, Project Context, Work Product, Source Code หรือข้อมูลอื่นที่เป็นของ Project
+7. Requirements และ External Contract ที่ยังไม่ทราบต้องระบุให้ชัดเจน ห้ามสร้างข้อมูลขึ้นมาเอง
+8. การติดตั้งและ Update ต้องเริ่มจากคำสั่งของผู้ใช้อย่างชัดเจน
+9. Canonical Repository เป็นแหล่งต้นฉบับของ Framework ส่วน Project ที่นำไปใช้ต้องเก็บ Local Snapshot พร้อมระบุ Revision ที่แน่นอน
 
-## Role operating model
+## รูปแบบการทำงานของ Role
 
-AISDF uses a hybrid model:
+AISDF ใช้รูปแบบการทำงานแบบผสม ประกอบด้วย:
 
-- **PM-centric coordination:** the User can work through the Project Manager for planning, delegation, coordination, and Project oversight.
-- **Direct role access:** the User can address a specialist role directly, such as BA, SA, UX/UI, DEV, or QA.
-- **Shared governance:** both paths use the same Project Context, Work Products, Decisions, Workflow, and Governance. Direct access does not bypass controls or traceability.
+- **ประสานงานผ่าน PM เป็นหลัก:** ผู้ใช้สามารถทำงานผ่าน Project Manager เพื่อวางแผน มอบหมายงาน ประสานงาน และกำกับดูแล Project
+- **เรียกใช้ Role โดยตรง:** ผู้ใช้สามารถติดต่อ Specialist Role เช่น BA, SA, UX/UI, DEV หรือ QA ได้โดยตรง
+- **ใช้ Governance ร่วมกัน:** ทั้งสองรูปแบบต้องใช้ Project Context, Work Product, Decision, Workflow และ Governance ชุดเดียวกัน การเรียก Role โดยตรงไม่ได้เป็นการข้ามขั้นตอนควบคุมหรือ Traceability
 
-A role definition is expected to specify its identity, responsibilities, authority, knowledge, inputs, questions, activities, outputs, quality criteria, and handoffs. One AI may perform multiple roles, but role context and authority must remain distinct; independent review should be used where required.
+คำจำกัดความของแต่ละ Role ควรระบุ Identity, Responsibilities, Authority, Knowledge, Inputs, Questions, Activities, Outputs, Quality Criteria และ Handoffs ให้ชัดเจน AI หนึ่งตัวสามารถทำงานได้หลาย Role แต่ต้องแยก Context และ Authority ของแต่ละ Role ออกจากกัน และต้องใช้ Independent Review เมื่อมีข้อกำหนด
 
-## Intent understanding
+## การทำความเข้าใจเจตนาของผู้ใช้
 
-The Framework distinguishes the subject of a message from the action the User intends. Relevant intent classes include inquiry, action request, advice request, review request, information/context, decision/approval, and discussion/exploration. A message may contain more than one intent.
+Framework ต้องแยกหัวข้อของข้อความออกจากสิ่งที่ผู้ใช้ต้องการให้ดำเนินการ ประเภทเจตนาที่เกี่ยวข้อง ได้แก่ การสอบถาม การสั่งให้ดำเนินการ การขอคำปรึกษา การขอ Review การให้ข้อมูลหรือ Context การตัดสินใจ/อนุมัติ และการพูดคุยสำรวจแนวทาง โดยหนึ่งข้อความอาจมีหลายเจตนาร่วมกัน
 
-Questions receive answers rather than automatic Work Product creation. Advice presents options without deciding for the User. Action requests require prerequisite and authority checks. High-impact ambiguity requires clarification. Approval must identify the exact item and confirm the approver's authority.
+คำถามควรได้รับคำตอบ ไม่ใช่สร้าง Work Product โดยอัตโนมัติ การให้คำปรึกษาต้องนำเสนอทางเลือกโดยไม่ตัดสินใจแทนผู้ใช้ คำสั่งให้ดำเนินการต้องตรวจสอบเงื่อนไขก่อนเริ่มและ Authority ก่อนเสมอ หากมีความกำกวมที่ส่งผลกระทบสูงต้องสอบถามให้ชัดเจน การอนุมัติต้องระบุรายการที่อนุมัติอย่างเจาะจงและตรวจสอบอำนาจของผู้อนุมัติ
 
-## Project methods
+## รูปแบบการพัฒนา Project
 
-AISDF retains the ISO Basic profile as its base and supports appropriate tailoring and extensions. Projects may use Agile, Waterfall, iterative, incremental, evolutionary, or hybrid approaches as suitable to their context. Tailoring must remain traceable and must not silently remove base elements.
+AISDF ใช้ ISO Basic Profile เป็นพื้นฐาน และรองรับการ Tailoring หรือเพิ่มส่วนขยายตามความเหมาะสม Project สามารถใช้ Agile, Waterfall, Iterative, Incremental, Evolutionary หรือ Hybrid ตามบริบทของตนเอง โดยการ Tailoring ต้องตรวจสอบย้อนกลับได้และต้องไม่ตัดองค์ประกอบพื้นฐานออกโดยไม่ระบุ
 
-## Project workspace and adoption
+## Workspace และการนำ AISDF ไปใช้ใน Project
 
-An adopting Project separates:
-- `.aisdf/framework/`: revision-identified Framework snapshot;
-- `.aisdf/config/`: Project-owned Framework configuration and tailoring;
-- `.aisdf/metadata/`: installation revision and update history;
-- `.context/`: durable Project facts, architecture, constraints, decisions, and discovery;
-- `document/`: Project-owned Work Products shared by humans and AI, with Formora Document (`.fdocument`) and Spreadsheet (`.fspreadsheet`) as the two primary native formats.
-- `.workspace/`: private AI/Framework Execution Work plans and progress records; not Project Work Products and not a substitute for `document/`.
+Project ที่นำ AISDF ไปใช้ต้องแยกพื้นที่ดังนี้:
+- `.aisdf/framework/`: Framework Snapshot ที่ระบุ Revision อย่างชัดเจน
+- `.aisdf/config/`: Configuration และ Tailoring ของ Framework ที่เป็นของ Project
+- `.aisdf/metadata/`: Revision ที่ติดตั้งและประวัติการ Update
+- `.context/`: ข้อมูลข้อเท็จจริง Architecture ข้อจำกัด การตัดสินใจ และ Discovery ของ Project ที่ต้องเก็บรักษา
+- `document/`: Work Product ของ Project ที่มนุษย์และ AI ใช้ร่วมกัน โดยใช้ Formora Document (`.fdocument`) และ Spreadsheet (`.fspreadsheet`) เป็น Native Format หลัก
+- `.workspace/`: แผนและบันทึกความคืบหน้าของงานภายใน AI/Framework เป็นพื้นที่ส่วนตัว ไม่ใช่ Project Work Product และใช้แทน `document/` ไม่ได้
 
-New Projects receive suitable initial Context and draft Work Products. Existing Projects are first inspected and documented in Context; substantial new Work Products are created when requested. Framework updates occur only when the User explicitly asks, and protect Project-owned content.
+Project ใหม่จะได้รับ Context เริ่มต้นและ Draft Work Product ที่เหมาะสม ส่วน Project ที่มีอยู่แล้วต้องตรวจสอบและบันทึกข้อมูลใน Context ก่อน โดยจะสร้าง Work Product ใหม่จำนวนมากเมื่อผู้ใช้ร้องขอเท่านั้น การ Update Framework จะเกิดขึ้นเมื่อผู้ใช้สั่งอย่างชัดเจน และต้องปกป้องข้อมูลที่เป็นของ Project
 
-See [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md) and the [BETA Software Project Workflow Guide](guides/software-project-workflow-guide.md).
+ดู [แนวทางนำ AISDF ไปใช้และโครงสร้าง Workspace](architecture/project-adoption-and-structure.md) และ [คู่มือ Workflow การพัฒนา Software Project (BETA)](guides/software-project-workflow-guide.md)
 
-## Work products and collaboration
+## Work Product และการทำงานร่วมกัน
 
-Human and AI collaborators work against shared Project Work Products with traceable changes. Governance distinguishes editing, reviewing, approving, and baselining authority. AI reads the latest repository state before continuing and preserves human changes. File creation or task completion markers do not by themselves imply approval or baselining.
+ผู้ใช้และ AI ทำงานร่วมกันบน Project Work Product ชุดเดียวกัน โดยการเปลี่ยนแปลงต้องตรวจสอบย้อนกลับได้ Governance ต้องแยก Authority สำหรับการแก้ไข การ Review การอนุมัติ และการกำหนด Baseline ออกจากกัน AI ต้องอ่านสถานะล่าสุดของ Repository ก่อนทำงานต่อและรักษาการแก้ไขของมนุษย์ไว้ การสร้างไฟล์หรือการทำเครื่องหมายว่างานเสร็จแล้วไม่ได้หมายความว่าได้รับอนุมัติหรือกำหนด Baseline แล้ว
 
-## Formora collaboration boundary
+## ขอบเขตการทำงานร่วมกับ Formora
 
-Formora is a separate Project that defines the XML-based native file formats and provides the Application Editor for Human users. The Formora Application is an editor only: its user-facing scope is View and Edit; it does not own a document or project lifecycle.
+Formora เป็นอีก Project หนึ่งที่กำหนด Native File Format แบบ XML และจัดเตรียม Application Editor สำหรับผู้ใช้ Formora Application ทำหน้าที่เป็น Editor เท่านั้น ขอบเขตการใช้งานคือ View และ Edit ไม่ได้เป็นผู้จัดการ Document Lifecycle หรือ Project Lifecycle
 
-AISDF and AI access Formora files directly as files. AI reads, creates, validates, and edits the XML content according to the applicable Formora specification; it does not operate through the Formora Application. The Formora Application is not an AI runtime dependency, and AI file operations do not require a Formora API, SDK, MCP server, or application runtime. Human users open and edit the same underlying files through the Formora Application. Those shared files are the single source of truth for the artifact content.
+AISDF และ AI เข้าถึงไฟล์ Formora โดยตรงในฐานะไฟล์ AI อ่าน สร้าง Validate และแก้ไขเนื้อหา XML ตาม Formora Specification ที่เกี่ยวข้อง โดยไม่ทำงานผ่าน Formora Application ตัว Application ไม่ใช่ Runtime Dependency ของ AI และการจัดการไฟล์ไม่จำเป็นต้องใช้ Formora API, SDK, MCP Server หรือ Application Runtime ผู้ใช้เปิดและแก้ไขไฟล์ชุดเดียวกันผ่าน Formora Application ดังนั้นไฟล์เหล่านี้จึงเป็น Single Source of Truth ของเนื้อหา Artifact
 
-AISDF adopts Formora as its primary native Work Product format, using exactly two primary file types: Document (`.fdocument`) for document-oriented artifacts and Spreadsheet (`.fspreadsheet`) for structured/tabular artifacts. Project Briefs, requirements, architecture, technical specifications, meeting records, decisions, and reports are Document Work Products. Project tasks, backlogs, timelines, schedules, traceability matrices, test cases/results, and resource allocations are Spreadsheet Work Products where supported by the applicable Formora Spreadsheet specification. A Spreadsheet contains one or more Sheets; a Sheet is not a standalone file type. Gantt and Kanban are AISDF views/representations over structured data, not additional Formora file types.
+AISDF ใช้ Formora เป็น Native Work Product Format หลัก โดยกำหนดไฟล์หลัก 2 ประเภท ได้แก่ Document (`.fdocument`) สำหรับเอกสาร และ Spreadsheet (`.fspreadsheet`) สำหรับข้อมูลแบบตารางหรือมีโครงสร้าง Project Brief, Requirements, Architecture, Technical Specification, Meeting Record, Decision และ Report จัดเป็น Document Work Product ส่วน Project Task, Backlog, Timeline, Schedule, Traceability Matrix, Test Case/Result และ Resource Allocation จัดเป็น Spreadsheet Work Product เมื่อ Formora Spreadsheet Specification รองรับ Spreadsheet หนึ่งไฟล์ประกอบด้วย Sheet ได้ตั้งแต่หนึ่งรายการขึ้นไป โดย Sheet ไม่ใช่ File Type แยกต่างหาก ส่วน Gantt และ Kanban เป็น View/Representation ของ AISDF ที่แสดงข้อมูลแบบมีโครงสร้าง ไม่ใช่ Formora File Type เพิ่มเติม
 
-AISDF adopts the current Formora Core 1.0.0, Document 1.0.0, and Spreadsheet 1.0.0 Draft specifications as its working contract. The reviewed repository revision is `cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc` (`main`) in the [Formora Specification Repository](https://github.com/devsabai/formora-spec). The former single-Sheet 1.0.0 format is deprecated and legacy-only. Formora remains Draft and may continue evolving; this does not block AISDF use. AISDF must record the exact specification revision and supported capabilities, use only structures and semantics actually defined there, and disclose partial validation and unsupported areas. Where the Draft specification is incomplete, AISDF must not invent XML structures, attributes, formulas, or extensions. See [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md) for current capabilities, validation evidence, and migration rules. Alternative formats remain interoperability/import/export options or exceptions required by external conventions, not primary AISDF Work Product formats.
+AISDF นำ Formora Core 1.0.0, Document 1.0.0 และ Spreadsheet 1.0.0 Draft Specification มาใช้เป็น Working Contract โดย Revision ของ Repository ที่ตรวจสอบคือ `cbf2047ca7e3254ea2a8cdc83f2e31aa8763e0dc` (`main`) ใน [Formora Specification Repository](https://github.com/devsabai/formora-spec) รูปแบบ 1.0.0 แบบเดิมที่มี Sheet เดียวถูกยกเลิกและจัดเป็น Legacy เท่านั้น Formora ยังเป็น Draft และอาจมีการเปลี่ยนแปลงต่อไป ซึ่งไม่เป็นอุปสรรคต่อการใช้ AISDF แต่ AISDF ต้องบันทึก Specification Revision และ Capability ที่รองรับอย่างชัดเจน ใช้เฉพาะ Structure และ Semantics ที่มีการกำหนดไว้จริง พร้อมเปิดเผยข้อจำกัดของ Validation และส่วนที่ยังไม่รองรับ หาก Draft Specification ยังไม่สมบูรณ์ ห้ามสร้าง XML Structure, Attribute, Formula หรือ Extension ขึ้นมาเอง ดู [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md) สำหรับ Capability, Validation Evidence และ Migration Rule ปัจจุบัน รูปแบบไฟล์อื่นเป็นทางเลือกสำหรับ Interoperability/Import/Export หรือกรณีที่ข้อกำหนดภายนอกบังคับ ไม่ใช่รูปแบบหลักของ AISDF
 
-Formora itself has no lifecycle. Any Project task status, review, approval, or baseline governance belongs to AISDF or the consuming Project and must not be represented as a Formora-native lifecycle unless a future Formora specification explicitly defines such a capability.
+Formora ไม่มี Lifecycle ของตนเอง สถานะ Project Task, Review, Approval หรือ Baseline Governance เป็นความรับผิดชอบของ AISDF หรือ Project ที่นำไปใช้ ห้ามแสดงสิ่งเหล่านี้เสมือนเป็น Formora-native Lifecycle เว้นแต่ Formora Specification ในอนาคตจะกำหนดความสามารถดังกล่าวไว้อย่างชัดเจน
 
-The adopted Formora Core/Document/Spreadsheet specifications are Draft 1.0.0 and not ready for normative release. The former Sheet specification is deprecated and legacy-only. Until a stable release and preservation-capable writer are demonstrated, AISDF must treat compatibility as draft-aware, validate only to the level supported by the available schemas/rules, preserve unknown content and identifiers, detect stale/concurrent edits, and refuse lossy rewrites. See [DEC-018](decisions/DECISIONS.md#dec-018-adopt-current-formora-draft-and-transition-to-spreadsheet), [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md), and [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md).
-## Scope boundary
+Formora Core/Document/Spreadsheet Specification ที่นำมาใช้ยังเป็น Draft 1.0.0 และยังไม่พร้อมสำหรับ Normative Release ส่วน Sheet Specification รุ่นเดิมถูกยกเลิกและเป็น Legacy เท่านั้น จนกว่าจะมี Stable Release และ Writer ที่พิสูจน์ความสามารถในการรักษาข้อมูล AISDF ต้องจัดการ Compatibility โดยคำนึงถึงสถานะ Draft ตรวจสอบได้เฉพาะระดับที่ Schema/Rule รองรับ รักษา Unknown Content และ Identifier ตรวจจับการแก้ไขที่ล้าสมัยหรือเกิดพร้อมกัน และปฏิเสธการเขียนทับที่ทำให้ข้อมูลสูญหาย ดู [DEC-018](decisions/DECISIONS.md#dec-018-adopt-current-formora-draft-and-transition-to-spreadsheet), [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md) และ [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md)
+## ขอบเขตของ AISDF
 
-AISDF defines the operating Framework and its Work Product requirements. It does not define a competing XML format, duplicate Formora's schemas, or assume a particular editor implementation. Detailed specifications are added through explicit decisions and verified Project evidence.
+AISDF กำหนด Framework สำหรับการทำงานและข้อกำหนดของ Work Product โดยไม่สร้าง XML Format ที่แข่งขันกับ Formora ไม่ทำซ้ำ Schema ของ Formora และไม่สมมติรูปแบบการทำงานของ Editor ใดเป็นพิเศษ Specification รายละเอียดเพิ่มเติมต้องเกิดจากการตัดสินใจที่ชัดเจนและมีหลักฐานจาก Project รองรับ

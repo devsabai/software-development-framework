@@ -1,34 +1,36 @@
 # AI-Assisted Software Development Framework (AISDF)
 
-> **STATUS: BETA — Pilot use is open.** AISDF is ready for controlled trial use in real software Projects. Expect incomplete specifications, Draft templates and evolving installation/update guidance. Use feedback to improve the Framework; do not treat Beta as a production-readiness, ISO conformity or certification claim.
+> **สถานะ: BETA — เปิดให้ทดลองใช้งานแล้ว** AISDF พร้อมสำหรับการทดลองใช้งานแบบมีการควบคุมใน Project ซอฟต์แวร์จริง โดยยังอาจมี Specification ที่ไม่สมบูรณ์ Template ที่เป็น Draft และแนวทางติดตั้ง/Update ที่อยู่ระหว่างพัฒนา ขอให้บันทึก Feedback เพื่อใช้ปรับปรุง Framework ทั้งนี้สถานะ Beta ไม่ได้หมายถึงความพร้อมระดับ Production หรือการรับรอง ISO
 
-AISDF is an **AI Operating Framework for Software Project Development**. It defines how AI roles collaborate with people, follow Project processes, manage shared Work Products, and operate within human-directed governance.
+AISDF คือ **AI Operating Framework for Software Project Development** ที่กำหนดวิธีทำงานร่วมกันระหว่าง AI แต่ละ Role กับมนุษย์ การดำเนินงานตามกระบวนการของ Project การจัดการ Work Product ร่วมกัน และการทำงานภายใต้ Governance ที่มนุษย์เป็นผู้กำกับ
 
-AISDF develops its specification and practical usability together: the Framework provides a useful starting point early, Projects use it in real work, and evidence from that use informs controlled improvements.
+AISDF พัฒนา Specification ควบคู่กับการนำไปใช้งานจริง โดยจัดเตรียมแนวทางที่เริ่มใช้ได้ตั้งแต่ระยะแรก จากนั้นนำไปทดลองใน Project จริง และใช้ผลการใช้งานเป็นหลักฐานสำหรับปรับปรุง Framework อย่างเป็นระบบ
 
-## Operating model
+## รูปแบบการทำงาน
 
-- **Human directs and decides.** People establish goals, resolve consequential questions, and approve governed outcomes.
-- **AI performs delegated work.** AI analyzes, proposes, creates and updates Work Products, coordinates roles, verifies work, and reports evidence within its authority.
-- **The Framework defines the way of working.** A consuming Project provides its own context, constraints, decisions, and Work Products.
-- **Shared files are the working record.** AI must read the current Project files before continuing work; conversation history does not replace the repository's authoritative records.
-- **Formora-first Work Products.** AISDF creates shared Project Work Products primarily as Formora Document (`.fdocument`) and Spreadsheet (`.fspreadsheet`) files. The current Formora Core/Document/Spreadsheet Draft specifications are adopted as the working contract with explicit limitations; legacy `.fdoc` and `.fsheet` are import-only, and alternative formats/conversion are future interoperability capabilities. AI works directly with the XML files; Human users View/Edit those same files through the Formora Application, which has no lifecycle and is not an AI runtime dependency.
-- **Separate Project work from AI execution work.** Project Work Management Tasks and Work Products belong to the Project (normally `document/`); AI Framework Execution Work belongs in the private `.workspace/` area.
-- **No mandatory methodology.** Projects may use Agile, Waterfall, iterative, incremental, evolutionary, or hybrid approaches as appropriate.
-- **ISO-based, extensible.** ISO/IEC 29110-5-1-2:2025 is the base for the software Basic profile coverage. AISDF retains traceability to the full base and adds extensions without silently removing ISO-derived elements.
+- **มนุษย์เป็นผู้กำหนดทิศทางและตัดสินใจ** กำหนดเป้าหมาย ตัดสินใจในประเด็นสำคัญ และอนุมัติผลลัพธ์ตาม Governance
+- **AI ทำงานตามที่ได้รับมอบหมาย** วิเคราะห์ เสนอแนวทาง สร้างและปรับปรุง Work Product ประสานงานระหว่าง Role ตรวจสอบงาน และรายงานหลักฐานภายในขอบเขตอำนาจที่ได้รับ
+- **Framework กำหนดวิธีทำงาน** ส่วน Project ที่นำไปใช้จะเป็นผู้ให้ข้อมูล Context ข้อจำกัด การตัดสินใจ และ Work Product ของตนเอง
+- **ไฟล์ที่ใช้ร่วมกันเป็นบันทึกการทำงานหลัก** AI ต้องอ่านไฟล์ Project ฉบับปัจจุบันก่อนทำงานต่อ โดยประวัติการสนทนาไม่สามารถใช้แทนข้อมูลอ้างอิงที่อยู่ใน Repository ได้
+- **ใช้ Formora เป็นรูปแบบหลักของ Work Product** AISDF จัดเก็บ Work Product ที่ใช้ร่วมกันใน Project เป็น Formora Document (`.fdocument`) และ Spreadsheet (`.fspreadsheet`) โดย Specification ของ Formora Core/Document/Spreadsheet รุ่นปัจจุบันยังเป็น Draft และมีข้อจำกัดที่ต้องระบุให้ชัดเจน ส่วน `.fdoc` และ `.fsheet` เป็นรูปแบบเดิมสำหรับ Import เท่านั้น การรองรับรูปแบบอื่นหรือการแปลงไฟล์เป็นความสามารถด้าน Interoperability ในอนาคต AI ทำงานกับไฟล์ XML โดยตรง ขณะที่ผู้ใช้เปิดดูและแก้ไขไฟล์เดียวกันผ่าน Formora Application ซึ่งไม่มี Lifecycle และไม่ใช่ Runtime Dependency ของ AI
+- **แยกงานของ Project ออกจากงานดำเนินการภายในของ AI** Task และ Work Product ของ Project จัดเก็บไว้ในพื้นที่ของ Project (โดยทั่วไปคือ `document/`) ส่วนแผนและบันทึกการทำงานภายในของ AI Framework จัดเก็บใน `.workspace/` ซึ่งเป็นพื้นที่ส่วนตัว
+- **ไม่บังคับใช้ Methodology แบบใดแบบหนึ่ง** Project สามารถเลือก Agile, Waterfall, Iterative, Incremental, Evolutionary หรือ Hybrid ให้เหมาะกับบริบทได้
+- **ยึด ISO เป็นพื้นฐานและขยายเพิ่มเติมได้** ใช้ ISO/IEC 29110-5-1-2:2025 เป็นฐานสำหรับ Software Basic Profile โดย AISDF ต้องรักษา Traceability ไปยังข้อกำหนดทั้งหมด และสามารถเพิ่มส่วนขยายได้โดยไม่ตัดองค์ประกอบจาก ISO ออกโดยไม่มีการระบุ
 
-## Start here
+## เริ่มต้นใช้งาน
 
-1. Read [AISDF Framework Entry Point](AISDF.md).
-2. Review [BETA Software Project Workflow Guide](guides/software-project-workflow-guide.md) before starting a Project. It shows the end-to-end process, ISO activity positions, User inputs, AI roles, Work Products and handoffs.
-3. Review [Architecture Overview](architecture/overview.md).
-4. Understand [Foundation and Scope](architecture/foundation-and-scope.md), [Component Architecture](architecture/component-architecture.md), [Project Adoption and Workspace Structure](architecture/project-adoption-and-structure.md), and [ISO Base and Traceability](architecture/iso-base-and-traceability.md).
-5. Review the [Formora collaboration boundary](AISDF.md#formora-collaboration-boundary), [Decision Register](decisions/DECISIONS.md), and [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md).
-6. Use one of the prompts below to ask an AI to install or update AISDF in a Project.
+1. อ่าน [จุดเริ่มต้นการใช้งาน AISDF](AISDF.md)
+2. อ่าน [คู่มือ Workflow การพัฒนา Software Project (BETA)](guides/software-project-workflow-guide.md) ก่อนเริ่ม Project เพื่อดูภาพรวมตั้งแต่ต้นจนจบ ตำแหน่งของกิจกรรม ISO ข้อมูลที่ผู้ใช้ต้องเตรียม บทบาท AI, Work Product และการส่งต่องาน
+3. ทำความเข้าใจ [ภาพรวม Architecture](architecture/overview.md)
+4. ศึกษา [Foundation และ Scope](architecture/foundation-and-scope.md), [Component Architecture](architecture/component-architecture.md), [แนวทางนำ AISDF ไปใช้และโครงสร้าง Workspace](architecture/project-adoption-and-structure.md) และ [ISO Base และ Traceability](architecture/iso-base-and-traceability.md)
+5. อ่าน [ขอบเขตการทำงานร่วมกับ Formora](AISDF.md), [Decision Register](decisions/DECISIONS.md) และ [Formora Specification Adoption Baseline](architecture/formora-spec-adoption.md)
+6. ใช้ Prompt ด้านล่างเพื่อให้ AI ติดตั้งหรือ Update AISDF ใน Project
 
-## Install AISDF into a Project
+## ติดตั้ง AISDF ใน Project
 
-Copy the following prompt into the AI working in the target Project. It is designed for a new or existing repository. The AI must inspect the Project and this Repository before changing files.
+คัดลอก Prompt ต่อไปนี้ไปใช้กับ AI ที่ทำงานอยู่ใน Project เป้าหมาย รองรับทั้ง Repository ใหม่และ Repository ที่มีอยู่แล้ว โดย AI ต้องตรวจสอบ Project และ Repository ของ AISDF ก่อนแก้ไขไฟล์ใด ๆ
+
+> หมายเหตุ: คง Prompt ภาษาอังกฤษไว้เพื่อให้สามารถนำไปใช้กับ AI ได้โดยตรง
 
 ```text
 Install AISDF BETA into the current Project from the official Repository:
@@ -61,9 +63,11 @@ Please work in a safe, inspect-first manner:
 Do not overwrite, rename or delete existing content. Do not commit, push, or publish Project changes unless I explicitly authorize that action.
 ```
 
-## Review / update an installed AISDF Framework
+## ตรวจสอบและ Update AISDF Framework ที่ติดตั้งแล้ว
 
-Use this prompt in an AISDF-enabled Project when you want to inspect a newer Framework revision. It separates review from applying the update.
+ใช้ Prompt นี้ใน Project ที่ติดตั้ง AISDF แล้ว เมื่อต้องการตรวจสอบ Framework Revision ใหม่ โดยแยกขั้นตอน Review ออกจากการ Apply Update อย่างชัดเจน
+
+> หมายเหตุ: คง Prompt ภาษาอังกฤษไว้เพื่อให้สามารถนำไปใช้กับ AI ได้โดยตรง
 
 ```text
 Review the installed AISDF Framework and prepare a controlled BETA update from:
@@ -86,15 +90,15 @@ Please:
 A newer commit is not by itself approval to update. Do not use a broad copy/overwrite operation, force reset, clean, or delete local changes. Do not commit or push Project changes unless I explicitly authorize it.
 ```
 
-## BETA usage notes
+## ข้อแนะนำสำหรับการใช้งาน BETA
 
-- Start with `@PM` when you want coordinated discovery and project management, or address a specialist role directly when you know the task. Follow the active Project's role configuration.
-- Use the [Workflow Guide](guides/software-project-workflow-guide.md) to prepare customer, requirements, design, development and test inputs. Unknown information can be discovered collaboratively; do not make up answers to complete a form.
-- Treat the current Work Product prototypes as Draft. Check their individual review/approval records and the [Master Roadmap](roadmap.md) before using them as authoritative templates.
-- Installation is a guided repository snapshot/adoption process, not a claim that a complete automated installer or runtime has been implemented. Metadata conventions are BETA and may evolve.
-- Give feedback by recording the observed behavior, expected behavior, exact Framework commit, affected file/Work Product, and reproducible example. Separate a bug report from a proposed design change.
+- เริ่มต้นด้วย `@PM` เมื่อต้องการให้ช่วยประสานงานและบริหาร Project หรือเรียก Specialist Role โดยตรงเมื่อทราบว่าต้องการให้ทำงานด้านใด ทั้งนี้ให้ยึด Role Configuration ของ Project ที่กำลังใช้งาน
+- ใช้ [Workflow Guide](guides/software-project-workflow-guide.md) เพื่อเตรียมข้อมูลลูกค้า Requirements, Design, Development และ Testing หากยังไม่มีข้อมูลบางส่วน สามารถร่วมกันค้นหาเพิ่มเติมได้ ไม่ควรแต่งข้อมูลขึ้นมาเพื่อกรอกให้ครบ
+- ให้ถือ Work Product Prototype ที่มีอยู่เป็น Draft ตรวจสอบผล Review/Approval ของแต่ละรายการและ [Master Roadmap](roadmap.md) ก่อนนำไปใช้เป็น Template อ้างอิง
+- การติดตั้งในปัจจุบันเป็นกระบวนการนำ Repository Snapshot ไปใช้โดยมี AI ช่วยดำเนินการ ไม่ได้หมายความว่ามี Installer หรือ Runtime อัตโนมัติที่สมบูรณ์แล้ว รูปแบบ Metadata ยังเป็น BETA และอาจเปลี่ยนแปลงได้
+- เมื่อให้ Feedback ควรบันทึกพฤติกรรมที่พบ พฤติกรรมที่คาดหวัง Framework Commit ที่ใช้งาน ไฟล์หรือ Work Product ที่เกี่ยวข้อง และตัวอย่างที่ทำซ้ำได้ โดยแยก Bug Report ออกจากข้อเสนอเปลี่ยนแปลง Design
 
-## Architecture and decisions
+## Architecture และการตัดสินใจ
 
 - [Architecture Overview](architecture/overview.md)
 - [Foundation and Scope](architecture/foundation-and-scope.md)
@@ -104,17 +108,17 @@ A newer commit is not by itself approval to update. Do not use a broad copy/over
 - [ISO Base and Traceability](architecture/iso-base-and-traceability.md)
 - [Architectural Decision Register](decisions/DECISIONS.md)
 
-## Status and limitations
+## สถานะและข้อจำกัด
 
-**AISDF is BETA and open for controlled pilot use.** The Foundation, architecture direction, core WP catalogue and a number of Draft template prototypes are documented. Detailed role catalogues, task specifications, workflow contracts, metadata contracts, installation/update automation, complete ISO traceability/evidence mapping, technical validation and release evidence remain in progress. See [Master Roadmap](roadmap.md) for current status and decision gates.
+**AISDF อยู่ในสถานะ BETA และเปิดให้ทดลองใช้งานแบบมีการควบคุม** มีเอกสาร Foundation, แนวทาง Architecture, รายการ WP หลัก และ Template Prototype ที่เป็น Draft บางส่วนแล้ว อย่างไรก็ตาม Role Catalogue, Task Specification, Workflow Contract, Metadata Contract, ระบบติดตั้ง/Update อัตโนมัติ, ISO Traceability/Evidence Mapping ที่สมบูรณ์, Technical Validation และ Release Evidence ยังอยู่ระหว่างดำเนินการ ดูสถานะและ Decision Gate ล่าสุดได้ที่ [Master Roadmap](roadmap.md)
 
-The Framework is usable as a guided working method, but not yet a fully automated or formally released product. The current Formora Core/Document/Spreadsheet specifications are Draft working contracts; prototype validation and Application preservation checks are incomplete. Do not treat a Draft prototype as an approved production template.
+สามารถใช้ Framework เป็นแนวทางการทำงานร่วมกับ AI ได้แล้ว แต่ยังไม่ใช่ผลิตภัณฑ์ที่ทำงานอัตโนมัติครบถ้วนหรือผ่านการ Release อย่างเป็นทางการ Specification ของ Formora Core/Document/Spreadsheet ยังเป็น Draft และการตรวจสอบ Prototype รวมถึงการทดสอบการรักษาข้อมูลผ่าน Application ยังไม่ครบถ้วน ห้ามถือว่า Draft Prototype เป็น Production Template ที่ได้รับอนุมัติแล้ว
 
-AISDF does not claim ISO conformity or certification merely because it is installed or used. Project applicability, tailoring and implementation evidence must be assessed separately.
+การติดตั้งหรือใช้งาน AISDF ไม่ได้เป็นหลักฐานยืนยันว่า AISDF หรือ Project สอดคล้องหรือได้รับการรับรองตาม ISO ต้องประเมิน Applicability, Tailoring และหลักฐานการนำไปใช้ของแต่ละ Project แยกจากกัน
 
 ## Master Roadmap
 
-See [`roadmap.md`](roadmap.md) for the reconciled AISDF Framework and WP.01–WP.23 execution roadmap, current approval/prototype status, validation gaps, dependencies, and decision gates. The roadmap is a planning baseline, not an approval or ISO conformity claim.
+ดู [`roadmap.md`](roadmap.md) สำหรับแผนดำเนินงาน AISDF และ WP.01–WP.23 สถานะ Approval/Prototype ช่องว่างด้าน Validation Dependencies และ Decision Gate โดย Roadmap เป็น Planning Baseline ไม่ใช่การอนุมัติหรือการรับรอง ISO
 
 ---
 
